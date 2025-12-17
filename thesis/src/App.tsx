@@ -31,18 +31,23 @@ function Home({
 }) {
   if (chats.length === 0) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-slate-950 h-full w-full">
+      <div className="flex-1 flex items-center justify-center h-full w-full">
         <div className="text-center max-w-md px-8">
-          <div className="text-6xl mb-4">💬</div>
-          <h2 className="text-2xl font-semibold text-slate-50 mb-2">
-            Welcome to Chat
+          <div className="h-24 w-24 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center glow-effect">
+            <span className="text-5xl">💬</span>
+          </div>
+          <h2 className="text-3xl font-bold text-white mb-3">
+            Welcome to{" "}
+            <span className="gradient-text" style={{ fontWeight: "bold" }}>
+              ChatApp
+            </span>
           </h2>
-          <p className="text-slate-400 mb-6 leading-relaxed">
-            Start a new conversation to get started.
+          <p className="text-slate-400 mb-8 leading-relaxed">
+            Start a conversation and experience the future of AI-powered chat.
           </p>
           <button
             onClick={onNewChat}
-            className="px-6 py-3 bg-emerald-500/90 hover:bg-emerald-400 text-slate-950 rounded-xl font-semibold transition-colors"
+            className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-violet-500 text-white rounded-xl font-semibold shadow-lg hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 transition-all"
           >
             Start New Chat
           </button>
@@ -146,9 +151,9 @@ function AppLayout() {
   }, [navigate]);
 
   return (
-    <div className="h-screen w-screen flex overflow-hidden bg-slate-950 text-slate-100">
+    <div className="h-screen flex overflow-hidden text-slate-100">
       <Sidebar chats={state.chats} onNewChat={handleNewChat} />
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <main className="flex-1 min-w-0 overflow-hidden bg-slate-950">
         <Routes>
           <Route
             path="/"
@@ -166,7 +171,7 @@ function AppLayout() {
             }
           />
         </Routes>
-      </div>
+      </main>
     </div>
   );
 }

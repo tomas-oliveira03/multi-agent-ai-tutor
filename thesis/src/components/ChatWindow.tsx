@@ -17,18 +17,16 @@ export default function ChatWindow({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Auto-scroll to bottom when messages change
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chat?.messages]);
 
-  // Auto-resize textarea
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
       textareaRef.current.style.height = `${Math.min(
         textareaRef.current.scrollHeight,
-        200
+        150
       )}px`;
     }
   }, [inputValue]);
@@ -55,23 +53,25 @@ export default function ChatWindow({
     });
   };
 
-  // Chat not found state
   if (chat === null) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-slate-950 h-full w-full">
+      <div className="flex-1 flex items-center justify-center">
         <div className="text-center max-w-md px-8">
-          <div className="text-6xl mb-4">🔍</div>
-          <h2 className="text-2xl font-semibold text-slate-50 mb-2">
-            Chat not found
-          </h2>
+          <div className="h-20 w-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-500/20 flex items-center justify-center">
+            <span className="text-4xl">🔍</span>
+          </div>
+          <h2 className="text-2xl font-bold text-white mb-3">Chat not found</h2>
           <p className="text-slate-400 mb-6">
-            The chat you're looking for doesn't exist.
+            The conversation you're looking for doesn't exist or has been deleted.
           </p>
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-emerald-400/50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium transition-colors"
           >
-            Go to Home
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Home
           </Link>
         </div>
       </div>
@@ -79,45 +79,52 @@ export default function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col h-full w-full bg-slate-950">
-      {/* Chat Header */}
-      <header className="px-8 py-5 border-b border-white/5 bg-slate-950/80 backdrop-blur supports-[backdrop-filter]:backdrop-blur-md flex-shrink-0">
-        <h1 className="text-lg font-semibold text-slate-50 truncate max-w-5xl mx-auto">
-          {chat.title}
-        </h1>
+    <div className="flex flex-col h-full">
+      {/* Header */}
+      <header className="border-b border-white/5 backdrop-blur-xl bg-slate-900/30 flex-shrink-0">
+        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center">
+            <span className="text-lg">💬</span>
+          </div>
+        </div>
       </header>
 
-      {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mx-auto w-full max-w-6xl space-y-8">
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-4xl mx-auto px-6 py-6 space-y-6">
           {chat.messages.length === 0 ? (
-            <div className="text-center text-slate-500 py-12">
-              <div className="text-4xl mb-4">💬</div>
-              <p>Ask a question to get things started.</p>
+            <div className="text-center py-20">
+              <div className="h-16 w-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center">
+                <span className="text-3xl">✨</span>
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">
+                Start a conversation
+              </h3>
+              <p className="text-slate-400 text-sm max-w-sm mx-auto">
+                Type your message below to begin chatting.
+              </p>
             </div>
           ) : (
-            chat.messages.map((message: Message) => (
+            chat.messages.map((message: Message, index: number) => (
               <MessageBubble
                 key={message.id}
                 message={message}
                 formatTime={formatTime}
+                isLast={index === chat.messages.length - 1}
               />
             ))
           )}
+          
           {isLoading && (
-            <div className="flex items-start gap-3">
-              <Avatar label="AI" className="border border-emerald-400/40 bg-emerald-400/15 text-emerald-100" />
-              <div className="rounded-3xl border border-white/10 bg-slate-900/70 px-4 py-3">
-                <div className="flex gap-2">
-                  <span className="w-2 h-2 rounded-full bg-slate-500 animate-bounce" />
-                  <span
-                    className="w-2 h-2 rounded-full bg-slate-500 animate-bounce"
-                    style={{ animationDelay: "0.1s" }}
-                  />
-                  <span
-                    className="w-2 h-2 rounded-full bg-slate-500 animate-bounce"
-                    style={{ animationDelay: "0.2s" }}
-                  />
+            <div className="flex gap-4 message-animate">
+              <div className="flex-shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
+                <span className="text-white text-sm font-bold">AI</span>
+              </div>
+              <div className="flex-1">
+                <div className="inline-flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-slate-800/80 border border-white/5 px-5 py-4">
+                  <span className="typing-dot h-2 w-2 rounded-full bg-violet-400"></span>
+                  <span className="typing-dot h-2 w-2 rounded-full bg-violet-400"></span>
+                  <span className="typing-dot h-2 w-2 rounded-full bg-violet-400"></span>
                 </div>
               </div>
             </div>
@@ -126,40 +133,33 @@ export default function ChatWindow({
         </div>
       </div>
 
-      {/* Input Area */}
-      <div className="border-t border-white/5 bg-slate-950/90 px-4 py-5 flex-shrink-0">
-        <div className="max-w-5xl mx-auto w-full">
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 shadow-[0_20px_60px_rgba(0,0,0,0.45)] px-4 py-3">
-            <div className="flex items-end gap-3">
-              <textarea
-                ref={textareaRef}
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Message "
-                className="w-full bg-transparent text-slate-100 placeholder-slate-500 resize-none min-h-[52px] max-h-44 leading-relaxed focus:outline-none"
-                rows={1}
-                disabled={isLoading}
-              />
-              <button
-                onClick={handleSend}
-                disabled={!inputValue.trim() || isLoading}
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-700"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-                </svg>
-              </button>
-            </div>
-            <p className="text-xs text-slate-500 mt-2 text-center">
-              Press Enter to send · Shift+Enter for a new line
-            </p>
+      {/* Input - same max-width and padding as messages */}
+      <div className="flex-shrink-0 py-4">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="relative rounded-2xl bg-slate-800/80 border border-white/10 shadow-xl focus-within:border-cyan-500/50 focus-within:shadow-cyan-500/10">
+            <textarea
+              ref={textareaRef}
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Type your message..."
+              className="w-full bg-transparent text-white placeholder-slate-500 resize-none min-h-[56px] max-h-[150px] px-5 py-4 pr-14 focus:outline-none text-sm leading-relaxed"
+              rows={1}
+              disabled={isLoading}
+            />
+            <button
+              onClick={handleSend}
+              disabled={!inputValue.trim() || isLoading}
+              className="absolute right-3 bottom-3 h-10 w-10 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 text-white flex items-center justify-center shadow-lg disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 disabled:hover:scale-100"
+            >
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
           </div>
+          <p className="text-center text-xs text-slate-500 mt-3">
+            Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Enter</kbd> to send · <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Shift + Enter</kbd> for new line
+          </p>
         </div>
       </div>
     </div>
@@ -169,63 +169,29 @@ export default function ChatWindow({
 interface MessageBubbleProps {
   message: Message;
   formatTime: (timestamp: number) => string;
+  isLast: boolean;
 }
 
-function MessageBubble({ message, formatTime }: MessageBubbleProps) {
+function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
   const isUser = message.role === "user";
+  const bubbleWidth = isUser ? "max-w-[70%]" : "max-w-[78%]";
 
   return (
-    <div
-      className={`flex w-full gap-3 ${
-        isUser ? "justify-end" : "justify-start"
-      }`}
-    >
-      {!isUser && (
-        <Avatar
-          label="AI"
-          className="border border-emerald-400/40 bg-emerald-400/15 text-emerald-100"
-        />
-      )}
-
-      <div
-        className={`flex flex-col max-w-full ${
-          isUser ? "items-end" : "items-start"
-        }`}
-      >
+    <div className={`${isUser ? "flex justify-end" : "flex justify-start"} ${isLast ? "message-animate" : ""}`}>
+      <div className={`${bubbleWidth} ${isUser ? "text-right" : "text-left"}`}>
         <div
-          className={`w-full max-w-[70ch] rounded-3xl border px-5 py-4 text-sm leading-relaxed shadow-xl shadow-black/20 whitespace-pre-wrap break-words ${
+          className={`inline-block rounded-2xl px-4 py-3 text-sm leading-7 whitespace-pre-wrap break-words ${
             isUser
-              ? "bg-emerald-500/10 border-emerald-400/50 text-emerald-50"
-              : "bg-slate-900/80 border-white/10 text-slate-100"
+              ? "bg-slate-100 text-slate-950 rounded-tr-md"
+              : "bg-slate-900/60 border border-white/5 text-slate-100 rounded-tl-md"
           }`}
         >
           {message.content}
         </div>
-        <span
-          className={`mt-2 text-[11px] uppercase tracking-[0.2em] ${
-            isUser ? "text-emerald-200/70" : "text-slate-500"
-          }`}
-        >
+        <div className="mt-1 text-[11px] text-slate-500">
           {formatTime(message.timestamp)}
-        </span>
+        </div>
       </div>
-
-      {isUser && (
-        <Avatar
-          label="U"
-          className="border border-white/10 bg-slate-900/60 text-slate-100"
-        />
-      )}
-    </div>
-  );
-}
-
-function Avatar({ label, className }: { label: string; className: string }) {
-  return (
-    <div
-      className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs font-semibold ${className}`}
-    >
-      {label}
     </div>
   );
 }

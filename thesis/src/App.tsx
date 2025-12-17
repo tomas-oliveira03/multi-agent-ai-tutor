@@ -67,11 +67,15 @@ function ChatPage({
   dispatch,
   isLoading,
   setIsLoading,
+  isSidebarHidden,
+  onToggleSidebar,
 }: {
   state: ChatState;
   dispatch: React.Dispatch<ChatAction>;
   isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  isSidebarHidden: boolean;
+  onToggleSidebar: () => void;
 }) {
   const { chatId } = useParams<{ chatId: string }>();
   const chat = state.chats.find((c) => c.id === chatId) || null;
@@ -128,6 +132,8 @@ function ChatPage({
       chat={chat}
       onSendMessage={handleSendMessage}
       isLoading={isLoading}
+      isSidebarHidden={isSidebarHidden}
+      onToggleSidebar={onToggleSidebar}
     />
   );
 }
@@ -136,6 +142,10 @@ function ChatPage({
 function AppLayout() {
   const [state, dispatch] = useReducer(chatReducer, initialChatState);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSidebarHidden, setIsSidebarHidden] = useState(false);
+  const toggleSidebar = useCallback(() => {
+    setIsSidebarHidden((v) => !v);
+  }, []);
   const navigate = useNavigate();
 
   const handleNewChat = useCallback(() => {
@@ -152,7 +162,7 @@ function AppLayout() {
 
   return (
     <div className="h-screen flex overflow-hidden text-slate-100">
-      <Sidebar chats={state.chats} onNewChat={handleNewChat} />
+      {!isSidebarHidden && <Sidebar chats={state.chats} onNewChat={handleNewChat} />}
       <main className="flex-1 min-w-0 overflow-hidden bg-slate-950">
         <Routes>
           <Route
@@ -167,6 +177,8 @@ function AppLayout() {
                 dispatch={dispatch}
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
+                isSidebarHidden={isSidebarHidden}
+                onToggleSidebar={toggleSidebar}
               />
             }
           />

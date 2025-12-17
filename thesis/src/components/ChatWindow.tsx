@@ -6,12 +6,16 @@ interface ChatWindowProps {
   chat: Chat | null;
   onSendMessage: (content: string) => void;
   isLoading: boolean;
+  isSidebarHidden: boolean;
+  onToggleSidebar: () => void;
 }
 
 export default function ChatWindow({
   chat,
   onSendMessage,
   isLoading,
+  isSidebarHidden,
+  onToggleSidebar,
 }: ChatWindowProps) {
   const [inputValue, setInputValue] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -84,6 +88,21 @@ export default function ChatWindow({
       {/* Header */}
       <header className="border-b border-white/5 backdrop-blur-xl bg-slate-900/30 flex-shrink-0 w-full">
         <div className="w-full max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
+          <button
+            onClick={onToggleSidebar}
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm"
+            aria-label={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+            title={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              {/* Simple sidebar toggle icon */}
+              <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
+              <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
+            </svg>
+            <span className="hidden sm:inline">
+              {isSidebarHidden ? "Show Sidebar" : "Hide Sidebar"}
+            </span>
+          </button>
           <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center">
             <span className="text-lg">💬</span>
           </div>
@@ -136,8 +155,8 @@ export default function ChatWindow({
       </div>
 
       {/* Input - exactly the same width as messages */}
-      <div className="w-full flex-shrink-0 py-4">
-        <div className="max-w-4xl mx-auto px-6">
+      <div className="w-full flex-shrink-0 py-4 flex justify-center">
+        <div className="w-full max-w-4xl px-6">
           <div className="relative rounded-2xl bg-slate-800/80 border border-white/10 shadow-xl focus-within:border-cyan-500/50 focus-within:shadow-cyan-500/10">
             <textarea
               ref={textareaRef}

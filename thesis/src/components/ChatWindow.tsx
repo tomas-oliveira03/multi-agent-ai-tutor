@@ -79,10 +79,11 @@ export default function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col h-full">
+    // Center the whole chat column
+    <div className="flex flex-col h-full items-center">
       {/* Header */}
-      <header className="border-b border-white/5 backdrop-blur-xl bg-slate-900/30 flex-shrink-0">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
+      <header className="border-b border-white/5 backdrop-blur-xl bg-slate-900/30 flex-shrink-0 w-full">
+        <div className="w-full max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center">
             <span className="text-lg">💬</span>
           </div>
@@ -90,8 +91,9 @@ export default function ChatWindow({
       </header>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto">
-        <div className="max-w-4xl mx-auto px-6 py-6 space-y-6">
+      {/* Make the outer area full-width and center the inner container */}
+      <div className="flex-1 w-full overflow-y-auto flex justify-center">
+        <div className="w-full max-w-4xl px-6 py-6 space-y-6">
           {chat.messages.length === 0 ? (
             <div className="text-center py-20">
               <div className="h-16 w-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center">
@@ -116,7 +118,7 @@ export default function ChatWindow({
           )}
           
           {isLoading && (
-            <div className="flex gap-4 message-animate">
+            <div className="w-full flex gap-4 message-animate">
               <div className="flex-shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
                 <span className="text-white text-sm font-bold">AI</span>
               </div>
@@ -133,8 +135,8 @@ export default function ChatWindow({
         </div>
       </div>
 
-      {/* Input - same max-width and padding as messages */}
-      <div className="flex-shrink-0 py-4">
+      {/* Input - exactly the same width as messages */}
+      <div className="w-full flex-shrink-0 py-4">
         <div className="max-w-4xl mx-auto px-6">
           <div className="relative rounded-2xl bg-slate-800/80 border border-white/10 shadow-xl focus-within:border-cyan-500/50 focus-within:shadow-cyan-500/10">
             <textarea
@@ -177,7 +179,11 @@ function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
   const bubbleWidth = isUser ? "max-w-[70%]" : "max-w-[78%]";
 
   return (
-    <div className={`${isUser ? "flex justify-end" : "flex justify-start"} ${isLast ? "message-animate" : ""}`}>
+    <div
+      className={`w-full ${isUser ? "flex justify-end" : "flex justify-start"} ${
+        isLast ? "message-animate" : ""
+      }`}
+    >
       <div className={`${bubbleWidth} ${isUser ? "text-right" : "text-left"}`}>
         <div
           className={`inline-block rounded-2xl px-4 py-3 text-sm leading-7 whitespace-pre-wrap break-words ${

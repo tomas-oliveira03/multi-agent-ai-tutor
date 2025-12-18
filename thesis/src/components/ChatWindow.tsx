@@ -69,7 +69,7 @@ export default function ChatWindow({
             The conversation you're looking for doesn't exist or has been deleted.
           </p>
           <Link
-            to="/"
+            to="/chats"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium transition-colors"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -194,7 +194,7 @@ interface MessageBubbleProps {
 }
 
 function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
-  const isUser = message.role === "user";
+  const isUser = message.role === "student";
   const bubbleWidth = isUser ? "max-w-[70%]" : "max-w-[78%]";
 
   return (

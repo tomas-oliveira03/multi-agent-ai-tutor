@@ -1,30 +1,13 @@
-// API response type for messages
-export type ApiMessageType = "student" | "tutor";
+import type {
+  Message,
+  Chat,
+  ChatState,
+  ChatAction,
+} from "../types/chat";
 
-// Chat and Message types
-export interface Message {
-  id: string;
-  role: ApiMessageType;
-  content: string;
-  timestamp: number;
-}
+// Re-export types for convenience
+export type { Message, Chat, ChatState, ChatAction };
 
-
-export interface ApiMessage {
-  id: string;
-  type: ApiMessageType;
-  content: string;
-  created_at: string;
-}
-
-export interface ApiChatWithMessages {
-  id: string;
-  user_id: string;
-  preview_text: string | null;
-  created_at: string;
-  updated_at: string;
-  messages: ApiMessage[];
-}
 
 // Convert API message to internal Message format
 export function apiMessageToMessage(apiMsg: ApiMessage): Message {
@@ -32,30 +15,9 @@ export function apiMessageToMessage(apiMsg: ApiMessage): Message {
     id: apiMsg.id,
     role: apiMsg.type,
     content: apiMsg.content,
-    timestamp: Date.parse(apiMsg.created_at) || Date.now(),
+    timestamp: Date.parse(apiMsg.created_at),
   };
 }
-
-export interface Chat {
-  id: string;
-  title: string;
-  updatedAt: number;
-  messages: Message[];
-}
-
-// State type
-export interface ChatState {
-  chats: Chat[];
-}
-
-// Action types
-export type ChatAction =
-  | { type: "ADD_CHAT"; payload: Chat }
-  | { type: "SET_CHATS"; payload: Chat[] }
-  | { type: "ADD_MESSAGE"; payload: { chatId: string; message: Message } }
-  | { type: "UPDATE_CHAT_TITLE"; payload: { chatId: string; title: string } }
-  | { type: "SET_CHAT_MESSAGES"; payload: { chatId: string; messages: Message[] } }
-  | { type: "DELETE_CHAT"; payload: { chatId: string } };
 
 // Generate unique ID
 export const generateId = (): string => {
@@ -115,25 +77,3 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       return state;
   }
 }
-
-// Mock assistant responses
-const mockResponses = [
-  "That's a great question! Let me help you with that.",
-  "I understand what you're asking. Here's what I think...",
-  "Interesting! Based on my knowledge, I would say...",
-  "Thanks for sharing that. Here's my perspective on it.",
-  "Let me think about that for a moment... Here's my response.",
-];
-
-export const getRandomMockResponse = (): string => {
-  return mockResponses[Math.floor(Math.random() * mockResponses.length)];
-};
-
-export const getRandomDelay = (): number => {
-  return Math.floor(Math.random() * 400) + 400; // 400-800ms
-};
-
-// Initial state - now empty, will be populated from API
-export const initialChatState: ChatState = {
-  chats: [],
-};

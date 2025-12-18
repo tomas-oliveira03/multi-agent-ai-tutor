@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
-import type { Chat } from "../state/chatStore";
+import type { Chat } from "../types/chat";
 import ConfirmDialog from "./ConfirmDialog";
 
 interface SidebarProps {

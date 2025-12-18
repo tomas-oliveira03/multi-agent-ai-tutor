@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
-import type { Chat, Message } from "../state/chatStore";
+import type { Chat, Message } from "../types/chat";
 
 interface ChatWindowProps {
   chat: Chat | null;
@@ -8,6 +8,12 @@ interface ChatWindowProps {
   isLoading: boolean;
   isSidebarHidden: boolean;
   onToggleSidebar: () => void;
+}
+
+interface MessageBubbleProps {
+  message: Message;
+  formatTime: (timestamp: number) => string;
+  isLast: boolean;
 }
 
 export default function ChatWindow({
@@ -185,12 +191,6 @@ export default function ChatWindow({
       </div>
     </div>
   );
-}
-
-interface MessageBubbleProps {
-  message: Message;
-  formatTime: (timestamp: number) => string;
-  isLast: boolean;
 }
 
 function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {

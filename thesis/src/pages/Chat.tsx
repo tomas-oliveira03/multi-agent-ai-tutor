@@ -8,29 +8,18 @@ import {
 } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import ChatWindow from "../components/ChatWindow";
-import {
-  chatReducer,
-  generateId,
-  getRandomMockResponse,
-  getRandomDelay,
-  apiMessageToMessage,
-  type Chat,
-  type Message,
-  type ChatState,
-  type ChatAction,
-  type ApiChatWithMessages,
-} from "../state/chatStore";
+import { chatReducer, apiMessageToMessage, generateId } from "../state/chatStore";
+import type {
+  Chat,
+  Message,
+  ChatState,
+  ChatAction,
+  ApiChatResponse,
+  ApiChatSummary,
+} from "../types/chat";
 
 const API_BASE_URL = "http://localhost:8000";
 const DEFAULT_USER_ID = "03ab5d03-1e3c-4ffe-a7d5-e2cc324faa92";
-
-type ApiChatResponse = {
-  id: string;
-  user_id: string;
-  preview_text: string | null;
-  created_at: string;
-  updated_at: string;
-};
 
 function ChatsHome({ chats, onNewChat }: { chats: Chat[]; onNewChat: () => void }) {
   if (chats.length === 0) {
@@ -90,7 +79,7 @@ function ChatPage({
           throw new Error(`Failed to fetch chat: ${res.status}`);
         }
 
-        const data: ApiChatWithMessages = await res.json();
+        const data: ApiChatResponse = await res.json();
         const messages = data.messages.map(apiMessageToMessage).reverse();
 
         dispatch({
@@ -108,7 +97,7 @@ function ChatPage({
   }, [chatId, chat, dispatch]);
 
   const handleSendMessage = useCallback(
-    (content: string) => {
+    async (content: string) => {
       if (!chatId || !chat) return;
 
       const userMessage: Message = {
@@ -133,11 +122,28 @@ function ChatPage({
       }
 
       setIsLoading(true);
-      setTimeout(() => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/messages/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            role: "student",
+            content,
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error(`Failed to send message: ${res.status}`);
+        }
+
+        // Assuming the API returns the tutor's response
+        const data = await res.json();
+        
         const assistantMessage: Message = {
           id: generateId(),
           role: "tutor",
-          content: getRandomMockResponse(),
+          content: data.content || data.message || "Sorry, I couldn't process that.",
           timestamp: Date.now(),
         };
 
@@ -145,8 +151,21 @@ function ChatPage({
           type: "ADD_MESSAGE",
           payload: { chatId, message: assistantMessage },
         });
+      } catch (err) {
+        console.error("Failed to send message:", err);
+        const errorMessage: Message = {
+          id: generateId(),
+          role: "tutor",
+          content: "Sorry, I encountered an error. Please try again.",
+          timestamp: Date.now(),
+        };
+        dispatch({
+          type: "ADD_MESSAGE",
+          payload: { chatId, message: errorMessage },
+        });
+      } finally {
         setIsLoading(false);
-      }, getRandomDelay());
+      }
     },
     [chatId, chat, dispatch, setIsLoading]
   );
@@ -184,7 +203,7 @@ export default function Chat() {
           throw new Error(`Failed to fetch chats: ${res.status}`);
         }
 
-        const data: ApiChatResponse[] = await res.json();
+        const data: ApiChatSummary[] = await res.json();
 
         const fetchedChats: Chat[] = data.map((apiChat) => ({
           id: apiChat.id,
@@ -218,7 +237,7 @@ export default function Chat() {
         throw new Error(`Unexpected status: ${res.status}`);
       }
 
-      const data: ApiChatResponse = await res.json();
+      const data: ApiChatSummary = await res.json();
 
       const newChat: Chat = {
         id: data.id,

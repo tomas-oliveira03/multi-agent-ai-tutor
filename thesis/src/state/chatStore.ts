@@ -3,6 +3,7 @@ import type {
   Chat,
   ChatState,
   ChatAction,
+  ApiMessage,
 } from "../types/chat";
 
 // Re-export types for convenience

@@ -37,7 +37,7 @@ export type ChatAction =
 
 export interface ApiMessage {
   id: string;
-  type: ApiMessageRole;
+  type: UserRole;
   content: string;
   created_at: string;
 }

@@ -50,10 +50,10 @@ export default function ChatWindow({
 
   const handleSend = () => {
     const trimmed = inputValue.trim();
-    if (trimmed && !isLoading) {
-      onSendMessage(trimmed);
-      setInputValue("");
-    }
+    if (!trimmed || isLoading) return;
+    
+    onSendMessage(trimmed);
+    setInputValue("");
   };
 
   const formatTime = (timestamp: number): string => {

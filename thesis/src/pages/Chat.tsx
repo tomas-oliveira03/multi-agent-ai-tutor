@@ -16,6 +16,7 @@ import type {
   ChatAction,
   ApiChatResponse,
   ApiChatSummary,
+  ApiMessage,
 } from "../types/chat";
 
 const API_BASE_URL = "http://localhost:8000";
@@ -128,28 +129,27 @@ function ChatPage({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: chatId,
-            role: "student",
-            content,
+            content: content,
           }),
         });
 
-        if (!res.ok) {
+        if (res.status !== 201) {
           throw new Error(`Failed to send message: ${res.status}`);
         }
 
-        // Assuming the API returns the tutor's response
-        const data = await res.json();
+        // After sending, fetch the updated messages to get the tutor's response
+        const chatRes = await fetch(`${API_BASE_URL}/api/chats/${chatId}`);
         
-        const assistantMessage: Message = {
-          id: generateId(),
-          role: "tutor",
-          content: data.content || data.message || "Sorry, I couldn't process that.",
-          timestamp: Date.now(),
-        };
+        if (!chatRes.ok) {
+          throw new Error(`Failed to fetch updated messages: ${chatRes.status}`);
+        }
+
+        const chatData: ApiChatResponse = await chatRes.json();
+        const messages = chatData.messages.map(apiMessageToMessage).reverse();
 
         dispatch({
-          type: "ADD_MESSAGE",
-          payload: { chatId, message: assistantMessage },
+          type: "SET_CHAT_MESSAGES",
+          payload: { chatId, messages },
         });
       } catch (err) {
         console.error("Failed to send message:", err);

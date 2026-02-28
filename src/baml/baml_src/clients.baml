@@ -1,0 +1,48 @@
+client<llm> OrchestratorAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0
+  }
+}
+
+
+client<llm> QuestionAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0.2
+  }
+}
+
+
+client<llm> GraderAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0
+  }
+}
+
+
+client<llm> ProfilingAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0
+  }
+}
+
+
+client<llm> ExplanationAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0.3
+  }
+}

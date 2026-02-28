@@ -1,0 +1,15 @@
+services:
+  thesis-service-db:
+    container_name: thesis-service-db
+    image: postgres:16-alpine
+    volumes: ['thesis-service-db-data:/var/lib/postgresql/data']
+    ports:
+      - '5431:5432'
+    restart: always
+    environment:
+      POSTGRES_DB: 'thesis-service'
+      POSTGRES_PASSWORD: 'thesis-service'
+      POSTGRES_USER: 'thesis-service'
+
+volumes:
+  thesis-service-db-data:

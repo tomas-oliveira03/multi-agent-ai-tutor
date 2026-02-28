@@ -1,0 +1,110 @@
+import { AppDataSource } from "@/db";
+import express, { Request, Response } from "express";
+import { CreateUserSchema } from "../schemas/user";
+import { z } from "zod";
+import { User } from "@/db/entities/User";
+import { Chat } from "@/db/entities/Chat";
+import { CreateChatSchema } from "../schemas/chat";
+
+const router = express.Router();
+
+router.get("/user/:userId", async (req: Request, res: Response) => {
+    try {
+        const user = await AppDataSource.getRepository(User).findOne({
+            where: {
+                    id: req.params.userId   
+            },
+            relations: {
+                chats: true
+            }
+        });
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        return res.status(200).json(user.chats);
+    }
+    catch (error) {
+        return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
+    }
+});
+
+router.get("/:chatId", async (req: Request, res: Response) => {
+    try {
+        const chatId = req.params.chatId as string;
+    
+        const chat = await AppDataSource.getRepository(Chat).findOne({ 
+            where: {
+                id: chatId
+            },
+            relations: {
+                messages: true
+            }
+        });
+        if (!chat) {
+            return res.status(404).json({ message: "Chat not found" });
+        }
+
+        return res.status(200).json({
+            id: chat.id,
+            userId: chat.userId,
+            previewText: chat.previewText,
+            createdAt: chat.createdAt,
+            updatedAt: chat.updatedAt,
+            messages: chat.messages.map(m => ({
+                id: m.id,
+                senderType: m.senderType,
+                content: m.content,
+                createdAt: m.createdAt
+            }))
+        });
+    }
+    catch (error) {
+        return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
+    }
+});
+
+router.post("/", async (req: Request, res: Response) => {
+    try {
+        const validatedData = CreateChatSchema.parse(req.body);
+
+        const userExists = await AppDataSource.getRepository(User).findOne({
+            where: {
+                id: validatedData.userId
+            }
+        });
+        if (!userExists) {
+            return res.status(409).json({ message: "User does not exist" });
+        }
+
+        const chat = await AppDataSource.getRepository(Chat).insert({
+            userId: validatedData.userId,
+            previewText: "New Chat"
+        });
+
+        const chatId = chat.identifiers[0]!.id;
+
+        return res.status(201).json({ 
+            id: chatId,
+            userId: validatedData.userId,
+            previewText: "New Chat",
+            createdAt: new Date(),
+            updatedAt: new Date()
+        });
+    }
+    catch (error) {
+
+        if (error instanceof z.ZodError) {
+            return res.status(400).json({
+                message: "Validation error",
+                errors: error.issues
+            });
+        }
+
+        return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
+    }   
+});
+
+
+
+export default router;

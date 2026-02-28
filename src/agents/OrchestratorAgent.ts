@@ -19,7 +19,7 @@ class OrchestratorAgent {
     }
 
 
-    async handleRequest(chatId: string){
+    async handleRequest(chatId: string): Promise<AgentForwardingType> {
         const chatHistory = await AppDataSource.getRepository(Message).find({ 
             where: {
                  chatId 
@@ -32,6 +32,7 @@ class OrchestratorAgent {
 
         const forwardingType = await this.generate(chatHistory);
         console.log("Forwarding to agent:", forwardingType);
+        return forwardingType;
     }
 
 }

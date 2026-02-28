@@ -56,8 +56,6 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "Não percebi, podes dizer de outra forma?" -> Rephrasing
     Student: "Obrigado!" -> Other~
 
-    O grau de confiança ""
-
     HISTÓRICO (ordem cronológica):
     {% for message in chatHistory %}
     {{ message.role }}: {{ message.content }}

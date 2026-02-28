@@ -45,3 +45,10 @@ export enum QuestionType {
 }
 
 
+export enum AgentForwardingType {
+    EXPLANATION = "explanation",
+    EXERCISE = "exercise",
+    CORRECTION = "correction",
+    REPHRASING = "rephrasing",
+    OTHER = "other"
+}

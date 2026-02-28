@@ -73,7 +73,6 @@ export namespace partial_types {
       correct_option_id?: string | null
     }
     export interface OrchestratorAgentResult {
-      confidence?: number | null
       request_type?: types.RequestType | null
     }
     export interface Preferences {

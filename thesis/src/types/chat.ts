@@ -6,7 +6,7 @@ export type UserRole = "student" | "tutor";
 // ============================================
 export interface Message {
   id: string;
-  role: UserRole;
+  senderType: UserRole;
   content: string;
   timestamp: number;
 }
@@ -37,24 +37,30 @@ export type ChatAction =
 
 export interface ApiMessage {
   id: string;
-  type: UserRole;
+  senderType: UserRole;
   content: string;
-  created_at: string;
+  createdAt: string;
+}
+
+export interface ApiPostMessageResponse {
+  id: string;
+  content: string;
+  createdAt: string;
 }
 
 export interface ApiChatSummary {
   id: string;
-  user_id: string;
-  preview_text: string | null;
-  created_at: string;
-  updated_at: string;
+  userId: string;
+  previewText: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface ApiChatResponse {
   id: string;
-  user_id: string;
-  preview_text: string | null;
-  created_at: string;
-  updated_at: string;
+  userId: string;
+  previewText: string | null;
+  createdAt: string;
+  updatedAt: string;
   messages: ApiMessage[];
 }

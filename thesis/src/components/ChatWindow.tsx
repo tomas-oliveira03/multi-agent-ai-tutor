@@ -194,7 +194,7 @@ export default function ChatWindow({
 }
 
 function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
-  const isUser = message.role === "student";
+  const isUser = message.senderType === "student";
   const bubbleWidth = isUser ? "max-w-[70%]" : "max-w-[78%]";
 
   return (

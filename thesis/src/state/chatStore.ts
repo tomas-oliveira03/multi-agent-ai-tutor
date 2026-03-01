@@ -14,9 +14,9 @@ export type { Message, Chat, ChatState, ChatAction };
 export function apiMessageToMessage(apiMsg: ApiMessage): Message {
   return {
     id: apiMsg.id,
-    role: apiMsg.type,
+    senderType: apiMsg.senderType,
     content: apiMsg.content,
-    timestamp: Date.parse(apiMsg.created_at),
+    timestamp: Date.parse(apiMsg.createdAt),
   };
 }
 

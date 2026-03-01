@@ -16,11 +16,10 @@ import type {
   ChatAction,
   ApiChatResponse,
   ApiChatSummary,
-  ApiMessage,
 } from "../types/chat";
 
-const API_BASE_URL = "http://localhost:8000";
-const DEFAULT_USER_ID = "03ab5d03-1e3c-4ffe-a7d5-e2cc324faa92";
+const API_BASE_URL = "http://localhost:3001";
+const DEFAULT_USER_ID = "34ceea75-4724-47ec-b08d-938939585805";
 
 function ChatsHome({ chats, onNewChat }: { chats: Chat[]; onNewChat: () => void }) {
   if (chats.length === 0) {
@@ -74,14 +73,14 @@ function ChatPage({
 
     const fetchMessages = async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/api/chats/${chatId}`);
+        const res = await fetch(`${API_BASE_URL}/api/chat/${chatId}`);
 
         if (!res.ok) {
           throw new Error(`Failed to fetch chat: ${res.status}`);
         }
 
         const data: ApiChatResponse = await res.json();
-        const messages = data.messages.map(apiMessageToMessage).reverse();
+        const messages = data.messages.map(apiMessageToMessage);
 
         dispatch({
           type: "SET_CHAT_MESSAGES",
@@ -103,7 +102,7 @@ function ChatPage({
 
       const userMessage: Message = {
         id: generateId(),
-        role: "student",
+        senderType: "student",
         content,
         timestamp: Date.now(),
       };
@@ -124,11 +123,11 @@ function ChatPage({
 
       setIsLoading(true);
       try {
-        const res = await fetch(`${API_BASE_URL}/api/messages/`, {
+        const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            chat_id: chatId,
+            chatId: chatId,
             content: content,
           }),
         });
@@ -138,14 +137,14 @@ function ChatPage({
         }
 
         // After sending, fetch the updated messages to get the tutor's response
-        const chatRes = await fetch(`${API_BASE_URL}/api/chats/${chatId}`);
+        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${chatId}`);
         
         if (!chatRes.ok) {
           throw new Error(`Failed to fetch updated messages: ${chatRes.status}`);
         }
 
         const chatData: ApiChatResponse = await chatRes.json();
-        const messages = chatData.messages.map(apiMessageToMessage).reverse();
+        const messages = chatData.messages.map(apiMessageToMessage);
 
         dispatch({
           type: "SET_CHAT_MESSAGES",
@@ -155,7 +154,7 @@ function ChatPage({
         console.error("Failed to send message:", err);
         const errorMessage: Message = {
           id: generateId(),
-          role: "tutor",
+          senderType: "tutor",
           content: "Sorry, I encountered an error. Please try again.",
           timestamp: Date.now(),
         };
@@ -196,7 +195,7 @@ export default function Chat() {
     const fetchChats = async () => {
       try {
         const res = await fetch(
-          `${API_BASE_URL}/api/chats/users/${DEFAULT_USER_ID}`
+          `${API_BASE_URL}/api/chat/user/${DEFAULT_USER_ID}`
         );
 
         if (!res.ok) {
@@ -207,8 +206,8 @@ export default function Chat() {
 
         const fetchedChats: Chat[] = data.map((apiChat) => ({
           id: apiChat.id,
-          title: apiChat.preview_text ?? "New Chat",
-          updatedAt: Date.parse(apiChat.updated_at) || Date.now(),
+          title: apiChat.previewText ?? "New Chat",
+          updatedAt: Date.parse(apiChat.updatedAt) || Date.now(),
           messages: [],
         }));
 
@@ -227,10 +226,10 @@ export default function Chat() {
 
   const handleNewChat = useCallback(async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/api/chats/`, {
+      const res = await fetch(`${API_BASE_URL}/api/chat/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: DEFAULT_USER_ID }),
+        body: JSON.stringify({ userId: DEFAULT_USER_ID }),
       });
 
       if (res.status !== 201) {
@@ -241,8 +240,8 @@ export default function Chat() {
 
       const newChat: Chat = {
         id: data.id,
-        title: data.preview_text ?? "New Chat",
-        updatedAt: Date.parse(data.updated_at) || Date.now(),
+        title: data.previewText ?? "New Chat",
+        updatedAt: Date.parse(data.updatedAt) || Date.now(),
         messages: [],
       };
 
@@ -264,7 +263,7 @@ export default function Chat() {
   const handleDeleteChat = useCallback(
     async (chatId: string) => {
       try {
-        const res = await fetch(`${API_BASE_URL}/api/chats/${chatId}`, {
+        const res = await fetch(`${API_BASE_URL}/api/chat/${chatId}`, {
           method: "DELETE",
         });
 

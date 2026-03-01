@@ -2,60 +2,101 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
   return (
-    <div className="app-shell min-h-screen w-screen">
-      <div className="mx-auto grid min-h-screen w-full max-w-[1400px] grid-cols-1 gap-8 px-6 py-8 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-10">
-        <section className="soft-panel flex min-h-[58vh] flex-col justify-center rounded-3xl px-8 py-10 sm:px-10 lg:col-span-8 lg:min-h-0 lg:px-14">
-          <div className="mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100">
-            <span className="h-2 w-2 rounded-full bg-cyan-300 animate-pulse" />
-            AI Study Assistant
-          </div>
-
-          <h1 className="font-display max-w-3xl text-4xl font-bold leading-tight text-slate-100 sm:text-5xl lg:text-6xl">
-            The learning workspace that feels
-            <span className="brand-text"> built for serious work.</span>
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            TutorApp helps you turn confusion into momentum with contextual answers,
-            fast iterations, and an interface designed for deep focus.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              to="/chats"
-              className="accent-button inline-flex items-center gap-3 rounded-xl px-7 py-4 text-base"
-            >
-              Open Workspace
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
-              </svg>
-            </Link>
-
-            <div className="ghost-button rounded-xl px-5 py-3 text-sm font-medium">
-              Trusted by students and mentors
+    <div className="app-shell min-h-screen w-full overflow-x-hidden">
+      <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col px-4 py-4 sm:px-6 sm:py-6 md:px-8 lg:px-12 lg:py-8 2xl:px-14">
+        <header className="flex items-center justify-between gap-4">
+          <div className="inline-flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300 to-teal-400 flex items-center justify-center text-slate-900 font-bold">
+              T
+            </div>
+            <div>
+              <p className="font-display text-lg font-bold brand-text">TutorApp</p>
+              <p className="text-xs text-slate-500">Professional Learning Workspace</p>
             </div>
           </div>
-        </section>
+          <div className="ghost-button ml-4 shrink-0 rounded-xl px-5 py-3 text-sm font-medium leading-none">
+            AI Study Assistant
+          </div>
+        </header>
 
-        <aside className="grid gap-4 lg:col-span-4 lg:grid-rows-3">
-          <div className="soft-panel rounded-3xl p-6 lg:p-7">
-            <p className="text-3xl font-display font-bold text-cyan-200">24/7</p>
-            <p className="mt-2 text-sm text-slate-400">Always-on tutoring support with instant context retention.</p>
+        <main className="relative grid flex-1 items-center gap-6 py-6 sm:gap-8 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,520px)] lg:gap-10">
+          <div>
+            <p className="mb-5 text-sm uppercase tracking-[0.2em] text-cyan-200/90">
+              Built For High-Performance Study Sessions
+            </p>
+            <h1 className="font-display max-w-4xl text-5xl font-bold leading-[1.04] text-slate-100 sm:text-6xl lg:text-7xl">
+              Learn faster with an interface that feels
+              <span className="brand-text"> modern, clean, and precise.</span>
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">
+              Get instant explanations, keep your context between questions, and work in a focused environment that looks as sharp as the work you do in it.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                to="/chats"
+                className="accent-button inline-flex items-center gap-3 rounded-xl px-8 py-4 text-base leading-none"
+              >
+                Enter Workspace
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </Link>
+              <div className="ghost-button rounded-xl px-6 py-4 text-sm font-medium leading-none">
+                Zero setup, instant tutoring
+              </div>
+            </div>
+            <div className="mt-12 flex flex-wrap gap-7 text-sm text-slate-400">
+              <div>
+                <p className="font-display text-3xl text-cyan-200">24/7</p>
+                <p>Always-on support</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl text-teal-200">&lt;2s</p>
+                <p>Fast responses</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl text-sky-200">Focused</p>
+                <p>Low-distraction UI</p>
+              </div>
+            </div>
           </div>
-          <div className="soft-panel rounded-3xl p-6 lg:p-7">
-            <p className="text-3xl font-display font-bold text-teal-200">Instant</p>
-            <p className="mt-2 text-sm text-slate-400">Fast responses that keep momentum while you study.</p>
-          </div>
-          <div className="soft-panel rounded-3xl p-6 lg:p-7">
-            <p className="text-3xl font-display font-bold text-sky-200">Focused</p>
-            <p className="mt-2 text-sm text-slate-400">A clean workspace built to reduce noise and drive clarity.</p>
-          </div>
-        </aside>
+
+          <aside className="w-full px-1 sm:px-2 lg:px-4">
+            <div className="mx-auto grid w-full max-w-[520px] gap-4">
+              <div className="soft-panel rounded-3xl p-5 sm:p-6 lg:p-7">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Why It Feels Better</p>
+                <h3 className="mt-3 font-display text-2xl text-slate-100">A workspace, not just another chat box.</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">
+                  Built for long study sessions with structure, clarity, and consistent context.
+                </p>
+              </div>
+
+              <div className="soft-panel rounded-3xl p-5 sm:p-6 lg:p-7">
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 h-2.5 w-2.5 rounded-full bg-cyan-300" />
+                    <p className="text-sm text-slate-300">Smart context across every follow-up question</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 h-2.5 w-2.5 rounded-full bg-teal-300" />
+                    <p className="text-sm text-slate-300">Clean visual hierarchy for faster scanning</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 h-2.5 w-2.5 rounded-full bg-sky-300" />
+                    <p className="text-sm text-slate-300">Reliable performance even during heavy usage</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="soft-panel rounded-3xl p-5 sm:p-6 lg:p-7">
+                <p className="font-display text-3xl text-cyan-200">Trusted Workflow</p>
+                <p className="mt-2 text-sm text-slate-400">
+                  Start with one question, iterate quickly, and keep every insight organized in one place.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </main>
       </div>
     </div>
   );

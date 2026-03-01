@@ -55,8 +55,8 @@ export default function Register() {
   };
 
   return (
-    <div className="app-shell min-h-dvh w-full px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-[1600px] items-center justify-center">
+    <div className="app-shell h-dvh w-full overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto flex min-h-full w-full max-w-[1600px] items-start justify-center md:items-center">
         <div className="soft-panel w-full max-w-xl rounded-3xl p-7 sm:p-10">
           <div className="mb-8">
             <p className="text-xs uppercase tracking-[0.2em] text-cyan-200/90">Create Account</p>

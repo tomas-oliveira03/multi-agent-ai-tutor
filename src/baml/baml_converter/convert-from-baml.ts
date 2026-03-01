@@ -1,6 +1,6 @@
 import { Message } from "@/db/entities/Message";
 import { OrchestratorAgentResult, RequestType } from "@/baml/baml_client";
-import { AgentForwardingType } from "@/helpers/types";
+import { ActionType } from "@/helpers/types";
 import type { StudentProfile } from "@/baml/baml_client";
 import { Detail, Style, Tone } from "@/helpers/types";
 import type { Profile } from "@/db/entities/Profile";
@@ -16,13 +16,13 @@ function normalizeConfidenceForDb(confidence: number): number {
 
 
 // Agent-specific functions can be added here
-export function convertOrchestratorAgentFromBaml(requestType: OrchestratorAgentResult): AgentForwardingType {
-    const typeMapping: Record<RequestType, AgentForwardingType> = {
-        [RequestType.Explanation]: AgentForwardingType.EXPLANATION,
-        [RequestType.Exercise]:    AgentForwardingType.EXERCISE,
-        [RequestType.Correction]:  AgentForwardingType.CORRECTION,
-        [RequestType.Rephrasing]:  AgentForwardingType.REPHRASING,
-        [RequestType.Other]:       AgentForwardingType.OTHER,
+export function convertOrchestratorAgentFromBaml(requestType: OrchestratorAgentResult): ActionType {
+    const typeMapping: Record<RequestType, ActionType> = {
+        [RequestType.Explanation]: ActionType.EXPLANATION,
+        [RequestType.Exercise]:    ActionType.EXERCISE,
+        [RequestType.Correction]:  ActionType.CORRECTION,
+        [RequestType.Rephrasing]:  ActionType.REPHRASING,
+        [RequestType.Other]:       ActionType.OTHER,
     };
     return typeMapping[requestType.request_type];
 }

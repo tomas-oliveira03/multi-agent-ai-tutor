@@ -1,6 +1,5 @@
 import { Message } from "@/db/entities/Message";
 import { b } from "@/baml/baml_client";
-import { AgentForwardingType } from "@/helpers/types";
 import { AppDataSource } from "@/db";
 import { Profile } from "@/db/entities/Profile";
 import { convertExplanationAgentToBaml } from "@/baml/baml_converter/convert-to-baml";

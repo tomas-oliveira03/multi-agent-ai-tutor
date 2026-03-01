@@ -5,6 +5,10 @@ import { z } from "zod";
 import { User } from "@/db/entities/User";
 import { Chat } from "@/db/entities/Chat";
 import { CreateChatSchema } from "../schemas/chat";
+import { CreateMessageSchema } from "../schemas/message";
+import { Message } from "@/db/entities/Message";
+import { SenderType } from "@/helpers/types";
+import TaskDispatcher from "../services/TaskDispatcher";
 
 const router = express.Router();
 
@@ -103,6 +107,68 @@ router.post("/", async (req: Request, res: Response) => {
 
         return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
     }   
+});
+
+
+router.post("/message", async (req: Request, res: Response) => {
+    try {
+        const validatedData = CreateMessageSchema.parse(req.body);
+
+        const chat = await AppDataSource.getRepository(Chat).findOne({
+            where: {
+                id: validatedData.chatId
+            }
+        });
+        if (!chat) {
+            return res.status(404).json({ message: "Chat not found" });
+        }
+
+        await AppDataSource.getRepository(Message).insert({
+            chatId: validatedData.chatId,
+            senderType: SenderType.STUDENT,
+            content: validatedData.content
+        });
+
+
+        const user = await AppDataSource.getRepository(User).findOne({
+            where: {
+                id: chat.userId
+            },
+            relations: {
+                profile: true
+            }
+        });
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        const response = await TaskDispatcher.dispatchOrchestratorTask(validatedData.chatId, user.profile.id);
+
+        const newMessage = await AppDataSource.getRepository(Message).insert({
+            chatId: validatedData.chatId,
+            senderType: SenderType.TUTOR,
+            content: response
+        });
+
+        const newMesageId = newMessage.identifiers[0]!.id;
+
+
+        return res.status(200).json({ 
+            id: newMesageId,
+            content: response,
+            createdAt: new Date()
+        });
+    }
+    catch (error) {
+        if (error instanceof z.ZodError) {
+            return res.status(400).json({
+                message: "Validation error",
+                errors: error.issues
+            });
+        }
+
+        return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
+    }
 });
 
 

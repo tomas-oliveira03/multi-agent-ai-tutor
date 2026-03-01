@@ -50,10 +50,17 @@ export interface OpenAnswer {
 export type QuestionAnswer = TrueFalseAnswer | MultipleChoiceAnswer | OpenAnswer;
 
 
-export enum AgentForwardingType {
+export enum ActionType {
     EXPLANATION = "explanation",
     EXERCISE = "exercise",
     CORRECTION = "correction",
     REPHRASING = "rephrasing",
     OTHER = "other"
+}
+
+export enum AgentForwardingType {
+    EXPLANATION_AGENT = "explanation_agent",
+    GRADER_AGENT = "grader_agent",
+    EXERCISE_AGENT = "exercise_agent",
+    GENERIC_FALLBACK = "generic_fallback",
 }

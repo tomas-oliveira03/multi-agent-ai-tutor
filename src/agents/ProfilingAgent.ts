@@ -45,7 +45,6 @@ class ProfilingAgent {
         }
 
         const updatedProfile = await this.generate(profile, chatHistory);
-        console.log("Updated profile from BAML:", updatedProfile);
 
         if (updatedProfile.confidence < 50){
             return

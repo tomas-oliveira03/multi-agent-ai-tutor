@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { envs } from '@/config';
 import { CreateUserSchema } from '@/server/schemas/user';
 import { CreateChatSchema } from '@/server/schemas/chat';
-import { AgentForwardingType, SenderType } from '@/helpers/types';
+import { CreateMessageSchema } from '@/server/schemas/message';
+import { ActionType, SenderType } from '@/helpers/types';
 
 // Must be called before any .openapi() usage
 extendZodWithOpenApi(z);
@@ -53,13 +54,19 @@ const MessageResponseSchema = z.object({
     createdAt: z.string().openapi({ example: '2024-01-01T00:00:00.000Z' }),
 });
 
+const MessageCreatedResponseSchema = z.object({
+    id: z.string().uuid(),
+    content: z.string(),
+    createdAt: z.string().openapi({ example: '2024-01-01T00:00:00.000Z' }),
+});
+
 const ChatWithMessagesResponseSchema = ChatResponseSchema.extend({
     messages: z.array(MessageResponseSchema),
 });
 
 const OrchestratorTestResponseSchema = z.object({
     chatId: z.string().uuid(),
-    result: z.nativeEnum(AgentForwardingType),
+    result: z.nativeEnum(ActionType),
 });
 
 // Helper param schemas
@@ -313,6 +320,56 @@ registry.registerPath({
         },
         409: {
             description: 'User does not exist',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+registry.registerPath({
+    method: 'post',
+    path: '/chat/message',
+    tags: ['Chat'],
+    summary: 'Create message and get tutor response',
+    request: {
+        body: {
+            content: {
+                'application/json': {
+                    schema: CreateMessageSchema,
+                },
+            },
+        },
+    },
+    responses: {
+        200: {
+            description: 'Tutor response message created',
+            content: {
+                'application/json': {
+                    schema: MessageCreatedResponseSchema,
+                },
+            },
+        },
+        400: {
+            description: 'Validation error',
+            content: {
+                'application/json': {
+                    schema: ValidationErrorResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'Chat or user not found',
             content: {
                 'application/json': {
                     schema: ErrorResponseSchema,

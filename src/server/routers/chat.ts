@@ -1,6 +1,5 @@
 import { AppDataSource } from "@/db";
 import express, { Request, Response } from "express";
-import { CreateUserSchema } from "../schemas/user";
 import { z } from "zod";
 import { User } from "@/db/entities/User";
 import { Chat } from "@/db/entities/Chat";

@@ -1,10 +1,10 @@
 import { extendZodWithOpenApi, OpenAPIRegistry, OpenApiGeneratorV3 } from '@asteasolutions/zod-to-openapi';
 import { z } from 'zod';
 import { envs } from '@/config';
-import { CreateUserSchema } from '@/server/schemas/user';
 import { CreateChatSchema } from '@/server/schemas/chat';
 import { CreateMessageSchema } from '@/server/schemas/message';
 import { ActionType, SenderType } from '@/helpers/types';
+import { LoginUserSchema, RegisterUserSchema } from '@/server/schemas/auth';
 
 // Must be called before any .openapi() usage
 extendZodWithOpenApi(z);
@@ -85,6 +85,13 @@ const ProfilingTestResponseSchema = z.object({
     profileId: z.string().uuid(),
     chatId: z.string().uuid(),
 });
+const LoginResponseSchema = z.object({
+    token: z.string(),
+    user: UserResponseSchema,
+});
+const RegisterResponseSchema = z.object({
+    message: z.string(),
+});
 
 // ─── Health ───────────────────────────────────────────────────────────────────
 registry.registerPath({
@@ -102,6 +109,115 @@ registry.registerPath({
                         timestamp: z.string(),
                         uptime: z.number(),
                     }),
+                },
+            },
+        },
+    },
+});
+
+// ─── Auth ─────────────────────────────────────────────────────────────────────
+registry.registerPath({
+    method: 'post',
+    path: '/auth/login',
+    tags: ['Auth'],
+    summary: 'Login user',
+    request: {
+        body: {
+            content: {
+                'application/json': {
+                    schema: LoginUserSchema,
+                },
+            },
+        },
+    },
+    responses: {
+        200: {
+            description: 'Login successful',
+            content: {
+                'application/json': {
+                    schema: LoginResponseSchema,
+                },
+            },
+        },
+        400: {
+            description: 'Validation error',
+            content: {
+                'application/json': {
+                    schema: ValidationErrorResponseSchema,
+                },
+            },
+        },
+        401: {
+            description: 'Invalid credentials',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'User not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+registry.registerPath({
+    method: 'post',
+    path: '/auth/register',
+    tags: ['Auth'],
+    summary: 'Register user',
+    request: {
+        body: {
+            content: {
+                'application/json': {
+                    schema: RegisterUserSchema,
+                },
+            },
+        },
+    },
+    responses: {
+        201: {
+            description: 'User registered',
+            content: {
+                'application/json': {
+                    schema: RegisterResponseSchema,
+                },
+            },
+        },
+        400: {
+            description: 'Validation error',
+            content: {
+                'application/json': {
+                    schema: ValidationErrorResponseSchema,
+                },
+            },
+        },
+        409: {
+            description: 'Email already exists',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
                 },
             },
         },
@@ -151,56 +267,6 @@ registry.registerPath({
         },
         404: {
             description: 'User not found',
-            content: {
-                'application/json': {
-                    schema: ErrorResponseSchema,
-                },
-            },
-        },
-        500: {
-            description: 'Server error',
-            content: {
-                'application/json': {
-                    schema: ErrorResponseSchema,
-                },
-            },
-        },
-    },
-});
-
-registry.registerPath({
-    method: 'post',
-    path: '/user',
-    tags: ['User'],
-    summary: 'Create user',
-    request: {
-        body: {
-            content: {
-                'application/json': {
-                    schema: CreateUserSchema,
-                },
-            },
-        },
-    },
-    responses: {
-        201: {
-            description: 'User created',
-            content: {
-                'application/json': {
-                    schema: UserResponseSchema,
-                },
-            },
-        },
-        400: {
-            description: 'Validation error',
-            content: {
-                'application/json': {
-                    schema: ValidationErrorResponseSchema,
-                },
-            },
-        },
-        409: {
-            description: 'Email already exists',
             content: {
                 'application/json': {
                     schema: ErrorResponseSchema,

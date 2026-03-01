@@ -70,6 +70,10 @@ const ExplanationTestResponseSchema = z.object({
     chatId: z.string().uuid(),
     result: z.string(),
 });
+const QuestionTestResponseSchema = z.object({
+    profileId: z.string().uuid(),
+    result: z.string(),
+});
 
 // ─── Health ───────────────────────────────────────────────────────────────────
 registry.registerPath({
@@ -374,6 +378,41 @@ registry.registerPath({
         },
         404: {
             description: 'Profile or chat not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+// ─── Test (Question Agent) ───────────────────────────────────────────────────
+registry.registerPath({
+    method: 'post',
+    path: '/test/question/{userId}',
+    tags: ['Test'],
+    summary: 'Run question agent for a user profile',
+    request: { params: userIdParam },
+    responses: {
+        200: {
+            description: 'Question generated',
+            content: {
+                'application/json': {
+                    schema: QuestionTestResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'User or profile not found',
             content: {
                 'application/json': {
                     schema: ErrorResponseSchema,

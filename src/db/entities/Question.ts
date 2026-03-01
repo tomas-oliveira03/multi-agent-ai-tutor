@@ -1,4 +1,4 @@
-import { QuestionType } from "@/helpers/types";
+import { QuestionAnswer, QuestionType } from "@/helpers/types";
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm"
 
 @Entity()
@@ -19,7 +19,7 @@ export class Question {
     content!: string;
 
     @Column({ type: "jsonb" })
-    answer!: any;
+    answer!: QuestionAnswer;
 
     @Column({ type: "varchar" })
     source!: string;

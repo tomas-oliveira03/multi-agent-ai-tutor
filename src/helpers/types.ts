@@ -29,6 +29,26 @@ export enum QuestionType {
     OPEN_ENDED = "open_ended"
 }
 
+export interface TrueFalseAnswer {
+    correct_option: boolean;
+}
+
+export interface MultipleChoiceOption {
+    id: string;
+    text: string;
+}
+
+export interface MultipleChoiceAnswer {
+    options: MultipleChoiceOption[];
+    correct_option_id: string;
+}
+
+export interface OpenAnswer {
+    example_of_correct_answer: string;
+}
+
+export type QuestionAnswer = TrueFalseAnswer | MultipleChoiceAnswer | OpenAnswer;
+
 
 export enum AgentForwardingType {
     EXPLANATION = "explanation",

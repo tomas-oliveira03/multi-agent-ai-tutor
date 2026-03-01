@@ -1,19 +1,19 @@
-import { orchestratorAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
+import { convertOrchestratorAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
 import { Message } from "@/db/entities/Message";
 import { b } from "@/baml/baml_client";
 import { AgentForwardingType } from "@/helpers/types";
-import { orchestratorAgentFromBaml } from "@/baml/baml_converter/convert-from-baml";
+import { convertOrchestratorAgentFromBaml } from "@/baml/baml_converter/convert-from-baml";
 import { AppDataSource } from "@/db";
 
 class OrchestratorAgent {
 
     async generate(chatHistory: Message[]): Promise<AgentForwardingType> {
         
-        const bamlInput = orchestratorAgentToBaml(chatHistory);
+        const bamlInput = convertOrchestratorAgentToBaml(chatHistory);
 
         const bamlResponse = await b.OrchestratorAgentRequest(bamlInput);
 
-        const parsedResponse = orchestratorAgentFromBaml(bamlResponse);
+        const parsedResponse = convertOrchestratorAgentFromBaml(bamlResponse);
 
         return parsedResponse;
     }

@@ -5,7 +5,7 @@ import { AgentForwardingType } from "@/helpers/types";
 
 
 // Agent-specific functions can be added here
-export function orchestratorAgentFromBaml(requestType: OrchestratorAgentResult): AgentForwardingType {
+export function convertOrchestratorAgentFromBaml(requestType: OrchestratorAgentResult): AgentForwardingType {
     const typeMapping: Record<RequestType, AgentForwardingType> = {
         [RequestType.Explanation]: AgentForwardingType.EXPLANATION,
         [RequestType.Exercise]:    AgentForwardingType.EXERCISE,

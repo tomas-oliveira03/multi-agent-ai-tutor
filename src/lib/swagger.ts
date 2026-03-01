@@ -65,6 +65,11 @@ const OrchestratorTestResponseSchema = z.object({
 // Helper param schemas
 const userIdParam = z.object({ userId: z.string().uuid().openapi({ example: 'user-uuid' }) });
 const chatIdParam = z.object({ chatId: z.string().uuid().openapi({ example: 'chat-uuid' }) });
+const ExplanationTestResponseSchema = z.object({
+    profileId: z.string().uuid(),
+    chatId: z.string().uuid(),
+    result: z.string(),
+});
 
 // ─── Health ───────────────────────────────────────────────────────────────────
 registry.registerPath({
@@ -335,6 +340,40 @@ registry.registerPath({
         },
         404: {
             description: 'Chat not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+registry.registerPath({
+    method: 'post',
+    path: '/test/explanation/{userId}/{chatId}',
+    tags: ['Test'],
+    summary: 'Run explanation agent on recent chat history',
+    request: { params: userIdParam.merge(chatIdParam) },
+    responses: {
+        200: {
+            description: 'Explanation result',
+            content: {
+                'application/json': {
+                    schema: ExplanationTestResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'Profile or chat not found',
             content: {
                 'application/json': {
                     schema: ErrorResponseSchema,

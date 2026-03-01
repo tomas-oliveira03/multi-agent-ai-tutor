@@ -1,4 +1,4 @@
-import { ProfileReview, QuestionType } from "@/helpers/types";
+import { QuestionType } from "@/helpers/types";
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm"
 
 @Entity()

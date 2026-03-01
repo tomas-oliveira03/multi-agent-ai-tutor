@@ -1,7 +1,10 @@
 import express, { Request, Response } from "express";
 import OrchestratorAgent from "@/agents/OrchestratorAgent";
+import ExplanationAgent from "@/agents/ExplanationAgent";
 import { AppDataSource } from "@/db";
 import { Chat } from "@/db/entities/Chat";
+import { Profile } from "@/db/entities/Profile";
+import { User } from "@/db/entities/User";
 
 const router = express.Router();
 
@@ -22,6 +25,44 @@ router.post("/orchestrator/:chatId", async (req: Request, res: Response) => {
         const result = await OrchestratorAgent.handleRequest(chatId);
 
         return res.status(200).json({ chatId, result });
+    } catch (error) {
+        return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
+    }
+});
+
+// Test route: run explanation agent on recent chat history and return the result
+router.post("/explanation/:userId/:chatId", async (req: Request, res: Response) => {
+    try {
+        const userId = req.params.userId as string;
+        const chatId = req.params.chatId as string;
+
+        const userExists = await AppDataSource.getRepository(User).findOne({
+            where: {
+                id: userId
+            },
+            relations: {
+                profile: true
+            }
+        });
+        if (!userExists) {
+            return res.status(404).json({ message: "User not found" });
+        }
+        if (!userExists.profile) {
+            return res.status(404).json({ message: "Profile not found" });
+        }
+
+        const chatExists = await AppDataSource.getRepository(Chat).findOne({
+            where: {
+                id: chatId
+            }
+        });
+        if (!chatExists) {
+            return res.status(404).json({ message: "Chat not found" });
+        }
+
+        const result = await ExplanationAgent.handleRequest(userExists.profile.id, chatId);
+
+        return res.status(200).json({ profileId: userExists.profile.id, chatId, result });
     } catch (error) {
         return res.status(500).json({ message: error instanceof Error ? error.message : String(error) });
     }

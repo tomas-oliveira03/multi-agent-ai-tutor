@@ -1,6 +1,6 @@
-import { ProfileReview } from "@/helpers/types";
 import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm"
 import { User } from "./User";
+import { Detail, Style, Tone } from "@/helpers/types";
 
 @Entity()
 export class Profile {
@@ -14,13 +14,31 @@ export class Profile {
     studentMessageCount!: number;
 
     @Column({ type: "int" })
-    proficiencyLevel!: number;
+    globalLevel!: number;
+
+    @Column({ type: "int" })
+    confidence!: number;
 
     @Column({ type: "jsonb" })
-    profileReview!: ProfileReview;
+    topicLevels!: Record<string, number>;
 
-    @Column({ type: "date" })
-    lastProfiledAt!: Date;
+    @Column({ type: "varchar" })
+    strengths!: string[];
+
+    @Column({ type: "varchar" })
+    difficulties!: string[];
+
+    @Column({ type: "varchar" })
+    preferedStyle!: Style;
+
+    @Column({ type: "varchar" })
+    preferedDetail!: Detail;
+
+    @Column({ type: "varchar" })
+    preferedTone!: Tone;
+
+    @Column({ type: "text" })
+    summary!: string;
 
     @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
     createdAt!: Date;

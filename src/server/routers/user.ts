@@ -3,6 +3,8 @@ import express, { Request, Response } from "express";
 import { CreateUserSchema } from "../schemas/user";
 import { z } from "zod";
 import { User } from "@/db/entities/User";
+import { Profile } from "@/db/entities/Profile";
+import { Detail, Style, Tone } from "@/helpers/types";
 
 const router = express.Router();
 
@@ -58,6 +60,21 @@ router.post("/", async (req: Request, res: Response) => {
         });
 
         const userId = user.identifiers[0]!.id;
+
+        await AppDataSource.getRepository(Profile).insert({
+            userId: userId,
+            studentMessageCount: 0,
+            globalLevel: 1,
+            confidence: 1,
+            topicLevels: {},
+            strengths: [],
+            difficulties: [],
+            preferedStyle: Style.DIRECT,
+            preferedDetail: Detail.MEDIUM,
+            preferedTone: Tone.NEUTRAL,
+            summary: ""
+        });
+            
 
         return res.status(201).json({ 
             id: userId,

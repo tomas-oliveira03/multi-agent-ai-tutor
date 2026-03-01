@@ -31,15 +31,15 @@ class ProfilingAgent {
             throw new Error("Profile not found");
         }
 
-        const chatHistory = await AppDataSource.getRepository(Message).find({
+        const chatHistory = (await AppDataSource.getRepository(Message).find({
             where: {
                 chatId: chatId
             },
             order: {
-                createdAt: "ASC"
+                createdAt: "DESC"
             },
             take: 10
-        });
+        })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());;
         if (chatHistory.length === 0) {
             throw new Error("Chat history not found");
         }

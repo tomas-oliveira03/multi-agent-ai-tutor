@@ -60,7 +60,7 @@ router.get("/:chatId", async (req: Request, res: Response) => {
                 senderType: m.senderType,
                 content: m.content,
                 createdAt: m.createdAt
-            }))
+            })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
         });
     }
     catch (error) {
@@ -153,7 +153,7 @@ router.post("/message", async (req: Request, res: Response) => {
         const newMesageId = newMessage.identifiers[0]!.id;
 
 
-        return res.status(200).json({ 
+        return res.status(201).json({ 
             id: newMesageId,
             content: response,
             createdAt: new Date()

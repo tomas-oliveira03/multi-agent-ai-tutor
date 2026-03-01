@@ -27,15 +27,15 @@ class ExplanationAgent {
             throw new Error("Profile not found");
         }
 
-        let chatHistory = await AppDataSource.getRepository(Message).find({ 
+        let chatHistory = (await AppDataSource.getRepository(Message).find({ 
             where: {
                 chatId: chatId 
             }, 
             order: {
-                createdAt: "ASC" 
+                createdAt: "DESC" 
             },
             take: 5
-        });
+        })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 
         if (chatHistory.length === 0) {
             throw new Error("Chat history not found");

@@ -65,14 +65,14 @@ router.post("/", async (req: Request, res: Response) => {
             userId: userId,
             studentMessageCount: 0,
             globalLevel: 1,
-            confidence: 1,
+            confidence: 0,
             topicLevels: {},
             strengths: [],
             difficulties: [],
             preferedStyle: Style.DIRECT,
             preferedDetail: Detail.MEDIUM,
             preferedTone: Tone.NEUTRAL,
-            summary: ""
+            summary: "Perfil inicial. Ainda não existe dados sobre o aluno."
         });
             
 

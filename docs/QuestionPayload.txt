@@ -1,0 +1,25 @@
+# True/False
+
+{
+  "correct_option": true
+}
+
+
+# Multiple Choice
+
+{
+  "options": [
+    {"id": "A", "text": "D. Afonso Henriques"},
+    {"id": "B", "text": "D. João I"},
+    {"id": "C", "text": "D. Dinis"},
+    {"id": "D", "text": "D. Manuel I"}
+  ],
+  "correct_option_id": "A"
+}
+
+
+# Short Answer / Open Answer
+
+{
+    "example_of_correct_answer": "AAA"
+}

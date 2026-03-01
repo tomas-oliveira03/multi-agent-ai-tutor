@@ -1,0 +1,703 @@
+[
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 1,
+    "type": "true_false",
+    "question": "A Pré-História compreende o período histórico antes da invenção da escrita.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 1,
+    "type": "true_false",
+    "question": "A Pré-História é o maior período da humanidade.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 1,
+    "type": "multiple_choice",
+    "question": "Pensar que não existia história antes da invenção da escrita é um erro. Alguns dos exemplos de registos ágrados do período pré-histórico como fontes históricas são:",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Pinturas rupestres, poemas, esculturas e cartas." },
+        { "id": "B", "text": "Gravuras, relatos orais, notícias de jornais e filmes." },
+        { "id": "C", "text": "Pinturas rupestres, esculturas, relatos orais e vestígios materiais." },
+        { "id": "D", "text": "Gravuras, esculturas, podcasts e CDs." }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 1,
+    "type": "multiple_choice",
+    "question": "A Pré-História é dividida em:",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Paleolítico, Neolítico e Idade das Cavernas." },
+        { "id": "B", "text": "Paleolítico e Neolítico." },
+        { "id": "C", "text": "Idade do Ouro, Paleolítico e Era do Fogo." },
+        { "id": "D", "text": "Paleolítico, Neolítico e Idade dos Metais." },
+        { "id": "E", "text": "Neolítico e Idade dos Metais." }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "São características do período Paleolítico:",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Nomadismo, recoleção, caça e pesca." },
+        { "id": "B", "text": "Sedentarismo, agricultura, caça e pesca." },
+        { "id": "C", "text": "Sedentarismo, recoleção, caça e pesca." },
+        { "id": "D", "text": "Nomadismo, agricultura, caça e pesca." }
+      ],
+      "correct_option_id": "A"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "As pinturas rupestres são aquelas encontradas nas paredes das cavernas e mostram como era a vida cotidiana das comunidades paleolíticas.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O que foi a Revolução Neolítica?",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Comunidades nómades que se revoltaram contra invasores." },
+        { "id": "B", "text": "Domínio da agricultura e da natureza." },
+        { "id": "C", "text": "Descoberta do fogo." },
+        { "id": "D", "text": "Grupos de pescadores que começaram a caçar ao invés de pescar." }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Por qual motivo os primeiros agrupamentos sedentários humanos se instalaram perto de rios?",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Pois o rio era uma diversão para as crianças." },
+        { "id": "B", "text": "Pois o rio era essencial para a agricultura e para a criação de animais." },
+        { "id": "C", "text": "Pois o rio era um símbolo sagrado." },
+        { "id": "D", "text": "Pois o rio era importante para que as pessoas mantessem a higiene e tomassem banho." }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Qual delas é uma das consequências do domínio da agricultura que se deu no Período Neolítico?",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Poluição dos rios." },
+        { "id": "B", "text": "Intensificação do nomadismo." },
+        { "id": "C", "text": "Aumento populacional." },
+        { "id": "D", "text": "Aumento do número de mortes." }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Pré-História",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "A principal característica da Idade dos Metais (período pré-histórico) foi a criação das armas de fogo.",
+    "payload": { "correct_option": false },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "short_answer",
+    "question": "Indica os materiais utilizados no fabrico dos primeiros instrumentos.",
+    "payload": {
+      "example_of_correct_answer": "Pedra lascada, ossos, chifres e dentes."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "short_answer",
+    "question": "Refere três utilizações dadas aos instrumentos do Paleolítico (Raspadores, Biface, Arpões, etc.).",
+    "payload": {
+      "example_of_correct_answer": "Caçar, raspar peles dos animais e cortar alimentos."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "O Homo habilis foi o primeiro hominídeo a produzir o fogo.",
+    "payload": { "correct_option": false },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "O fogo terá sido descoberto de forma acidental.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "Era possível produzir o fogo através da fricção de dois blocos de madeira e do choque de duas pedras.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "Os animais não temiam o fogo.",
+    "payload": { "correct_option": false },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "O domínio do fogo veio piorar a qualidade de vida dos homens.",
+    "payload": { "correct_option": false },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "O fogo era utilizado para a iluminação das cavernas.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "Com o domínio do fogo, o Homem pôde cozinhar os alimentos.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "true_false",
+    "question": "O convívio à volta da fogueira permitiu o desenvolvimento da linguagem.",
+    "payload": { "correct_option": true },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "short_answer",
+    "question": "Identifica três actividades desempenhadas pelo Homem do Paleolítico.",
+    "payload": {
+      "example_of_correct_answer": "Pesca, caça e fabrico de instrumentos."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 3,
+    "type": "open_ended",
+    "question": "Refere a importância da caça para a sobrevivência do Homem no Paleolítico.",
+    "payload": {
+      "example_of_correct_answer": "A caça permitia obter alimentos, peles para vestuário e ossos para fabricar instrumentos."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 3,
+    "type": "open_ended",
+    "question": "Relaciona as actividades do Homem do Paleolítico com a prática do nomadismo.",
+    "payload": {
+      "example_of_correct_answer": "A dependência da caça e da recolha obrigava os grupos humanos a deslocarem-se constantemente em busca de recursos."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 3,
+    "type": "open_ended",
+    "question": "Explica para que serviriam as estatuetas femininas do Paleolítico.",
+    "payload": {
+      "example_of_correct_answer": "Estariam associadas a rituais de fertilidade."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "short_answer",
+    "question": "Indica os cereais que já eram cultivados na Europa cerca de 3000 a.C.",
+    "payload": {
+      "example_of_correct_answer": "Trigo e cevada."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "short_answer",
+    "question": "Indica novas técnicas e/ou actividades desenvolvidas pelo Homem do Neolítico.",
+    "payload": {
+      "example_of_correct_answer": "Agricultura, criação de gado, cerâmica, tecelagem e construção de aldeias."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 3,
+    "type": "open_ended",
+    "question": "Relaciona a prática da agricultura e da criação de gado com a sedentarização e o aparecimento dos primeiros aldeamentos.",
+    "payload": {
+      "example_of_correct_answer": "A agricultura e a domesticação de animais garantiram alimentos regulares, levando à fixação das populações e à formação dos primeiros aldeamentos."
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O território considerado o berço da humanidade é o continente...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "asiático" },
+        { "id": "B", "text": "americano" },
+        { "id": "C", "text": "africano" },
+        { "id": "D", "text": "europeu" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "A evolução física e intelectual do ser humano foi lenta e longa (documento 1). A este processo deu-se o nome de...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "hominídeo" },
+        { "id": "B", "text": "hominização" },
+        { "id": "C", "text": "Pré-História" },
+        { "id": "D", "text": "humanidade" }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O antepassado mais antigo do ser humano é o...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Homo habilis" },
+        { "id": "B", "text": "Homo sapiens" },
+        { "id": "C", "text": "Australopiteco" },
+        { "id": "D", "text": "Homo erectus" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O homem moderno é o...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Homo sapiens sapiens" },
+        { "id": "B", "text": "Homo sapiens" },
+        { "id": "C", "text": "Homo erectus" },
+        { "id": "D", "text": "Homo habilis" }
+      ],
+      "correct_option_id": "A"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "No Paleolítico, os grupos humanos tinham um modo de vida...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "produtor" },
+        { "id": "B", "text": "industrial" },
+        { "id": "C", "text": "rural" },
+        { "id": "D", "text": "recoletor" }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Durante o Paleolítico, os hominídeos...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "eram nómadas e viviam sempre no mesmo local" },
+        { "id": "B", "text": "praticavam o nomadismo" },
+        { "id": "C", "text": "eram sedentários" },
+        { "id": "D", "text": "eram sedentários e deslocavam-se frequentemente em busca de novos recursos" }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Os primeiros instrumentos terão sido produzidos em...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "pedra polida" },
+        { "id": "B", "text": "metal" },
+        { "id": "C", "text": "pedra lascada" },
+        { "id": "D", "text": "palha" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O instrumento representado é...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "um arpão" },
+        { "id": "B", "text": "um seixo talhado" },
+        { "id": "C", "text": "uma agulha" },
+        { "id": "D", "text": "um biface" }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O primeiro hominídeo a produzir o instrumento representado na questão anterior foi o...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Homo erectus" },
+        { "id": "B", "text": "Homo habilis" },
+        { "id": "C", "text": "Homo sapiens" },
+        { "id": "D", "text": "Homo sapiens sapiens" }
+      ],
+      "correct_option_id": "A"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O hominídeo que descobriu como se produzia e dominava o fogo foi o...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Homo sapiens" },
+        { "id": "B", "text": "Homo sapiens sapiens" },
+        { "id": "C", "text": "Homo erectus" },
+        { "id": "D", "text": "Homo habilis" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "As primeiras manifestações artísticas do Paleolítico terão sido realizadas pelo...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Homo erectus" },
+        { "id": "B", "text": "Homo sapiens" },
+        { "id": "C", "text": "Homo sapiens sapiens" },
+        { "id": "D", "text": "Homo habilis" }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Na arte do Paleolítico destaca-se a...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "arte rupestre" },
+        { "id": "B", "text": "arte mural" },
+        { "id": "C", "text": "arte sacra" },
+        { "id": "D", "text": "arte românica" }
+      ],
+      "correct_option_id": "A"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Os ritos mágicos eram práticas realizadas pelos caçadores-recolectores para...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "entreter os convívios à volta da fogueira" },
+        { "id": "B", "text": "fazer desaparecer os animais ferozes" },
+        { "id": "C", "text": "aperfeiçoar a técnica de produção de instrumentos" },
+        { "id": "D", "text": "tentar controlar e influenciar as forças da Natureza" }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O monumento representado é...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "um menir ou anta" },
+        { "id": "B", "text": "um dólmen ou anta" },
+        { "id": "C", "text": "um alinhamento" },
+        { "id": "D", "text": "um cromeleque" }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Durante o Neolítico, os seres humanos...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "eram nómadas e viviam sempre no mesmo local" },
+        { "id": "B", "text": "praticavam o nomadismo" },
+        { "id": "C", "text": "eram sedentários" },
+        { "id": "D", "text": "eram sedentários e deslocavam-se frequentemente em busca de novos recursos" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "As construções do Neolítico que consistem num conjunto de pedras dispostas em círculos chamam-se...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "cromeleques" },
+        { "id": "B", "text": "menires" },
+        { "id": "C", "text": "antas" },
+        { "id": "D", "text": "alinhamentos" }
+      ],
+      "correct_option_id": "A"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "As novas práticas permitiram às comunidades humanas tornarem-se...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "sedentárias" },
+        { "id": "B", "text": "exclusivamente recoletoras" },
+        { "id": "C", "text": "nómadas" },
+        { "id": "D", "text": "citadinas" }
+      ],
+      "correct_option_id": "A"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Durante o período do Neolítico, as comunidades humanas passaram a ter um modo de vida...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "industrial" },
+        { "id": "B", "text": "recoletor" },
+        { "id": "C", "text": "citadino" },
+        { "id": "D", "text": "produtor" }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "No Neolítico, o ser humano aperfeiçoou os seus instrumentos, recorrendo à técnica...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "da pedra lascada" },
+        { "id": "B", "text": "da palha" },
+        { "id": "C", "text": "da pedra polida" },
+        { "id": "D", "text": "do arame" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O novo modo de vida estimulou o desenvolvimento de novas técnicas como a...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "cerâmica e a cestaria, apenas" },
+        { "id": "B", "text": "pesca com isco" },
+        { "id": "C", "text": "cerâmica, a cestaria e a tecelagem" },
+        { "id": "D", "text": "caça de animais de grande porte" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "As primeiras aldeias (que mais tarde se tornaram em grandes aglomerados) situavam-se...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "no Próximo Ocidente" },
+        { "id": "B", "text": "no Próximo Oriente" },
+        { "id": "C", "text": "na Europa" },
+        { "id": "D", "text": "em África" }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Os primeiros aldeamentos eram construídos...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "em áreas isoladas" },
+        { "id": "B", "text": "em zonas montanhosas, com poucos acessos" },
+        { "id": "C", "text": "próximo de rios ou lagos e de terrenos férteis" },
+        { "id": "D", "text": "em vales" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Os povos do Neolítico prestavam culto à terra, \"considerada como deusa-mãe\", o que significa que consagravam...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "o mar" },
+        { "id": "B", "text": "a sua família" },
+        { "id": "C", "text": "as suas mães" },
+        { "id": "D", "text": "a fertilidade e as forças da Natureza" }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Os alinhamentos são...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "grupos de pedras dispostas em círculos" },
+        { "id": "B", "text": "pedras isoladas, colocadas na horizontal, relacionadas provavelmente com o culto da natureza" },
+        { "id": "C", "text": "pedras isoladas, colocadas na vertical, relacionadas, provavelmente, com o culto da Natureza" },
+        { "id": "D", "text": "grupos de pedras amontoadas" }
+      ],
+      "correct_option_id": "C"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "Pode falar-se em Revolução Neolítica porque as alterações ocorridas...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "tiveram poucas implicações na vida dos seres humanos" },
+        { "id": "B", "text": "tiveram implicações muito grandes na vida das comunidades humanas" },
+        { "id": "C", "text": "não tiveram nenhuma importância" },
+        { "id": "D", "text": "foram irrelevantes para as comunidades humanas" }
+      ],
+      "correct_option_id": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  {
+    "topic": "Paleolítico e Neolítico",
+    "difficulty_level": 2,
+    "type": "multiple_choice",
+    "question": "O Paleolítico e o Neolítico enquadram-se na...",
+    "payload": {
+      "options": [
+        { "id": "A", "text": "Idade Média" },
+        { "id": "B", "text": "Idade Moderna" },
+        { "id": "C", "text": "Antiguidade Clássica" },
+        { "id": "D", "text": "Pré-História" }
+      ],
+      "correct_option_id": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  }
+
+
+]

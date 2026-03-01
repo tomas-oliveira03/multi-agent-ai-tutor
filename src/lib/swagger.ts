@@ -74,6 +74,10 @@ const QuestionTestResponseSchema = z.object({
     profileId: z.string().uuid(),
     result: z.string(),
 });
+const ProfilingTestResponseSchema = z.object({
+    profileId: z.string().uuid(),
+    chatId: z.string().uuid(),
+});
 
 // ─── Health ───────────────────────────────────────────────────────────────────
 registry.registerPath({
@@ -413,6 +417,41 @@ registry.registerPath({
         },
         404: {
             description: 'User or profile not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+// ─── Test (Profiling Agent) ──────────────────────────────────────────────────
+registry.registerPath({
+    method: 'post',
+    path: '/test/profiling/{userId}/{chatId}',
+    tags: ['Test'],
+    summary: 'Run profiling agent on recent chat history and update profile',
+    request: { params: userIdParam.merge(chatIdParam) },
+    responses: {
+        200: {
+            description: 'Profile updated',
+            content: {
+                'application/json': {
+                    schema: ProfilingTestResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'User, profile, or chat not found',
             content: {
                 'application/json': {
                     schema: ErrorResponseSchema,

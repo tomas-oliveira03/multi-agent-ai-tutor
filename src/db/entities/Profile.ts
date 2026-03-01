@@ -22,10 +22,10 @@ export class Profile {
     @Column({ type: "jsonb" })
     topicLevels!: Record<string, number>;
 
-    @Column({ type: "varchar" })
+    @Column({ type: "simple-array" })
     strengths!: string[];
 
-    @Column({ type: "varchar" })
+    @Column({ type: "simple-array" })
     difficulties!: string[];
 
     @Column({ type: "varchar" })

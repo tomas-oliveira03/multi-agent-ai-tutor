@@ -22,7 +22,7 @@ class OrchestratorAgent {
     async handleRequest(chatId: string): Promise<AgentForwardingType> {
         const chatHistory = await AppDataSource.getRepository(Message).find({ 
             where: {
-                 chatId 
+                chatId: chatId
             }, 
             order: {
                 createdAt: "ASC" 

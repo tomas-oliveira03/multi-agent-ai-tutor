@@ -6,7 +6,7 @@ class Preferences {
 
 class StudentProfile {
   global_level int
-  confidence float
+  confidence int
   topic_levels map<string, int>
   strengths string[]
   difficulties string[]
@@ -58,10 +58,10 @@ function ProfilingAgentRequest(input: ProfileAgentInput) -> StudentProfile {
     - Confusão repetida, pedidos de reformulação, incapacidade de aplicar conceitos → tende a manter ou baixar.
     - Evidência fraca/contraditória → mantém próximo do current_proficiency_level e baixa confidence.
 
-    Confidence (0.0–1.0):
-    - Alta (0.7–1.0): padrão consistente e repetido.
-    - Média (0.4–0.6): alguma evidência, mas limitada/mista.
-    - Baixa (0.0–0.3): poucas interações ou evidência vaga/contraditória.
+    Confidence (0-100):
+    - Alta (70–100): padrão consistente e repetido.
+    - Média (40–69): alguma evidência, mas limitada/mista.
+    - Baixa (0–39): poucas interações ou evidência vaga/contraditória.
 
     Regras adicionais:
     - Não inventes informação.
@@ -95,7 +95,7 @@ test profiling_agent_test {
     input {
       last_profile_review {
         global_level 2
-        confidence 0.5
+        confidence 50
         topic_levels {
           "fotossíntese" 2
         }

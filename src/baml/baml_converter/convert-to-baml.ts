@@ -1,6 +1,6 @@
 import { Message } from "@/db/entities/Message";
 import { ChatRole, QuestionType as QuestionTypeBaml } from "@/baml/baml_client";
-import type { ChatMessage, ExplanationAgentInput, QuestionPayload } from "@/baml/baml_client";
+import type { ChatMessage, ExplanationAgentInput, ProfileAgentInput, QuestionPayload, StudentProfile } from "@/baml/baml_client";
 import { MultipleChoiceAnswer, QuestionType, SenderType } from "@/helpers/types";
 import { Profile } from "@/db/entities/Profile";
 import { Question } from "@/db/entities/Question";
@@ -29,6 +29,26 @@ function convertQuestionTypeToBaml(type: QuestionType): QuestionTypeBaml {
 }
 
 
+function convertProfileToStudentProfile(profile: Profile): StudentProfile {
+    return {
+        global_level: profile.globalLevel,
+        confidence: profile.confidence,
+        topic_levels: profile.topicLevels,
+        strengths: Array.isArray(profile.strengths) ? profile.strengths : [],
+        difficulties: Array.isArray(profile.difficulties) ? profile.difficulties : [],
+        preferences: {
+            style: profile.preferedStyle,
+            detail: profile.preferedDetail,
+            tone: profile.preferedTone,
+        },
+        summary: profile.summary,
+    };
+}
+
+
+
+
+
 // Agent-specific functions can be added here
 export function convertOrchestratorAgentToBaml(chatHistory: Message[]): ChatMessage[] {
     const chat = convertChatHistoryToBaml(chatHistory);
@@ -44,6 +64,14 @@ export function convertExplanationAgentToBaml(profile: Profile, question: string
         student_level: profile.globalLevel,
         context_chunks: contextChunks,
     }
+}
+
+export function convertProfilingAgentToBaml(profile: Profile, chatHistory: Message[]): ProfileAgentInput {
+    return {
+        last_profile_review: convertProfileToStudentProfile(profile),
+        current_proficiency_level: profile.globalLevel,
+        chatHistory: convertChatHistoryToBaml(chatHistory),
+    };
 }
 
 export function convertQuestionAgentToBaml(question: Question): QuestionPayload {

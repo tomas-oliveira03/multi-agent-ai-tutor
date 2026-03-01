@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
   return (
-    <div className="app-shell min-h-screen w-full overflow-x-hidden">
-      <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col px-4 py-4 sm:px-6 sm:py-6 md:px-8 lg:px-12 lg:py-8 2xl:px-14">
+    <div className="app-shell h-dvh w-full overflow-hidden">
+      <div className="mx-auto flex h-full w-full max-w-[1600px] flex-col px-4 py-4 sm:px-6 sm:py-6 md:px-8 lg:px-12 lg:py-8 2xl:px-14">
         <header className="flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300 to-teal-400 flex items-center justify-center text-slate-900 font-bold">

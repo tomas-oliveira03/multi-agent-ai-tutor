@@ -40,7 +40,8 @@ router.post("/login", async (req: Request, res: Response) => {
         );
 
         return res.status(200).json({ 
-            token,
+            token: token,
+            ws: "ws://localhost:3001/ws?token=" + token,
             user: {
                 id: user.id,
                 email: user.email,

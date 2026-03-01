@@ -42,6 +42,12 @@ class LoggerClient {
         this.logger?.warn?.(message, { meta: metadata });
     }
 
+    public websocket(message: string, metadata = {}): void {
+        console.log(`[WEBSOCKET] ${message} - ${JSON.stringify(metadata)}`);
+
+        this.logger?.info?.(message, { meta: metadata });
+    }
+
     public flush(): void {
         this.logger?.flush();
     }

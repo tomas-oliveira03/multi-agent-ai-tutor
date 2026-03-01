@@ -7,6 +7,7 @@ import { appInitialization } from "./helpers/initialize";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./lib/swagger";
 import cors from "cors";
+import { webSocketManager } from "./server/services/WebsocketManager";
 
 const app = express();
 
@@ -31,6 +32,7 @@ const startServer = async () => {
             logger.info(`Server is running at http://localhost:${envs.PORT}`);
             logger.info(`Swagger docs at http://localhost:${envs.PORT}/api/docs`);
         });
+        webSocketManager.initialize(server);
 
         /*
 		  Graceful shutdown
@@ -43,6 +45,7 @@ const startServer = async () => {
                 try {
                     // Stop the server
                     if (server) {
+                        webSocketManager.close();
                         await new Promise<void>((resolve, reject) => {
                             server.close((err) => {
                                 if (err) {

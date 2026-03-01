@@ -7,9 +7,17 @@ interface SidebarProps {
   chats: Chat[];
   onNewChat: () => void;
   onDeleteChat: (chatId: string) => void;
+  userName: string;
+  onLogout: () => void;
 }
 
-export default function Sidebar({ chats, onNewChat, onDeleteChat }: SidebarProps) {
+export default function Sidebar({
+  chats,
+  onNewChat,
+  onDeleteChat,
+  userName,
+  onLogout,
+}: SidebarProps) {
   const { chatId } = useParams<{ chatId: string }>();
   const [deleteConfirm, setDeleteConfirm] = useState<{
     isOpen: boolean;
@@ -18,6 +26,7 @@ export default function Sidebar({ chats, onNewChat, onDeleteChat }: SidebarProps
   }>({ isOpen: false, chatId: null, chatTitle: null });
 
   const sortedChats = [...chats].sort((a, b) => b.updatedAt - a.updatedAt);
+  const userInitial = userName.trim().charAt(0).toUpperCase() || "U";
 
   const formatTime = (timestamp: number): string => {
     const now = Date.now();
@@ -182,14 +191,21 @@ export default function Sidebar({ chats, onNewChat, onDeleteChat }: SidebarProps
         <div className="p-4 border-t border-white/10">
           <div className="flex items-center gap-3 px-2">
             <div className="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-300 to-teal-400 flex items-center justify-center text-slate-900 text-xs font-bold">
-              U
+              {userInitial}
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-sm font-medium text-slate-200 truncate">
-                User
+                {userName}
               </div>
               <div className="text-xs text-slate-500">Scholar Plan</div>
             </div>
+            <button
+              onClick={onLogout}
+              className="ghost-button rounded-lg px-3 py-1.5 text-xs"
+              title="Logout"
+            >
+              Logout
+            </button>
           </div>
         </div>
       </aside>

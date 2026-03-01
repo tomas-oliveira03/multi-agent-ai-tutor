@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { isAuthenticated } from "../lib/auth";
 
 export default function Home() {
+  const authenticated = isAuthenticated();
+
   return (
     <div className="app-shell h-dvh w-full overflow-hidden">
       <div className="mx-auto flex h-full w-full max-w-[1600px] flex-col px-4 py-4 sm:px-6 sm:py-6 md:px-8 lg:px-12 lg:py-8 2xl:px-14">
@@ -14,8 +17,21 @@ export default function Home() {
               <p className="text-xs text-slate-500">Professional Learning Workspace</p>
             </div>
           </div>
-          <div className="ghost-button ml-4 shrink-0 rounded-xl px-5 py-3 text-sm font-medium leading-none">
-            AI Study Assistant
+          <div className="ml-4 flex shrink-0 items-center gap-3">
+            {!authenticated && (
+              <Link
+                to="/login"
+                className="ghost-button rounded-xl px-5 py-3 text-sm font-medium leading-none"
+              >
+                Sign In
+              </Link>
+            )}
+            <Link
+              to={authenticated ? "/chats" : "/register"}
+              className="accent-button rounded-xl px-5 py-3 text-sm font-medium leading-none"
+            >
+              {authenticated ? "Open Workspace" : "Create Account"}
+            </Link>
           </div>
         </header>
 
@@ -33,17 +49,22 @@ export default function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
-                to="/chats"
+                to={authenticated ? "/chats" : "/login"}
                 className="accent-button inline-flex items-center gap-3 rounded-xl px-8 py-4 text-base leading-none"
               >
-                Enter Workspace
+                {authenticated ? "Enter Workspace" : "Sign In to Continue"}
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </Link>
-              <div className="ghost-button rounded-xl px-6 py-4 text-sm font-medium leading-none">
-                Zero setup, instant tutoring
-              </div>
+              {!authenticated && (
+                <Link
+                  to="/register"
+                  className="ghost-button rounded-xl px-6 py-4 text-sm font-medium leading-none"
+                >
+                  Zero setup, instant tutoring
+                </Link>
+              )}
             </div>
             <div className="mt-12 flex flex-wrap gap-7 text-sm text-slate-400">
               <div>

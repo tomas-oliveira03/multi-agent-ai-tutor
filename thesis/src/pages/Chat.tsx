@@ -8,6 +8,7 @@ import {
 import Sidebar from "../components/Sidebar";
 import ChatWindow from "../components/ChatWindow";
 import { chatReducer, apiMessageToMessage, generateId } from "../state/chatStore";
+import { getAuthToken, getAuthUser, clearAuthSession } from "../lib/auth";
 import type {
   Chat,
   Message,
@@ -18,7 +19,6 @@ import type {
 } from "../types/chat";
 
 const API_BASE_URL = "http://localhost:3001";
-const DEFAULT_USER_ID = "34ceea75-4724-47ec-b08d-938939585805";
 
 function ChatsHome({
   onNewChat,
@@ -94,6 +94,8 @@ function ChatPage({
   setIsLoading,
   isSidebarHidden,
   onToggleSidebar,
+  buildHeaders,
+  onUnauthorized,
 }: {
   state: ChatState;
   dispatch: React.Dispatch<ChatAction>;
@@ -101,6 +103,8 @@ function ChatPage({
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   isSidebarHidden: boolean;
   onToggleSidebar: () => void;
+  buildHeaders: (includeJsonContentType?: boolean) => HeadersInit;
+  onUnauthorized: () => void;
 }) {
   const { chatId } = useParams<{ chatId: string }>();
   const chat = state.chats.find((c) => c.id === chatId) || null;
@@ -113,7 +117,14 @@ function ChatPage({
     const fetchMessages = async () => {
       try {
         requestedChatIdsRef.current.add(chatId);
-        const res = await fetch(`${API_BASE_URL}/api/chat/${chatId}`);
+        const res = await fetch(`${API_BASE_URL}/api/chat/${chatId}`, {
+          headers: buildHeaders(),
+        });
+
+        if (res.status === 401) {
+          onUnauthorized();
+          return;
+        }
 
         if (!res.ok) {
           throw new Error(`Failed to fetch chat: ${res.status}`);
@@ -134,7 +145,7 @@ function ChatPage({
     if (chat && chat.messages.length === 0) {
       fetchMessages();
     }
-  }, [chatId, chat, dispatch]);
+  }, [chatId, chat, dispatch, buildHeaders, onUnauthorized]);
 
   const handleSendMessage = useCallback(
     async (content: string) => {
@@ -165,19 +176,31 @@ function ChatPage({
       try {
         const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: buildHeaders(true),
           body: JSON.stringify({
             chatId: chatId,
             content: content,
           }),
         });
 
+        if (res.status === 401) {
+          onUnauthorized();
+          return;
+        }
+
         if (res.status !== 201) {
           throw new Error(`Failed to send message: ${res.status}`);
         }
 
         // After sending, fetch the updated messages to get the tutor's response
-        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${chatId}`);
+        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${chatId}`, {
+          headers: buildHeaders(),
+        });
+
+        if (chatRes.status === 401) {
+          onUnauthorized();
+          return;
+        }
         
         if (!chatRes.ok) {
           throw new Error(`Failed to fetch updated messages: ${chatRes.status}`);
@@ -206,7 +229,7 @@ function ChatPage({
         setIsLoading(false);
       }
     },
-    [chatId, chat, dispatch, setIsLoading]
+    [chatId, chat, dispatch, setIsLoading, buildHeaders, onUnauthorized]
   );
 
   return (
@@ -225,6 +248,8 @@ export default function Chat() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSidebarHidden, setIsSidebarHidden] = useState(false);
   const [isLoadingChats, setIsLoadingChats] = useState(true);
+  const [authToken, setAuthToken] = useState<string | null>(() => getAuthToken());
+  const [authUser, setAuthUser] = useState(() => getAuthUser());
   const requestedChatsRef = useRef(false);
   const toggleSidebar = useCallback(() => {
     setIsSidebarHidden((v) => !v);
@@ -232,15 +257,53 @@ export default function Chat() {
   const navigate = useNavigate();
   const { chatId: currentChatId } = useParams<{ chatId: string }>();
 
+  const handleUnauthorized = useCallback(() => {
+    clearAuthSession();
+    setAuthToken(null);
+    setAuthUser(null);
+    navigate("/login", { replace: true });
+  }, [navigate]);
+
+  const buildHeaders = useCallback(
+    (includeJsonContentType = false): HeadersInit => {
+      const headers: HeadersInit = {};
+
+      if (includeJsonContentType) {
+        headers["Content-Type"] = "application/json";
+      }
+
+      if (authToken) {
+        headers.Authorization = `Bearer ${authToken}`;
+      }
+
+      return headers;
+    },
+    [authToken]
+  );
+
   useEffect(() => {
+    if (!authToken || !authUser) {
+      navigate("/login", { replace: true });
+      setIsLoadingChats(false);
+      return;
+    }
+
     if (requestedChatsRef.current) return;
 
     const fetchChats = async () => {
       try {
         requestedChatsRef.current = true;
         const res = await fetch(
-          `${API_BASE_URL}/api/chat/user/${DEFAULT_USER_ID}`
+          `${API_BASE_URL}/api/chat/user/${authUser.id}`,
+          {
+            headers: buildHeaders(),
+          }
         );
+
+        if (res.status === 401) {
+          handleUnauthorized();
+          return;
+        }
 
         if (!res.ok) {
           throw new Error(`Failed to fetch chats: ${res.status}`);
@@ -266,15 +329,25 @@ export default function Chat() {
     };
 
     fetchChats();
-  }, []);
+  }, [authToken, authUser, buildHeaders, handleUnauthorized, navigate]);
 
   const handleNewChat = useCallback(async () => {
+    if (!authUser) {
+      handleUnauthorized();
+      return;
+    }
+
     try {
       const res = await fetch(`${API_BASE_URL}/api/chat/`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: DEFAULT_USER_ID }),
+        headers: buildHeaders(true),
+        body: JSON.stringify({ userId: authUser.id }),
       });
+
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
 
       if (res.status !== 201) {
         throw new Error(`Unexpected status: ${res.status}`);
@@ -302,10 +375,15 @@ export default function Chat() {
       dispatch({ type: "ADD_CHAT", payload: fallbackChat });
       navigate(`/chats/${fallbackChat.id}`);
     }
-  }, [dispatch, navigate]);
+  }, [dispatch, navigate, authUser, buildHeaders, handleUnauthorized]);
 
   const handleStartChatWithMessage = useCallback(
     async (content: string) => {
+      if (!authUser) {
+        handleUnauthorized();
+        return;
+      }
+
       const trimmed = content.trim();
       if (!trimmed || isLoading) return;
 
@@ -316,9 +394,14 @@ export default function Chat() {
       try {
         const res = await fetch(`${API_BASE_URL}/api/chat/`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ userId: DEFAULT_USER_ID }),
+          headers: buildHeaders(true),
+          body: JSON.stringify({ userId: authUser.id }),
         });
+
+        if (res.status === 401) {
+          handleUnauthorized();
+          return;
+        }
 
         if (res.status !== 201) {
           throw new Error(`Unexpected status: ${res.status}`);
@@ -367,18 +450,30 @@ export default function Chat() {
       try {
         const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: buildHeaders(true),
           body: JSON.stringify({
             chatId: newChat.id,
             content: trimmed,
           }),
         });
 
+        if (res.status === 401) {
+          handleUnauthorized();
+          return;
+        }
+
         if (res.status !== 201) {
           throw new Error(`Failed to send message: ${res.status}`);
         }
 
-        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${newChat.id}`);
+        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${newChat.id}`, {
+          headers: buildHeaders(),
+        });
+
+        if (chatRes.status === 401) {
+          handleUnauthorized();
+          return;
+        }
 
         if (!chatRes.ok) {
           throw new Error(`Failed to fetch updated messages: ${chatRes.status}`);
@@ -407,7 +502,7 @@ export default function Chat() {
         setIsLoading(false);
       }
     },
-    [dispatch, navigate, isLoading]
+    [dispatch, navigate, isLoading, authUser, buildHeaders, handleUnauthorized]
   );
 
   const handleDeleteChat = useCallback(
@@ -415,7 +510,13 @@ export default function Chat() {
       try {
         const res = await fetch(`${API_BASE_URL}/api/chat/${chatId}`, {
           method: "DELETE",
+          headers: buildHeaders(),
         });
+
+        if (res.status === 401) {
+          handleUnauthorized();
+          return;
+        }
 
         if (res.status !== 204) {
           throw new Error(`Failed to delete chat: ${res.status}`);
@@ -430,8 +531,15 @@ export default function Chat() {
         console.error("Failed to delete chat:", err);
       }
     },
-    [dispatch, navigate, currentChatId]
+    [dispatch, navigate, currentChatId, buildHeaders, handleUnauthorized]
   );
+
+  const handleLogout = useCallback(() => {
+    clearAuthSession();
+    setAuthToken(null);
+    setAuthUser(null);
+    navigate("/login", { replace: true });
+  }, [navigate]);
 
   if (isLoadingChats) {
     return (
@@ -455,6 +563,8 @@ export default function Chat() {
           chats={state.chats}
           onNewChat={handleNewChat}
           onDeleteChat={handleDeleteChat}
+          userName={authUser?.name ?? "User"}
+          onLogout={handleLogout}
         />
       )}
       <main className="flex-1 min-w-0 overflow-hidden bg-[radial-gradient(circle_at_top,rgba(13,24,41,0.68),rgba(5,10,18,0.94))]">
@@ -479,6 +589,8 @@ export default function Chat() {
                 setIsLoading={setIsLoading}
                 isSidebarHidden={isSidebarHidden}
                 onToggleSidebar={toggleSidebar}
+                buildHeaders={buildHeaders}
+                onUnauthorized={handleUnauthorized}
               />
             }
           />

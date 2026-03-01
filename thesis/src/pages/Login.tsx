@@ -6,6 +6,7 @@ const API_BASE_URL = "http://localhost:3001";
 
 interface LoginResponse {
   token: string;
+  ws: string;
   user: {
     id: string;
     email: string;
@@ -56,7 +57,7 @@ export default function Login() {
       }
 
       const data: LoginResponse = await response.json();
-      setAuthSession(data.token, data.user);
+      setAuthSession(data.token, data.user, data.ws);
       navigate("/chats", { replace: true });
     } catch {
       setErrorMessage("Connection error. Please verify the server is running.");

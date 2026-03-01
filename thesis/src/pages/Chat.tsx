@@ -8,7 +8,12 @@ import {
 import Sidebar from "../components/Sidebar";
 import ChatWindow from "../components/ChatWindow";
 import { chatReducer, apiMessageToMessage, generateId } from "../state/chatStore";
-import { getAuthToken, getAuthUser, clearAuthSession } from "../lib/auth";
+import {
+  getAuthToken,
+  getAuthUser,
+  getAuthWebSocketUrl,
+  clearAuthSession,
+} from "../lib/auth";
 import type {
   Chat,
   Message,
@@ -250,7 +255,9 @@ export default function Chat() {
   const [isLoadingChats, setIsLoadingChats] = useState(true);
   const [authToken, setAuthToken] = useState<string | null>(() => getAuthToken());
   const [authUser, setAuthUser] = useState(() => getAuthUser());
+  const [wsUrl] = useState<string | null>(() => getAuthWebSocketUrl());
   const requestedChatsRef = useRef(false);
+  const socketRef = useRef<WebSocket | null>(null);
   const toggleSidebar = useCallback(() => {
     setIsSidebarHidden((v) => !v);
   }, []);
@@ -330,6 +337,33 @@ export default function Chat() {
 
     fetchChats();
   }, [authToken, authUser, buildHeaders, handleUnauthorized, navigate]);
+
+  useEffect(() => {
+    if (!authToken || !wsUrl) return;
+
+    const socket = new WebSocket(wsUrl);
+    socketRef.current = socket;
+
+    socket.onerror = (event) => {
+      console.error("WebSocket error:", event);
+    };
+
+    socket.onclose = () => {
+      if (socketRef.current === socket) {
+        socketRef.current = null;
+      }
+    };
+
+    return () => {
+      if (socketRef.current === socket) {
+        socketRef.current = null;
+      }
+
+      if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) {
+        socket.close();
+      }
+    };
+  }, [authToken, wsUrl]);
 
   const handleNewChat = useCallback(async () => {
     if (!authUser) {

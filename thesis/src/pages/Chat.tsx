@@ -39,19 +39,21 @@ function ChatsHome({
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center h-full w-full">
-      <div className="text-center max-w-2xl px-8">
-        <div className="h-24 w-24 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center glow-effect">
-          <span className="text-5xl">💬</span>
+    <div className="flex-1 flex items-center justify-center h-full w-full px-6">
+      <div className="soft-panel text-center max-w-2xl w-full rounded-3xl px-8 py-10">
+        <div className="h-20 w-20 mx-auto mb-6 rounded-3xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center">
+          <svg className="h-9 w-9 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-5 4v-4H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+          </svg>
         </div>
-        <h2 className="text-3xl font-bold text-white mb-3">
+        <h2 className="font-display text-3xl font-bold text-white mb-3">
           Ask your first question
         </h2>
         <p className="text-slate-400 mb-8 leading-relaxed">
           Start a new conversation right away. Your message will create a chat
           and send automatically.
         </p>
-        <div className="relative rounded-2xl bg-slate-800/80 border border-white/10 shadow-xl focus-within:border-cyan-500/50 focus-within:shadow-cyan-500/10">
+        <div className="field-shell relative rounded-2xl shadow-xl">
           <textarea
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
@@ -63,7 +65,7 @@ function ChatsHome({
           <button
             onClick={handleSend}
             disabled={!inputValue.trim() || isLoading}
-            className="absolute right-3 bottom-3 h-10 w-10 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 text-white flex items-center justify-center shadow-lg disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 disabled:hover:scale-100"
+            className="accent-button absolute right-3 bottom-3 h-10 w-10 rounded-xl flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 disabled:hover:scale-100"
             aria-label="Send first message"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -75,7 +77,7 @@ function ChatsHome({
           <span>or</span>
           <button
             onClick={onNewChat}
-            className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-medium transition-colors"
+            className="ghost-button px-4 py-2 rounded-lg font-medium"
           >
             Start Blank Chat
           </button>
@@ -433,10 +435,12 @@ export default function Chat() {
 
   if (isLoadingChats) {
     return (
-      <div className="h-screen flex items-center justify-center bg-slate-950">
-        <div className="text-center">
-          <div className="h-16 w-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center animate-pulse">
-            <span className="text-3xl">💬</span>
+      <div className="h-screen app-shell flex items-center justify-center">
+        <div className="soft-panel text-center rounded-3xl px-10 py-8">
+          <div className="h-16 w-16 mx-auto mb-4 rounded-2xl bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center animate-pulse">
+            <svg className="h-8 w-8 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-5 4v-4H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+            </svg>
           </div>
           <p className="text-slate-400">Loading chats...</p>
         </div>
@@ -445,7 +449,7 @@ export default function Chat() {
   }
 
   return (
-    <div className="h-screen flex overflow-hidden text-slate-100">
+    <div className="h-screen app-shell flex overflow-hidden text-slate-100">
       {!isSidebarHidden && (
         <Sidebar
           chats={state.chats}
@@ -453,7 +457,7 @@ export default function Chat() {
           onDeleteChat={handleDeleteChat}
         />
       )}
-      <main className="flex-1 min-w-0 overflow-hidden bg-slate-950">
+      <main className="flex-1 min-w-0 overflow-hidden bg-[radial-gradient(circle_at_top,rgba(13,24,41,0.68),rgba(5,10,18,0.94))]">
         <Routes>
           <Route
             path="/"

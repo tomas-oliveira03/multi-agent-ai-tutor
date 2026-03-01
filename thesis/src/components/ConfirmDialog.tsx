@@ -23,20 +23,16 @@ export default function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/70 backdrop-blur-md"
         onClick={onCancel}
       />
 
-      {/* Dialog */}
-      <div className="relative bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl border border-white/10 shadow-2xl max-w-md w-full mx-4 overflow-hidden">
-        {/* Decorative gradient border top */}
-        <div className="h-1 w-full bg-gradient-to-r from-rose-500 via-red-500 to-rose-600" />
+      <div className="soft-panel relative rounded-3xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-rose-400 via-red-500 to-rose-600" />
 
         <div className="p-8">
-          {/* Icon */}
-          <div className="h-14 w-14 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-600/20 flex items-center justify-center">
+          <div className="h-14 w-14 mx-auto mb-5 rounded-2xl bg-rose-400/15 border border-rose-300/20 flex items-center justify-center">
             <svg
               className="h-7 w-7 text-rose-400"
               fill="none"
@@ -52,30 +48,27 @@ export default function ConfirmDialog({
             </svg>
           </div>
 
-          {/* Title */}
-          <h3 className="text-xl font-bold text-white mb-3 text-center">
+          <h3 className="font-display text-xl font-bold text-white mb-3 text-center">
             {title}
           </h3>
 
-          {/* Message */}
           <p className="text-slate-300 text-sm leading-relaxed text-center mb-8">
             {message}
           </p>
 
-          {/* Actions */}
           <div className="flex gap-3">
             <button
               onClick={onCancel}
-              className="flex-1 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="ghost-button flex-1 px-5 py-3.5 rounded-xl text-sm font-semibold hover:scale-[1.02] active:scale-[0.98]"
             >
               {cancelText}
             </button>
             <button
               onClick={onConfirm}
-              className={`flex-1 px-5 py-3.5 rounded-xl text-white text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] ${
+              className={`flex-1 px-5 py-3.5 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] ${
                 isDestructive
-                  ? "bg-gradient-to-r from-rose-500 to-red-600 hover:shadow-xl hover:shadow-rose-500/30"
-                  : "bg-gradient-to-r from-cyan-500 to-violet-500 hover:shadow-xl hover:shadow-cyan-500/30"
+                  ? "bg-gradient-to-r from-rose-500 to-red-600 text-rose-50 hover:shadow-xl hover:shadow-rose-500/30"
+                  : "accent-button"
               }`}
             >
               {confirmText}

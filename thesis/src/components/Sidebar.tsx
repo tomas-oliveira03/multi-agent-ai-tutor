@@ -154,7 +154,7 @@ export default function Sidebar({
                             : "text-slate-300 group-hover:text-slate-100"
                         }`}
                       >
-                        {chat.title}
+                        <span key={chat.title} className="chat-preview-animate block truncate">{chat.title}</span>
                       </div>
                       <div className="text-xs text-slate-500 mt-0.5">
                         {formatTime(chat.updatedAt)}

@@ -55,6 +55,10 @@ export function convertOrchestratorAgentToBaml(chatHistory: Message[]): ChatMess
     return chat;
 }
 
+export function convertPreviewAgentToBaml(chatHistory: Message[]): ChatMessage[] {
+    return convertChatHistoryToBaml(chatHistory);
+}
+
 
 export function convertExplanationAgentToBaml(profile: Profile, question: string, contextChunks: string[], chatHistory: Message[]): ExplanationAgentInput {
     const chat = convertChatHistoryToBaml(chatHistory);

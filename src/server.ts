@@ -1,5 +1,4 @@
 import express from "express";
-import { initializeDatabase } from "./db";
 import { envs } from "./config";
 import { logger } from "./lib/logger";
 import apiRouter from "./server/routers";
@@ -8,6 +7,7 @@ import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./lib/swagger";
 import cors from "cors";
 import { webSocketManager } from "./server/services/WebsocketManager";
+import { setLogLevel } from "@/baml/baml_client/config";
 
 const app = express();
 
@@ -15,6 +15,11 @@ let server: ReturnType<typeof app.listen>;
 
 const startServer = async () => {
     try {
+
+        if (envs.OMMIT_BAML_LOGS) {
+            setLogLevel("off");
+        }
+
         await appInitialization()
         // create logger middleware
         app.use((req, _, next) => {

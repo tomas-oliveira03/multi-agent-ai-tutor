@@ -46,3 +46,13 @@ client<llm> ExplanationAgentLLM {
     temperature 0.3
   }
 }
+
+
+client<llm> PreviewAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4.1-nano"
+    api_key env.OPENAI_API_KEY
+    temperature 0
+  }
+}

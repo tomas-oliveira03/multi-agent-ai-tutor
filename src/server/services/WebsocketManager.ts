@@ -4,11 +4,8 @@ import { envs } from '@/config';
 import { JwtPayload } from '@/server/middleware/auth';
 import { logger } from '@/lib/logger';
 import jwt from "jsonwebtoken";
-
-export interface WebSocketMessage {
-    event: string;
-    data: unknown;
-}
+import { WebSocketMessage } from '@/helpers/websocket-types';
+import { webSocketEvents } from './WebSocketEvents';
 
 class WebSocketManager {
     private connections: Map<string, WebSocket> = new Map();
@@ -89,6 +86,8 @@ class WebSocketManager {
             logger.error(`WebSocket error for user ${userId}:`, error);
             this.connections.delete(userId);
         });
+
+        webSocketEvents.userConnectedToWebsocket(userId);
     }
 
     // Send a message to a specific user

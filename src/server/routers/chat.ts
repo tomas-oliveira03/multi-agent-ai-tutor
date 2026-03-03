@@ -8,6 +8,7 @@ import { CreateMessageSchema } from "../schemas/message";
 import { Message } from "@/db/entities/Message";
 import { SenderType } from "@/helpers/types";
 import TaskDispatcher from "../services/TaskDispatcher";
+import { updateChatPreview } from "../services/chatPreview";
 
 const router = express.Router();
 
@@ -151,6 +152,9 @@ router.post("/message", async (req: Request, res: Response) => {
 
         const newMesageId = newMessage.identifiers[0]!.id;
 
+        if (chat.previewText === "New Chat") {
+            updateChatPreview(chat.userId, validatedData.chatId);
+        }
 
         return res.status(201).json({ 
             id: newMesageId,

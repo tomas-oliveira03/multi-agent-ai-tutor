@@ -41,7 +41,8 @@ class Envs {
     public readonly LOGDNA_KEY: string = this.getString("LOGDNA_KEY", "");
     public readonly PINECONE_API_KEY: string = this.getString("PINECONE_API_KEY", "");
     public readonly JWT_SECRET: string = this.getString("JWT_SECRET", "changeme_jwt_secret");
-
+    public readonly OMMIT_BAML_LOGS: boolean = this.getBool("OMMIT_BAML_LOGS", false);
+    
     private constructor() {
         if (this.NODE_ENV === EnvName.LOCAL) {
             return;

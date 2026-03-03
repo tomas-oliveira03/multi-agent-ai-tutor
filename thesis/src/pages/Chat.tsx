@@ -12,6 +12,8 @@ import {
   getAuthToken,
   getAuthUser,
   getAuthWebSocketUrl,
+  getStoredWebSocketConnectionStatus,
+  setStoredWebSocketConnectionStatus,
   clearAuthSession,
 } from "../lib/auth";
 import type {
@@ -21,9 +23,59 @@ import type {
   ChatAction,
   ApiChatResponse,
   ApiChatSummary,
+  WebSocketMessage,
 } from "../types/chat";
+import { ConnectionStatus, WebSocketEvent } from "../types/chat";
 
 const API_BASE_URL = "http://localhost:3001";
+const WS_RECONNECT_DELAY_MS = 1500;
+
+function parseWebSocketMessage(payload: string): WebSocketMessage | null {
+  let parsed: unknown;
+
+  try {
+    parsed = JSON.parse(payload);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+  const message = parsed as Record<string, unknown>;
+
+  if (message.event === WebSocketEvent.CONNECTION_STATUS) {
+    const data = message.data;
+    if (!data || typeof data !== "object") return null;
+
+    const status = (data as Record<string, unknown>).status;
+    const statusMessage = (data as Record<string, unknown>).message;
+
+    if (
+      (status === ConnectionStatus.CONNECTED ||
+        status === ConnectionStatus.DISCONNECTED) &&
+      typeof statusMessage === "string"
+    ) {
+      return parsed as WebSocketMessage;
+    }
+
+    return null;
+  }
+
+  if (message.event === WebSocketEvent.CHAT_PREVIEW_TEXT_UPDATED) {
+    const data = message.data;
+    if (!data || typeof data !== "object") return null;
+
+    const chatId = (data as Record<string, unknown>).chatId;
+    const previewText = (data as Record<string, unknown>).previewText;
+
+    if (typeof chatId === "string" && typeof previewText === "string") {
+      return parsed as WebSocketMessage;
+    }
+
+    return null;
+  }
+
+  return null;
+}
 
 function ChatsHome({
   onNewChat,
@@ -168,15 +220,6 @@ function ChatPage({
         payload: { chatId, message: userMessage },
       });
 
-      if (chat.messages.length === 0) {
-        const title =
-          content.length > 30 ? content.substring(0, 30) + "..." : content;
-        dispatch({
-          type: "UPDATE_CHAT_TITLE",
-          payload: { chatId, title },
-        });
-      }
-
       setIsLoading(true);
       try {
         const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
@@ -256,6 +299,9 @@ export default function Chat() {
   const [authToken, setAuthToken] = useState<string | null>(() => getAuthToken());
   const [authUser, setAuthUser] = useState(() => getAuthUser());
   const [wsUrl] = useState<string | null>(() => getAuthWebSocketUrl());
+  const [wsConnectionStatus, setWsConnectionStatus] = useState<ConnectionStatus | null>(
+    () => getStoredWebSocketConnectionStatus()
+  );
   const requestedChatsRef = useRef(false);
   const socketRef = useRef<WebSocket | null>(null);
   const toggleSidebar = useCallback(() => {
@@ -341,29 +387,81 @@ export default function Chat() {
   useEffect(() => {
     if (!authToken || !wsUrl) return;
 
-    const socket = new WebSocket(wsUrl);
-    socketRef.current = socket;
+    let shouldReconnect = true;
+    let reconnectTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
-    socket.onerror = (event) => {
-      console.error("WebSocket error:", event);
+    const connect = () => {
+      const socket = new WebSocket(wsUrl);
+      socketRef.current = socket;
+
+      socket.onopen = () => {
+        setWsConnectionStatus(ConnectionStatus.CONNECTED);
+      };
+
+      socket.onmessage = (event: MessageEvent<string>) => {
+        const wsMessage = parseWebSocketMessage(event.data);
+        if (!wsMessage) return;
+
+        if (wsMessage.event === WebSocketEvent.CONNECTION_STATUS) {
+          setWsConnectionStatus(wsMessage.data.status);
+          return;
+        }
+
+        if (wsMessage.event === WebSocketEvent.CHAT_PREVIEW_TEXT_UPDATED) {
+          dispatch({
+            type: "UPDATE_CHAT_TITLE",
+            payload: {
+              chatId: wsMessage.data.chatId,
+              title: wsMessage.data.previewText || "New Chat",
+            },
+          });
+        }
+      };
+
+      socket.onerror = (event) => {
+        console.error("WebSocket error:", event);
+      };
+
+      socket.onclose = () => {
+        if (socketRef.current === socket) {
+          socketRef.current = null;
+        }
+
+        setWsConnectionStatus(ConnectionStatus.DISCONNECTED);
+
+        if (shouldReconnect) {
+          reconnectTimeoutId = setTimeout(connect, WS_RECONNECT_DELAY_MS);
+        }
+      };
     };
 
-    socket.onclose = () => {
-      if (socketRef.current === socket) {
-        socketRef.current = null;
-      }
-    };
+    connect();
 
     return () => {
+      shouldReconnect = false;
+      if (reconnectTimeoutId) {
+        clearTimeout(reconnectTimeoutId);
+      }
+
+      const socket = socketRef.current;
       if (socketRef.current === socket) {
         socketRef.current = null;
       }
 
-      if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) {
+      if (
+        socket &&
+        (socket.readyState === WebSocket.OPEN ||
+          socket.readyState === WebSocket.CONNECTING)
+      ) {
         socket.close();
       }
     };
-  }, [authToken, wsUrl]);
+  }, [authToken, wsUrl, dispatch]);
+
+  useEffect(() => {
+    if (!wsConnectionStatus) return;
+    setStoredWebSocketConnectionStatus(wsConnectionStatus);
+  }, [wsConnectionStatus]);
 
   const handleNewChat = useCallback(async () => {
     if (!authUser) {
@@ -391,7 +489,7 @@ export default function Chat() {
 
       const newChat: Chat = {
         id: data.id,
-        title: data.previewText ?? "New Chat",
+        title: "New Chat",
         updatedAt: Date.parse(data.updatedAt) || Date.now(),
         messages: [],
       };
@@ -445,7 +543,7 @@ export default function Chat() {
 
         newChat = {
           id: data.id,
-          title: data.previewText ?? "New Chat",
+          title: "New Chat",
           updatedAt: Date.parse(data.updatedAt) || Date.now(),
           messages: [],
         };
@@ -472,13 +570,6 @@ export default function Chat() {
       dispatch({
         type: "ADD_MESSAGE",
         payload: { chatId: newChat.id, message: userMessage },
-      });
-
-      const title =
-        trimmed.length > 30 ? trimmed.substring(0, 30) + "..." : trimmed;
-      dispatch({
-        type: "UPDATE_CHAT_TITLE",
-        payload: { chatId: newChat.id, title },
       });
 
       try {

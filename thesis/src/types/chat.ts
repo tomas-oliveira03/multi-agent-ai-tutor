@@ -1,5 +1,39 @@
 export type UserRole = "student" | "tutor";
 
+export const WebSocketEvent = {
+  CONNECTION_STATUS: "connectionStatus",
+  CHAT_PREVIEW_TEXT_UPDATED: "chatPreviewTextUpdated",
+} as const;
+
+export type WebSocketEvent =
+  (typeof WebSocketEvent)[keyof typeof WebSocketEvent];
+
+export const ConnectionStatus = {
+  CONNECTED: "connected",
+  DISCONNECTED: "disconnected",
+} as const;
+
+export type ConnectionStatus =
+  (typeof ConnectionStatus)[keyof typeof ConnectionStatus];
+
+export type WebSocketMessage =
+  | {
+      event: typeof WebSocketEvent.CONNECTION_STATUS;
+      data: {
+        status: ConnectionStatus;
+        message: string;
+      };
+      timestamp: Date | string;
+    }
+  | {
+      event: typeof WebSocketEvent.CHAT_PREVIEW_TEXT_UPDATED;
+      data: {
+        chatId: string;
+        previewText: string;
+      };
+      timestamp: Date | string;
+    };
+
 
 // ============================================
 // INTERNAL APPLICATION TYPES

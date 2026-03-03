@@ -68,6 +68,10 @@ const OrchestratorTestResponseSchema = z.object({
     chatId: z.string().uuid(),
     result: z.nativeEnum(ActionType),
 });
+const GraderTestResponseSchema = z.object({
+    chatId: z.string().uuid(),
+    result: z.string(),
+});
 
 // Helper param schemas
 const userIdParam = z.object({ userId: z.string().uuid().openapi({ example: 'user-uuid' }) });
@@ -505,6 +509,40 @@ registry.registerPath({
         },
         404: {
             description: 'Profile or chat not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+registry.registerPath({
+    method: 'post',
+    path: '/test/grader/{chatId}',
+    tags: ['Test'],
+    summary: 'Run grader agent on recent chat history',
+    request: { params: chatIdParam },
+    responses: {
+        200: {
+            description: 'Grader result',
+            content: {
+                'application/json': {
+                    schema: GraderTestResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'Chat not found',
             content: {
                 'application/json': {
                     schema: ErrorResponseSchema,

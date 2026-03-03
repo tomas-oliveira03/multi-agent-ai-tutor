@@ -124,6 +124,8 @@ export interface MultipleChoiceCorrectionPayload {
 }
 
 export interface OrchestratorAgentResult {
+  confidence: number
+  preview_text?: string | null
   request_type: RequestType
   
 }

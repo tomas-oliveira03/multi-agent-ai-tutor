@@ -1,7 +1,7 @@
 import { Message } from "@/db/entities/Message";
 import { ChatRole, QuestionType as QuestionTypeBaml } from "@/baml/baml_client";
-import type { ChatMessage, ExplanationAgentInput, ProfileAgentInput, QuestionPayload, StudentProfile } from "@/baml/baml_client";
-import { MultipleChoiceAnswer, QuestionType, SenderType } from "@/helpers/types";
+import type { ChatMessage, ExplanationAgentInput, GradeRequest, ProfileAgentInput, QuestionPayload, StudentProfile } from "@/baml/baml_client";
+import { MultipleChoiceAnswer, OpenAnswer, QuestionType, SenderType, TrueFalseAnswer } from "@/helpers/types";
 import { Profile } from "@/db/entities/Profile";
 import { Question } from "@/db/entities/Question";
 
@@ -89,5 +89,35 @@ export function convertQuestionAgentToBaml(question: Question): QuestionPayload 
         }
     }
 
+    return payload;
+}
+
+
+export function convertGraderAgentToBaml(question: Question, studentAnswer: string): GradeRequest {
+    const payload: GradeRequest = {
+        question: question.content,
+        topic: question.topic,
+        type: convertQuestionTypeToBaml(question.type),
+        student_answer: studentAnswer
+    }
+
+    if (question.type === QuestionType.TRUE_FALSE) {
+        const answer = question.answer as TrueFalseAnswer;
+        payload.true_false_payload = {
+            correct_option: answer.correct_option
+        }
+    } else if (question.type === QuestionType.MULTIPLE_CHOICE) {
+        const answer = question.answer as MultipleChoiceAnswer;
+        payload.multiple_choice_payload = {
+            options: answer.options.map(opt => ({ id: opt.id, text: opt.text })),
+            correct_option_id: answer.correct_option_id
+        }
+    } else if (question.type === QuestionType.OPEN_ENDED || question.type === QuestionType.SHORT_ANSWER) {
+        const answer = question.answer as OpenAnswer;
+        payload.example_answer_payload = {
+            example_of_correct_answer: answer.example_of_correct_answer
+        }
+    }
+    
     return payload;
 }

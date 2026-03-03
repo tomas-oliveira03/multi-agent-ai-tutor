@@ -1,7 +1,7 @@
 import { Message } from "@/db/entities/Message";
 import { OrchestratorAgentResult, RequestType } from "@/baml/baml_client";
 import { ActionType } from "@/helpers/types";
-import type { StudentProfile } from "@/baml/baml_client";
+import type { GradeAgentResult, StudentProfile } from "@/baml/baml_client";
 import { Detail, Style, Tone } from "@/helpers/types";
 import type { Profile } from "@/db/entities/Profile";
 
@@ -57,4 +57,13 @@ export function convertProfilingAgentFromBaml(bamlResponse: StudentProfile) {
         preferedTone: toneMap[bamlResponse.preferences.tone],
         summary: bamlResponse.summary,
     };
+}
+
+export function convertGradeAgentFromBaml(bamlResponse: GradeAgentResult) {
+    return {
+        isCorrect: bamlResponse.is_correct,
+        grade: bamlResponse.grade,
+        studentAnswerInterpreted: bamlResponse.student_answer_interpreted,
+        rationale: bamlResponse.rationale,
+    }
 }

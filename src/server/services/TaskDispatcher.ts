@@ -1,4 +1,5 @@
 import ExplanationAgent from "@/agents/ExplanationAgent";
+import GraderAgent from "@/agents/GraderAgent";
 import OrchestratorAgent from "@/agents/OrchestratorAgent";
 import ProfilingAgent from "@/agents/ProfilingAgent";
 import QuestionAgent from "@/agents/QuestionAgent";
@@ -18,12 +19,12 @@ class TaskDispatcher {
                 return explanationAgentResponse;
 
             case AgentForwardingType.EXERCISE_AGENT:
-                const exerciseAgentResponse = await QuestionAgent.handleRequest(profileId);
+                const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId);
                 return exerciseAgentResponse;
 
             case AgentForwardingType.GRADER_AGENT:
-                // Implement Grader Agent handling here
-                return "Grader Agent response placeholder";
+                const graderAgentResponse = await GraderAgent.handleRequest(chatId);
+                return graderAgentResponse;
 
             default:
                 // Implement Generic Fallback handling here

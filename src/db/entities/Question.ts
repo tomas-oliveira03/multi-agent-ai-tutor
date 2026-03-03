@@ -1,5 +1,6 @@
 import { QuestionAnswer, QuestionType } from "@/helpers/types";
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm"
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm"
+import { ChatQuestion } from "./ChatQuestion";
 
 @Entity()
 export class Question {
@@ -26,4 +27,8 @@ export class Question {
 
     @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
     createdAt!: Date;
+
+
+    @OneToMany(() => ChatQuestion, (chatQuestion) => chatQuestion.question)
+    chatQuestions!: ChatQuestion[];
 }

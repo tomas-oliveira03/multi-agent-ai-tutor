@@ -3,6 +3,8 @@ import { AppDataSource } from "@/db";
 import { Profile } from "@/db/entities/Profile";
 import { convertQuestionAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
 import { Question } from "@/db/entities/Question";
+import { ChatQuestion } from "@/db/entities/ChatQuestion";
+import { QuestionStatus, QuestionType } from "@/helpers/types";
 
 class QuestionAgent {
 
@@ -16,7 +18,7 @@ class QuestionAgent {
     }
 
 
-    async handleRequest(profileId: string): Promise<string> {
+    async handleRequest(chatId: string, profileId: string): Promise<string> {
         const profile = await AppDataSource.getRepository(Profile).findOne({
             where: { 
                 id: profileId 
@@ -28,7 +30,7 @@ class QuestionAgent {
 
         const question = await AppDataSource.getRepository(Question).findOne({ 
             where: {
-                difficultyLevel: profile.globalLevel, 
+                type: QuestionType.MULTIPLE_CHOICE
             }
         });
         if (!question) {
@@ -36,6 +38,12 @@ class QuestionAgent {
         }
 
         const answer = await this.generate(question);
+
+        await AppDataSource.getRepository(ChatQuestion).insert({
+            chatId: chatId,
+            questionId: question.id,
+            status: QuestionStatus.PENDING
+        });
 
         return answer;
     }

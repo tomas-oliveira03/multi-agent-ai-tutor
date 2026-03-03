@@ -5,8 +5,10 @@ import { Profile } from "@/db/entities/Profile";
 import { convertGraderAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
 import RagHandler from "@/server/services/RagHandler";
 import { Question } from "@/db/entities/Question";
-import { QuestionType } from "@/helpers/types";
+import { QuestionStatus, QuestionType } from "@/helpers/types";
 import { convertGradeAgentFromBaml } from "@/baml/baml_converter/convert-from-baml";
+import { ChatQuestion } from "@/db/entities/ChatQuestion";
+import { Chat } from "@/db/entities/Chat";
 
 class GraderAgent {
 
@@ -23,7 +25,26 @@ class GraderAgent {
 
 
     async handleRequest(chatId: string): Promise<string> {
-        const chat = await AppDataSource.getRepository(Message).findOne({
+        const latestChatQuestion = await AppDataSource.getRepository(ChatQuestion).findOne({
+            where: {
+                chatId: chatId,
+                status: QuestionStatus.PENDING
+            },
+            order: {
+                createdAt: "DESC"
+            },
+            relations: {
+                question: true
+            }
+        });
+        if (!latestChatQuestion) {
+            throw new Error("ChatQuestion not found");
+        }
+        if (!latestChatQuestion.question) {
+            throw new Error("Question not found");
+        }
+
+        const lastMessage = await AppDataSource.getRepository(Message).findOne({
             where: {
                 chatId: chatId
             },
@@ -31,20 +52,19 @@ class GraderAgent {
                 createdAt: "DESC"
             }
         });
-        if (!chat) {
-            throw new Error("Chat not found");
+        if (!lastMessage) {
+            throw new Error("Last message not found");
         }
 
-        const question = await AppDataSource.getRepository(Question).findOne({
-            where: {
-                id: "fa36d51e-f61c-4e9d-8a51-e0c4b9ec47c5"
-            }
+        const answer = await this.generate(latestChatQuestion.question, lastMessage.content);
+
+        
+        await AppDataSource.getRepository(ChatQuestion).update({
+            id: latestChatQuestion.id
+        }, {
+            status: QuestionStatus.ANSWERED,
+            answeredAt: new Date()
         });
-        if (!question) {
-            throw new Error("Question not found");
-        }
-
-        const answer = await this.generate(question, chat.content);
 
         return answer.rationale;
     }

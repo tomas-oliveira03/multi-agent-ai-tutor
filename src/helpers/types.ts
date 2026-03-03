@@ -29,6 +29,12 @@ export enum QuestionType {
     OPEN_ENDED = "open_ended"
 }
 
+export enum QuestionStatus {
+    PENDING = "pending",
+    ANSWERED = "answered",
+    SKIPPED = "skipped"
+}
+
 export interface TrueFalseAnswer {
     correct_option: boolean;
 }

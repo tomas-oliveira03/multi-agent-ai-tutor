@@ -1,6 +1,7 @@
 import { Column, Entity, Index, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm"
 import { Chat } from "./Chat";
 import { Profile } from "./Profile";
+import { ChatQuestion } from "./ChatQuestion";
 
 @Entity()
 export class User {
@@ -32,6 +33,9 @@ export class User {
 
     @OneToMany(() => Chat, (chat) => chat.user)
     chats!: Chat[];
+
+    @OneToMany(() => ChatQuestion, (chatQuestion) => chatQuestion.chat)
+    chatQuestions!: ChatQuestion[];
     
 
 }

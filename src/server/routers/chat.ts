@@ -152,6 +152,7 @@ router.post("/message", async (req: Request, res: Response) => {
 
         const newMesageId = newMessage.identifiers[0]!.id;
 
+        // Update chat preview only if it's the first message (i.e., chat was just created)
         if (chat.createdAt.getTime() === chat.updatedAt.getTime()) {
             updateChatPreview(chat.userId, validatedData.chatId);
         }

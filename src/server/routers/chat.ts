@@ -152,7 +152,7 @@ router.post("/message", async (req: Request, res: Response) => {
 
         const newMesageId = newMessage.identifiers[0]!.id;
 
-        if (chat.previewText === "New Chat") {
+        if (chat.createdAt.getTime() === chat.updatedAt.getTime()) {
             updateChatPreview(chat.userId, validatedData.chatId);
         }
 

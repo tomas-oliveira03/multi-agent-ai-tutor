@@ -44,6 +44,20 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Other: saudações, agradecimentos, conversa social, ou pedidos irrelevantes ("obrigado", "ok", "olá", "até amanhã").
 
     REGRAS IMPORTANTES:
+    - Regra de prioridade:
+      1) Correction (quando o aluno está a responder/submeter uma resposta para avaliação)
+      2) Rephrasing
+      3) Explanation
+      4) Exercise
+      5) Other
+    - Só classifica como Exercise quando houver pedido explícito de prática/novo exercício/novo quiz/perguntas para treinar.
+    - Se o aluno fizer uma pergunta de conteúdo ("o que/quem/quando/onde/porque/como", "qual é a resposta", "dá a solução"), classifica como Explanation, não Exercise.
+    - Se a última mensagem do aluno for uma tentativa de resposta a uma pergunta do Tutor imediatamente anterior (mesmo sem a palavra "corrige"), classifica como Correction.
+    - Se o Tutor acabou de enviar um exercício/pergunta e o aluno responde com:
+      - uma opção ("A", "B", "C", "D"),
+      - "verdadeiro/falso",
+      - uma frase curta com facto/resolução,
+      então é Correction.
     - Se o Student pedir para "fazer perguntas" / "fazer um quiz" / "testar-me", isso é Exercise.
     - Se o Student pedir "dá exemplos", decide assim:
       - se são exemplos para compreender → Explanation
@@ -55,6 +69,9 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "Podes explicar a Revolução Francesa?" -> Explanation
     Student: "Faz-me 5 perguntas sobre os romanos." -> Exercise
     Student: "Aqui vai a minha resposta… podes corrigir?" -> Correction
+    Tutor: "Pergunta: Em que ano começou a Revolução Francesa?"
+    Student: "1789." -> Correction
+    Student: "Qual é a resposta certa para a pergunta anterior?" -> Explanation
     Student: "Não percebi, podes dizer de outra forma?" -> Rephrasing
     Student: "Obrigado!" -> Other~
 

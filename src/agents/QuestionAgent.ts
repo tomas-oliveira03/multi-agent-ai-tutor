@@ -30,7 +30,7 @@ class QuestionAgent {
 
         const question = await AppDataSource.getRepository(Question).findOne({ 
             where: {
-                type: QuestionType.MULTIPLE_CHOICE
+                type: QuestionType.SHORT_ANSWER
             }
         });
         if (!question) {

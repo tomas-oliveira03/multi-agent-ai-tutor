@@ -7,6 +7,15 @@ client<llm> OrchestratorAgentLLM {
   }
 }
 
+client<llm> QuestionAnalyzerAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0
+  }
+}
+
 
 client<llm> QuestionAgentLLM {
   provider openai-responses

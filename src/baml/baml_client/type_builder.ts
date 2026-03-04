@@ -47,12 +47,18 @@ export default class TypeBuilder {
     
     ProfileAgentInput: ClassViewer<'ProfileAgentInput', "last_profile_review" | "current_proficiency_level" | "chatHistory">;
     
+    QuestionAnalyzerResult: ClassViewer<'QuestionAnalyzerResult', "predicted_bloom_level" | "difficulty_level">;
+    
+    QuestionData: ClassViewer<'QuestionData', "question" | "topic" | "type" | "true_false_payload" | "multiple_choice_payload" | "example_answer_payload">;
+    
     QuestionPayload: ClassViewer<'QuestionPayload', "question" | "topic" | "type" | "options">;
     
     StudentProfile: ClassViewer<'StudentProfile', "global_level" | "confidence" | "topic_levels" | "strengths" | "difficulties" | "preferences" | "summary">;
     
     TrueFalseCorrectionPayload: ClassViewer<'TrueFalseCorrectionPayload', "correct_option">;
     
+    
+    BloomLevel: EnumViewer<'BloomLevel', "REMEMBER" | "UNDERSTAND" | "APPLY" | "ANALYZE" | "EVALUATE" | "CREATE">;
     
     ChatRole: EnumViewer<'ChatRole', "Student" | "Tutor">;
     
@@ -66,10 +72,10 @@ export default class TypeBuilder {
     constructor() {
         this.tb = new _TypeBuilder({
           classes: new Set([
-            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionPayload","StudentProfile","TrueFalseCorrectionPayload",
+            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","StudentProfile","TrueFalseCorrectionPayload",
           ]),
           enums: new Set([
-            "ChatRole","GradeLabel","QuestionType","RequestType",
+            "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType",
           ]),
           runtime: DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIME
         });
@@ -114,6 +120,14 @@ export default class TypeBuilder {
           "last_profile_review","current_proficiency_level","chatHistory",
         ]);
         
+        this.QuestionAnalyzerResult = this.tb.classViewer("QuestionAnalyzerResult", [
+          "predicted_bloom_level","difficulty_level",
+        ]);
+        
+        this.QuestionData = this.tb.classViewer("QuestionData", [
+          "question","topic","type","true_false_payload","multiple_choice_payload","example_answer_payload",
+        ]);
+        
         this.QuestionPayload = this.tb.classViewer("QuestionPayload", [
           "question","topic","type","options",
         ]);
@@ -126,6 +140,10 @@ export default class TypeBuilder {
           "correct_option",
         ]);
         
+        
+        this.BloomLevel = this.tb.enumViewer("BloomLevel", [
+          "REMEMBER","UNDERSTAND","APPLY","ANALYZE","EVALUATE","CREATE",
+        ]);
         
         this.ChatRole = this.tb.enumViewer("ChatRole", [
           "Student","Tutor",

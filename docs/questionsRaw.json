@@ -1,7 +1,6 @@
 [
   {
     "topic": "Pré-História",
-    "difficulty_level": 1,
     "type": "true_false",
     "question": "A Pré-História compreende o período histórico antes da invenção da escrita.",
     "payload": { "correct_option": true },
@@ -9,7 +8,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 1,
     "type": "true_false",
     "question": "A Pré-História é o maior período da humanidade.",
     "payload": { "correct_option": true },
@@ -17,7 +15,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 1,
     "type": "multiple_choice",
     "question": "Pensar que não existia história antes da invenção da escrita é um erro. Alguns dos exemplos de registos ágrados do período pré-histórico como fontes históricas são:",
     "payload": {
@@ -33,7 +30,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 1,
     "type": "multiple_choice",
     "question": "A Pré-História é dividida em:",
     "payload": {
@@ -50,7 +46,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "São características do período Paleolítico:",
     "payload": {
@@ -66,7 +61,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "As pinturas rupestres são aquelas encontradas nas paredes das cavernas e mostram como era a vida cotidiana das comunidades paleolíticas.",
     "payload": { "correct_option": true },
@@ -74,7 +68,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O que foi a Revolução Neolítica?",
     "payload": {
@@ -90,7 +83,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Por qual motivo os primeiros agrupamentos sedentários humanos se instalaram perto de rios?",
     "payload": {
@@ -106,7 +98,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Qual delas é uma das consequências do domínio da agricultura que se deu no Período Neolítico?",
     "payload": {
@@ -122,7 +113,6 @@
   },
   {
     "topic": "Pré-História",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "A principal característica da Idade dos Metais (período pré-histórico) foi a criação das armas de fogo.",
     "payload": { "correct_option": false },
@@ -130,7 +120,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "short_answer",
     "question": "Indica os materiais utilizados no fabrico dos primeiros instrumentos.",
     "payload": {
@@ -140,7 +129,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "short_answer",
     "question": "Refere três utilizações dadas aos instrumentos do Paleolítico (Raspadores, Biface, Arpões, etc.).",
     "payload": {
@@ -150,7 +138,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "O Homo habilis foi o primeiro hominídeo a produzir o fogo.",
     "payload": { "correct_option": false },
@@ -158,7 +145,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "O fogo terá sido descoberto de forma acidental.",
     "payload": { "correct_option": true },
@@ -166,7 +152,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "Era possível produzir o fogo através da fricção de dois blocos de madeira e do choque de duas pedras.",
     "payload": { "correct_option": true },
@@ -174,7 +159,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "Os animais não temiam o fogo.",
     "payload": { "correct_option": false },
@@ -182,7 +166,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "O domínio do fogo veio piorar a qualidade de vida dos homens.",
     "payload": { "correct_option": false },
@@ -190,7 +173,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "O fogo era utilizado para a iluminação das cavernas.",
     "payload": { "correct_option": true },
@@ -198,7 +180,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "Com o domínio do fogo, o Homem pôde cozinhar os alimentos.",
     "payload": { "correct_option": true },
@@ -206,7 +187,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "true_false",
     "question": "O convívio à volta da fogueira permitiu o desenvolvimento da linguagem.",
     "payload": { "correct_option": true },
@@ -214,7 +194,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "short_answer",
     "question": "Identifica três actividades desempenhadas pelo Homem do Paleolítico.",
     "payload": {
@@ -224,7 +203,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 3,
     "type": "open_ended",
     "question": "Refere a importância da caça para a sobrevivência do Homem no Paleolítico.",
     "payload": {
@@ -234,7 +212,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 3,
     "type": "open_ended",
     "question": "Relaciona as actividades do Homem do Paleolítico com a prática do nomadismo.",
     "payload": {
@@ -244,7 +221,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 3,
     "type": "open_ended",
     "question": "Explica para que serviriam as estatuetas femininas do Paleolítico.",
     "payload": {
@@ -254,7 +230,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "short_answer",
     "question": "Indica os cereais que já eram cultivados na Europa cerca de 3000 a.C.",
     "payload": {
@@ -264,7 +239,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "short_answer",
     "question": "Indica novas técnicas e/ou actividades desenvolvidas pelo Homem do Neolítico.",
     "payload": {
@@ -274,7 +248,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 3,
     "type": "open_ended",
     "question": "Relaciona a prática da agricultura e da criação de gado com a sedentarização e o aparecimento dos primeiros aldeamentos.",
     "payload": {
@@ -284,7 +257,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O território considerado o berço da humanidade é o continente...",
     "payload": {
@@ -300,7 +272,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "A evolução física e intelectual do ser humano foi lenta e longa (documento 1). A este processo deu-se o nome de...",
     "payload": {
@@ -316,7 +287,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O antepassado mais antigo do ser humano é o...",
     "payload": {
@@ -332,7 +302,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O homem moderno é o...",
     "payload": {
@@ -348,7 +317,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "No Paleolítico, os grupos humanos tinham um modo de vida...",
     "payload": {
@@ -364,7 +332,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Durante o Paleolítico, os hominídeos...",
     "payload": {
@@ -380,7 +347,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Os primeiros instrumentos terão sido produzidos em...",
     "payload": {
@@ -396,7 +362,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O instrumento representado é...",
     "payload": {
@@ -412,7 +377,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O primeiro hominídeo a produzir o instrumento representado na questão anterior foi o...",
     "payload": {
@@ -428,7 +392,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O hominídeo que descobriu como se produzia e dominava o fogo foi o...",
     "payload": {
@@ -444,7 +407,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "As primeiras manifestações artísticas do Paleolítico terão sido realizadas pelo...",
     "payload": {
@@ -460,7 +422,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Na arte do Paleolítico destaca-se a...",
     "payload": {
@@ -476,7 +437,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Os ritos mágicos eram práticas realizadas pelos caçadores-recolectores para...",
     "payload": {
@@ -492,7 +452,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O monumento representado é...",
     "payload": {
@@ -508,7 +467,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Durante o Neolítico, os seres humanos...",
     "payload": {
@@ -524,7 +482,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "As construções do Neolítico que consistem num conjunto de pedras dispostas em círculos chamam-se...",
     "payload": {
@@ -540,7 +497,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "As novas práticas permitiram às comunidades humanas tornarem-se...",
     "payload": {
@@ -556,7 +512,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Durante o período do Neolítico, as comunidades humanas passaram a ter um modo de vida...",
     "payload": {
@@ -572,7 +527,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "No Neolítico, o ser humano aperfeiçoou os seus instrumentos, recorrendo à técnica...",
     "payload": {
@@ -588,7 +542,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O novo modo de vida estimulou o desenvolvimento de novas técnicas como a...",
     "payload": {
@@ -604,7 +557,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "As primeiras aldeias (que mais tarde se tornaram em grandes aglomerados) situavam-se...",
     "payload": {
@@ -620,7 +572,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Os primeiros aldeamentos eram construídos...",
     "payload": {
@@ -636,7 +587,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Os povos do Neolítico prestavam culto à terra, \"considerada como deusa-mãe\", o que significa que consagravam...",
     "payload": {
@@ -652,7 +602,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Os alinhamentos são...",
     "payload": {
@@ -668,7 +617,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "Pode falar-se em Revolução Neolítica porque as alterações ocorridas...",
     "payload": {
@@ -684,7 +632,6 @@
   },
   {
     "topic": "Paleolítico e Neolítico",
-    "difficulty_level": 2,
     "type": "multiple_choice",
     "question": "O Paleolítico e o Neolítico enquadram-se na...",
     "payload": {

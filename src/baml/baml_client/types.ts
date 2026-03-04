@@ -47,6 +47,15 @@ export function all_succeeded<CheckName extends string>(checks: Record<CheckName
 export function get_checks<CheckName extends string>(checks: Record<CheckName, Check>): Check[] {
     return Object.values(checks)
 }
+export enum BloomLevel {
+  REMEMBER = "REMEMBER",
+  UNDERSTAND = "UNDERSTAND",
+  APPLY = "APPLY",
+  ANALYZE = "ANALYZE",
+  EVALUATE = "EVALUATE",
+  CREATE = "CREATE",
+}
+
 export enum ChatRole {
   Student = "Student",
   Tutor = "Tutor",
@@ -141,6 +150,22 @@ export interface ProfileAgentInput {
   last_profile_review: StudentProfile
   current_proficiency_level: number
   chatHistory: ChatMessage[]
+  
+}
+
+export interface QuestionAnalyzerResult {
+  predicted_bloom_level: BloomLevel
+  difficulty_level: number
+  
+}
+
+export interface QuestionData {
+  question: string
+  topic: string
+  type: QuestionType
+  true_false_payload?: TrueFalseCorrectionPayload | null
+  multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
+  example_answer_payload?: ExampleAnswerCorrectionPayload | null
   
 }
 

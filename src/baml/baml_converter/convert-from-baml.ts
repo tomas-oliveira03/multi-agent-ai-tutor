@@ -1,7 +1,7 @@
 import { Message } from "@/db/entities/Message";
-import { OrchestratorAgentResult, RequestType } from "@/baml/baml_client";
-import { ActionType } from "@/helpers/types";
-import type { GradeAgentResult, StudentProfile } from "@/baml/baml_client";
+import { OrchestratorAgentResult, RequestType, BloomLevel as BamlBloomLevel } from "@/baml/baml_client";
+import { ActionType, BloomLevel } from "@/helpers/types";
+import type { GradeAgentResult, QuestionAnalyzerResult, StudentProfile } from "@/baml/baml_client";
 import { Detail, Style, Tone } from "@/helpers/types";
 import type { Profile } from "@/db/entities/Profile";
 
@@ -66,4 +66,20 @@ export function convertGradeAgentFromBaml(bamlResponse: GradeAgentResult) {
         studentAnswerInterpreted: bamlResponse.student_answer_interpreted,
         rationale: bamlResponse.rationale,
     }
+}
+
+export function convertQuestionAnalyzerFromBaml(bamlResponse: QuestionAnalyzerResult) {
+    const bloomMap: Record<BamlBloomLevel, BloomLevel> = {
+        [BamlBloomLevel.REMEMBER]:   BloomLevel.REMEMBER,
+        [BamlBloomLevel.UNDERSTAND]: BloomLevel.UNDERSTAND,
+        [BamlBloomLevel.APPLY]:      BloomLevel.APPLY,
+        [BamlBloomLevel.ANALYZE]:    BloomLevel.ANALYZE,
+        [BamlBloomLevel.EVALUATE]:   BloomLevel.EVALUATE,
+        [BamlBloomLevel.CREATE]:     BloomLevel.CREATE,
+    };
+
+    return {
+        bloomLevel: bloomMap[bamlResponse.predicted_bloom_level],
+        difficultyLevel: bamlResponse.difficulty_level,
+    };
 }

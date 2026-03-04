@@ -3,15 +3,26 @@ import path from "path";
 import z from "zod";
 import { AppDataSource, initializeDatabase } from "@/db";
 import { Question } from "@/db/entities/Question";
-import { QuestionType } from "@/helpers/types";
+import { BloomLevel, QuestionType } from "@/helpers/types";
 
 const baseQuestionSchema = z.object({
     topic: z.string().min(1),
-    difficulty_level: z.number().int().min(1).max(5),
     type: z.nativeEnum(QuestionType),
     question: z.string().min(1),
     payload: z.unknown(),
     source: z.string().min(1),
+    difficulty_level: z.number().int().min(1).max(5).optional(),
+    difficultyLevel: z.number().int().min(1).max(5).optional(),
+    bloom_level: z.nativeEnum(BloomLevel).optional(),
+    bloomLevel: z.nativeEnum(BloomLevel).optional(),
+});
+
+const analyzedQuestionSchema = z.object({
+    question: baseQuestionSchema,
+    analysis: z.object({
+        difficultyLevel: z.number().int().min(1).max(5),
+        bloomLevel: z.nativeEnum(BloomLevel),
+    }),
 });
 
 const trueFalsePayloadSchema = z.object({
@@ -37,6 +48,16 @@ type MultipleChoicePayload = z.infer<typeof multipleChoicePayloadSchema>;
 type ExampleAnswerPayload = z.infer<typeof exampleAnswerPayloadSchema>;
 type QuestionPayload = TrueFalsePayload | MultipleChoicePayload | ExampleAnswerPayload;
 
+type NormalizedQuestion = {
+    topic: string;
+    type: QuestionType;
+    question: string;
+    payload: unknown;
+    source: string;
+    difficultyLevel: number;
+    bloomLevel: BloomLevel;
+};
+
 function validateQuestionPayload(type: QuestionType, payload: unknown): QuestionPayload {
     switch (type) {
         case QuestionType.TRUE_FALSE:
@@ -60,6 +81,33 @@ function validateQuestionPayload(type: QuestionType, payload: unknown): Question
     }
 }
 
+function normalizeQuestionData(raw: unknown): NormalizedQuestion {
+    const analyzedParsed = analyzedQuestionSchema.safeParse(raw);
+    if (analyzedParsed.success) {
+        const { question, analysis } = analyzedParsed.data;
+        return {
+            topic: question.topic,
+            type: question.type,
+            question: question.question,
+            payload: question.payload,
+            source: question.source,
+            difficultyLevel: analysis.difficultyLevel,
+            bloomLevel: analysis.bloomLevel,
+        };
+    }
+
+    const base = baseQuestionSchema.parse(raw);
+    return {
+        topic: base.topic,
+        type: base.type,
+        question: base.question,
+        payload: base.payload,
+        source: base.source,
+        difficultyLevel: base.difficultyLevel ?? base.difficulty_level ?? 1,
+        bloomLevel: base.bloomLevel ?? base.bloom_level ?? BloomLevel.REMEMBER,
+    };
+}
+
 async function loadQuestionsFromJson(jsonPath: string): Promise<void> {
     const rawJson = await fs.promises.readFile(jsonPath, "utf-8");
     const parsed = JSON.parse(rawJson);
@@ -73,22 +121,28 @@ async function loadQuestionsFromJson(jsonPath: string): Promise<void> {
 
     for (const qData of parsed) {
         try {
-            const base = baseQuestionSchema.parse(qData);
-            const validatedPayload = validateQuestionPayload(base.type, base.payload);
+            const normalized = normalizeQuestionData(qData);
+            const validatedPayload = validateQuestionPayload(normalized.type, normalized.payload);
 
             const question = new Question();
-            question.topic = base.topic;
-            question.difficultyLevel = base.difficulty_level;
-            question.type = base.type;
-            question.content = base.question;
+            question.topic = normalized.topic;
+            question.difficultyLevel = normalized.difficultyLevel;
+            question.bloomLevel = normalized.bloomLevel;
+            question.type = normalized.type;
+            question.content = normalized.question;
             question.answer = validatedPayload;
-            question.source = base.source;
+            question.source = normalized.source;
 
             validQuestions.push(question);
         } catch (error) {
-            const preview = typeof qData?.question === "string"
-                ? `${qData.question.slice(0, 50)}...`
-                : "Unknown question";
+            const rawQuestion = (qData as { question?: unknown })?.question;
+            const nestedQuestion = (rawQuestion as { question?: unknown })?.question;
+            const previewText = typeof rawQuestion === "string"
+                ? rawQuestion
+                : typeof nestedQuestion === "string"
+                    ? nestedQuestion
+                    : null;
+            const preview = previewText ? `${previewText.slice(0, 50)}...` : "Unknown question";
             const message = error instanceof Error ? error.message : String(error);
             console.error(`✗ Invalid question: ${preview} - ${message}`);
             skippedCount += 1;
@@ -111,7 +165,7 @@ async function loadQuestionsFromJson(jsonPath: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
-    const jsonFile = path.resolve(__dirname, "..", "..", "docs", "questions.json");
+    const jsonFile = path.resolve(__dirname, "..", "..", "docs", "questionsRaw.json");
 
     if (!fs.existsSync(jsonFile)) {
         console.error(`Error: JSON file not found at ${jsonFile}`);

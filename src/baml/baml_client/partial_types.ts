@@ -20,7 +20,7 @@ $ pnpm add @boundaryml/baml
 
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
-import type {  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  MCOption,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionPayload,  QuestionType,  RequestType,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
+import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  MCOption,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionType,  RequestType,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
 import type * as types from "./types"
 
 /******************************************************************************
@@ -86,6 +86,18 @@ export namespace partial_types {
       last_profile_review?: StudentProfile | null
       current_proficiency_level?: number | null
       chatHistory: ChatMessage[]
+    }
+    export interface QuestionAnalyzerResult {
+      predicted_bloom_level?: types.BloomLevel | null
+      difficulty_level?: number | null
+    }
+    export interface QuestionData {
+      question?: string | null
+      topic?: string | null
+      type?: types.QuestionType | null
+      true_false_payload?: TrueFalseCorrectionPayload | null
+      multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
+      example_answer_payload?: ExampleAnswerCorrectionPayload | null
     }
     export interface QuestionPayload {
       question?: string | null

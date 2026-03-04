@@ -3,6 +3,15 @@ export enum Style {
   SOCRATIC = "socratic",
 }
 
+export enum BloomLevel {
+    REMEMBER = "remember",
+    UNDERSTAND = "understand",
+    APPLY = "apply",
+    ANALYZE = "analyze",
+    EVALUATE = "evaluate",
+    CREATE = "create"
+}
+
 export enum Detail {
   SHORT = "short",
   MEDIUM = "medium",

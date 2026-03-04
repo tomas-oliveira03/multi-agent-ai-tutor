@@ -1,4 +1,4 @@
-import { QuestionAnswer, QuestionType } from "@/helpers/types";
+import { BloomLevel, QuestionAnswer, QuestionType } from "@/helpers/types";
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm"
 import { ChatQuestion } from "./ChatQuestion";
 
@@ -15,6 +15,9 @@ export class Question {
 
     @Column({ type: "int" })
     difficultyLevel!: number;
+
+    @Column({ type: "varchar" })
+    bloomLevel!: BloomLevel;
 
     @Column({ type: "varchar" })
     content!: string;

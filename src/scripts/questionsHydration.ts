@@ -3,7 +3,7 @@ import path from "path";
 import z from "zod";
 import { AppDataSource, initializeDatabase } from "@/db";
 import { Question } from "@/db/entities/Question";
-import { BloomLevel, QuestionType } from "@/helpers/types";
+import { BloomLevel, QuestionAnswer, QuestionType } from "@/helpers/types";
 
 const baseQuestionSchema = z.object({
     topic: z.string().min(1),
@@ -11,42 +11,63 @@ const baseQuestionSchema = z.object({
     question: z.string().min(1),
     payload: z.unknown(),
     source: z.string().min(1),
-    difficulty_level: z.number().int().min(1).max(5).optional(),
-    difficultyLevel: z.number().int().min(1).max(5).optional(),
-    bloom_level: z.nativeEnum(BloomLevel).optional(),
-    bloomLevel: z.nativeEnum(BloomLevel).optional(),
+    difficultyLevel: z.number().int().min(1).max(5).optional().default(1),
+    bloomLevel: z.nativeEnum(BloomLevel).optional().default(BloomLevel.REMEMBER),
 });
 
 const analyzedQuestionSchema = z.object({
-    question: baseQuestionSchema,
-    analysis: z.object({
-        difficultyLevel: z.number().int().min(1).max(5),
-        bloomLevel: z.nativeEnum(BloomLevel),
+    question: baseQuestionSchema.omit({
+        difficultyLevel: true,
+        bloomLevel: true,
     }),
+    analysis: z.object({
+        difficultyLevel: z.number().int().min(1).max(5).optional(),
+        bloomLevel: z.nativeEnum(BloomLevel).optional(),
+    }).optional(),
 });
 
-const trueFalsePayloadSchema = z.object({
-    correct_option: z.boolean(),
-});
+const trueFalsePayloadSchema = z.union([
+    z.object({
+        correctOption: z.boolean(),
+    }),
+    z.object({
+        correct_option: z.boolean(),
+    }),
+]);
 
-const multipleChoicePayloadSchema = z.object({
-    options: z.array(
-        z.object({
-            id: z.string().min(1),
-            text: z.string().min(1),
-        }),
-    ).min(2),
-    correct_option_id: z.string().min(1),
-});
+const multipleChoicePayloadSchema = z.union([
+    z.object({
+        options: z.array(
+            z.object({
+                id: z.string().min(1),
+                text: z.string().min(1),
+            }),
+        ).min(2),
+        correctOptionId: z.string().min(1),
+    }),
+    z.object({
+        options: z.array(
+            z.object({
+                id: z.string().min(1),
+                text: z.string().min(1),
+            }),
+        ).min(2),
+        correct_option_id: z.string().min(1),
+    }),
+]);
 
-const exampleAnswerPayloadSchema = z.object({
-    example_of_correct_answer: z.string().min(1),
-});
+const exampleAnswerPayloadSchema = z.union([
+    z.object({
+        exampleOfCorrectAnswer: z.string().min(1),
+    }),
+    z.object({
+        example_of_correct_answer: z.string().min(1),
+    }),
+]);
 
 type TrueFalsePayload = z.infer<typeof trueFalsePayloadSchema>;
 type MultipleChoicePayload = z.infer<typeof multipleChoicePayloadSchema>;
 type ExampleAnswerPayload = z.infer<typeof exampleAnswerPayloadSchema>;
-type QuestionPayload = TrueFalsePayload | MultipleChoicePayload | ExampleAnswerPayload;
 
 type NormalizedQuestion = {
     topic: string;
@@ -58,24 +79,41 @@ type NormalizedQuestion = {
     bloomLevel: BloomLevel;
 };
 
-function validateQuestionPayload(type: QuestionType, payload: unknown): QuestionPayload {
+function validateQuestionPayload(type: QuestionType, payload: unknown): QuestionAnswer {
     switch (type) {
-        case QuestionType.TRUE_FALSE:
-            return trueFalsePayloadSchema.parse(payload);
+        case QuestionType.TRUE_FALSE: {
+            const validated = trueFalsePayloadSchema.parse(payload);
+            return {
+                correctOption: "correctOption" in validated ? validated.correctOption : validated.correct_option,
+            };
+        }
         case QuestionType.MULTIPLE_CHOICE: {
             const validated = multipleChoicePayloadSchema.parse(payload);
             const ids = new Set(validated.options.map((option) => option.id));
             if (ids.size !== validated.options.length) {
                 throw new Error("Duplicate option ids in payload.");
             }
-            if (!ids.has(validated.correct_option_id)) {
+            const correctOptionId = "correctOptionId" in validated
+                ? validated.correctOptionId
+                : validated.correct_option_id;
+            if (!ids.has(correctOptionId)) {
                 throw new Error("correct_option_id does not match any option id.");
             }
-            return validated;
+            return {
+                options: validated.options,
+                correctOptionId,
+            };
         }
         case QuestionType.SHORT_ANSWER:
         case QuestionType.OPEN_ENDED:
-            return exampleAnswerPayloadSchema.parse(payload);
+            {
+                const validated = exampleAnswerPayloadSchema.parse(payload);
+                return {
+                    exampleOfCorrectAnswer: "exampleOfCorrectAnswer" in validated
+                        ? validated.exampleOfCorrectAnswer
+                        : validated.example_of_correct_answer,
+                };
+            }
         default:
             throw new Error(`Unsupported question type: ${type}`);
     }
@@ -91,8 +129,8 @@ function normalizeQuestionData(raw: unknown): NormalizedQuestion {
             question: question.question,
             payload: question.payload,
             source: question.source,
-            difficultyLevel: analysis.difficultyLevel,
-            bloomLevel: analysis.bloomLevel,
+            difficultyLevel: analysis?.difficultyLevel ?? 1,
+            bloomLevel: analysis?.bloomLevel ?? BloomLevel.REMEMBER,
         };
     }
 
@@ -103,8 +141,8 @@ function normalizeQuestionData(raw: unknown): NormalizedQuestion {
         question: base.question,
         payload: base.payload,
         source: base.source,
-        difficultyLevel: base.difficultyLevel ?? base.difficulty_level ?? 1,
-        bloomLevel: base.bloomLevel ?? base.bloom_level ?? BloomLevel.REMEMBER,
+        difficultyLevel: base.difficultyLevel,
+        bloomLevel: base.bloomLevel,
     };
 }
 
@@ -165,7 +203,11 @@ async function loadQuestionsFromJson(jsonPath: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
-    const jsonFile = path.resolve(__dirname, "..", "..", "docs", "questionsRaw.json");
+    const cliArgPath = process.argv[2];
+    const analyzedFile = path.resolve(__dirname, "..", "..", "docs", "questionsAnalyzed.json");
+    const jsonFile = cliArgPath
+        ? path.resolve(process.cwd(), cliArgPath)
+        : analyzedFile;
 
     if (!fs.existsSync(jsonFile)) {
         console.error(`Error: JSON file not found at ${jsonFile}`);

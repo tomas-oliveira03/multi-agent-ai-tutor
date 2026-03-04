@@ -5,7 +5,7 @@
     "type": "true_false",
     "question": "A Pré-História compreende o período histórico antes da invenção da escrita.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -20,7 +20,7 @@
     "type": "true_false",
     "question": "A Pré-História é o maior período da humanidade.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -53,13 +53,13 @@
           "text": "Gravuras, esculturas, podcasts e CDs."
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
   "analysis": {
-    "bloomLevel": "remember",
-    "difficultyLevel": 1
+    "bloomLevel": "understand",
+    "difficultyLevel": 2
   }
 },
 {
@@ -90,7 +90,7 @@
           "text": "Neolítico e Idade dos Metais."
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -123,7 +123,7 @@
           "text": "Nomadismo, agricultura, caça e pesca."
         }
       ],
-      "correct_option_id": "A"
+      "correctOptionId": "A"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -138,7 +138,7 @@
     "type": "true_false",
     "question": "As pinturas rupestres são aquelas encontradas nas paredes das cavernas e mostram como era a vida cotidiana das comunidades paleolíticas.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -171,7 +171,7 @@
           "text": "Grupos de pescadores que começaram a caçar ao invés de pescar."
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -204,7 +204,7 @@
           "text": "Pois o rio era importante para que as pessoas mantessem a higiene e tomassem banho."
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -237,7 +237,7 @@
           "text": "Aumento do número de mortes."
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -252,7 +252,7 @@
     "type": "true_false",
     "question": "A principal característica da Idade dos Metais (período pré-histórico) foi a criação das armas de fogo.",
     "payload": {
-      "correct_option": false
+      "correctOption": false
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -267,7 +267,7 @@
     "type": "short_answer",
     "question": "Indica os materiais utilizados no fabrico dos primeiros instrumentos.",
     "payload": {
-      "example_of_correct_answer": "Pedra lascada, ossos, chifres e dentes."
+      "exampleOfCorrectAnswer": "Pedra lascada, ossos, chifres e dentes."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -282,7 +282,7 @@
     "type": "short_answer",
     "question": "Refere três utilizações dadas aos instrumentos do Paleolítico (Raspadores, Biface, Arpões, etc.).",
     "payload": {
-      "example_of_correct_answer": "Caçar, raspar peles dos animais e cortar alimentos."
+      "exampleOfCorrectAnswer": "Caçar, raspar peles dos animais e cortar alimentos."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -297,7 +297,7 @@
     "type": "true_false",
     "question": "O Homo habilis foi o primeiro hominídeo a produzir o fogo.",
     "payload": {
-      "correct_option": false
+      "correctOption": false
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -312,12 +312,12 @@
     "type": "true_false",
     "question": "O fogo terá sido descoberto de forma acidental.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
   "analysis": {
-    "bloomLevel": "remember",
+    "bloomLevel": "understand",
     "difficultyLevel": 1
   }
 },
@@ -327,7 +327,7 @@
     "type": "true_false",
     "question": "Era possível produzir o fogo através da fricção de dois blocos de madeira e do choque de duas pedras.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -342,7 +342,7 @@
     "type": "true_false",
     "question": "Os animais não temiam o fogo.",
     "payload": {
-      "correct_option": false
+      "correctOption": false
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -357,7 +357,7 @@
     "type": "true_false",
     "question": "O domínio do fogo veio piorar a qualidade de vida dos homens.",
     "payload": {
-      "correct_option": false
+      "correctOption": false
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -372,7 +372,7 @@
     "type": "true_false",
     "question": "O fogo era utilizado para a iluminação das cavernas.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -387,7 +387,7 @@
     "type": "true_false",
     "question": "Com o domínio do fogo, o Homem pôde cozinhar os alimentos.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -402,13 +402,13 @@
     "type": "true_false",
     "question": "O convívio à volta da fogueira permitiu o desenvolvimento da linguagem.",
     "payload": {
-      "correct_option": true
+      "correctOption": true
     },
     "source": "fichasparaestudar-7ano"
   },
   "analysis": {
-    "bloomLevel": "evaluate",
-    "difficultyLevel": 3
+    "bloomLevel": "understand",
+    "difficultyLevel": 2
   }
 },
 {
@@ -417,7 +417,7 @@
     "type": "short_answer",
     "question": "Identifica três actividades desempenhadas pelo Homem do Paleolítico.",
     "payload": {
-      "example_of_correct_answer": "Pesca, caça e fabrico de instrumentos."
+      "exampleOfCorrectAnswer": "Pesca, caça e fabrico de instrumentos."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -432,7 +432,7 @@
     "type": "open_ended",
     "question": "Refere a importância da caça para a sobrevivência do Homem no Paleolítico.",
     "payload": {
-      "example_of_correct_answer": "A caça permitia obter alimentos, peles para vestuário e ossos para fabricar instrumentos."
+      "exampleOfCorrectAnswer": "A caça permitia obter alimentos, peles para vestuário e ossos para fabricar instrumentos."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -447,7 +447,7 @@
     "type": "open_ended",
     "question": "Relaciona as actividades do Homem do Paleolítico com a prática do nomadismo.",
     "payload": {
-      "example_of_correct_answer": "A dependência da caça e da recolha obrigava os grupos humanos a deslocarem-se constantemente em busca de recursos."
+      "exampleOfCorrectAnswer": "A dependência da caça e da recolha obrigava os grupos humanos a deslocarem-se constantemente em busca de recursos."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -462,7 +462,7 @@
     "type": "open_ended",
     "question": "Explica para que serviriam as estatuetas femininas do Paleolítico.",
     "payload": {
-      "example_of_correct_answer": "Estariam associadas a rituais de fertilidade."
+      "exampleOfCorrectAnswer": "Estariam associadas a rituais de fertilidade."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -477,7 +477,7 @@
     "type": "short_answer",
     "question": "Indica os cereais que já eram cultivados na Europa cerca de 3000 a.C.",
     "payload": {
-      "example_of_correct_answer": "Trigo e cevada."
+      "exampleOfCorrectAnswer": "Trigo e cevada."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -492,7 +492,7 @@
     "type": "short_answer",
     "question": "Indica novas técnicas e/ou actividades desenvolvidas pelo Homem do Neolítico.",
     "payload": {
-      "example_of_correct_answer": "Agricultura, criação de gado, cerâmica, tecelagem e construção de aldeias."
+      "exampleOfCorrectAnswer": "Agricultura, criação de gado, cerâmica, tecelagem e construção de aldeias."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -507,7 +507,7 @@
     "type": "open_ended",
     "question": "Relaciona a prática da agricultura e da criação de gado com a sedentarização e o aparecimento dos primeiros aldeamentos.",
     "payload": {
-      "example_of_correct_answer": "A agricultura e a domesticação de animais garantiram alimentos regulares, levando à fixação das populações e à formação dos primeiros aldeamentos."
+      "exampleOfCorrectAnswer": "A agricultura e a domesticação de animais garantiram alimentos regulares, levando à fixação das populações e à formação dos primeiros aldeamentos."
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -540,7 +540,7 @@
           "text": "europeu"
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -573,7 +573,7 @@
           "text": "humanidade"
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -606,7 +606,7 @@
           "text": "Homo erectus"
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -639,7 +639,7 @@
           "text": "Homo habilis"
         }
       ],
-      "correct_option_id": "A"
+      "correctOptionId": "A"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -672,7 +672,7 @@
           "text": "recoletor"
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -705,7 +705,7 @@
           "text": "eram sedentários e deslocavam-se frequentemente em busca de novos recursos"
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -738,7 +738,7 @@
           "text": "palha"
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -771,7 +771,7 @@
           "text": "um biface"
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -804,7 +804,7 @@
           "text": "Homo sapiens sapiens"
         }
       ],
-      "correct_option_id": "A"
+      "correctOptionId": "A"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -837,7 +837,7 @@
           "text": "Homo habilis"
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -870,7 +870,7 @@
           "text": "Homo habilis"
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -903,7 +903,7 @@
           "text": "arte românica"
         }
       ],
-      "correct_option_id": "A"
+      "correctOptionId": "A"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -936,7 +936,7 @@
           "text": "tentar controlar e influenciar as forças da Natureza"
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -969,7 +969,7 @@
           "text": "um cromeleque"
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1002,7 +1002,7 @@
           "text": "eram sedentários e deslocavam-se frequentemente em busca de novos recursos"
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1035,7 +1035,7 @@
           "text": "alinhamentos"
         }
       ],
-      "correct_option_id": "A"
+      "correctOptionId": "A"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1068,7 +1068,7 @@
           "text": "citadinas"
         }
       ],
-      "correct_option_id": "A"
+      "correctOptionId": "A"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1101,7 +1101,7 @@
           "text": "produtor"
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1134,40 +1134,7 @@
           "text": "do arame"
         }
       ],
-      "correct_option_id": "C"
-    },
-    "source": "fichasparaestudar-7ano"
-  },
-  "analysis": {
-    "bloomLevel": "remember",
-    "difficultyLevel": 1
-  }
-},
-{
-  "question": {
-    "topic": "Paleolítico e Neolítico",
-    "type": "multiple_choice",
-    "question": "O novo modo de vida estimulou o desenvolvimento de novas técnicas como a...",
-    "payload": {
-      "options": [
-        {
-          "id": "A",
-          "text": "cerâmica e a cestaria, apenas"
-        },
-        {
-          "id": "B",
-          "text": "pesca com isco"
-        },
-        {
-          "id": "C",
-          "text": "cerâmica, a cestaria e a tecelagem"
-        },
-        {
-          "id": "D",
-          "text": "caça de animais de grande porte"
-        }
-      ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1200,7 +1167,7 @@
           "text": "em África"
         }
       ],
-      "correct_option_id": "B"
+      "correctOptionId": "B"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1233,7 +1200,7 @@
           "text": "em vales"
         }
       ],
-      "correct_option_id": "C"
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
@@ -1266,12 +1233,78 @@
           "text": "a fertilidade e as forças da Natureza"
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  "analysis": {
+    "bloomLevel": "understand",
+    "difficultyLevel": 2
+  }
+},
+{
+  "question": {
+    "topic": "Paleolítico e Neolítico",
+    "type": "multiple_choice",
+    "question": "Os alinhamentos são...",
+    "payload": {
+      "options": [
+        {
+          "id": "A",
+          "text": "grupos de pedras dispostas em círculos"
+        },
+        {
+          "id": "B",
+          "text": "pedras isoladas, colocadas na horizontal, relacionadas provavelmente com o culto da natureza"
+        },
+        {
+          "id": "C",
+          "text": "pedras isoladas, colocadas na vertical, relacionadas, provavelmente, com o culto da Natureza"
+        },
+        {
+          "id": "D",
+          "text": "grupos de pedras amontoadas"
+        }
+      ],
+      "correctOptionId": "C"
     },
     "source": "fichasparaestudar-7ano"
   },
   "analysis": {
     "bloomLevel": "remember",
+    "difficultyLevel": 1
+  }
+},
+{
+  "question": {
+    "topic": "Paleolítico e Neolítico",
+    "type": "multiple_choice",
+    "question": "Pode falar-se em Revolução Neolítica porque as alterações ocorridas...",
+    "payload": {
+      "options": [
+        {
+          "id": "A",
+          "text": "tiveram poucas implicações na vida dos seres humanos"
+        },
+        {
+          "id": "B",
+          "text": "tiveram implicações muito grandes na vida das comunidades humanas"
+        },
+        {
+          "id": "C",
+          "text": "não tiveram nenhuma importância"
+        },
+        {
+          "id": "D",
+          "text": "foram irrelevantes para as comunidades humanas"
+        }
+      ],
+      "correctOptionId": "B"
+    },
+    "source": "fichasparaestudar-7ano"
+  },
+  "analysis": {
+    "bloomLevel": "understand",
     "difficultyLevel": 1
   }
 },
@@ -1299,7 +1332,7 @@
           "text": "Pré-História"
         }
       ],
-      "correct_option_id": "D"
+      "correctOptionId": "D"
     },
     "source": "fichasparaestudar-7ano"
   },

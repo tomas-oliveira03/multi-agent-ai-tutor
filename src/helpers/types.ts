@@ -45,7 +45,7 @@ export enum QuestionStatus {
 }
 
 export interface TrueFalseAnswer {
-    correct_option: boolean;
+    correctOption: boolean;
 }
 
 export interface MultipleChoiceOption {
@@ -55,11 +55,11 @@ export interface MultipleChoiceOption {
 
 export interface MultipleChoiceAnswer {
     options: MultipleChoiceOption[];
-    correct_option_id: string;
+    correctOptionId: string;
 }
 
 export interface OpenAnswer {
-    example_of_correct_answer: string;
+    exampleOfCorrectAnswer: string;
 }
 
 export type QuestionAnswer = TrueFalseAnswer | MultipleChoiceAnswer | OpenAnswer;

@@ -1,7 +1,7 @@
 # True/False
 
 {
-  "correct_option": true
+  "correctOption": true
 }
 
 
@@ -14,12 +14,12 @@
     {"id": "C", "text": "D. Dinis"},
     {"id": "D", "text": "D. Manuel I"}
   ],
-  "correct_option_id": "A"
+  "correctOptionId": "A"
 }
 
 
 # Short Answer / Open Answer
 
 {
-    "example_of_correct_answer": "AAA"
+    "exampleOfCorrectAnswer": "AAA"
 }

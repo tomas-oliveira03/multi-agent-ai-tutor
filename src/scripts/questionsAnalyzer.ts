@@ -1,4 +1,5 @@
 import "dotenv/config";
+import "tsconfig-paths/register";
 import fs from "fs";
 import path from "path";
 import z from "zod";
@@ -16,7 +17,7 @@ const baseQuestionSchema = z.object({
 });
 
 const trueFalsePayloadSchema = z.object({
-    correct_option: z.boolean(),
+    correctOption: z.boolean(),
 });
 
 const multipleChoicePayloadSchema = z.object({
@@ -26,11 +27,11 @@ const multipleChoicePayloadSchema = z.object({
             text: z.string().min(1),
         }),
     ).min(2),
-    correct_option_id: z.string().min(1),
+    correctOptionId: z.string().min(1),
 });
 
 const exampleAnswerPayloadSchema = z.object({
-    example_of_correct_answer: z.string().min(1),
+    exampleOfCorrectAnswer: z.string().min(1),
 });
 
 type TrueFalsePayload = z.infer<typeof trueFalsePayloadSchema>;
@@ -46,7 +47,7 @@ function validatePayload(type: QuestionType, payload: unknown): QuestionPayload 
             const validated = multipleChoicePayloadSchema.parse(payload);
             const ids = new Set(validated.options.map((o) => o.id));
             if (ids.size !== validated.options.length) throw new Error("Duplicate option ids.");
-            if (!ids.has(validated.correct_option_id)) throw new Error("correct_option_id not found in options.");
+            if (!ids.has(validated.correctOptionId)) throw new Error("correctOptionId not found in options.");
             return validated;
         }
         case QuestionType.SHORT_ANSWER:

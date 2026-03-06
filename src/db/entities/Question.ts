@@ -1,5 +1,5 @@
 import { BloomLevel, QuestionAnswer, QuestionType } from "@/helpers/types";
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm"
+import { Column, Entity, Index, OneToMany, PrimaryGeneratedColumn } from "typeorm"
 import { ChatQuestion } from "./ChatQuestion";
 
 @Entity()
@@ -7,6 +7,7 @@ export class Question {
     @PrimaryGeneratedColumn("uuid")
     id!: string;
 
+    @Index()
     @Column({ type: "varchar" })
     topic!: string;
 

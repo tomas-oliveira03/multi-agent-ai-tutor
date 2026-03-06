@@ -53,6 +53,8 @@ export default class TypeBuilder {
     
     QuestionPayload: ClassViewer<'QuestionPayload', "question" | "topic" | "type" | "options">;
     
+    QuestionSelectorAgentResult: ClassViewer<'QuestionSelectorAgentResult', "topics" | "types">;
+    
     StudentProfile: ClassViewer<'StudentProfile', "global_level" | "confidence" | "topic_levels" | "strengths" | "difficulties" | "preferences" | "summary">;
     
     TrueFalseCorrectionPayload: ClassViewer<'TrueFalseCorrectionPayload', "correct_option">;
@@ -72,7 +74,7 @@ export default class TypeBuilder {
     constructor() {
         this.tb = new _TypeBuilder({
           classes: new Set([
-            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","StudentProfile","TrueFalseCorrectionPayload",
+            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
           ]),
           enums: new Set([
             "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType",
@@ -130,6 +132,10 @@ export default class TypeBuilder {
         
         this.QuestionPayload = this.tb.classViewer("QuestionPayload", [
           "question","topic","type","options",
+        ]);
+        
+        this.QuestionSelectorAgentResult = this.tb.classViewer("QuestionSelectorAgentResult", [
+          "topics","types",
         ]);
         
         this.StudentProfile = this.tb.classViewer("StudentProfile", [

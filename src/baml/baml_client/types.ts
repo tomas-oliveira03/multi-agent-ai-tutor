@@ -177,6 +177,12 @@ export interface QuestionPayload {
   
 }
 
+export interface QuestionSelectorAgentResult {
+  topics?: string[] | null
+  types?: QuestionType[] | null
+  
+}
+
 export interface StudentProfile {
   global_level: number
   confidence: number

@@ -65,3 +65,12 @@ client<llm> PreviewAgentLLM {
     temperature 0
   }
 }
+
+client<llm> QuestionSelectorAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0
+  }
+}

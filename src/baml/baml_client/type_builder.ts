@@ -53,7 +53,7 @@ export default class TypeBuilder {
     
     QuestionPayload: ClassViewer<'QuestionPayload', "question" | "topic" | "type" | "options">;
     
-    QuestionSelectorAgentResult: ClassViewer<'QuestionSelectorAgentResult', "topics" | "types">;
+    QuestionSelectorAgentResult: ClassViewer<'QuestionSelectorAgentResult', "topic_status" | "topics" | "type_status" | "types">;
     
     StudentProfile: ClassViewer<'StudentProfile', "global_level" | "confidence" | "topic_levels" | "strengths" | "difficulties" | "preferences" | "summary">;
     
@@ -70,6 +70,8 @@ export default class TypeBuilder {
     
     RequestType: EnumViewer<'RequestType', "Explanation" | "Exercise" | "Correction" | "Rephrasing" | "Other">;
     
+    RequestedItemsStatus: EnumViewer<'RequestedItemsStatus', "Matched" | "Any" | "NotSupported">;
+    
 
     constructor() {
         this.tb = new _TypeBuilder({
@@ -77,7 +79,7 @@ export default class TypeBuilder {
             "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
           ]),
           enums: new Set([
-            "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType",
+            "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType","RequestedItemsStatus",
           ]),
           runtime: DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIME
         });
@@ -135,7 +137,7 @@ export default class TypeBuilder {
         ]);
         
         this.QuestionSelectorAgentResult = this.tb.classViewer("QuestionSelectorAgentResult", [
-          "topics","types",
+          "topic_status","topics","type_status","types",
         ]);
         
         this.StudentProfile = this.tb.classViewer("StudentProfile", [
@@ -165,6 +167,10 @@ export default class TypeBuilder {
         
         this.RequestType = this.tb.enumViewer("RequestType", [
           "Explanation","Exercise","Correction","Rephrasing","Other",
+        ]);
+        
+        this.RequestedItemsStatus = this.tb.enumViewer("RequestedItemsStatus", [
+          "Matched","Any","NotSupported",
         ]);
         
     }

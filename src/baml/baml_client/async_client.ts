@@ -24,7 +24,7 @@ import { toBamlError, BamlStream, BamlAbortError, Collector, ClientRegistry } fr
 import type { Checked, Check, RecursivePartialNull as MovedRecursivePartialNull } from "./types"
 import type { partial_types } from "./partial_types"
 import type * as types from "./types"
-import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, MCOption, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RequestType, StudentProfile, TrueFalseCorrectionPayload} from "./types"
+import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, MCOption, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
 import type TypeBuilder from "./type_builder"
 import { AsyncHttpRequest, AsyncHttpStreamRequest } from "./async_request"
 import { LlmResponseParser, LlmStreamParser } from "./parser"

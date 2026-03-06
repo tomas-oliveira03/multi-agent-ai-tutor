@@ -82,6 +82,12 @@ export enum RequestType {
   Other = "Other",
 }
 
+export enum RequestedItemsStatus {
+  Matched = "Matched",
+  Any = "Any",
+  NotSupported = "NotSupported",
+}
+
 export interface ChatMessage {
   role: ChatRole
   content: string
@@ -178,7 +184,9 @@ export interface QuestionPayload {
 }
 
 export interface QuestionSelectorAgentResult {
+  topic_status: RequestedItemsStatus
   topics?: string[] | null
+  type_status: RequestedItemsStatus
   types?: QuestionType[] | null
   
 }

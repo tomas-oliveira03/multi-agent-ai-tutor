@@ -1,5 +1,6 @@
 import ExplanationAgent from "@/agents/ExplanationAgent";
 import GraderAgent from "@/agents/GraderAgent";
+import HintAgent from "@/agents/HintAgent";
 import OrchestratorAgent from "@/agents/OrchestratorAgent";
 import ProfilingAgent from "@/agents/ProfilingAgent";
 import QuestionAgent from "@/agents/QuestionAgent";
@@ -41,8 +42,17 @@ class TaskDispatcher {
                 if (graderAgentResponse === null) {
                     return "Ainda não há nenhuma resposta tua para corrigir! Responde primeiro a uma pergunta e depois posso corrigir a tua resposta.";
                 }
-                
+
                 return graderAgentResponse;
+
+            
+            case AgentForwardingType.HINT_AGENT:
+                const hintAgentResponse = await HintAgent.handleRequest(chatId);
+                if (hintAgentResponse === null) {
+                    return "Ainda não há nenhuma pergunta ativa para a qual possa dar uma dica! Responde primeiro a uma pergunta e depois posso ajudar-te com uma dica.";
+                }
+
+                return hintAgentResponse;
 
             
             case AgentForwardingType.SOCIAL_AGENT:
@@ -81,6 +91,11 @@ class TaskDispatcher {
             case ActionType.CORRECTION:
                 console.log("Forwarding to Correction Agent");
                 return AgentForwardingType.GRADER_AGENT;
+
+
+            case ActionType.HINT:
+                console.log("Forwarding to Hint Agent");
+                return AgentForwardingType.HINT_AGENT;
             
             
             case ActionType.SOCIAL:

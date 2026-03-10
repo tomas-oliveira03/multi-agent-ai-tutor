@@ -78,6 +78,7 @@ export enum RequestType {
   Explanation = "Explanation",
   Exercise = "Exercise",
   Correction = "Correction",
+  Hint = "Hint",
   Rephrasing = "Rephrasing",
   Social = "Social",
   OutOfScope = "OutOfScope",
@@ -125,6 +126,17 @@ export interface GradeRequest {
   multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
   example_answer_payload?: ExampleAnswerCorrectionPayload | null
   student_answer: string
+  
+}
+
+export interface HintAgentInput {
+  chatHistory: ChatMessage[]
+  question: string
+  topic: string
+  type: QuestionType
+  true_false_payload?: TrueFalseCorrectionPayload | null
+  multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
+  example_answer_payload?: ExampleAnswerCorrectionPayload | null
   
 }
 

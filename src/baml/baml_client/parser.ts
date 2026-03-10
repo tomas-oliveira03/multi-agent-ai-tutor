@@ -23,7 +23,7 @@ import { toBamlError } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
 import type { partial_types } from "./partial_types"
 import type * as types from "./types"
-import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, MCOption, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
+import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
 import type TypeBuilder from "./type_builder"
 
 export class LlmResponseParser {
@@ -71,6 +71,29 @@ export class LlmResponseParser {
         __baml_options__?.clientRegistry,
         __env__,
       ) as types.GradeAgentResult
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  HintAgentRequest(
+      llmResponse: string,
+      __baml_options__?: { tb?: TypeBuilder, clientRegistry?: ClientRegistry, env?: Record<string, string | undefined> }
+  ): string {
+    try {
+      const __rawEnv__ = __baml_options__?.env ? { ...process.env, ...__baml_options__.env } : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [string, string][]
+      );
+      return this.runtime.parseLlmResponse(
+        "HintAgentRequest",
+        llmResponse,
+        false,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        __env__,
+      ) as string
     } catch (error) {
       throw toBamlError(error);
     }
@@ -284,6 +307,29 @@ export class LlmStreamParser {
         __baml_options__?.clientRegistry,
         __env__,
       ) as partial_types.GradeAgentResult
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  HintAgentRequest(
+      llmResponse: string,
+      __baml_options__?: { tb?: TypeBuilder, clientRegistry?: ClientRegistry, env?: Record<string, string | undefined> }
+  ): string {
+    try {
+      const __rawEnv__ = __baml_options__?.env ? { ...process.env, ...__baml_options__.env } : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [string, string][]
+      );
+      return this.runtime.parseLlmResponse(
+        "HintAgentRequest",
+        llmResponse,
+        true,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        __env__,
+      ) as string
     } catch (error) {
       throw toBamlError(error);
     }

@@ -20,7 +20,7 @@ $ pnpm add @boundaryml/baml
 
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
-import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  MCOption,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
+import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
 import type * as types from "./types"
 
 /******************************************************************************
@@ -63,6 +63,15 @@ export namespace partial_types {
       multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
       example_answer_payload?: ExampleAnswerCorrectionPayload | null
       student_answer?: string | null
+    }
+    export interface HintAgentInput {
+      chatHistory: ChatMessage[]
+      question?: string | null
+      topic?: string | null
+      type?: types.QuestionType | null
+      true_false_payload?: TrueFalseCorrectionPayload | null
+      multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
+      example_answer_payload?: ExampleAnswerCorrectionPayload | null
     }
     export interface MCOption {
       id?: string | null

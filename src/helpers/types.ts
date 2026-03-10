@@ -85,12 +85,14 @@ export enum ActionType {
     REPHRASING = "rephrasing",
     SOCIAL = "social",
     OUT_OF_SCOPE = "out_of_scope",
+    HINT = "hint",
     OTHER = "other"
 }
 
 export enum AgentForwardingType {
     EXPLANATION_AGENT = "explanation_agent",
     GRADER_AGENT = "grader_agent",
+    HINT_AGENT = "hint_agent",
     EXERCISE_AGENT = "exercise_agent",
     SOCIAL_AGENT = "social_agent",
     OUT_OF_SCOPE_FALLBACK = "out_of_scope_fallback",

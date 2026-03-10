@@ -37,6 +37,8 @@ export default class TypeBuilder {
     
     GradeRequest: ClassViewer<'GradeRequest', "question" | "topic" | "type" | "true_false_payload" | "multiple_choice_payload" | "example_answer_payload" | "student_answer">;
     
+    HintAgentInput: ClassViewer<'HintAgentInput', "chatHistory" | "question" | "topic" | "type" | "true_false_payload" | "multiple_choice_payload" | "example_answer_payload">;
+    
     MCOption: ClassViewer<'MCOption', "id" | "text">;
     
     MultipleChoiceCorrectionPayload: ClassViewer<'MultipleChoiceCorrectionPayload', "options" | "correct_option_id">;
@@ -68,7 +70,7 @@ export default class TypeBuilder {
     
     QuestionType: EnumViewer<'QuestionType', "True_false" | "Multiple_choice" | "Short_answer" | "Open_ended">;
     
-    RequestType: EnumViewer<'RequestType', "Explanation" | "Exercise" | "Correction" | "Rephrasing" | "Social" | "OutOfScope" | "Other">;
+    RequestType: EnumViewer<'RequestType', "Explanation" | "Exercise" | "Correction" | "Hint" | "Rephrasing" | "Social" | "OutOfScope" | "Other">;
     
     RequestedItemsStatus: EnumViewer<'RequestedItemsStatus', "Matched" | "Any" | "NotSupported">;
     
@@ -76,7 +78,7 @@ export default class TypeBuilder {
     constructor() {
         this.tb = new _TypeBuilder({
           classes: new Set([
-            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
+            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","HintAgentInput","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
           ]),
           enums: new Set([
             "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType","RequestedItemsStatus",
@@ -102,6 +104,10 @@ export default class TypeBuilder {
         
         this.GradeRequest = this.tb.classViewer("GradeRequest", [
           "question","topic","type","true_false_payload","multiple_choice_payload","example_answer_payload","student_answer",
+        ]);
+        
+        this.HintAgentInput = this.tb.classViewer("HintAgentInput", [
+          "chatHistory","question","topic","type","true_false_payload","multiple_choice_payload","example_answer_payload",
         ]);
         
         this.MCOption = this.tb.classViewer("MCOption", [
@@ -166,7 +172,7 @@ export default class TypeBuilder {
         ]);
         
         this.RequestType = this.tb.enumViewer("RequestType", [
-          "Explanation","Exercise","Correction","Rephrasing","Social","OutOfScope","Other",
+          "Explanation","Exercise","Correction","Hint","Rephrasing","Social","OutOfScope","Other",
         ]);
         
         this.RequestedItemsStatus = this.tb.enumViewer("RequestedItemsStatus", [

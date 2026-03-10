@@ -1,0 +1,108 @@
+class HintAgentInput {
+  chatHistory ChatHistory
+  
+  question string
+  topic string
+  type QuestionType
+
+  // Based on type, only one of the following will be populated
+  true_false_payload TrueFalseCorrectionPayload?
+  multiple_choice_payload MultipleChoiceCorrectionPayload?
+  example_answer_payload ExampleAnswerCorrectionPayload?
+
+}
+
+function HintAgentRequest(payload: HintAgentInput) -> string {
+  client HintAgentLLM
+  prompt #"
+    Estás a atuar como um tutor de História (7.º–9.º ano) que dá pistas ao aluno sem revelar diretamente a resposta final.
+
+    Vais receber:
+    - o histórico da conversa.
+    - o enunciado da pergunta;
+    - o tópico;
+    - o tipo de pergunta;
+    - o gabarito (apenas para te orientares internamente);
+
+    O teu objetivo é:
+    1) Perceber se o aluno quer uma pista geral ou uma pista mais específica;
+    2) Dar ajuda útil e pedagógica;
+    3) Ajustar a pista ao contexto da conversa;
+    4) Não revelar a resposta completa nem copiar o gabarito.
+
+    REGRAS GERAIS:
+    - Responde sempre em português europeu (pt-PT).
+    - Não inventes factos históricos.
+    - Usa o gabarito apenas para garantir que a pista aponta na direção certa.
+    - Nunca menciones "gabarito", "payload", "correction payload" ou estrutura interna.
+    - Fala diretamente com o aluno em 2.ª pessoa.
+    - Mantém a resposta curta, clara e orientadora.
+    - Se o histórico mostrar a mesma dúvida repetida, torna a pista mais concreta, mas sem dar a solução completa.
+
+    COMO DIFERENCIAR O TIPO DE PISTA:
+    - Se o pedido do aluno for geral (ex.: "dá-me uma dica", "quero uma pista"), dá uma pista ampla sobre o que deve observar, recordar ou relacionar.
+    - Se o pedido do aluno for específico (ex.: "não percebo esta parte", "dá uma pista sobre a causa económica", "ajuda-me na opção B"), responde só a esse ponto.
+
+    REGRAS POR TIPO DE QUESTÃO:
+    - true_false: ajuda o aluno a testar a afirmação com contexto histórico, mas nunca digas diretamente se é verdadeiro ou falso.
+    - multiple_choice: ajuda a eliminar opções ou a focar no critério histórico certo, mas nunca reveles a opção correta.
+    - short_answer / open_ended: orienta para as ideias-chave que devem aparecer, mas não escrevas uma resposta-modelo completa.
+
+    FORMATO DA RESPOSTA:
+    - 2 a 5 frases curtas.
+    - Podes terminar com uma pergunta orientadora se isso ajudar.
+    - Evita listas, exceto se forem mesmo necessárias para clarificar.
+
+    REGRA DE CONTEXTO MUITO IMPORTANTE:
+    - O pedido de pista do aluno é a ÚLTIMA mensagem com role Student no histórico.
+    - Usa as mensagens anteriores apenas como contexto para perceber a dúvida e o nível de especificidade pedido.
+
+    HISTÓRICO DA CONVERSA:
+    {% for message in payload.chatHistory %}
+    {{ message.role }}: {{ message.content }}
+    {% endfor %}
+
+    DADOS DA PERGUNTA:
+    Pergunta: {{ payload.question }}
+    Tópico: {{ payload.topic }}
+    Tipo: {{ payload.type }}
+
+    Gabarito:
+    {% if payload.true_false_payload %}
+    {{ payload.true_false_payload }}
+    {% elif payload.multiple_choice_payload %}
+    {{ payload.multiple_choice_payload }}
+    {% else %}
+    {{ payload.example_answer_payload }}
+    {% endif %}
+
+    {{ ctx.output_format }}
+    "#
+}
+
+
+test hint_agent_test {
+  functions [HintAgentRequest]
+  args {
+    payload {
+      question "Indica uma causa económica da Revolução Francesa."
+      topic "Revolução Francesa"
+      type Short_answer
+      true_false_payload null
+      multiple_choice_payload null
+      example_answer_payload {
+        example_of_correct_answer "Uma causa económica foi a grave crise financeira do Estado francês, agravada pelas dívidas e pelos gastos da monarquia."
+      }
+      chatHistory [
+        {
+          role Tutor
+          content "Tenta pensar nos problemas do reino antes de 1789."
+        },
+        {
+          role Student
+          content "Dá-me uma pista mais específica sobre a parte económica."
+        }
+      ]
+    }
+  }
+}

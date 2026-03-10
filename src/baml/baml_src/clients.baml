@@ -36,6 +36,15 @@ client<llm> GraderAgentLLM {
   }
 }
 
+client<llm> HintAgentLLM {
+  provider openai-responses
+  options {
+    model "gpt-4o"
+    api_key env.OPENAI_API_KEY
+    temperature 0.3
+  }
+}
+
 
 client<llm> ProfilingAgentLLM {
   provider openai-responses

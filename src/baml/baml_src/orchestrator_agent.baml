@@ -2,6 +2,7 @@ enum RequestType {
   Explanation
   Exercise
   Correction
+  Hint
   Rephrasing
   Social
   OutOfScope
@@ -42,23 +43,29 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Explanation: o aluno quer compreender um conceito/acontecimento/ideia ("o que é…", "explica…", "porque…", "como…", "fala-me sobre…").
     - Exercise: o aluno quer praticar ("dá-me um exercício", "faz-me perguntas", "quero treinar", "faz um teste", "faz um quiz", "pergunta-me", "dá exemplos para eu responder", "dá-me tarefas", "pede-me para…").
     - Correction: o aluno quer correção/avaliação do que escreveu ("corrige", "avalia", "está certo?", "podes rever a minha resposta", "dá feedback", "classifica").
+    - Hint: o aluno quer uma pista ou ajuda parcial para resolver uma pergunta/exercício sem receber a resposta completa ("dá-me uma pista", "dá-me uma dica", "ajuda-me sem dizer a resposta", "só uma ajuda", "dá-me uma pista para esta opção/parte").
     - Rephrasing: o aluno não entendeu e quer reformulação ("não percebi", "explica de outra forma", "mais simples", "podes repetir", "podes reformular", "não entendi").
     - Social: conversa social, saudações, agradecimentos e perguntas básicas sobre o tutor
       ("olá", "obrigado", "até amanhã", "quem és?", "o que és?", "o que fazes?", "como me podes ajudar?").
     - OutOfScope: pedido fora do contexto da tutoria de História e fora do objetivo pedagógico da conversa (por exemplo: pedir ajuda sobre matemática, falar de temas aleatórios sem relação com História, pedir ações que não pertencem ao tutor de História).
-    - Other: opção residual/fallback quando a mensagem ainda está dentro do contexto geral da conversa, mas não encaixa claramente em Explanation, Exercise, Correction, Rephrasing, Social ou OutOfScope (por exemplo: "não sei", "talvez", "estou confuso", mensagens vagas/ambíguas/incompletas).
+    - Other: opção residual/fallback quando a mensagem ainda está dentro do contexto geral da conversa, mas não encaixa claramente em Explanation, Exercise, Correction, Hint, Rephrasing, Social ou OutOfScope (por exemplo: "não sei", "talvez", "estou confuso", mensagens vagas/ambíguas/incompletas).
 
     REGRAS IMPORTANTES:
     - Regra de prioridade:
       1) Correction (quando o aluno está a responder/submeter uma resposta para avaliação)
-      2) Rephrasing
-      3) Explanation
-      4) Exercise
-      5) Social
-      6) OutOfScope
-      7) Other
+      2) Hint
+      3) Rephrasing
+      4) Explanation
+      5) Exercise
+      6) Social
+      7) OutOfScope
+      8) Other
     - Usa OutOfScope apenas quando a última mensagem do Student estiver claramente fora do contexto da tutoria de História.
     - Usa Other apenas como última opção, quando a mensagem não se enquadrar em mais nenhuma categoria, mas também não estiver fora do contexto.
+    - Usa Hint quando o aluno pede explicitamente uma pista, dica, ajuda parcial ou orientação para resolver uma pergunta/exercício sem querer a resposta completa.
+    - Se o aluno disser que está indeciso entre opções (por exemplo: "estou indeciso entre A e B", "estou entre C e D", "não sei se é A ou B"), isso é Hint, porque está a pedir ajuda para decidir, não a submeter uma resposta final.
+    - Se o aluno pedir uma pista sobre uma pergunta/exercício ativo ou acabado de mencionar, classifica como Hint, não Explanation.
+    - Se o aluno pedir diretamente a resposta, a solução completa ou uma explicação completa, classifica como Explanation, não Hint.
     - Só classifica como Exercise quando houver pedido explícito de prática/novo exercício/novo quiz/perguntas para treinar.
     - Se o aluno fizer uma pergunta de conteúdo ("o que/quem/quando/onde/porque/como", "qual é a resposta", "dá a solução"), classifica como Explanation, não Exercise.
     - Se a última mensagem do aluno for uma tentativa de resposta a uma pergunta do Tutor imediatamente anterior (mesmo sem a palavra "corrige"), classifica como Correction.
@@ -67,6 +74,7 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
       - "verdadeiro/falso",
       - uma frase curta com facto/resolução,
       então é Correction.
+    - Mas se o aluno mencionar várias opções possíveis, indecisão, dúvida comparativa ou pedido de ajuda entre alternativas, isso é Hint e não Correction.
     - Se o Student pedir para "fazer perguntas" / "fazer um quiz" / "testar-me", isso é Exercise.
     - Se o Student pedir "dá exemplos", decide assim:
       - se são exemplos para compreender → Explanation
@@ -81,6 +89,9 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "Aqui vai a minha resposta… podes corrigir?" -> Correction
     Tutor: "Pergunta: Em que ano começou a Revolução Francesa?"
     Student: "1789." -> Correction
+    Tutor: "Pergunta: Qual destas causas está mais ligada à crise financeira do Antigo Regime?"
+    Student: "Dá-me uma pista, mas não a resposta." -> Hint
+    Student: "Estou indeciso entre A e B." -> Hint
     Student: "Qual é a resposta certa para a pergunta anterior?" -> Explanation
     Student: "Não percebi, podes dizer de outra forma?" -> Rephrasing
     Student: "Obrigado!" -> Social

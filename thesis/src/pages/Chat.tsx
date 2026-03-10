@@ -1,5 +1,6 @@
 import { useReducer, useState, useCallback, useEffect, useRef } from "react";
 import {
+  Link,
   Routes,
   Route,
   useParams,
@@ -139,6 +140,42 @@ function ChatsHome({
             Start Blank Chat
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function PlaceholderPage({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="flex-1 flex items-center justify-center h-full w-full px-6">
+      <div className="soft-panel w-full max-w-2xl rounded-3xl px-8 py-10 text-center">
+        <div className="h-20 w-20 mx-auto mb-6 rounded-3xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center">
+          <svg className="h-8 w-8 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+        </div>
+        <div className="text-xs font-semibold text-cyan-300 uppercase tracking-[0.2em] mb-3">
+          Placeholder
+        </div>
+        <h2 className="font-display text-3xl font-bold text-white mb-3">
+          {title}
+        </h2>
+        <p className="text-slate-400 leading-relaxed mb-8">{description}</p>
+        <Link
+          to="/chats"
+          className="ghost-button inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium"
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to chats
+        </Link>
       </div>
     </div>
   );
@@ -701,6 +738,24 @@ export default function Chat() {
                 onNewChat={handleNewChat}
                 onStartChatWithMessage={handleStartChatWithMessage}
                 isLoading={isLoading}
+              />
+            }
+          />
+          <Route
+            path="/statistics"
+            element={
+              <PlaceholderPage
+                title="Statistics"
+                description="This is a dummy statistics page for now."
+              />
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <PlaceholderPage
+                title="Settings"
+                description="This is a dummy settings page for now."
               />
             }
           />

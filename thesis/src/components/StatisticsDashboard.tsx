@@ -305,6 +305,24 @@ function buildPulseSummary(
   return "The signal is forming but not fully locked. There is traction, but the next gains depend on consistency across snapshots.";
 }
 
+function truncateSummary(summary: string, maxLength: number): string {
+  if (summary.length <= maxLength) {
+    return summary;
+  }
+
+  return `${summary.slice(0, maxLength).trimEnd()}...`;
+}
+
+function getSummaryTransitions(data: ProfileHistoryEntry[]): ProfileHistoryEntry[] {
+  return data.filter((entry, index) => {
+    if (index === 0) {
+      return true;
+    }
+
+    return entry.summary !== data[index - 1].summary;
+  });
+}
+
 function TrendChart({
   data,
   dataKey,
@@ -648,6 +666,124 @@ function PreferenceTimelineSection({ data }: { data: ProfileHistoryEntry[] }) {
         <PreferenceTimelineRow data={data} preferenceKey="preferedStyle" />
         <PreferenceTimelineRow data={data} preferenceKey="preferedDetail" />
         <PreferenceTimelineRow data={data} preferenceKey="preferedTone" />
+      </div>
+    </section>
+  );
+}
+
+function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
+  const summaryTransitions = getSummaryTransitions(data);
+  const latestSummary = summaryTransitions[summaryTransitions.length - 1];
+  const previousSummaries = summaryTransitions.slice(-4, -1).reverse();
+  const summaryShiftCount = Math.max(summaryTransitions.length - 1, 0);
+  const averageSummaryLength =
+    data.reduce((sum, entry) => sum + entry.summary.length, 0) / data.length;
+
+  return (
+    <section className="soft-panel rounded-[2rem] px-6 py-6 overflow-hidden relative">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.12),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(244,114,182,0.1),transparent_28%)]" />
+      <div className="relative">
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+          <div className="max-w-2xl">
+            <div className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/90">
+              Summary stream
+            </div>
+            <h3 className="mt-4 font-display text-3xl font-bold text-white">
+              Narrative evolution
+            </h3>
+            <p className="mt-3 text-sm leading-7 text-slate-400">
+              A compact read of how the learner is being described across snapshots, with the newest interpretation in focus.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3 xl:w-[28rem]">
+            <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                Summary states
+              </div>
+              <div className="mt-2 text-3xl font-display font-bold text-white">
+                {summaryTransitions.length}
+              </div>
+              <div className="mt-1 text-sm text-slate-400">
+                Distinct narrative moments
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                Shifts
+              </div>
+              <div className="mt-2 text-3xl font-display font-bold text-white">
+                {summaryShiftCount}
+              </div>
+              <div className="mt-1 text-sm text-slate-400">
+                Times the narrative changed
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                Avg length
+              </div>
+              <div className="mt-2 text-3xl font-display font-bold text-white">
+                {Math.round(averageSummaryLength)}
+              </div>
+              <div className="mt-1 text-sm text-slate-400">
+                Characters per snapshot
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-[1.8rem] border border-cyan-300/15 bg-[linear-gradient(145deg,rgba(8,15,28,0.96),rgba(8,26,38,0.92))] px-6 py-6 shadow-[0_22px_48px_rgba(6,182,212,0.08)]">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                  Latest summary
+                </div>
+                <div className="mt-2 text-sm text-slate-500">
+                  {formatLongDate(latestSummary.createdAt)}
+                </div>
+              </div>
+              <div className="rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-100">
+                Current narrative
+              </div>
+            </div>
+            <p className="mt-6 text-[15px] leading-8 text-slate-100">
+              {latestSummary.summary}
+            </p>
+          </div>
+
+          <div className="grid gap-4">
+            {previousSummaries.length === 0 ? (
+              <div className="rounded-[1.6rem] border border-white/10 bg-slate-950/45 px-5 py-5">
+                <div className="text-sm text-slate-400">
+                  No earlier summary shifts yet. New summary states will appear here as the learner profile evolves.
+                </div>
+              </div>
+            ) : (
+              previousSummaries.map((entry, index) => (
+                <div
+                  key={entry.id}
+                  className="rounded-[1.6rem] border border-white/10 bg-slate-950/45 px-5 py-5"
+                  style={{
+                    transform: `translateX(${index * 6}px) rotate(${index % 2 === 0 ? "-0.6deg" : "0.6deg"})`,
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                      Previous state
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      {formatCompactDate(entry.createdAt)}
+                    </div>
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-slate-300">
+                    {truncateSummary(entry.summary, 150)}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1020,6 +1156,8 @@ export default function StatisticsDashboard({
             </div>
           </section>
         </div>
+
+        <SummaryDeckSection data={history} />
 
         <LearningPulseSection data={history} />
       </div>

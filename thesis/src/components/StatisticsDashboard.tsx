@@ -260,19 +260,31 @@ function TrendChart({
   const paddingY = 18;
   const graphWidth = chartWidth - paddingX * 2;
   const graphHeight = chartHeight - paddingY * 2;
+  const [hoveredPointIndex, setHoveredPointIndex] = useState<number | null>(null);
   const points = data.map((entry, index) => {
     const x =
       paddingX +
       (data.length === 1 ? graphWidth / 2 : (index / (data.length - 1)) * graphWidth);
     const y =
       paddingY + graphHeight - (Math.max(entry[dataKey], 0) / chartMax) * graphHeight;
-    return `${x},${y}`;
+    return {
+      x,
+      y,
+      entry,
+      value: entry[dataKey],
+    };
   });
-  const areaPoints = [`${paddingX},${chartHeight - paddingY}`, ...points, `${chartWidth - paddingX},${chartHeight - paddingY}`].join(" ");
+  const areaPoints = [
+    `${paddingX},${chartHeight - paddingY}`,
+    ...points.map((point) => `${point.x},${point.y}`),
+    `${chartWidth - paddingX},${chartHeight - paddingY}`,
+  ].join(" ");
   const firstDate = data[0] ? formatCompactDate(data[0].createdAt) : "";
   const lastDate = data[data.length - 1] ? formatCompactDate(data[data.length - 1].createdAt) : "";
   const middleEntry = data[Math.floor(data.length / 2)];
   const middleDate = middleEntry ? formatCompactDate(middleEntry.createdAt) : "";
+  const hoveredPoint =
+    hoveredPointIndex === null ? null : points[hoveredPointIndex] ?? null;
 
   return (
     <section className="soft-panel rounded-3xl px-6 py-6">
@@ -292,7 +304,30 @@ function TrendChart({
         </div>
       </div>
 
-      <div className="relative">
+      <div
+        className="relative"
+        onMouseLeave={() => setHoveredPointIndex(null)}
+      >
+        {hoveredPoint && (
+          <div
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-2xl border border-cyan-300/25 bg-slate-950/95 px-4 py-3 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl"
+            style={{
+              left: `${(hoveredPoint.x / chartWidth) * 100}%`,
+              top: `${(hoveredPoint.y / chartHeight) * 100}%`,
+            }}
+          >
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+              Snapshot
+            </div>
+            <div className="mt-2 text-sm font-semibold text-white">
+              Rating: {hoveredPoint.value.toFixed(1)}
+              {valueSuffix}
+            </div>
+            <div className="mt-1 text-xs text-slate-400">
+              {formatLongDate(hoveredPoint.entry.createdAt)}
+            </div>
+          </div>
+        )}
         <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-56">
           {[0.25, 0.5, 0.75, 1].map((ratio) => {
             const y = paddingY + graphHeight - graphHeight * ratio;
@@ -313,25 +348,43 @@ function TrendChart({
             fill="rgba(34, 211, 238, 0.10)"
           />
           <polyline
-            points={points.join(" ")}
+            points={points.map((point) => `${point.x},${point.y}`).join(" ")}
             fill="none"
             stroke="rgb(34, 211, 238)"
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+          {hoveredPoint && (
+            <line
+              x1={hoveredPoint.x}
+              y1={paddingY}
+              x2={hoveredPoint.x}
+              y2={chartHeight - paddingY}
+              stroke="rgba(103, 232, 249, 0.35)"
+              strokeDasharray="4 6"
+            />
+          )}
           {points.map((point, index) => {
-            const [cx, cy] = point.split(",");
+            const isActive = hoveredPointIndex === index;
             return (
-              <circle
-                key={`${point}-${index}`}
-                cx={cx}
-                cy={cy}
-                r="5"
-                fill="rgb(34, 211, 238)"
-                stroke="rgb(8, 47, 73)"
-                strokeWidth="2"
-              />
+              <g key={`${point.entry.id}-${index}`}>
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r="12"
+                  fill="transparent"
+                  onMouseEnter={() => setHoveredPointIndex(index)}
+                />
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r={isActive ? "7" : "5"}
+                  fill="rgb(34, 211, 238)"
+                  stroke="rgb(8, 47, 73)"
+                  strokeWidth={isActive ? "3" : "2"}
+                />
+              </g>
             );
           })}
         </svg>
@@ -731,6 +784,8 @@ export default function StatisticsDashboard({
           />
         </div>
 
+        <PreferenceTimelineSection data={history} />
+
         <div className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
           <TopicBars topicLevels={current.topicLevels} />
           <section className="soft-panel rounded-3xl px-6 py-6">
@@ -774,8 +829,6 @@ export default function StatisticsDashboard({
             </div>
           </section>
         </div>
-
-        <PreferenceTimelineSection data={history} />
       </div>
     </div>
   );

@@ -19,6 +19,65 @@ interface TrendChartProps {
   valueSuffix?: string;
 }
 
+type PreferenceKey = "preferedStyle" | "preferedDetail" | "preferedTone";
+
+type PreferenceValue = ProfileHistoryEntry[PreferenceKey];
+
+const STYLE_OPTIONS = [Style.DIRECT, Style.SOCRATIC] as const;
+const DETAIL_OPTIONS = [Detail.SHORT, Detail.MEDIUM, Detail.LONG] as const;
+const TONE_OPTIONS = [Tone.ENCOURAGING, Tone.NEUTRAL, Tone.FORMAL] as const;
+
+const PREFERENCE_META = {
+  preferedStyle: {
+    title: "Style",
+    options: STYLE_OPTIONS,
+    labels: {
+      [Style.DIRECT]: "Direct",
+      [Style.SOCRATIC]: "Socratic",
+    },
+    optionClassNames: {
+      [Style.DIRECT]: "bg-cyan-400/20 border-cyan-300/40 text-cyan-100",
+      [Style.SOCRATIC]: "bg-violet-400/20 border-violet-300/40 text-violet-100",
+    },
+  },
+  preferedDetail: {
+    title: "Detail",
+    options: DETAIL_OPTIONS,
+    labels: {
+      [Detail.SHORT]: "Short",
+      [Detail.MEDIUM]: "Medium",
+      [Detail.LONG]: "Long",
+    },
+    optionClassNames: {
+      [Detail.SHORT]: "bg-teal-400/20 border-teal-300/40 text-teal-100",
+      [Detail.MEDIUM]: "bg-emerald-400/20 border-emerald-300/40 text-emerald-100",
+      [Detail.LONG]: "bg-lime-400/20 border-lime-300/40 text-lime-100",
+    },
+  },
+  preferedTone: {
+    title: "Tone",
+    options: TONE_OPTIONS,
+    labels: {
+      [Tone.ENCOURAGING]: "Encouraging",
+      [Tone.NEUTRAL]: "Neutral",
+      [Tone.FORMAL]: "Formal",
+    },
+    optionClassNames: {
+      [Tone.ENCOURAGING]: "bg-sky-400/20 border-sky-300/40 text-sky-100",
+      [Tone.NEUTRAL]: "bg-slate-400/20 border-slate-300/40 text-slate-100",
+      [Tone.FORMAL]: "bg-amber-400/20 border-amber-300/40 text-amber-100",
+    },
+  },
+} satisfies Record<
+  PreferenceKey,
+  {
+    title: string;
+    options: readonly PreferenceValue[];
+    labels: Record<string, string>;
+    optionClassNames: Record<string, string>;
+  }
+>;
+
 function isObjectRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -149,6 +208,40 @@ function clampChartMax(values: number[]): number {
   if (maxValue <= 50) return 50;
   if (maxValue <= 75) return 75;
   return 100;
+}
+
+function formatPreferenceLabel(value: PreferenceValue, key: PreferenceKey): string {
+  const labels = PREFERENCE_META[key].labels as Record<string, string>;
+  return labels[value] ?? value;
+}
+
+function getPreferenceOptionClass(
+  key: PreferenceKey,
+  value: PreferenceValue
+): string {
+  const optionClassNames = PREFERENCE_META[key].optionClassNames as Record<string, string>;
+  return optionClassNames[value] ?? "bg-slate-900/65 border-white/10 text-slate-300";
+}
+
+function countPreferenceSwitches(
+  data: ProfileHistoryEntry[],
+  key: PreferenceKey
+): number {
+  return data.reduce((count, entry, index) => {
+    if (index === 0) return 0;
+    return count + (entry[key] !== data[index - 1][key] ? 1 : 0);
+  }, 0);
+}
+
+function countPreferenceOccurrences(
+  data: ProfileHistoryEntry[],
+  key: PreferenceKey,
+  value: PreferenceValue
+): number {
+  return data.reduce(
+    (count, entry) => count + (entry[key] === value ? 1 : 0),
+    0
+  );
 }
 
 function TrendChart({
@@ -346,6 +439,101 @@ function PillList({
             </span>
           ))
         )}
+      </div>
+    </section>
+  );
+}
+
+function PreferenceTimelineRow({
+  data,
+  preferenceKey,
+}: {
+  data: ProfileHistoryEntry[];
+  preferenceKey: PreferenceKey;
+}) {
+  const meta = PREFERENCE_META[preferenceKey];
+  const currentValue = data[data.length - 1][preferenceKey];
+  const switchCount = countPreferenceSwitches(data, preferenceKey);
+  const firstDate = formatCompactDate(data[0].createdAt);
+  const lastDate = formatCompactDate(data[data.length - 1].createdAt);
+  const middleDate = formatCompactDate(data[Math.floor(data.length / 2)].createdAt);
+
+  return (
+    <div className="rounded-3xl border border-white/10 bg-slate-950/35 px-5 py-5">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+        <div>
+          <h3 className="font-display text-xl font-semibold text-white">
+            {meta.title}
+          </h3>
+          <p className="text-sm text-slate-400 mt-1">
+            {switchCount} {switchCount === 1 ? "change" : "changes"} across {data.length} snapshots
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em]">
+            Current
+          </span>
+          <span className={`inline-flex rounded-full border px-4 py-2 text-sm font-semibold ${getPreferenceOptionClass(preferenceKey, currentValue)}`}>
+            {formatPreferenceLabel(currentValue, preferenceKey)}
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {meta.options.map((option) => (
+          <div
+            key={`${preferenceKey}-${option}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm ${getPreferenceOptionClass(preferenceKey, option)}`}
+          >
+            <span>{formatPreferenceLabel(option, preferenceKey)}</span>
+            <span className="text-xs opacity-80">
+              {countPreferenceOccurrences(data, preferenceKey, option)}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/55 p-3">
+        <div
+          className="grid gap-1"
+          style={{ gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))` }}
+        >
+          {data.map((entry, index) => (
+            <div
+              key={`${preferenceKey}-${entry.id}-${index}`}
+              className={`h-7 min-w-0 rounded-md border ${getPreferenceOptionClass(
+                preferenceKey,
+                entry[preferenceKey]
+              )}`}
+              title={`${formatLongDate(entry.createdAt)} - ${formatPreferenceLabel(entry[preferenceKey], preferenceKey)}`}
+            />
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+          <span>{firstDate}</span>
+          {data.length > 2 ? <span>{middleDate}</span> : <span>{lastDate}</span>}
+          <span>{lastDate}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PreferenceTimelineSection({ data }: { data: ProfileHistoryEntry[] }) {
+  return (
+    <section className="soft-panel rounded-3xl px-6 py-6">
+      <div className="mb-6">
+        <h3 className="font-display text-2xl font-semibold text-white">
+          Preference trends
+        </h3>
+        <p className="text-sm text-slate-400 mt-1">
+          Compact timelines for style, detail, and tone across all snapshots.
+        </p>
+      </div>
+      <div className="grid gap-4">
+        <PreferenceTimelineRow data={data} preferenceKey="preferedStyle" />
+        <PreferenceTimelineRow data={data} preferenceKey="preferedDetail" />
+        <PreferenceTimelineRow data={data} preferenceKey="preferedTone" />
       </div>
     </section>
   );
@@ -586,6 +774,8 @@ export default function StatisticsDashboard({
             </div>
           </section>
         </div>
+
+        <PreferenceTimelineSection data={history} />
       </div>
     </div>
   );

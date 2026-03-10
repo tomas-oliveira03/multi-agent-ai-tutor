@@ -21,15 +21,17 @@ class TaskDispatcher {
 
             case AgentForwardingType.EXERCISE_AGENT:
 
-                const result = await QuestionSelectorAgent.handleRequest(chatId);
-                console.log("QuestionSelectorAgent result:", result);
+                const questionSelectorResult = await QuestionSelectorAgent.handleRequest(chatId);
+                console.log("QuestionSelectorAgent result:", questionSelectorResult);
 
-                if (result.topicStatus === RequestedItemsStatus.NOT_SUPPORTED || result.typeStatus === RequestedItemsStatus.NOT_SUPPORTED) {
-                    console.log("Request not supported by QuestionSelectorAgent, forwarding to Generic Fallback");
-                    return "Generic Fallback response placeholder";
+                if (questionSelectorResult.topicStatus === RequestedItemsStatus.NOT_SUPPORTED) {
+                    return "De momento não tenho exercícios disponíveis sobre esse tópico. Posso explicar o tema ou oferecer exercícios de outros conteúdos pretendidos.";
+                }
+                if (questionSelectorResult.typeStatus === RequestedItemsStatus.NOT_SUPPORTED) {
+                    return "Esse tipo de exercício não está disponível. Queres tentar outro formato?";
                 }
 
-                const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId, result.topics, result.types);
+                const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId, questionSelectorResult.topics, questionSelectorResult.types);
                 return exerciseAgentResponse;
 
             case AgentForwardingType.GRADER_AGENT:

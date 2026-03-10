@@ -305,24 +305,6 @@ function buildPulseSummary(
   return "The signal is forming but not fully locked. There is traction, but the next gains depend on consistency across snapshots.";
 }
 
-function truncateSummary(summary: string, maxLength: number): string {
-  if (summary.length <= maxLength) {
-    return summary;
-  }
-
-  return `${summary.slice(0, maxLength).trimEnd()}...`;
-}
-
-function getSummaryTransitions(data: ProfileHistoryEntry[]): ProfileHistoryEntry[] {
-  return data.filter((entry, index) => {
-    if (index === 0) {
-      return true;
-    }
-
-    return entry.summary !== data[index - 1].summary;
-  });
-}
-
 function TrendChart({
   data,
   dataKey,
@@ -672,12 +654,18 @@ function PreferenceTimelineSection({ data }: { data: ProfileHistoryEntry[] }) {
 }
 
 function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
-  const summaryTransitions = getSummaryTransitions(data);
-  const latestSummary = summaryTransitions[summaryTransitions.length - 1];
-  const previousSummaries = summaryTransitions.slice(-4, -1).reverse();
-  const summaryShiftCount = Math.max(summaryTransitions.length - 1, 0);
-  const averageSummaryLength =
-    data.reduce((sum, entry) => sum + entry.summary.length, 0) / data.length;
+  const entriesPerPage = 3;
+  const totalPages = Math.max(Math.ceil(data.length / entriesPerPage), 1);
+  const [currentPage, setCurrentPage] = useState(totalPages - 1);
+  const pageStart = currentPage * entriesPerPage;
+  const visibleEntries = data.slice(pageStart, pageStart + entriesPerPage);
+  const visibleRangeStart = visibleEntries.length === 0 ? 0 : pageStart + 1;
+  const visibleRangeEnd = pageStart + visibleEntries.length;
+  const visibleSlots = Array.from({ length: entriesPerPage }, (_, index) => visibleEntries[index] ?? null);
+
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, totalPages - 1));
+  }, [totalPages]);
 
   return (
     <section className="soft-panel rounded-[2rem] px-6 py-6 overflow-hidden relative">
@@ -692,95 +680,116 @@ function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
               Narrative evolution
             </h3>
             <p className="mt-3 text-sm leading-7 text-slate-400">
-              A compact read of how the learner is being described across snapshots, with the newest interpretation in focus.
+              Browse every summary snapshot in chronological order. The archive shows multiple summaries at once so the narrative stays readable as history grows.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3 xl:w-[28rem]">
             <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Summary states
+                Snapshots
               </div>
               <div className="mt-2 text-3xl font-display font-bold text-white">
-                {summaryTransitions.length}
+                {data.length}
               </div>
               <div className="mt-1 text-sm text-slate-400">
-                Distinct narrative moments
+                Total summaries available
               </div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Shifts
+                Viewing
               </div>
               <div className="mt-2 text-3xl font-display font-bold text-white">
-                {summaryShiftCount}
+                {visibleRangeStart}-{visibleRangeEnd}
               </div>
               <div className="mt-1 text-sm text-slate-400">
-                Times the narrative changed
+                Summaries in this window
               </div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Avg length
+                Pages
               </div>
               <div className="mt-2 text-3xl font-display font-bold text-white">
-                {Math.round(averageSummaryLength)}
+                {totalPages}
               </div>
               <div className="mt-1 text-sm text-slate-400">
-                Characters per snapshot
+                Archive windows available
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[1.8rem] border border-cyan-300/15 bg-[linear-gradient(145deg,rgba(8,15,28,0.96),rgba(8,26,38,0.92))] px-6 py-6 shadow-[0_22px_48px_rgba(6,182,212,0.08)]">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
-                  Latest summary
-                </div>
-                <div className="mt-2 text-sm text-slate-500">
-                  {formatLongDate(latestSummary.createdAt)}
-                </div>
+        <div className="mt-8 rounded-[1.8rem] border border-white/10 bg-slate-950/45 px-5 py-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                Summary archive
               </div>
-              <div className="rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-100">
-                Current narrative
+              <div className="mt-2 text-sm text-slate-400">
+                Page {currentPage + 1} of {totalPages}
               </div>
             </div>
-            <p className="mt-6 text-[15px] leading-8 text-slate-100">
-              {latestSummary.summary}
-            </p>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(page - 1, 0))}
+                disabled={currentPage === 0}
+                className="ghost-button rounded-xl px-4 py-2 text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages - 1))}
+                disabled={currentPage === totalPages - 1}
+                className="ghost-button rounded-xl px-4 py-2 text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </div>
           </div>
 
-          <div className="grid gap-4">
-            {previousSummaries.length === 0 ? (
-              <div className="rounded-[1.6rem] border border-white/10 bg-slate-950/45 px-5 py-5">
-                <div className="text-sm text-slate-400">
-                  No earlier summary shifts yet. New summary states will appear here as the learner profile evolves.
-                </div>
-              </div>
-            ) : (
-              previousSummaries.map((entry, index) => (
-                <div
+          <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-900/80">
+            <div
+              className="h-full rounded-full bg-[linear-gradient(90deg,#22d3ee,#f472b6)]"
+              style={{ width: `${((currentPage + 1) / totalPages) * 100}%` }}
+            />
+          </div>
+
+          <div className="mt-6 grid gap-4 xl:grid-cols-3">
+            {visibleSlots.map((entry, index) =>
+              entry ? (
+                <article
                   key={entry.id}
-                  className="rounded-[1.6rem] border border-white/10 bg-slate-950/45 px-5 py-5"
+                  className="flex h-[26rem] flex-col rounded-[1.6rem] border border-white/10 bg-[linear-gradient(145deg,rgba(8,15,28,0.96),rgba(14,23,41,0.92))] px-5 py-5 shadow-[0_18px_40px_rgba(15,23,42,0.22)]"
                   style={{
-                    transform: `translateX(${index * 6}px) rotate(${index % 2 === 0 ? "-0.6deg" : "0.6deg"})`,
+                    transform: `translateY(${index % 2 === 0 ? "0px" : "6px"}) rotate(${index % 2 === 0 ? "-0.4deg" : "0.4deg"})`,
                   }}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                      Previous state
+                    <div className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                      Snapshot {pageStart + index + 1}
                     </div>
                     <div className="text-xs text-slate-500">
                       {formatCompactDate(entry.createdAt)}
                     </div>
                   </div>
-                  <p className="mt-3 text-sm leading-7 text-slate-300">
-                    {truncateSummary(entry.summary, 150)}
-                  </p>
-                </div>
-              ))
+                  <div className="mt-3 text-sm text-slate-500">
+                    {formatLongDate(entry.createdAt)}
+                  </div>
+                  <div className="mt-5 flex-1 overflow-y-auto pr-1">
+                    <p className="text-sm leading-7 text-slate-200">
+                      {entry.summary}
+                    </p>
+                  </div>
+                </article>
+              ) : (
+                <div
+                  key={`summary-empty-${currentPage}-${index}`}
+                  className="hidden xl:block h-[26rem] rounded-[1.6rem] border border-dashed border-white/8 bg-slate-950/20"
+                />
+              )
             )}
           </div>
         </div>

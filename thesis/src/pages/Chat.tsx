@@ -1,4 +1,4 @@
-import { useReducer, useState, useCallback, useEffect, useRef } from "react";
+import { useReducer, useState, useCallback, useEffect, useRef, type ReactNode } from "react";
 import {
   Link,
   Routes,
@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import ChatWindow from "../components/ChatWindow";
+import StatisticsDashboard from "../components/StatisticsDashboard";
 import { chatReducer, apiMessageToMessage, generateId } from "../state/chatStore";
 import {
   getAuthToken,
@@ -145,39 +146,99 @@ function ChatsHome({
   );
 }
 
+function UtilityPageFrame({
+  title,
+  subtitle,
+  isSidebarHidden,
+  onToggleSidebar,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  isSidebarHidden: boolean;
+  onToggleSidebar: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <header className="border-b border-white/10 backdrop-blur-xl bg-slate-950/40 flex-shrink-0 w-full">
+        <div className="w-full max-w-6xl mx-auto px-6 py-4 flex items-center gap-3">
+          <button
+            onClick={onToggleSidebar}
+            className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
+            aria-label={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+            title={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
+              <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
+            </svg>
+            <span className="hidden sm:inline">
+              {isSidebarHidden ? "Show Sidebar" : "Hide Sidebar"}
+            </span>
+          </button>
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300/35 to-teal-300/35 border border-cyan-300/35 flex items-center justify-center">
+            <svg className="h-5 w-5 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20V10m5 10V4m5 16v-7" />
+            </svg>
+          </div>
+          <div className="min-w-0">
+            <div className="font-display text-sm text-cyan-100 font-semibold truncate">{title}</div>
+            <div className="text-xs text-slate-500">{subtitle}</div>
+          </div>
+        </div>
+      </header>
+      <div className="flex-1 min-h-0">{children}</div>
+    </div>
+  );
+}
+
 function PlaceholderPage({
   title,
   description,
+  isSidebarHidden,
+  onToggleSidebar,
 }: {
   title: string;
   description: string;
+  isSidebarHidden: boolean;
+  onToggleSidebar: () => void;
 }) {
   return (
-    <div className="flex-1 flex items-center justify-center h-full w-full px-6">
-      <div className="soft-panel w-full max-w-2xl rounded-3xl px-8 py-10 text-center">
-        <div className="h-20 w-20 mx-auto mb-6 rounded-3xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center">
-          <svg className="h-8 w-8 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
-          </svg>
+    <UtilityPageFrame
+      title={title}
+      subtitle="Workspace utility page"
+      isSidebarHidden={isSidebarHidden}
+      onToggleSidebar={onToggleSidebar}
+    >
+      <div className="h-full overflow-y-auto">
+        <div className="flex min-h-full items-center justify-center w-full px-6 py-8">
+          <div className="soft-panel w-full max-w-2xl rounded-3xl px-8 py-10 text-center">
+            <div className="h-20 w-20 mx-auto mb-6 rounded-3xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center">
+              <svg className="h-8 w-8 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+              </svg>
+            </div>
+            <div className="text-xs font-semibold text-cyan-300 uppercase tracking-[0.2em] mb-3">
+              Placeholder
+            </div>
+            <h2 className="font-display text-3xl font-bold text-white mb-3">
+              {title}
+            </h2>
+            <p className="text-slate-400 leading-relaxed mb-8">{description}</p>
+            <Link
+              to="/chats"
+              className="ghost-button inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium"
+            >
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back to chats
+            </Link>
+          </div>
         </div>
-        <div className="text-xs font-semibold text-cyan-300 uppercase tracking-[0.2em] mb-3">
-          Placeholder
-        </div>
-        <h2 className="font-display text-3xl font-bold text-white mb-3">
-          {title}
-        </h2>
-        <p className="text-slate-400 leading-relaxed mb-8">{description}</p>
-        <Link
-          to="/chats"
-          className="ghost-button inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium"
-        >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to chats
-        </Link>
       </div>
-    </div>
+    </UtilityPageFrame>
   );
 }
 
@@ -729,10 +790,10 @@ export default function Chat() {
           onLogout={handleLogout}
         />
       )}
-      <main className="flex-1 min-w-0 overflow-hidden bg-[radial-gradient(circle_at_top,rgba(13,24,41,0.68),rgba(5,10,18,0.94))]">
+      <main className="flex-1 min-w-0 overflow-hidden flex flex-col bg-[radial-gradient(circle_at_top,rgba(13,24,41,0.68),rgba(5,10,18,0.94))]">
         <Routes>
           <Route
-            path="/"
+            index
             element={
               <ChatsHome
                 onNewChat={handleNewChat}
@@ -742,25 +803,44 @@ export default function Chat() {
             }
           />
           <Route
-            path="/statistics"
+            path="statistics"
             element={
-              <PlaceholderPage
+              <UtilityPageFrame
                 title="Statistics"
-                description="This is a dummy statistics page for now."
-              />
+                subtitle="Profile history and learning trends"
+                isSidebarHidden={isSidebarHidden}
+                onToggleSidebar={toggleSidebar}
+              >
+                {authUser ? (
+                  <StatisticsDashboard
+                    userId={authUser.id}
+                    buildHeaders={buildHeaders}
+                    onUnauthorized={handleUnauthorized}
+                  />
+                ) : (
+                  <PlaceholderPage
+                    title="Statistics"
+                    description="Statistics are unavailable because no authenticated user was found."
+                    isSidebarHidden={isSidebarHidden}
+                    onToggleSidebar={toggleSidebar}
+                  />
+                )}
+              </UtilityPageFrame>
             }
           />
           <Route
-            path="/settings"
+            path="settings"
             element={
               <PlaceholderPage
                 title="Settings"
                 description="This is a dummy settings page for now."
+                isSidebarHidden={isSidebarHidden}
+                onToggleSidebar={toggleSidebar}
               />
             }
           />
           <Route
-            path="/:chatId"
+            path=":chatId"
             element={
               <ChatPage
                 state={state}
@@ -771,6 +851,17 @@ export default function Chat() {
                 onToggleSidebar={toggleSidebar}
                 buildHeaders={buildHeaders}
                 onUnauthorized={handleUnauthorized}
+              />
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <PlaceholderPage
+                title="Page not found"
+                description="This section does not exist."
+                isSidebarHidden={isSidebarHidden}
+                onToggleSidebar={toggleSidebar}
               />
             }
           />

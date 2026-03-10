@@ -1,0 +1,592 @@
+import { useEffect, useState } from "react";
+import type { ProfileHistoryEntry } from "../types/profile";
+import { Detail, Style, Tone } from "../types/profile";
+
+const API_BASE_URL = "http://localhost:3001";
+
+interface StatisticsDashboardProps {
+  userId: string;
+  buildHeaders: () => HeadersInit;
+  onUnauthorized: () => void;
+}
+
+interface TrendChartProps {
+  data: ProfileHistoryEntry[];
+  dataKey: "globalLevel" | "confidence";
+  title: string;
+  subtitle: string;
+  accentClassName: string;
+  valueSuffix?: string;
+}
+
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function toFiniteNumber(value: unknown): number {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
+
+  if (typeof value === "string") {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) {
+      return parsed;
+    }
+  }
+
+  return 0;
+}
+
+function toStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function toTopicLevels(value: unknown): Record<string, number> {
+  if (!isObjectRecord(value)) {
+    return {};
+  }
+
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => typeof key === "string" && key.trim().length > 0)
+      .map(([key, entryValue]) => [key, toFiniteNumber(entryValue)])
+  );
+}
+
+function toIsoDateString(value: unknown): string {
+  if (typeof value !== "string") {
+    return new Date(0).toISOString();
+  }
+
+  const timestamp = Date.parse(value);
+  return Number.isNaN(timestamp) ? new Date(0).toISOString() : new Date(timestamp).toISOString();
+}
+
+function toText(value: unknown, fallback: string): string {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+
+function toStyle(value: unknown): ProfileHistoryEntry["preferedStyle"] {
+  return value === Style.DIRECT || value === Style.SOCRATIC
+    ? value
+    : Style.DIRECT;
+}
+
+function toDetail(value: unknown): ProfileHistoryEntry["preferedDetail"] {
+  return value === Detail.SHORT || value === Detail.MEDIUM || value === Detail.LONG
+    ? value
+    : Detail.SHORT;
+}
+
+function toTone(value: unknown): ProfileHistoryEntry["preferedTone"] {
+  return value === Tone.ENCOURAGING || value === Tone.NEUTRAL || value === Tone.FORMAL
+    ? value
+    : Tone.ENCOURAGING;
+}
+
+function normalizeHistoryEntry(value: unknown): ProfileHistoryEntry | null {
+  if (!isObjectRecord(value)) {
+    return null;
+  }
+
+  const fallbackId = `profile-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+  return {
+    id: toText(value.id, fallbackId),
+    userId: toText(value.userId, ""),
+    globalLevel: toFiniteNumber(value.globalLevel),
+    confidence: toFiniteNumber(value.confidence),
+    topicLevels: toTopicLevels(value.topicLevels),
+    strengths: toStringArray(value.strengths),
+    difficulties: toStringArray(value.difficulties),
+    preferedStyle: toStyle(value.preferedStyle),
+    preferedDetail: toDetail(value.preferedDetail),
+    preferedTone: toTone(value.preferedTone),
+    summary: toText(value.summary, "No summary available for this snapshot."),
+    createdAt: toIsoDateString(value.createdAt),
+  };
+}
+
+function formatCompactDate(value: string): string {
+  try {
+    return new Intl.DateTimeFormat(undefined, {
+      month: "short",
+      day: "numeric",
+    }).format(new Date(value));
+  } catch {
+    return "Unknown date";
+  }
+}
+
+function formatLongDate(value: string): string {
+  try {
+    return new Intl.DateTimeFormat(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(new Date(value));
+  } catch {
+    return "Unknown date";
+  }
+}
+
+function formatDelta(value: number): string {
+  if (value === 0) return "No change";
+  return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
+}
+
+function clampChartMax(values: number[]): number {
+  const maxValue = Math.max(...values, 0);
+  if (maxValue <= 10) return 10;
+  if (maxValue <= 25) return 25;
+  if (maxValue <= 50) return 50;
+  if (maxValue <= 75) return 75;
+  return 100;
+}
+
+function TrendChart({
+  data,
+  dataKey,
+  title,
+  subtitle,
+  accentClassName,
+  valueSuffix = "",
+}: TrendChartProps) {
+  const values = data.map((entry) => entry[dataKey]);
+  const chartMax = clampChartMax(values);
+  const chartHeight = 220;
+  const chartWidth = 680;
+  const paddingX = 24;
+  const paddingY = 18;
+  const graphWidth = chartWidth - paddingX * 2;
+  const graphHeight = chartHeight - paddingY * 2;
+  const points = data.map((entry, index) => {
+    const x =
+      paddingX +
+      (data.length === 1 ? graphWidth / 2 : (index / (data.length - 1)) * graphWidth);
+    const y =
+      paddingY + graphHeight - (Math.max(entry[dataKey], 0) / chartMax) * graphHeight;
+    return `${x},${y}`;
+  });
+  const areaPoints = [`${paddingX},${chartHeight - paddingY}`, ...points, `${chartWidth - paddingX},${chartHeight - paddingY}`].join(" ");
+  const firstDate = data[0] ? formatCompactDate(data[0].createdAt) : "";
+  const lastDate = data[data.length - 1] ? formatCompactDate(data[data.length - 1].createdAt) : "";
+  const middleEntry = data[Math.floor(data.length / 2)];
+  const middleDate = middleEntry ? formatCompactDate(middleEntry.createdAt) : "";
+
+  return (
+    <section className="soft-panel rounded-3xl px-6 py-6">
+      <div className="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <h3 className="font-display text-2xl font-semibold text-white">
+            {title}
+          </h3>
+          <p className="text-sm text-slate-400 mt-1">{subtitle}</p>
+        </div>
+        <div className="text-right">
+          <div className={`text-3xl font-display font-bold ${accentClassName}`}>
+            {values.at(-1)?.toFixed(1) ?? "0.0"}
+            {valueSuffix}
+          </div>
+          <div className="text-xs text-slate-500">Latest reading</div>
+        </div>
+      </div>
+
+      <div className="relative">
+        <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-56">
+          {[0.25, 0.5, 0.75, 1].map((ratio) => {
+            const y = paddingY + graphHeight - graphHeight * ratio;
+            return (
+              <line
+                key={ratio}
+                x1={paddingX}
+                y1={y}
+                x2={chartWidth - paddingX}
+                y2={y}
+                stroke="rgba(148, 163, 184, 0.16)"
+                strokeDasharray="6 8"
+              />
+            );
+          })}
+          <polygon
+            points={areaPoints}
+            fill="rgba(34, 211, 238, 0.10)"
+          />
+          <polyline
+            points={points.join(" ")}
+            fill="none"
+            stroke="rgb(34, 211, 238)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {points.map((point, index) => {
+            const [cx, cy] = point.split(",");
+            return (
+              <circle
+                key={`${point}-${index}`}
+                cx={cx}
+                cy={cy}
+                r="5"
+                fill="rgb(34, 211, 238)"
+                stroke="rgb(8, 47, 73)"
+                strokeWidth="2"
+              />
+            );
+          })}
+        </svg>
+
+        <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+          <span>{firstDate}</span>
+          {data.length > 2 ? <span>{middleDate}</span> : <span>{lastDate}</span>}
+          <span>{lastDate}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MetricCard({
+  label,
+  value,
+  helper,
+}: {
+  label: string;
+  value: string;
+  helper: string;
+}) {
+  return (
+    <div className="soft-panel rounded-2xl border border-white/10 px-5 py-5">
+      <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em]">
+        {label}
+      </div>
+      <div className="mt-3 text-3xl font-display font-bold text-white">
+        {value}
+      </div>
+      <div className="mt-2 text-sm text-slate-400">{helper}</div>
+    </div>
+  );
+}
+
+function TopicBars({ topicLevels }: { topicLevels: Record<string, number> }) {
+  const entries = Object.entries(topicLevels).sort((a, b) => b[1] - a[1]);
+  const maxValue = Math.max(...entries.map(([, value]) => value), 1);
+
+  return (
+    <section className="soft-panel rounded-3xl px-6 py-6">
+      <div className="mb-6">
+        <h3 className="font-display text-2xl font-semibold text-white">
+          Current topic levels
+        </h3>
+        <p className="text-sm text-slate-400 mt-1">
+          Breakdown from the most recent profile snapshot.
+        </p>
+      </div>
+
+      {entries.length === 0 ? (
+        <div className="text-sm text-slate-500">No topic data available yet.</div>
+      ) : (
+        <div className="space-y-4">
+          {entries.map(([topic, value]) => (
+            <div key={topic}>
+              <div className="flex items-center justify-between gap-4 text-sm mb-2">
+                <span className="text-slate-200 capitalize">{topic.replace(/[_-]+/g, " ")}</span>
+                <span className="text-cyan-200 font-semibold">{value.toFixed(1)}</span>
+              </div>
+              <div className="h-3 rounded-full bg-slate-900/80 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[linear-gradient(90deg,#22d3ee,#14b8a6)]"
+                  style={{ width: `${Math.max((value / maxValue) * 100, 6)}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function PillList({
+  title,
+  items,
+  emptyText,
+  tone,
+}: {
+  title: string;
+  items: string[];
+  emptyText: string;
+  tone: "positive" | "negative";
+}) {
+  const pillClassName =
+    tone === "positive"
+      ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-100"
+      : "border-amber-400/25 bg-amber-400/10 text-amber-100";
+
+  return (
+    <section className="soft-panel rounded-3xl px-6 py-6">
+      <h3 className="font-display text-2xl font-semibold text-white">{title}</h3>
+      <div className="mt-5 flex flex-wrap gap-3">
+        {items.length === 0 ? (
+          <div className="text-sm text-slate-500">{emptyText}</div>
+        ) : (
+          items.map((item, index) => (
+            <span
+              key={`${item}-${index}`}
+              className={`rounded-full border px-4 py-2 text-sm ${pillClassName}`}
+            >
+              {item}
+            </span>
+          ))
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default function StatisticsDashboard({
+  userId,
+  buildHeaders,
+  onUnauthorized,
+}: StatisticsDashboardProps) {
+  const [history, setHistory] = useState<ProfileHistoryEntry[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isDisposed = false;
+
+    const fetchHistory = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+
+        const res = await fetch(`${API_BASE_URL}/api/profile/user/${userId}/history`, {
+          headers: buildHeaders(),
+        });
+
+        if (res.status === 401) {
+          onUnauthorized();
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(`Failed to fetch profile history: ${res.status}`);
+        }
+
+        const payload: unknown = await res.json();
+        const historyEntries = Array.isArray(payload)
+          ? payload.map(normalizeHistoryEntry).filter((entry): entry is ProfileHistoryEntry => entry !== null)
+          : [];
+        const sortedData = [...historyEntries].sort(
+          (a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)
+        );
+
+        if (!isDisposed) {
+          setHistory(sortedData);
+        }
+      } catch (err) {
+        if (!isDisposed) {
+          console.error("Failed to fetch profile history:", err);
+          setError("Could not load statistics right now.");
+        }
+      } finally {
+        if (!isDisposed) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchHistory();
+
+    return () => {
+      isDisposed = true;
+    };
+  }, [userId, buildHeaders, onUnauthorized]);
+
+  if (isLoading) {
+    return (
+      <div className="h-full overflow-y-auto">
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <div className="soft-panel rounded-3xl px-8 py-12 text-center">
+            <div className="h-16 w-16 mx-auto mb-4 rounded-2xl bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center animate-pulse">
+              <svg className="h-8 w-8 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20V10m5 10V4m5 16v-7" />
+              </svg>
+            </div>
+            <p className="text-slate-400">Loading statistics...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="h-full overflow-y-auto">
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <div className="soft-panel rounded-3xl px-8 py-12 text-center">
+            <div className="text-rose-300 font-semibold mb-3">Statistics unavailable</div>
+            <p className="text-slate-400">{error}</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (history.length === 0) {
+    return (
+      <div className="h-full overflow-y-auto">
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <div className="soft-panel rounded-3xl px-8 py-12 text-center">
+            <div className="text-cyan-200 font-semibold mb-3">No statistics yet</div>
+            <p className="text-slate-400">
+              Your dashboard will appear once profile snapshots are available.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const current = history[history.length - 1];
+  const first = history[0];
+  const globalDelta = current.globalLevel - first.globalLevel;
+  const confidenceDelta = current.confidence - first.confidence;
+
+  return (
+    <div className="h-full overflow-y-auto">
+      <div className="max-w-6xl mx-auto px-6 py-8 space-y-6">
+        <section className="soft-panel rounded-3xl px-6 py-6">
+          <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+            <div className="max-w-2xl">
+              <div className="text-xs font-semibold text-cyan-300 uppercase tracking-[0.2em] mb-3">
+                Current profile snapshot
+              </div>
+              <h2 className="font-display text-3xl font-bold text-white">
+                Live learning dashboard
+              </h2>
+              <p className="text-slate-400 mt-3 leading-relaxed">
+                Showing the latest profile state from {formatLongDate(current.createdAt)}.
+              </p>
+              <div className="mt-6 rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-5">
+                <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-3">
+                  Latest summary
+                </div>
+                <p className="text-slate-200 leading-relaxed">
+                  {current.summary || "No summary available for this snapshot."}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 xl:w-[26rem]">
+              <MetricCard
+                label="Global Level"
+                value={current.globalLevel.toFixed(1)}
+                helper={`${formatDelta(globalDelta)} since first snapshot`}
+              />
+              <MetricCard
+                label="Confidence"
+                value={current.confidence.toFixed(1)}
+                helper={`${formatDelta(confidenceDelta)} since first snapshot`}
+              />
+              <MetricCard
+                label="Preferred Style"
+                value={current.preferedStyle}
+                helper={`Detail: ${current.preferedDetail}`}
+              />
+              <MetricCard
+                label="Preferred Tone"
+                value={current.preferedTone}
+                helper={`${history.length} snapshots tracked`}
+              />
+            </div>
+          </div>
+        </section>
+
+        <div className="grid gap-6 xl:grid-cols-2">
+          <TrendChart
+            data={history}
+            dataKey="globalLevel"
+            title="Global level over time"
+            subtitle="Evolution of the overall learning level across profile snapshots."
+            accentClassName="text-cyan-200"
+          />
+          <TrendChart
+            data={history}
+            dataKey="confidence"
+            title="Confidence over time"
+            subtitle="How learner confidence changes across the recorded history."
+            accentClassName="text-teal-200"
+          />
+        </div>
+
+        <div className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
+          <TopicBars topicLevels={current.topicLevels} />
+          <section className="soft-panel rounded-3xl px-6 py-6">
+            <h3 className="font-display text-2xl font-semibold text-white">
+              Snapshot overview
+            </h3>
+            <div className="mt-6 space-y-5">
+              <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-4">
+                <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2">
+                  History range
+                </div>
+                <div className="text-slate-200">
+                  {formatLongDate(first.createdAt)}
+                </div>
+                <div className="text-sm text-slate-500 mt-1">
+                  First recorded snapshot
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-4">
+                <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2">
+                  Most recent update
+                </div>
+                <div className="text-slate-200">
+                  {formatLongDate(current.createdAt)}
+                </div>
+                <div className="text-sm text-slate-500 mt-1">
+                  Latest recorded snapshot
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-4">
+                <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2">
+                  Data points
+                </div>
+                <div className="text-3xl font-display font-bold text-white">
+                  {history.length}
+                </div>
+                <div className="text-sm text-slate-500 mt-1">
+                  Snapshots available for trend analysis
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div className="grid gap-6 xl:grid-cols-2">
+          <PillList
+            title="Current strengths"
+            items={current.strengths}
+            emptyText="No strengths listed in the latest snapshot."
+            tone="positive"
+          />
+          <PillList
+            title="Current difficulties"
+            items={current.difficulties}
+            emptyText="No difficulties listed in the latest snapshot."
+            tone="negative"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

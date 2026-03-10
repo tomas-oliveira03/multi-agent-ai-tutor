@@ -4,6 +4,7 @@ import OrchestratorAgent from "@/agents/OrchestratorAgent";
 import ProfilingAgent from "@/agents/ProfilingAgent";
 import QuestionAgent from "@/agents/QuestionAgent";
 import QuestionSelectorAgent from "@/agents/QuestionSelectorAgent";
+import SocialAgent from "@/agents/SocialAgent";
 import { ActionType, AgentForwardingType, RequestedItemsStatus } from "@/helpers/types";
 
 
@@ -41,8 +42,7 @@ class TaskDispatcher {
 
             
             case AgentForwardingType.SOCIAL_AGENT:
-                // Implement Social Agent handling here
-                return "Social Agent response placeholder";
+                return SocialAgent.handleRequest(chatId);
 
             
             case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:

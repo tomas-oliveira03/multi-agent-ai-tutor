@@ -43,7 +43,8 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Exercise: o aluno quer praticar ("dá-me um exercício", "faz-me perguntas", "quero treinar", "faz um teste", "faz um quiz", "pergunta-me", "dá exemplos para eu responder", "dá-me tarefas", "pede-me para…").
     - Correction: o aluno quer correção/avaliação do que escreveu ("corrige", "avalia", "está certo?", "podes rever a minha resposta", "dá feedback", "classifica").
     - Rephrasing: o aluno não entendeu e quer reformulação ("não percebi", "explica de outra forma", "mais simples", "podes repetir", "podes reformular", "não entendi").
-    - Social: conversa social, saudações, agradecimentos ("olá", "obrigado", "até amanhã").
+    - Social: conversa social, saudações, agradecimentos e perguntas básicas sobre o tutor
+      ("olá", "obrigado", "até amanhã", "quem és?", "o que és?", "o que fazes?", "como me podes ajudar?").
     - OutOfScope: pedido fora do contexto da tutoria de História e fora do objetivo pedagógico da conversa (por exemplo: pedir ajuda sobre matemática, falar de temas aleatórios sem relação com História, pedir ações que não pertencem ao tutor de História).
     - Other: opção residual/fallback quando a mensagem ainda está dentro do contexto geral da conversa, mas não encaixa claramente em Explanation, Exercise, Correction, Rephrasing, Social ou OutOfScope (por exemplo: "não sei", "talvez", "estou confuso", mensagens vagas/ambíguas/incompletas).
 
@@ -71,6 +72,7 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
       - se são exemplos para compreender → Explanation
       - se são exemplos para o aluno responder/treinar → Exercise
     - Se o Student disser apenas "sim", "ok", "obrigado" → Social.
+    - Se o Student fizer uma pergunta curta sobre a identidade, função ou capacidades do tutor → Social.
     - Se houver ambiguidade, escolhe a opção mais provável dada a última mensagem do Student e o histórico.
 
     EXEMPLOS (calibração):
@@ -82,6 +84,7 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "Qual é a resposta certa para a pergunta anterior?" -> Explanation
     Student: "Não percebi, podes dizer de outra forma?" -> Rephrasing
     Student: "Obrigado!" -> Social
+    Student: "O que és?" -> Social
     Student: "Ajuda-me com equações do 2.º grau." -> OutOfScope
     Student: "Não sei..." -> Other
 

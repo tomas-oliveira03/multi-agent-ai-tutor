@@ -2,6 +2,7 @@ import { Column, Entity, Index, OneToMany, OneToOne, PrimaryGeneratedColumn } fr
 import { Chat } from "./Chat";
 import { Profile } from "./Profile";
 import { ChatQuestion } from "./ChatQuestion";
+import { ProfileHistory } from "./ProfileHistory";
 
 @Entity()
 export class User {
@@ -36,6 +37,8 @@ export class User {
 
     @OneToMany(() => ChatQuestion, (chatQuestion) => chatQuestion.chat)
     chatQuestions!: ChatQuestion[];
-    
+
+    @OneToMany(() => ProfileHistory, (profileHistory) => profileHistory.user)
+    profileHistories!: ProfileHistory[];
 
 }

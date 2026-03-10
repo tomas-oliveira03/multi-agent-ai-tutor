@@ -11,9 +11,6 @@ export class Profile {
     userId!: string;
 
     @Column({ type: "int" })
-    studentMessageCount!: number;
-
-    @Column({ type: "int" })
     globalLevel!: number;
 
     @Column({ type: "int" })
@@ -46,7 +43,6 @@ export class Profile {
     @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
     updatedAt!: Date;
 
-    
     @OneToOne(() => User)
     @JoinColumn()
     user!: User;

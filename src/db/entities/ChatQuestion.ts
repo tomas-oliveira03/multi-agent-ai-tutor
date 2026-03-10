@@ -23,7 +23,6 @@ export class ChatQuestion {
     @Column({ type: 'timestamptz', nullable: true })
     answeredAt!: Date | null;
 
-
     @ManyToOne(() => Chat)
     chat!: Chat;
 

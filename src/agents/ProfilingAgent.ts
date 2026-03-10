@@ -5,6 +5,7 @@ import { convertProfilingAgentToBaml } from "@/baml/baml_converter/convert-to-ba
 import { AppDataSource } from "@/db";
 import { Message } from "@/db/entities/Message";
 import { Profile } from "@/db/entities/Profile";
+import { ProfileHistory } from "@/db/entities/ProfileHistory";
 
 
 class ProfilingAgent {
@@ -21,8 +22,7 @@ class ProfilingAgent {
     }
 
     async handleRequest(profileId: string, chatId: string): Promise<void> {
-        const profileRepo = AppDataSource.getRepository(Profile);
-        const profile = await profileRepo.findOne({
+        const profile = await AppDataSource.getRepository(Profile).findOne({
             where: {
                 id: profileId
             }
@@ -46,13 +46,33 @@ class ProfilingAgent {
 
         const updatedProfile = await this.generate(profile, chatHistory);
 
-        if (updatedProfile.confidence < 50){
-            return
-        }
+        // if (updatedProfile.confidence < 50){
+        //     return
+        // }
         
         const safeGlobalLevel = this.safetyProfileCheck(profile.globalLevel, updatedProfile.globalLevel);
+        const dateNow = new Date();
 
-        await profileRepo.update(profileId, {
+        await AppDataSource.getRepository(Profile).update(
+            {
+                id: profileId
+            },
+            {
+                globalLevel: safeGlobalLevel,
+                confidence: updatedProfile.confidence,
+                topicLevels: updatedProfile.topicLevels,
+                strengths: updatedProfile.strengths,
+                difficulties: updatedProfile.difficulties,
+                preferedStyle: updatedProfile.preferedStyle,
+                preferedDetail: updatedProfile.preferedDetail,
+                preferedTone: updatedProfile.preferedTone,
+                summary: updatedProfile.summary,
+                updatedAt: dateNow
+            }
+        );
+
+        await AppDataSource.getRepository(ProfileHistory).insert({
+            userId: profile.userId,
             globalLevel: safeGlobalLevel,
             confidence: updatedProfile.confidence,
             topicLevels: updatedProfile.topicLevels,
@@ -62,7 +82,9 @@ class ProfilingAgent {
             preferedDetail: updatedProfile.preferedDetail,
             preferedTone: updatedProfile.preferedTone,
             summary: updatedProfile.summary,
+            createdAt: dateNow
         });
+        
 
         return;
     }

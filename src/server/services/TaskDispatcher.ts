@@ -6,6 +6,8 @@ import ProfilingAgent from "@/agents/ProfilingAgent";
 import QuestionAgent from "@/agents/QuestionAgent";
 import QuestionSelectorAgent from "@/agents/QuestionSelectorAgent";
 import SocialAgent from "@/agents/SocialAgent";
+import { AppDataSource } from "@/db";
+import { Chat } from "@/db/entities/Chat";
 import { ActionType, AgentForwardingType, RequestedItemsStatus } from "@/helpers/types";
 
 
@@ -13,65 +15,93 @@ class TaskDispatcher {
 
     async dispatchOrchestratorTask(chatId: string, profileId: string): Promise<string> {
 
-        const orchestratorAgentOutput = await OrchestratorAgent.handleRequest(chatId);
-        const forwardingType = this.agentForwarder(orchestratorAgentOutput);
+        try {
 
-        switch (forwardingType) {
-            case AgentForwardingType.EXPLANATION_AGENT:
-                const explanationAgentResponse = await ExplanationAgent.handleRequest(profileId, chatId);
-                return explanationAgentResponse;
+            const orchestratorAgentOutput = await OrchestratorAgent.handleRequest(chatId);
+            const forwardingType = this.agentForwarder(orchestratorAgentOutput);
 
-
-            case AgentForwardingType.EXERCISE_AGENT:
-                const questionSelectorResult = await QuestionSelectorAgent.handleRequest(chatId);
-                console.log("QuestionSelectorAgent result:", questionSelectorResult);
-
-                if (questionSelectorResult.topicStatus === RequestedItemsStatus.NOT_SUPPORTED) {
-                    return "De momento não tenho exercícios disponíveis sobre esse tópico. Posso explicar o tema ou oferecer exercícios de outros conteúdos pretendidos.";
-                }
-                if (questionSelectorResult.typeStatus === RequestedItemsStatus.NOT_SUPPORTED) {
-                    return "Esse tipo de exercício não está disponível. Queres tentar outro formato?";
-                }
-
-                const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId, questionSelectorResult.topics, questionSelectorResult.types);
-                return exerciseAgentResponse;
+            switch (forwardingType) {
+                case AgentForwardingType.EXPLANATION_AGENT:
+                    const explanationAgentResponse = await ExplanationAgent.handleRequest(profileId, chatId);
+                    return explanationAgentResponse;
 
 
-            case AgentForwardingType.GRADER_AGENT:
-                const graderAgentResponse = await GraderAgent.handleRequest(chatId);
-                if (graderAgentResponse === null) {
-                    return "Ainda não há nenhuma resposta tua para corrigir! Responde primeiro a uma pergunta e depois posso corrigir a tua resposta.";
-                }
+                case AgentForwardingType.EXERCISE_AGENT:
+                    const questionSelectorResult = await QuestionSelectorAgent.handleRequest(chatId);
+                    console.log("QuestionSelectorAgent result:", questionSelectorResult);
 
-                return graderAgentResponse;
+                    if (questionSelectorResult.topicStatus === RequestedItemsStatus.NOT_SUPPORTED) {
+                        return "De momento não tenho exercícios disponíveis sobre esse tópico. Posso explicar o tema ou oferecer exercícios de outros conteúdos pretendidos.";
+                    }
+                    if (questionSelectorResult.typeStatus === RequestedItemsStatus.NOT_SUPPORTED) {
+                        return "Esse tipo de exercício não está disponível. Queres tentar outro formato?";
+                    }
 
-            
-            case AgentForwardingType.HINT_AGENT:
-                const hintAgentResponse = await HintAgent.handleRequest(chatId);
-                if (hintAgentResponse === null) {
-                    return "Ainda não há nenhuma pergunta ativa para a qual possa dar uma dica! Responde primeiro a uma pergunta e depois posso ajudar-te com uma dica.";
-                }
-
-                return hintAgentResponse;
-
-            
-            case AgentForwardingType.SOCIAL_AGENT:
-                return SocialAgent.handleRequest(chatId);
-
-            
-            case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:
-                return "Sou um tutor de História de Portugal (7.º–9.º ano) só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios, o que preferes?";
+                    const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId, questionSelectorResult.topics, questionSelectorResult.types);
+                    return exerciseAgentResponse;
 
 
-            default:
-                // Implement Generic Fallback handling here
-                return "Generic Fallback response placeholder";
+                case AgentForwardingType.GRADER_AGENT:
+                    const graderAgentResponse = await GraderAgent.handleRequest(chatId);
+                    if (graderAgentResponse === null) {
+                        return "Ainda não há nenhuma resposta tua para corrigir! Responde primeiro a uma pergunta e depois posso corrigir a tua resposta.";
+                    }
+
+                    return graderAgentResponse;
+
+                
+                case AgentForwardingType.HINT_AGENT:
+                    const hintAgentResponse = await HintAgent.handleRequest(chatId);
+                    if (hintAgentResponse === null) {
+                        return "Ainda não há nenhuma pergunta ativa para a qual possa dar uma dica! Responde primeiro a uma pergunta e depois posso ajudar-te com uma dica.";
+                    }
+
+                    return hintAgentResponse;
+
+                
+                case AgentForwardingType.SOCIAL_AGENT:
+                    return SocialAgent.handleRequest(chatId);
+
+                
+                case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:
+                    return "Sou um tutor de História de Portugal (7.º–9.º ano) só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios, o que preferes?";
+
+
+                default:
+                    // Implement Generic Fallback handling here
+                    return "Generic Fallback response placeholder";
+            }
+
+        } 
+        catch (error) {
+            console.error("Error in TaskDispatcher:", error);
+            return "Desculpa, ocorreu um erro a processar o teu pedido. Por favor, tenta novamente.";
         }
     }
 
 
-    async dispatchProfilingTask(chatId: string, profileId: string): Promise<void> {
-        await ProfilingAgent.handleRequest(profileId, chatId);
+    async checkProfilingTaskTrigger(chatId: string, profileId: string): Promise<void> {
+        try {
+            const chat = await AppDataSource.getRepository(Chat).findOne({
+                where: {
+                    id: chatId
+                }
+            });
+            if (!chat) {
+                console.error("Chat not found for ID:", chatId);
+                return;
+            }
+
+            const chatMessageCount = chat.messageCount
+            if (chatMessageCount % 10 === 0 && chatMessageCount !== 0) {
+                console.log(`Triggering profiling task for chat ${chatId} at message count ${chatMessageCount}`);
+                await ProfilingAgent.handleRequest(profileId, chatId);
+            }
+
+        } 
+        catch (error) {
+            console.error("Error in TaskDispatcher:", error);
+        }
     }
 
 

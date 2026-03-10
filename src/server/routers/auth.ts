@@ -8,6 +8,7 @@ import { Detail, Style, Tone } from "@/helpers/types";
 import { LoginUserSchema, RegisterUserSchema } from "../schemas/auth";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { ProfileHistory } from "@/db/entities/ProfileHistory";
 
 const router = express.Router();
 const SALT_ROUNDS = 12;
@@ -95,18 +96,30 @@ router.post("/register", async (req: Request, res: Response) => {
 
         const userId = user.identifiers[0]!.id;
 
-        await AppDataSource.getRepository(Profile).insert({
-            userId: userId,
-            studentMessageCount: 0,
+        const dateNow = new Date()
+        const profileInitialPayload = {
             globalLevel: 1,
-            confidence: 0,
+            confidence: 1,
             topicLevels: {},
             strengths: [],
             difficulties: [],
             preferedStyle: Style.DIRECT,
             preferedDetail: Detail.MEDIUM,
             preferedTone: Tone.NEUTRAL,
-            summary: "Perfil inicial. Ainda não existe dados sobre o aluno."
+            summary: "Perfil inicial. Ainda não existe dados sobre o aluno.",
+        }
+
+        await AppDataSource.getRepository(Profile).insert({
+            userId: userId,
+            ...profileInitialPayload,
+            createdAt: dateNow,
+            updatedAt: dateNow
+        });
+
+        await AppDataSource.getRepository(ProfileHistory).insert({
+            userId: userId,
+            ...profileInitialPayload,
+            createdAt: dateNow,
         });
             
         return res.status(201).json({

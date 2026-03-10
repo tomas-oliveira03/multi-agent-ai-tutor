@@ -83,7 +83,8 @@ router.post("/", async (req: Request, res: Response) => {
 
         const chat = await AppDataSource.getRepository(Chat).insert({
             userId: validatedData.userId,
-            previewText: "New Chat"
+            previewText: "New Chat",
+            messageCount: 0
         });
 
         const chatId = chat.identifiers[0]!.id;
@@ -129,6 +130,10 @@ router.post("/message", async (req: Request, res: Response) => {
             content: validatedData.content
         });
 
+        await AppDataSource.getRepository(Chat).update(validatedData.chatId, {
+            messageCount: () => "messageCount + 1"
+        });
+
 
         const user = await AppDataSource.getRepository(User).findOne({
             where: {
@@ -149,6 +154,12 @@ router.post("/message", async (req: Request, res: Response) => {
             senderType: SenderType.TUTOR,
             content: response
         });
+
+        await AppDataSource.getRepository(Chat).update(validatedData.chatId, {
+            messageCount: () => "messageCount + 1"
+        });
+
+        TaskDispatcher.checkProfilingTaskTrigger(validatedData.chatId, user.profile.id);
 
         const newMesageId = newMessage.identifiers[0]!.id;
 

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { envs } from '@/config';
 import { CreateChatSchema } from '@/server/schemas/chat';
 import { CreateMessageSchema } from '@/server/schemas/message';
-import { ActionType, SenderType } from '@/helpers/types';
+import { ActionType, Detail, SenderType, Style, Tone } from '@/helpers/types';
 import { LoginUserSchema, RegisterUserSchema } from '@/server/schemas/auth';
 
 // Must be called before any .openapi() usage
@@ -62,6 +62,20 @@ const MessageCreatedResponseSchema = z.object({
 
 const ChatWithMessagesResponseSchema = ChatResponseSchema.extend({
     messages: z.array(MessageResponseSchema),
+});
+
+const ProfileHistoryResponseSchema = z.object({
+    id: z.string().uuid(),
+    globalLevel: z.number().int(),
+    confidence: z.number().int(),
+    topicLevels: z.record(z.string(), z.number().int()),
+    strengths: z.array(z.string()),
+    difficulties: z.array(z.string()),
+    preferedStyle: z.nativeEnum(Style),
+    preferedDetail: z.nativeEnum(Detail),
+    preferedTone: z.nativeEnum(Tone),
+    summary: z.string(),
+    createdAt: z.string().openapi({ example: '2024-01-01T00:00:00.000Z' }),
 });
 
 const OrchestratorTestResponseSchema = z.object({
@@ -301,6 +315,41 @@ registry.registerPath({
             content: {
                 'application/json': {
                     schema: z.array(ChatResponseSchema),
+                },
+            },
+        },
+        404: {
+            description: 'User not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+// ─── Profile ──────────────────────────────────────────────────────────────────
+registry.registerPath({
+    method: 'get',
+    path: '/profile/user/{userId}/history',
+    tags: ['Profile'],
+    summary: 'List profile history by user',
+    request: { params: userIdParam },
+    responses: {
+        200: {
+            description: 'List of profile history entries for user',
+            content: {
+                'application/json': {
+                    schema: z.array(ProfileHistoryResponseSchema),
                 },
             },
         },

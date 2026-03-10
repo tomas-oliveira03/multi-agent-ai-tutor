@@ -46,7 +46,7 @@ class TaskDispatcher {
 
             
             case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:
-                return "Sou um tutor de História de (7.º–9.º ano) só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios, o que preferes?";
+                return "Sou um tutor de História de Portugal (7.º–9.º ano) só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios, o que preferes?";
 
 
             default:

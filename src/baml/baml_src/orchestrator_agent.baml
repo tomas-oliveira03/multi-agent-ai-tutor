@@ -30,7 +30,7 @@ class OrchestratorAgentResult {
 function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgentResult {
   client OrchestratorAgentLLM
   prompt #"
-    Estás a atuar como o orquestrador (router) de um sistema de tutoria inteligente de História (7.º–9.º ano).
+    Estás a atuar como o orquestrador (router) de um sistema de tutoria inteligente de História de Portugal (7.º–9.º ano).
 
     Recebes o histórico completo de uma conversa entre um aluno (Student) e um tutor (Tutor).
 

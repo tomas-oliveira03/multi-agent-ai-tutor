@@ -512,6 +512,21 @@ export default function StatisticsDashboard({
         </section>
 
         <div className="grid gap-6 xl:grid-cols-2">
+          <PillList
+            title="Current strengths"
+            items={current.strengths}
+            emptyText="No strengths listed in the latest snapshot."
+            tone="positive"
+          />
+          <PillList
+            title="Current difficulties"
+            items={current.difficulties}
+            emptyText="No difficulties listed in the latest snapshot."
+            tone="negative"
+          />
+        </div>
+
+        <div className="grid gap-6 xl:grid-cols-2">
           <TrendChart
             data={history}
             dataKey="globalLevel"
@@ -570,21 +585,6 @@ export default function StatisticsDashboard({
               </div>
             </div>
           </section>
-        </div>
-
-        <div className="grid gap-6 xl:grid-cols-2">
-          <PillList
-            title="Current strengths"
-            items={current.strengths}
-            emptyText="No strengths listed in the latest snapshot."
-            tone="positive"
-          />
-          <PillList
-            title="Current difficulties"
-            items={current.difficulties}
-            emptyText="No difficulties listed in the latest snapshot."
-            tone="negative"
-          />
         </div>
       </div>
     </div>

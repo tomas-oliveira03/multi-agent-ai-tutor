@@ -5,6 +5,7 @@ import {
   Route,
   useParams,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import ChatWindow from "../components/ChatWindow";
@@ -149,34 +150,19 @@ function ChatsHome({
 function UtilityPageFrame({
   title,
   subtitle,
-  isSidebarHidden,
-  onToggleSidebar,
+  headerAction,
   children,
 }: {
   title: string;
   subtitle: string;
-  isSidebarHidden: boolean;
-  onToggleSidebar: () => void;
+  headerAction?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <header className="border-b border-white/10 backdrop-blur-xl bg-slate-950/40 flex-shrink-0 w-full">
         <div className="w-full max-w-6xl mx-auto px-6 py-4 flex items-center gap-3">
-          <button
-            onClick={onToggleSidebar}
-            className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
-            aria-label={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
-            title={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
-              <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
-            </svg>
-            <span className="hidden sm:inline">
-              {isSidebarHidden ? "Show Sidebar" : "Hide Sidebar"}
-            </span>
-          </button>
+          {headerAction}
           <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300/35 to-teal-300/35 border border-cyan-300/35 flex items-center justify-center">
             <svg className="h-5 w-5 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20V10m5 10V4m5 16v-7" />
@@ -208,8 +194,22 @@ function PlaceholderPage({
     <UtilityPageFrame
       title={title}
       subtitle="Workspace utility page"
-      isSidebarHidden={isSidebarHidden}
-      onToggleSidebar={onToggleSidebar}
+      headerAction={
+        <button
+          onClick={onToggleSidebar}
+          className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
+          aria-label={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+          title={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+        >
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
+            <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
+          </svg>
+          <span className="hidden sm:inline">
+            {isSidebarHidden ? "Show Sidebar" : "Hide Sidebar"}
+          </span>
+        </button>
+      }
     >
       <div className="h-full overflow-y-auto">
         <div className="flex min-h-full items-center justify-center w-full px-6 py-8">
@@ -406,7 +406,10 @@ export default function Chat() {
     setIsSidebarHidden((v) => !v);
   }, []);
   const navigate = useNavigate();
+  const location = useLocation();
   const { chatId: currentChatId } = useParams<{ chatId: string }>();
+  const isStatisticsRoute = location.pathname === "/chats/statistics";
+  const shouldShowSidebar = !isSidebarHidden && !isStatisticsRoute;
 
   const handleUnauthorized = useCallback(() => {
     clearAuthSession();
@@ -781,7 +784,7 @@ export default function Chat() {
 
   return (
     <div className="h-screen app-shell flex overflow-hidden text-slate-100">
-      {!isSidebarHidden && (
+      {shouldShowSidebar && (
         <Sidebar
           chats={state.chats}
           onNewChat={handleNewChat}
@@ -808,8 +811,17 @@ export default function Chat() {
               <UtilityPageFrame
                 title="Statistics"
                 subtitle="Profile history and learning trends"
-                isSidebarHidden={isSidebarHidden}
-                onToggleSidebar={toggleSidebar}
+                headerAction={
+                  <Link
+                    to="/chats"
+                    className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
+                  >
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Back To Menu
+                  </Link>
+                }
               >
                 {authUser ? (
                   <StatisticsDashboard

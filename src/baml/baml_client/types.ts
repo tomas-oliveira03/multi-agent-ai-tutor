@@ -79,6 +79,8 @@ export enum RequestType {
   Exercise = "Exercise",
   Correction = "Correction",
   Rephrasing = "Rephrasing",
+  Social = "Social",
+  OutOfScope = "OutOfScope",
   Other = "Other",
 }
 

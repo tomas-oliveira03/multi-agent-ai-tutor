@@ -19,8 +19,8 @@ class TaskDispatcher {
                 const explanationAgentResponse = await ExplanationAgent.handleRequest(profileId, chatId);
                 return explanationAgentResponse;
 
-            case AgentForwardingType.EXERCISE_AGENT:
 
+            case AgentForwardingType.EXERCISE_AGENT:
                 const questionSelectorResult = await QuestionSelectorAgent.handleRequest(chatId);
                 console.log("QuestionSelectorAgent result:", questionSelectorResult);
 
@@ -34,9 +34,20 @@ class TaskDispatcher {
                 const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId, questionSelectorResult.topics, questionSelectorResult.types);
                 return exerciseAgentResponse;
 
+
             case AgentForwardingType.GRADER_AGENT:
                 const graderAgentResponse = await GraderAgent.handleRequest(chatId);
                 return graderAgentResponse;
+
+            
+            case AgentForwardingType.SOCIAL_AGENT:
+                // Implement Social Agent handling here
+                return "Social Agent response placeholder";
+
+            
+            case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:
+                return "Sou um tutor de História de (7.º–9.º ano) só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios, o que preferes?";
+
 
             default:
                 // Implement Generic Fallback handling here
@@ -57,13 +68,26 @@ class TaskDispatcher {
                 console.log("Forwarding to Explanation Agent");
                 return AgentForwardingType.EXPLANATION_AGENT;
                 
+
             case ActionType.EXERCISE:
                 console.log("Forwarding to Exercise Agent");
-                return AgentForwardingType.EXERCISE_AGENT
-                ;
+                return AgentForwardingType.EXERCISE_AGENT;
+
+
             case ActionType.CORRECTION:
                 console.log("Forwarding to Correction Agent");
                 return AgentForwardingType.GRADER_AGENT;
+            
+            
+            case ActionType.SOCIAL:
+                console.log("Forwarding to Social Agent");
+                return AgentForwardingType.SOCIAL_AGENT;
+
+            
+            case ActionType.OUT_OF_SCOPE:
+                console.log("Forwarding to Out-of-Scope Fallback");
+                return AgentForwardingType.OUT_OF_SCOPE_FALLBACK;
+            
 
             default:
                 console.log("Forwarding to Generic Agent");

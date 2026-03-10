@@ -68,7 +68,7 @@ export default class TypeBuilder {
     
     QuestionType: EnumViewer<'QuestionType', "True_false" | "Multiple_choice" | "Short_answer" | "Open_ended">;
     
-    RequestType: EnumViewer<'RequestType', "Explanation" | "Exercise" | "Correction" | "Rephrasing" | "Other">;
+    RequestType: EnumViewer<'RequestType', "Explanation" | "Exercise" | "Correction" | "Rephrasing" | "Social" | "OutOfScope" | "Other">;
     
     RequestedItemsStatus: EnumViewer<'RequestedItemsStatus', "Matched" | "Any" | "NotSupported">;
     
@@ -166,7 +166,7 @@ export default class TypeBuilder {
         ]);
         
         this.RequestType = this.tb.enumViewer("RequestType", [
-          "Explanation","Exercise","Correction","Rephrasing","Other",
+          "Explanation","Exercise","Correction","Rephrasing","Social","OutOfScope","Other",
         ]);
         
         this.RequestedItemsStatus = this.tb.enumViewer("RequestedItemsStatus", [

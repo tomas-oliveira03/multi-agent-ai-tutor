@@ -3,6 +3,8 @@ enum RequestType {
   Exercise
   Correction
   Rephrasing
+  Social
+  OutOfScope
   Other
 }
 
@@ -41,7 +43,9 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Exercise: o aluno quer praticar ("dá-me um exercício", "faz-me perguntas", "quero treinar", "faz um teste", "faz um quiz", "pergunta-me", "dá exemplos para eu responder", "dá-me tarefas", "pede-me para…").
     - Correction: o aluno quer correção/avaliação do que escreveu ("corrige", "avalia", "está certo?", "podes rever a minha resposta", "dá feedback", "classifica").
     - Rephrasing: o aluno não entendeu e quer reformulação ("não percebi", "explica de outra forma", "mais simples", "podes repetir", "podes reformular", "não entendi").
-    - Other: saudações, agradecimentos, conversa social, ou pedidos irrelevantes ("obrigado", "ok", "olá", "até amanhã").
+    - Social: conversa social, saudações, agradecimentos ("olá", "obrigado", "até amanhã").
+    - OutOfScope: pedido fora do contexto da tutoria de História e fora do objetivo pedagógico da conversa (por exemplo: pedir ajuda sobre matemática, falar de temas aleatórios sem relação com História, pedir ações que não pertencem ao tutor de História).
+    - Other: opção residual/fallback quando a mensagem ainda está dentro do contexto geral da conversa, mas não encaixa claramente em Explanation, Exercise, Correction, Rephrasing, Social ou OutOfScope (por exemplo: "não sei", "talvez", "estou confuso", mensagens vagas/ambíguas/incompletas).
 
     REGRAS IMPORTANTES:
     - Regra de prioridade:
@@ -49,7 +53,11 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
       2) Rephrasing
       3) Explanation
       4) Exercise
-      5) Other
+      5) Social
+      6) OutOfScope
+      7) Other
+    - Usa OutOfScope apenas quando a última mensagem do Student estiver claramente fora do contexto da tutoria de História.
+    - Usa Other apenas como última opção, quando a mensagem não se enquadrar em mais nenhuma categoria, mas também não estiver fora do contexto.
     - Só classifica como Exercise quando houver pedido explícito de prática/novo exercício/novo quiz/perguntas para treinar.
     - Se o aluno fizer uma pergunta de conteúdo ("o que/quem/quando/onde/porque/como", "qual é a resposta", "dá a solução"), classifica como Explanation, não Exercise.
     - Se a última mensagem do aluno for uma tentativa de resposta a uma pergunta do Tutor imediatamente anterior (mesmo sem a palavra "corrige"), classifica como Correction.
@@ -62,7 +70,7 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Se o Student pedir "dá exemplos", decide assim:
       - se são exemplos para compreender → Explanation
       - se são exemplos para o aluno responder/treinar → Exercise
-    - Se o Student disser apenas "sim", "ok", "obrigado" → Other.
+    - Se o Student disser apenas "sim", "ok", "obrigado" → Social.
     - Se houver ambiguidade, escolhe a opção mais provável dada a última mensagem do Student e o histórico.
 
     EXEMPLOS (calibração):
@@ -73,7 +81,9 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "1789." -> Correction
     Student: "Qual é a resposta certa para a pergunta anterior?" -> Explanation
     Student: "Não percebi, podes dizer de outra forma?" -> Rephrasing
-    Student: "Obrigado!" -> Other~
+    Student: "Obrigado!" -> Social
+    Student: "Ajuda-me com equações do 2.º grau." -> OutOfScope
+    Student: "Não sei..." -> Other
 
     HISTÓRICO (ordem cronológica):
     {% for message in chatHistory %}

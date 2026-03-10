@@ -83,6 +83,8 @@ export enum ActionType {
     EXERCISE = "exercise",
     CORRECTION = "correction",
     REPHRASING = "rephrasing",
+    SOCIAL = "social",
+    OUT_OF_SCOPE = "out_of_scope",
     OTHER = "other"
 }
 
@@ -90,5 +92,7 @@ export enum AgentForwardingType {
     EXPLANATION_AGENT = "explanation_agent",
     GRADER_AGENT = "grader_agent",
     EXERCISE_AGENT = "exercise_agent",
+    SOCIAL_AGENT = "social_agent",
+    OUT_OF_SCOPE_FALLBACK = "out_of_scope_fallback",
     GENERIC_FALLBACK = "generic_fallback",
 }

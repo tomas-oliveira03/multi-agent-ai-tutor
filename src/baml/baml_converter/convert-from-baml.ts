@@ -11,6 +11,8 @@ export function convertOrchestratorAgentFromBaml(requestType: OrchestratorAgentR
         [RequestType.Exercise]:    ActionType.EXERCISE,
         [RequestType.Correction]:  ActionType.CORRECTION,
         [RequestType.Rephrasing]:  ActionType.REPHRASING,
+        [RequestType.Social]:      ActionType.SOCIAL,
+        [RequestType.OutOfScope]: ActionType.OUT_OF_SCOPE,
         [RequestType.Other]:       ActionType.OTHER,
     };
     return typeMapping[requestType.request_type];

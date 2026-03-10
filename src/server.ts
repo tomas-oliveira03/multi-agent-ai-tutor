@@ -16,9 +16,9 @@ let server: ReturnType<typeof app.listen>;
 const startServer = async () => {
     try {
 
-        // if (envs.OMMIT_BAML_LOGS) {
-        //     setLogLevel("off");
-        // }
+        if (envs.OMMIT_BAML_LOGS) {
+            setLogLevel("off");
+        }
 
         await appInitialization()
         // create logger middleware

@@ -49,9 +49,9 @@ const PREFERENCE_META = {
       [Detail.LONG]: "Long",
     },
     optionClassNames: {
-      [Detail.SHORT]: "bg-teal-400/20 border-teal-300/40 text-teal-100",
-      [Detail.MEDIUM]: "bg-emerald-400/20 border-emerald-300/40 text-emerald-100",
-      [Detail.LONG]: "bg-lime-400/20 border-lime-300/40 text-lime-100",
+      [Detail.SHORT]: "bg-blue-400/20 border-blue-300/40 text-blue-100",
+      [Detail.MEDIUM]: "bg-amber-400/20 border-amber-300/40 text-amber-100",
+      [Detail.LONG]: "bg-emerald-400/20 border-emerald-300/40 text-emerald-100",
     },
   },
   preferedTone: {

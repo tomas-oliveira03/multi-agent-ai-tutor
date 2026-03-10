@@ -38,7 +38,6 @@ class TaskDispatcher {
 
             case AgentForwardingType.GRADER_AGENT:
                 const graderAgentResponse = await GraderAgent.handleRequest(chatId);
-
                 if (graderAgentResponse === null) {
                     return "Ainda não há nenhuma resposta tua para corrigir! Responde primeiro a uma pergunta e depois posso corrigir a tua resposta.";
                 }

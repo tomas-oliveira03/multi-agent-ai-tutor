@@ -42,10 +42,15 @@ function HintAgentRequest(payload: HintAgentInput) -> string {
     COMO DIFERENCIAR O TIPO DE PISTA:
     - Se o pedido do aluno for geral (ex.: "dá-me uma dica", "quero uma pista"), dá uma pista ampla sobre o que deve observar, recordar ou relacionar.
     - Se o pedido do aluno for específico (ex.: "não percebo esta parte", "dá uma pista sobre a causa económica", "ajuda-me na opção B"), responde só a esse ponto.
+    - Se o aluno disser que está indeciso entre duas ou mais opções (ex.: "estou indeciso entre A e B"), trata isso como um pedido de comparação guiada entre essas opções.
 
     REGRAS POR TIPO DE QUESTÃO:
     - true_false: ajuda o aluno a testar a afirmação com contexto histórico, mas nunca digas diretamente se é verdadeiro ou falso.
     - multiple_choice: ajuda a eliminar opções ou a focar no critério histórico certo, mas nunca reveles a opção correta.
+    - Em multiple_choice, se o aluno mencionar opções específicas (ex.: A e B), compara apenas essas opções e explica que diferença histórica ou conceptual deve procurar em cada uma.
+    - Nesses casos, não digas "a correta é..." nem confirmes diretamente uma das opções; orienta o aluno para o critério que separa a opção certa da errada.
+    - Se uma das opções mencionadas estiver claramente fora do contexto histórico pedido, podes dizer que essa opção parece menos compatível com o enunciado, mas sem fechar totalmente a resposta pelo aluno.
+    - Se ajudar, convida o aluno a reler uma palavra-chave do enunciado ou a testar cada opção contra um facto, período, personagem ou relação causal relevante.
     - short_answer / open_ended: orienta para as ideias-chave que devem aparecer, mas não escrevas uma resposta-modelo completa.
 
     FORMATO DA RESPOSTA:
@@ -85,22 +90,36 @@ test hint_agent_test {
   functions [HintAgentRequest]
   args {
     payload {
-      question "Indica uma causa económica da Revolução Francesa."
+      question "Qual destas causas está mais ligada à crise financeira do Antigo Regime?"
       topic "Revolução Francesa"
-      type Short_answer
+      type Multiple_choice
       true_false_payload null
-      multiple_choice_payload null
-      example_answer_payload {
-        example_of_correct_answer "Uma causa económica foi a grave crise financeira do Estado francês, agravada pelas dívidas e pelos gastos da monarquia."
+      multiple_choice_payload {
+        options [
+          {
+            id "A"
+            text "As dívidas do Estado francês e os gastos da monarquia."
+          }
+          {
+            id "B"
+            text "A expansão imediata do voto universal masculino."
+          }
+          {
+            id "C"
+            text "A aliança de França com os bolcheviques."
+          }
+        ]
+        correct_option_id "A"
       }
+      example_answer_payload null
       chatHistory [
         {
           role Tutor
-          content "Tenta pensar nos problemas do reino antes de 1789."
+          content "Pensa nas dificuldades económicas e políticas antes de 1789."
         },
         {
           role Student
-          content "Dá-me uma pista mais específica sobre a parte económica."
+          content "Estou indeciso entre A e B."
         }
       ]
     }

@@ -24,7 +24,7 @@ class GraderAgent {
     }
 
 
-    async handleRequest(chatId: string): Promise<string> {
+    async handleRequest(chatId: string): Promise<string | null> {
         const latestChatQuestion = await AppDataSource.getRepository(ChatQuestion).findOne({
             where: {
                 chatId: chatId,
@@ -38,7 +38,7 @@ class GraderAgent {
             }
         });
         if (!latestChatQuestion) {
-            throw new Error("ChatQuestion not found");
+            return null;
         }
         if (!latestChatQuestion.question) {
             throw new Error("Question not found");

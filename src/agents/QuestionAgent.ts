@@ -5,6 +5,7 @@ import { convertQuestionAgentToBaml } from "@/baml/baml_converter/convert-to-bam
 import { Question } from "@/db/entities/Question";
 import { ChatQuestion } from "@/db/entities/ChatQuestion";
 import { QuestionStatus, QuestionType } from "@/helpers/types";
+import { In } from "typeorm";
 
 class QuestionAgent {
 
@@ -18,7 +19,7 @@ class QuestionAgent {
     }
 
 
-    async handleRequest(chatId: string, profileId: string): Promise<string> {
+    async handleRequest(chatId: string, profileId: string, topics: string[] | null, questionTypes: QuestionType[] | null): Promise<string> {
         const profile = await AppDataSource.getRepository(Profile).findOne({
             where: { 
                 id: profileId 
@@ -30,12 +31,14 @@ class QuestionAgent {
 
         const question = await AppDataSource.getRepository(Question).findOne({ 
             where: {
-                type: QuestionType.SHORT_ANSWER
+                ...(topics && { topic: In(topics) }),
+                ...(questionTypes && { type: In(questionTypes) }),
             }
         });
         if (!question) {
             throw new Error("Question not found");
         }
+        console.log(question)
 
         const answer = await this.generate(question);
 

@@ -490,7 +490,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
             }
             
         async QuestionSelectorAgentRequest(
-        chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+        chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
         __baml_options__?: BamlCallOptions<never>
         ): Promise<types.QuestionSelectorAgentResult> {
           try {
@@ -528,7 +528,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
             const __raw__ = await this.runtime.callFunction(
             "QuestionSelectorAgentRequest",
             {
-            "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics?? null
+            "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
             },
             this.ctxManager.cloneContext(),
             __options__.tb?.__tb(),
@@ -1078,7 +1078,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
                   }
                   
             QuestionSelectorAgentRequest(
-            chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+            chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
             __baml_options__?: BamlCallOptions<never>
             ): BamlStream<partial_types.QuestionSelectorAgentResult, types.QuestionSelectorAgentResult>
               {
@@ -1127,7 +1127,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
                 const __raw__ = this.runtime.streamFunction(
                 "QuestionSelectorAgentRequest",
                 {
-                "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics ?? null
+                "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
                 },
                 undefined,
                 this.ctxManager.cloneContext(),

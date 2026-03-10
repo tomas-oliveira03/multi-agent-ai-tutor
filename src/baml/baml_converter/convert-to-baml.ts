@@ -59,6 +59,16 @@ export function convertPreviewAgentToBaml(chatHistory: Message[]): ChatMessage[]
     return convertChatHistoryToBaml(chatHistory);
 }
 
+export function convertQuestionSelectorAgentToBaml(chatHistory: Message[], existingQuestionsForTopics: string[]): {
+    chatHistory: ChatMessage[];
+    existingQuestionsForTopics: string[];
+} {
+    return {
+        chatHistory: convertChatHistoryToBaml(chatHistory),
+        existingQuestionsForTopics: existingQuestionsForTopics,
+    };
+}
+
 
 export function convertExplanationAgentToBaml(profile: Profile, question: string, contextChunks: string[], chatHistory: Message[]): ExplanationAgentInput {
     const chat = convertChatHistoryToBaml(chatHistory);

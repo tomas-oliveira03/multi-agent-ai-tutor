@@ -3,7 +3,8 @@ import GraderAgent from "@/agents/GraderAgent";
 import OrchestratorAgent from "@/agents/OrchestratorAgent";
 import ProfilingAgent from "@/agents/ProfilingAgent";
 import QuestionAgent from "@/agents/QuestionAgent";
-import { ActionType, AgentForwardingType } from "@/helpers/types";
+import QuestionSelectorAgent from "@/agents/QuestionSelectorAgent";
+import { ActionType, AgentForwardingType, RequestedItemsStatus } from "@/helpers/types";
 
 
 class TaskDispatcher {
@@ -19,7 +20,16 @@ class TaskDispatcher {
                 return explanationAgentResponse;
 
             case AgentForwardingType.EXERCISE_AGENT:
-                const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId);
+
+                const result = await QuestionSelectorAgent.handleRequest(chatId);
+                console.log("QuestionSelectorAgent result:", result);
+
+                if (result.topicStatus === RequestedItemsStatus.NOT_SUPPORTED || result.typeStatus === RequestedItemsStatus.NOT_SUPPORTED) {
+                    console.log("Request not supported by QuestionSelectorAgent, forwarding to Generic Fallback");
+                    return "Generic Fallback response placeholder";
+                }
+
+                const exerciseAgentResponse = await QuestionAgent.handleRequest(chatId, profileId, result.topics, result.types);
                 return exerciseAgentResponse;
 
             case AgentForwardingType.GRADER_AGENT:

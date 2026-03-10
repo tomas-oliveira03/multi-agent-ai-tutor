@@ -270,7 +270,7 @@ export class HttpRequest {
   }
   
   QuestionSelectorAgentRequest(
-      chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+      chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
       __baml_options__?: BamlCallOptions<never>
   ): HTTPRequest {
     try {
@@ -289,7 +289,7 @@ export class HttpRequest {
       return this.runtime.buildRequestSync(
         "QuestionSelectorAgentRequest",
         {
-          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics?? null
+          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
         },
         this.ctxManager.cloneContext(),
         __baml_options__?.tb?.__tb(),
@@ -540,7 +540,7 @@ export class HttpStreamRequest {
   }
   
   QuestionSelectorAgentRequest(
-      chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+      chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
       __baml_options__?: BamlCallOptions<never>
   ): HTTPRequest {
     try {
@@ -559,7 +559,7 @@ export class HttpStreamRequest {
       return this.runtime.buildRequestSync(
         "QuestionSelectorAgentRequest",
         {
-          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics?? null
+          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
         },
         this.ctxManager.cloneContext(),
         __baml_options__?.tb?.__tb(),

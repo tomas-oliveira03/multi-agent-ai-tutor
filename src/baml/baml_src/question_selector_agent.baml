@@ -12,14 +12,14 @@ class QuestionSelectorAgentResult {
   types QuestionType[]?
 }
 
-function QuestionSelectorAgentRequest(chatHistory: ChatHistory, existingQuestionsForTopics: string[]?) -> QuestionSelectorAgentResult {
+function QuestionSelectorAgentRequest(chatHistory: ChatHistory, existingQuestionsForTopics: string[]) -> QuestionSelectorAgentResult {
   client QuestionSelectorAgentLLM
   prompt #"
     Estás a atuar como um agente extrator num sistema de tutoria de História (7.º–9.º ano).
 
     Recebes:
     - o histórico completo de uma conversa entre um aluno (Student) e um tutor (Tutor);
-    - uma lista opcional de tópicos canónicos já existentes: `existingQuestionsForTopics`.
+    - uma lista de tópicos canónicos já existentes: `existingQuestionsForTopics`.
 
     TAREFA:
     - Analisa APENAS o pedido da ÚLTIMA mensagem do Student.

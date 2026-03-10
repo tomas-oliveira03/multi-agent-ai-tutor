@@ -87,7 +87,7 @@ router.post("/question/:userId", async (req: Request, res: Response) => {
             return res.status(404).json({ message: "Profile not found" });
         }
 
-        const result = await QuestionAgent.handleRequest(userExists.profile.id, userExists.profile.id);
+        const result = await QuestionAgent.handleRequest(userExists.profile.id, userExists.profile.id, null, null);
 
         return res.status(200).json({ profileId: userExists.profile.id, result });
     } catch (error) {

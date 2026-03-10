@@ -274,7 +274,7 @@ env?: Record<string, string | undefined>
       }
       
   async QuestionSelectorAgentRequest(
-  chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+  chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
   __baml_options__?: BamlCallOptions<never>
   ): Promise<HTTPRequest> {
     try {
@@ -293,7 +293,7 @@ env?: Record<string, string | undefined>
       return await this.runtime.buildRequest(
       "QuestionSelectorAgentRequest",
       {
-      "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics?? null
+      "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
       },
       this.ctxManager.cloneContext(),
       __baml_options__?.tb?.__tb(),
@@ -544,7 +544,7 @@ env?: Record<string, string | undefined>
           }
           
       async QuestionSelectorAgentRequest(
-      chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+      chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
       __baml_options__?: BamlCallOptions<never>
       ): Promise<HTTPRequest> {
         try {
@@ -563,7 +563,7 @@ env?: Record<string, string | undefined>
           return await this.runtime.buildRequest(
           "QuestionSelectorAgentRequest",
           {
-          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics?? null
+          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
           },
           this.ctxManager.cloneContext(),
           __baml_options__?.tb?.__tb(),

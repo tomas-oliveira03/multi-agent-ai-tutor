@@ -448,7 +448,7 @@ export class BamlSyncClient {
   }
   
   QuestionSelectorAgentRequest(
-      chatHistory: types.ChatMessage[],existingQuestionsForTopics?: string[] | null,
+      chatHistory: types.ChatMessage[],existingQuestionsForTopics: string[],
       __baml_options__?: BamlCallOptions<never>
   ): types.QuestionSelectorAgentResult {
     try {
@@ -480,7 +480,7 @@ export class BamlSyncClient {
       const __raw__ = this.runtime.callFunctionSync(
         "QuestionSelectorAgentRequest",
         {
-          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics?? null
+          "chatHistory": chatHistory,"existingQuestionsForTopics": existingQuestionsForTopics
         },
         this.ctxManager.cloneContext(),
         __options__.tb?.__tb(),

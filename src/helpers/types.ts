@@ -38,6 +38,19 @@ export enum QuestionType {
     OPEN_ENDED = "open_ended"
 }
 
+export enum RequestedItemsStatus {
+    MATCHED = "matched",
+    ANY = "any",
+    NOT_SUPPORTED = "not_supported",
+}
+
+export interface QuestionSelectorResult {
+    topicStatus: RequestedItemsStatus;
+    topics: string[] | null;
+    typeStatus: RequestedItemsStatus;
+    types: QuestionType[] | null;
+}
+
 export enum QuestionStatus {
     PENDING = "pending",
     ANSWERED = "answered",

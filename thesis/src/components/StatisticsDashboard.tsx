@@ -210,6 +210,10 @@ function clampChartMax(values: number[]): number {
   return 100;
 }
 
+function clampPercent(value: number): number {
+  return Math.max(0, Math.min(100, value));
+}
+
 function formatPreferenceLabel(value: PreferenceValue, key: PreferenceKey): string {
   const labels = PREFERENCE_META[key].labels as Record<string, string>;
   return labels[value] ?? value;
@@ -242,6 +246,63 @@ function countPreferenceOccurrences(
     (count, entry) => count + (entry[key] === value ? 1 : 0),
     0
   );
+}
+
+function getAverageStepChange(
+  data: ProfileHistoryEntry[],
+  key: "globalLevel" | "confidence"
+): number {
+  if (data.length < 2) {
+    return 0;
+  }
+
+  let total = 0;
+  for (let index = 1; index < data.length; index += 1) {
+    total += Math.abs(data[index][key] - data[index - 1][key]);
+  }
+
+  return total / (data.length - 1);
+}
+
+function getSignalLabel(score: number): string {
+  if (score >= 78) return "Surging";
+  if (score >= 58) return "Locked in";
+  if (score >= 38) return "Building";
+  return "Unstable";
+}
+
+function getSignalTone(score: number): string {
+  if (score >= 78) return "text-cyan-100";
+  if (score >= 58) return "text-emerald-100";
+  if (score >= 38) return "text-amber-100";
+  return "text-rose-100";
+}
+
+function getSignalAura(score: number): string {
+  if (score >= 78) return "from-cyan-400/25 via-sky-400/10 to-transparent";
+  if (score >= 58) return "from-emerald-400/25 via-teal-400/10 to-transparent";
+  if (score >= 38) return "from-amber-400/25 via-orange-400/10 to-transparent";
+  return "from-rose-400/25 via-fuchsia-400/10 to-transparent";
+}
+
+function buildPulseSummary(
+  momentumScore: number,
+  stabilityScore: number,
+  focusScore: number
+): string {
+  if (momentumScore >= 70 && stabilityScore >= 60) {
+    return "The learning signal is accelerating without losing shape. This is the moment to push into harder material.";
+  }
+
+  if (momentumScore >= 55 && focusScore >= 65) {
+    return "The signal is focused and rising. The learner is narrowing attention and converting it into real progress.";
+  }
+
+  if (stabilityScore < 40) {
+    return "The signal is noisy. Preference shifts and uneven jumps suggest the learner needs tighter pacing and clearer structure.";
+  }
+
+  return "The signal is forming but not fully locked. There is traction, but the next gains depend on consistency across snapshots.";
 }
 
 function TrendChart({
@@ -592,6 +653,136 @@ function PreferenceTimelineSection({ data }: { data: ProfileHistoryEntry[] }) {
   );
 }
 
+function LearningPulseSection({ data }: { data: ProfileHistoryEntry[] }) {
+  const current = data[data.length - 1];
+  const previous = data.length > 1 ? data[data.length - 2] : data[0];
+  const recentWindow = data.slice(-Math.min(8, data.length));
+  const topicValues = Object.values(current.topicLevels);
+  const topicSum = topicValues.reduce((sum, value) => sum + value, 0);
+  const topTopicLevel = topicValues.length === 0 ? 0 : Math.max(...topicValues);
+  const focusScore = topicSum === 0 ? 0 : clampPercent((topTopicLevel / topicSum) * 100);
+  const preferenceTurbulence =
+    countPreferenceSwitches(data, "preferedStyle") +
+    countPreferenceSwitches(data, "preferedDetail") +
+    countPreferenceSwitches(data, "preferedTone");
+  const maxPreferenceSwitches = Math.max((data.length - 1) * 3, 1);
+  const stabilityScore = clampPercent(
+    100 -
+      (preferenceTurbulence / maxPreferenceSwitches) * 55 -
+      getAverageStepChange(data, "globalLevel") * 6 -
+      getAverageStepChange(data, "confidence") * 4
+  );
+  const recentGlobalDelta = recentWindow[recentWindow.length - 1].globalLevel - recentWindow[0].globalLevel;
+  const recentConfidenceDelta =
+    recentWindow[recentWindow.length - 1].confidence - recentWindow[0].confidence;
+  const momentumScore = clampPercent(
+    50 + recentGlobalDelta * 10 + recentConfidenceDelta * 6 + (current.confidence - previous.confidence) * 4
+  );
+  const pulseScore = Math.round(momentumScore * 0.45 + stabilityScore * 0.3 + focusScore * 0.25);
+  const pulseLabel = getSignalLabel(pulseScore);
+  const pulseSummary = buildPulseSummary(momentumScore, stabilityScore, focusScore);
+  const pulseBars = recentWindow.map((entry) =>
+    clampPercent(entry.globalLevel * 10 * 0.6 + entry.confidence * 10 * 0.4)
+  );
+  const metrics = [
+    {
+      label: "Momentum",
+      value: `${Math.round(momentumScore)}%`,
+      hint: `${formatDelta(recentGlobalDelta)} recent level drift`,
+      colorClassName: "from-cyan-300 to-sky-400",
+    },
+    {
+      label: "Stability",
+      value: `${Math.round(stabilityScore)}%`,
+      hint: `${preferenceTurbulence} preference shifts tracked`,
+      colorClassName: "from-emerald-300 to-teal-400",
+    },
+    {
+      label: "Focus",
+      value: `${Math.round(focusScore)}%`,
+      hint:
+        topicValues.length === 0
+          ? "No topic weighting yet"
+          : `${topTopicLevel.toFixed(1)} strongest topic intensity`,
+      colorClassName: "from-fuchsia-300 to-rose-400",
+    },
+  ];
+
+  return (
+    <section className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-[linear-gradient(145deg,rgba(5,10,18,0.98),rgba(7,18,33,0.95))] px-6 py-6 shadow-[0_24px_80px_rgba(2,6,23,0.45)]">
+      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${getSignalAura(pulseScore)}`} />
+      <div className="pointer-events-none absolute -right-16 top-8 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-10 bottom-0 h-32 w-32 rounded-full bg-fuchsia-400/10 blur-3xl" />
+
+      <div className="relative">
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+          <div className="max-w-2xl">
+            <div className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/90">
+              Learning pulse
+            </div>
+            <div className="mt-4 flex items-end gap-4">
+              <div className={`font-display text-5xl font-black tracking-[-0.04em] ${getSignalTone(pulseScore)}`}>
+                {pulseLabel}
+              </div>
+              <div className="mb-1 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-semibold text-slate-200">
+                Pulse {pulseScore}
+              </div>
+            </div>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
+              {pulseSummary}
+            </p>
+
+            <div className="mt-6 rounded-3xl border border-white/10 bg-black/25 p-4">
+              <div className="flex items-end gap-2 h-28">
+                {pulseBars.map((value, index) => (
+                  <div key={`${value}-${index}`} className="flex-1 h-full flex items-end">
+                    <div
+                      className="w-full rounded-t-2xl bg-[linear-gradient(180deg,rgba(103,232,249,0.95),rgba(34,197,94,0.55))] shadow-[0_0_24px_rgba(34,211,238,0.18)]"
+                      style={{ height: `${Math.max(value, 14)}%` }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                <span>{formatCompactDate(recentWindow[0].createdAt)}</span>
+                <span>Recent signal arc</span>
+                <span>{formatCompactDate(recentWindow[recentWindow.length - 1].createdAt)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 xl:w-[25rem]">
+            {metrics.map((metric, index) => (
+              <div
+                key={metric.label}
+                className="rounded-[1.6rem] border border-white/10 bg-white/[0.04] px-5 py-5 backdrop-blur-xl"
+                style={{
+                  transform: `translateX(${index % 2 === 0 ? "0px" : "10px"}) rotate(${index % 2 === 0 ? "-1deg" : "1deg"})`,
+                }}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                      {metric.label}
+                    </div>
+                    <div className="mt-2 text-3xl font-display font-bold text-white">
+                      {metric.value}
+                    </div>
+                    <div className="mt-2 text-sm text-slate-400">
+                      {metric.hint}
+                    </div>
+                  </div>
+                  <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${metric.colorClassName} opacity-90 shadow-lg`} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function StatisticsDashboard({
   userId,
   buildHeaders,
@@ -829,6 +1020,8 @@ export default function StatisticsDashboard({
             </div>
           </section>
         </div>
+
+        <LearningPulseSection data={history} />
       </div>
     </div>
   );

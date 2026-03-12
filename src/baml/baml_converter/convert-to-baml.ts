@@ -79,7 +79,7 @@ export function convertExplanationAgentToBaml(profile: Profile, question: string
     return {
         chatHistory: chat,
         question: question,
-        student_level: profile.globalLevel,
+        student_profile: convertProfileToStudentProfile(profile),
         context_chunks: contextChunks,
     }
 }

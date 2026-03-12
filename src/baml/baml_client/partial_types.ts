@@ -46,7 +46,7 @@ export namespace partial_types {
     export interface ExplanationAgentInput {
       chatHistory: ChatMessage[]
       question?: string | null
-      student_level?: number | null
+      student_profile?: StudentProfile | null
       context_chunks: string[]
     }
     export interface GradeAgentResult {

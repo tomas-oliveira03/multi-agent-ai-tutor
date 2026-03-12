@@ -31,7 +31,7 @@ export default class TypeBuilder {
     
     ExampleAnswerCorrectionPayload: ClassViewer<'ExampleAnswerCorrectionPayload', "example_of_correct_answer">;
     
-    ExplanationAgentInput: ClassViewer<'ExplanationAgentInput', "chatHistory" | "question" | "student_level" | "context_chunks">;
+    ExplanationAgentInput: ClassViewer<'ExplanationAgentInput', "chatHistory" | "question" | "student_profile" | "context_chunks">;
     
     GradeAgentResult: ClassViewer<'GradeAgentResult', "is_correct" | "grade" | "student_answer_interpreted" | "rationale">;
     
@@ -95,7 +95,7 @@ export default class TypeBuilder {
         ]);
         
         this.ExplanationAgentInput = this.tb.classViewer("ExplanationAgentInput", [
-          "chatHistory","question","student_level","context_chunks",
+          "chatHistory","question","student_profile","context_chunks",
         ]);
         
         this.GradeAgentResult = this.tb.classViewer("GradeAgentResult", [

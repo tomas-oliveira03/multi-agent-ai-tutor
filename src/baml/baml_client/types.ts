@@ -105,7 +105,7 @@ export interface ExampleAnswerCorrectionPayload {
 export interface ExplanationAgentInput {
   chatHistory: ChatMessage[]
   question: string
-  student_level: number
+  student_profile: StudentProfile
   context_chunks: string[]
   
 }

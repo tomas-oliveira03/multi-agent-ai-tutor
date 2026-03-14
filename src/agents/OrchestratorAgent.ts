@@ -27,7 +27,7 @@ class OrchestratorAgent {
             order: {
                 createdAt: "DESC" 
             },
-            take: 5
+            take: 10
         })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());;
 
         const forwardingType = await this.generate(chatHistory);

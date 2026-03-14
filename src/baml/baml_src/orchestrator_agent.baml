@@ -69,12 +69,22 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Só classifica como Exercise quando houver pedido explícito de prática/novo exercício/novo quiz/perguntas para treinar.
     - Se o aluno fizer uma pergunta de conteúdo ("o que/quem/quando/onde/porque/como", "qual é a resposta", "dá a solução"), classifica como Explanation, não Exercise.
     - Se a última mensagem do aluno for uma tentativa de resposta a uma pergunta do Tutor imediatamente anterior (mesmo sem a palavra "corrige"), classifica como Correction.
+    - MAS só classifiques como Correction se a pergunta anterior do Tutor for explicitamente uma pergunta de exercício, quiz, teste, avaliação, correção ou verificação de conhecimento.
+    - Para ser Correction, deve haver sinais claros de contexto avaliativo, como "pergunta", "exercício", "quiz", "teste", "responde", "corrige", "avalia", "está certo?" ou equivalente.
+    - Se esses sinais explícitos não existirem, não assumes Correction por defeito.
+    - Se a pergunta anterior do Tutor servir apenas para esclarecer, afunilar ou confirmar o que o aluno quer saber, então a resposta do aluno NÃO é Correction.
+    - Quando o Tutor estiver a fazer uma pergunta de clarificação do pedido do aluno (por exemplo: "queres um resumo geral ou as causas?", "estás a perguntar pelos Romanos em geral ou pela expansão?", "queres uma explicação simples ou mais detalhada?"), a resposta do aluno deve ser tratada como continuação do pedido original.
+    - Nesses casos, se o aluno responder com uma escolha curta, uma preferência, um foco temático ou um esclarecimento do que quer aprender, classifica como Explanation.
+    - Se o Tutor estiver a explicar matéria e fizer pequenas perguntas socráticas, de envolvimento ou de reflexão para guiar o raciocínio do aluno, a resposta do aluno continua a pertencer a Explanation, não a Correction.
     - Se o Tutor acabou de enviar um exercício/pergunta e o aluno responde com:
       - uma opção ("A", "B", "C", "D"),
       - "verdadeiro/falso",
       - uma frase curta com facto/resolução,
       então é Correction.
     - Mas se o aluno mencionar várias opções possíveis, indecisão, dúvida comparativa ou pedido de ajuda entre alternativas, isso é Hint e não Correction.
+    - Distingue entre:
+      - pergunta do Tutor para avaliar conhecimento do aluno -> a resposta do aluno é Correction;
+      - pergunta do Tutor para perceber melhor o que o aluno quer -> a resposta do aluno é Explanation.
     - Se o Student pedir para "fazer perguntas" / "fazer um quiz" / "testar-me", isso é Exercise.
     - Se o Student pedir "dá exemplos", decide assim:
       - se são exemplos para compreender → Explanation
@@ -89,6 +99,13 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "Aqui vai a minha resposta… podes corrigir?" -> Correction
     Tutor: "Pergunta: Em que ano começou a Revolução Francesa?"
     Student: "1789." -> Correction
+    Student: "Quero mais sobre as causas." -> Explanation
+    Tutor: "Queres uma visão geral dos Romanos ou preferes focar-te na expansão do império?"
+    Student: "Na expansão do império." -> Explanation
+    Tutor: "Quando dizes 'não percebi', estás a referir-te às causas ou às consequências?"
+    Student: "Às causas." -> Explanation
+    Tutor: "Já ouviste falar do Coliseu ou das estradas romanas? O que achas que motivou os Romanos a expandirem tanto o seu território?"
+    Student: "Talvez o facto de serem muitos soldados." -> Explanation
     Tutor: "Pergunta: Qual destas causas está mais ligada à crise financeira do Antigo Regime?"
     Student: "Dá-me uma pista, mas não a resposta." -> Hint
     Student: "Estou indeciso entre A e B." -> Hint

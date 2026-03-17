@@ -107,6 +107,7 @@ export interface ExplanationAgentInput {
   question: string
   student_profile: StudentProfile
   context_chunks: string[]
+  relevant_episodes: string[]
   
 }
 
@@ -143,6 +144,22 @@ export interface HintAgentInput {
 export interface MCOption {
   id: string
   text: string
+  
+}
+
+export interface MemoryDistillerInput {
+  chatHistory: ChatMessage[]
+  profile_summary?: string | null
+  
+}
+
+export interface MemoryEpisodeSummary {
+  summary_short: string
+  summary_long?: string | null
+  theme_key: string
+  theme_label: string
+  importance: number
+  confidence: number
   
 }
 

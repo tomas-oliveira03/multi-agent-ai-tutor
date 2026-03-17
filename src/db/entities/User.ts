@@ -3,6 +3,8 @@ import { Chat } from "./Chat";
 import { Profile } from "./Profile";
 import { ChatQuestion } from "./ChatQuestion";
 import { ProfileHistory } from "./ProfileHistory";
+import { MemoryEpisode } from "./MemoryEpisode";
+import { MemoryCheckpoint } from "./MemoryCheckpoint";
 
 @Entity()
 export class User {
@@ -28,7 +30,6 @@ export class User {
     @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
     updatedAt!: Date;
 
-
     @OneToOne(() => Profile, (profile) => profile.user)
     profile!: Profile;
 
@@ -40,5 +41,11 @@ export class User {
 
     @OneToMany(() => ProfileHistory, (profileHistory) => profileHistory.user)
     profileHistories!: ProfileHistory[];
+
+    @OneToMany(() => MemoryEpisode, (memoryEpisode) => memoryEpisode.user)
+    memoryEpisodes!: MemoryEpisode[];
+
+    @OneToMany(() => MemoryCheckpoint, (memoryCheckpoint) => memoryCheckpoint.user)
+    memoryCheckpoints!: MemoryCheckpoint[];
 
 }

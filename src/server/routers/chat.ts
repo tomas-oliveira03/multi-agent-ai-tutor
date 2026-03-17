@@ -10,6 +10,7 @@ import { SenderType } from "@/helpers/types";
 import TaskDispatcher from "../services/TaskDispatcher";
 import { updateChatPreview } from "../services/chatPreview";
 import { logger } from "@/lib/logger";
+import { sendMemoryConsolidation } from "@/queues/tasks";
 
 const router = express.Router();
 
@@ -161,6 +162,10 @@ router.post("/message", async (req: Request, res: Response) => {
         });
 
         TaskDispatcher.checkProfilingTaskTrigger(validatedData.chatId, user.profile.id);
+        await sendMemoryConsolidation({
+            chatId: validatedData.chatId,
+            userId: chat.userId,
+        });
 
         const newMesageId = newMessage.identifiers[0]!.id;
 

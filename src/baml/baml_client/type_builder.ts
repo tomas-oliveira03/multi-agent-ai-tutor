@@ -31,7 +31,7 @@ export default class TypeBuilder {
     
     ExampleAnswerCorrectionPayload: ClassViewer<'ExampleAnswerCorrectionPayload', "example_of_correct_answer">;
     
-    ExplanationAgentInput: ClassViewer<'ExplanationAgentInput', "chatHistory" | "question" | "student_profile" | "context_chunks">;
+    ExplanationAgentInput: ClassViewer<'ExplanationAgentInput', "chatHistory" | "question" | "student_profile" | "context_chunks" | "relevant_episodes">;
     
     GradeAgentResult: ClassViewer<'GradeAgentResult', "is_correct" | "grade" | "student_answer_interpreted" | "rationale">;
     
@@ -40,6 +40,10 @@ export default class TypeBuilder {
     HintAgentInput: ClassViewer<'HintAgentInput', "chatHistory" | "question" | "topic" | "type" | "true_false_payload" | "multiple_choice_payload" | "example_answer_payload">;
     
     MCOption: ClassViewer<'MCOption', "id" | "text">;
+    
+    MemoryDistillerInput: ClassViewer<'MemoryDistillerInput', "chatHistory" | "profile_summary">;
+    
+    MemoryEpisodeSummary: ClassViewer<'MemoryEpisodeSummary', "summary_short" | "summary_long" | "theme_key" | "theme_label" | "importance" | "confidence">;
     
     MultipleChoiceCorrectionPayload: ClassViewer<'MultipleChoiceCorrectionPayload', "options" | "correct_option_id">;
     
@@ -78,7 +82,7 @@ export default class TypeBuilder {
     constructor() {
         this.tb = new _TypeBuilder({
           classes: new Set([
-            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","HintAgentInput","MCOption","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
+            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","HintAgentInput","MCOption","MemoryDistillerInput","MemoryEpisodeSummary","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
           ]),
           enums: new Set([
             "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType","RequestedItemsStatus",
@@ -95,7 +99,7 @@ export default class TypeBuilder {
         ]);
         
         this.ExplanationAgentInput = this.tb.classViewer("ExplanationAgentInput", [
-          "chatHistory","question","student_profile","context_chunks",
+          "chatHistory","question","student_profile","context_chunks","relevant_episodes",
         ]);
         
         this.GradeAgentResult = this.tb.classViewer("GradeAgentResult", [
@@ -112,6 +116,14 @@ export default class TypeBuilder {
         
         this.MCOption = this.tb.classViewer("MCOption", [
           "id","text",
+        ]);
+        
+        this.MemoryDistillerInput = this.tb.classViewer("MemoryDistillerInput", [
+          "chatHistory","profile_summary",
+        ]);
+        
+        this.MemoryEpisodeSummary = this.tb.classViewer("MemoryEpisodeSummary", [
+          "summary_short","summary_long","theme_key","theme_label","importance","confidence",
         ]);
         
         this.MultipleChoiceCorrectionPayload = this.tb.classViewer("MultipleChoiceCorrectionPayload", [

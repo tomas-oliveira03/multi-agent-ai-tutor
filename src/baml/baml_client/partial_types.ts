@@ -20,7 +20,7 @@ $ pnpm add @boundaryml/baml
 
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
-import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
+import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MemoryDistillerInput,  MemoryEpisodeSummary,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
 import type * as types from "./types"
 
 /******************************************************************************
@@ -48,6 +48,7 @@ export namespace partial_types {
       question?: string | null
       student_profile?: StudentProfile | null
       context_chunks: string[]
+      relevant_episodes: string[]
     }
     export interface GradeAgentResult {
       is_correct?: boolean | null
@@ -76,6 +77,18 @@ export namespace partial_types {
     export interface MCOption {
       id?: string | null
       text?: string | null
+    }
+    export interface MemoryDistillerInput {
+      chatHistory: ChatMessage[]
+      profile_summary?: string | null
+    }
+    export interface MemoryEpisodeSummary {
+      summary_short?: string | null
+      summary_long?: string | null
+      theme_key?: string | null
+      theme_label?: string | null
+      importance?: number | null
+      confidence?: number | null
     }
     export interface MultipleChoiceCorrectionPayload {
       options: MCOption[]

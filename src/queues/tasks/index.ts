@@ -5,6 +5,7 @@ import { logger } from "@/lib/logger";
 import { inspect } from "./inspect/send-inspect";
 import { envs } from "@/config";
 import Redis from "ioredis";
+import { memoryConsolidation, sendMemoryConsolidation } from "./memory";
 
 export { tasksQueue, TASK_QUEUE_NAME } from './queue'
 
@@ -14,6 +15,7 @@ export const createTaskWorker = async () => {
 	const tasks: TaskWork[] = [
 		// Add your background jobs here
 		inspect,
+		memoryConsolidation,
 	]
 
 	const mainHandler = buildHandler(tasks)
@@ -40,5 +42,5 @@ export const createTaskWorker = async () => {
 
 
 
-
 export { sendInspect } from './inspect'
+export { sendMemoryConsolidation } from "./memory"

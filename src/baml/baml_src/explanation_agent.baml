@@ -3,6 +3,7 @@ class ExplanationAgentInput {
   question string
   student_profile StudentProfile
   context_chunks string[]
+  relevant_episodes string[]
 }
 
 
@@ -25,6 +26,7 @@ function ExplanationAgentRequest(payload: ExplanationAgentInput) -> string {
     - o perfil do aluno, com nível global, níveis por tópico, pontos fortes, dificuldades e preferências;
     - o histórico completo da conversa entre aluno e tutor;
     - a pergunta atual do aluno;
+    - pequenos resumos de memórias episódicas passadas, quando existirem;
     - excertos de texto adicionais, quando disponíveis.
 
     As mensagens estão marcadas como:
@@ -76,6 +78,7 @@ function ExplanationAgentRequest(payload: ExplanationAgentInput) -> string {
     - Explica datas e períodos de forma contextualizada.
     - Se o histórico indicar confusão, simplifica a explicação.
     - Não faças referências explícitas a excertos, chunks ou contexto fornecido.
+    - Não faças referências explícitas a memórias, episódios ou resumos internos.
     - Usa o perfil do aluno como instrução ativa, não apenas como contexto passivo.
     - Observa payload.student_profile.topic_levels para perceber se o tema da pergunta parece ser forte ou difícil para o aluno.
     - Se a pergunta estiver próxima de um tópico com nível baixo, simplifica mais, define melhor os conceitos e reduz saltos lógicos.
@@ -202,6 +205,13 @@ function ExplanationAgentRequest(payload: ExplanationAgentInput) -> string {
     HISTÓRICO DA CONVERSA:
     {% for message in payload.chatHistory %}
     {{ message.role }}: {{ message.content }}
+    {% endfor %}
+
+    ---
+
+    MEMÓRIAS EPISÓDICAS RELEVANTES:
+    {% for episode in payload.relevant_episodes %}
+    {{ episode }}
     {% endfor %}
 
     ---

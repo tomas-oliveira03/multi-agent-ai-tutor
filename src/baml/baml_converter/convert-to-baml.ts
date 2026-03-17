@@ -74,13 +74,20 @@ export function convertQuestionSelectorAgentToBaml(chatHistory: Message[], exist
 }
 
 
-export function convertExplanationAgentToBaml(profile: Profile, question: string, contextChunks: string[], chatHistory: Message[]): ExplanationAgentInput {
+export function convertExplanationAgentToBaml(
+    profile: Profile,
+    question: string,
+    contextChunks: string[],
+    chatHistory: Message[],
+    relevantEpisodes: string[],
+): ExplanationAgentInput {
     const chat = convertChatHistoryToBaml(chatHistory);
     return {
         chatHistory: chat,
         question: question,
         student_profile: convertProfileToStudentProfile(profile),
         context_chunks: contextChunks,
+        relevant_episodes: relevantEpisodes,
     }
 }
 

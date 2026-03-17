@@ -44,6 +44,8 @@
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^8.0.0",
     "@boundaryml/baml": "^0.219.0",
+    "@bull-board/api": "^6.20.5",
+    "@bull-board/express": "^6.20.5",
     "@logdna/logger": "^2.6.11",
     "@pinecone-database/pinecone": "^7.1.0",
     "bcrypt": "^6.0.0",

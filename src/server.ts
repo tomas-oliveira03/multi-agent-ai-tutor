@@ -8,6 +8,7 @@ import { swaggerSpec } from "./lib/swagger";
 import cors from "cors";
 import { webSocketManager } from "./server/services/WebsocketManager";
 import { setLogLevel } from "@/baml/baml_client/config";
+import queueRouter from "./server/routers/queue";
 
 const app = express();
 
@@ -31,11 +32,13 @@ const startServer = async () => {
         app.use(cors());
         app.use(express.json());
         app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+        app.use("/queue/ui", queueRouter);
         app.use("/api", apiRouter);
 
         server = app.listen(envs.PORT, () => {
             logger.info(`Server is running at http://localhost:${envs.PORT}`);
             logger.info(`Swagger docs at http://localhost:${envs.PORT}/api/docs`);
+            logger.info(`Queue UI at http://localhost:${envs.PORT}/queue/ui`);
         });
         webSocketManager.initialize(server);
 

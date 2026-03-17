@@ -16,12 +16,9 @@ The right way to do this in this backend is not "store more chat". It is to sepa
 The backend already has the beginnings of a memory system:
 
 - `Message` is the raw source of truth for conversation history.
-- agents already fetch only the last few messages:
-  - `ExplanationAgent`: last 5
-  - `SocialAgent`: last 5
-  - `HintAgent`: last 5
-  - `OrchestratorAgent`: last 10
-  - `ProfilingAgent`: last 10
+- there is already a `MemoryService` that centralizes recent-message retrieval with agent-specific windows.
+- `OrchestratorAgent`, `SocialAgent`, `HintAgent`, and `ProfilingAgent` already use that shared short-term memory service.
+- `ExplanationAgent` is still reading recent `Message` rows directly instead of going through the shared memory layer.
 - `Profile` is already a compact long-term semantic memory about the student.
 - `ProfileHistory` is already an example of "recent evidence in, compressed durable state out".
 - the repo already has `ioredis` and worker scripts in `package.json`, which is a strong fit for async memory consolidation.
@@ -46,9 +43,9 @@ Do not create a new table for short-term memory. You already have it in `Message
 
 What should change:
 
-- stop hardcoding `take: 5` / `take: 10` inside each agent;
-- centralize this into a `MemoryService`;
-- make the window agent-specific.
+- keep the existing `MemoryService` as the single short-term memory entry point;
+- finish adoption in any agent still bypassing it, especially `ExplanationAgent`;
+- optionally add one higher-level retrieval method later if you want `recentMessages + long-term memory` from the same service boundary.
 
 Suggested defaults:
 
@@ -59,7 +56,7 @@ Suggested defaults:
 - `GraderAgent`: usually only the active question + latest answer
 - `ProfilingAgent`: 10-15 messages or last completed segment
 
-Reason: not every agent needs the same memory depth, and your current code treats recent history as an agent concern when it should be an infrastructure concern.
+Reason: not every agent needs the same memory depth, and the code is already moving in the right direction by treating recent history as infrastructure instead of ad hoc agent logic.
 
 ### 2. Long-term memory
 
@@ -213,9 +210,9 @@ No, not a new runtime agent in the same sense as `ExplanationAgent` or `HintAgen
 
 You need:
 
-- `MemoryService`
-- `MemoryRetrievalService`
-- `MemoryConsolidationWorker`
+- the existing `MemoryService`
+- a `MemoryRetrievalService` for long-term recall
+- a `MemoryConsolidationWorker`
 
 ### Async memory extraction path
 
@@ -247,7 +244,7 @@ I would not create separate "theme agent", "semantic memory agent", and "episodi
 
 Every agent should ask for memory through one interface.
 
-Example shape:
+Example end-state shape:
 
 ```ts
 MemoryService.getContext({
@@ -455,11 +452,16 @@ The clean integration points in this repo are:
 - `src/server/services/TaskDispatcher.ts`
   - do not put memory logic here beyond passing control to the right agent;
 - `src/agents/ExplanationAgent.ts`
-  - replace direct `Message.find(... take: 5)` usage with `MemoryService.getContext(...)`;
+  - stop bypassing the shared short-term memory layer;
+  - later add episodic-memory retrieval here first, because this is the agent that benefits most from it;
 - `src/agents/OrchestratorAgent.ts`
-  - replace direct recent-message fetch with the same shared short-term memory service;
+  - already uses `MemoryService`; leave it mostly short-term only;
 - `src/agents/ProfilingAgent.ts`
+  - already uses `MemoryService`;
   - optionally reuse episodic summaries later instead of always reading raw recent messages;
+- `src/agents/SocialAgent.ts` and `src/agents/HintAgent.ts`
+  - already use `MemoryService`;
+  - keep them short-term first and add long-term retrieval only if there is a strong product reason;
 - `src/baml/baml_src/explanation_agent.baml`
   - add a small long-term memory field, not full transcript recall.
 
@@ -472,17 +474,25 @@ relevant_episodes: string[]
 
 That keeps the prompt surface small and explicit.
 
-## Concrete implementation plan
+## Current baseline
+
+- `MemoryService` exists
+- agent-specific short-term windows exist
+- `OrchestratorAgent`, `SocialAgent`, `HintAgent`, and `ProfilingAgent` already use it
+- `ExplanationAgent` still needs to be moved onto the shared memory path
+- episodic and semantic long-term memory do not exist yet
+
+## Updated implementation plan
 
 ### Phase 1
 
-- create `MemoryService`
-- centralize recent-message retrieval
-- create `memory_episode`
-- create `memory_checkpoint`
-- create the enqueue/checkpoint plumbing for async consolidation
+- do not rebuild `MemoryService`
+- finish short-term memory adoption by moving `ExplanationAgent` onto the shared memory path
+- add `memory_episode`
+- add `memory_checkpoint`
+- add the enqueue/checkpoint plumbing for async consolidation
 - add `MemoryDistillerRequest`
-- add async worker that summarizes unsummarized segments into episodes
+- add an async worker that summarizes unsummarized message segments into episodes
 - inject 1-2 relevant episodes into `ExplanationAgent` only
 
 ### Phase 2
@@ -510,11 +520,12 @@ If I were implementing this here, I would do it this way:
 
 1. keep `Message` as raw short-term memory;
 2. keep `Profile` as durable learner profile memory;
-3. add `memory_episode` first for cross-chat resumability;
-4. add `memory_item` second for explanation-agent personalization;
-5. create one async memory distiller prompt, not many agents;
-6. expose memory to agents only through a shared retrieval service;
-7. avoid vector search until the basic behavior is validated.
+3. keep and extend the existing `MemoryService` for short-term retrieval rather than replacing it;
+4. add `memory_episode` first for cross-chat resumability;
+5. add `memory_item` second for explanation-agent personalization;
+6. create one async memory distiller prompt, not many agents;
+7. expose long-term memory to agents through a shared retrieval service;
+8. avoid vector search until the basic behavior is validated.
 
 That gives you the human-memory shape you want without making the system fragile too early.
 

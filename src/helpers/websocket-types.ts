@@ -9,17 +9,17 @@ export enum ConnectionStatus {
 }
 
 export type WebSocketMessage =
-    { 
-        event: WebSocketEvent.CONNECTION_STATUS; 
+    {
+        event: WebSocketEvent.CONNECTION_STATUS;
         data: {
             status: ConnectionStatus;
             message: string;
         };
         timestamp: Date;
     }
-    | 
-    { 
-        event: WebSocketEvent.CHAT_PREVIEW_TEXT_UPDATED; 
+    |
+    {
+        event: WebSocketEvent.CHAT_PREVIEW_TEXT_UPDATED;
         data: {
             chatId: string;
             previewText: string;

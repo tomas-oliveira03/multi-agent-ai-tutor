@@ -4,7 +4,8 @@ import { AppDataSource } from "@/db";
 import { ChatQuestion } from "@/db/entities/ChatQuestion";
 import { Message } from "@/db/entities/Message";
 import { Question } from "@/db/entities/Question";
-import { QuestionStatus } from "@/helpers/types";
+import { MemoryAgentName, QuestionStatus } from "@/helpers/types";
+import MemoryService from "@/server/services/MemoryService";
 
 class HintAgent {
 
@@ -36,15 +37,7 @@ class HintAgent {
             throw new Error("Question not found");
         }
 
-        const chatHistory = (await AppDataSource.getRepository(Message).find({
-            where: {
-                chatId: chatId
-            },
-            order: {
-                createdAt: "DESC"
-            },
-            take: 5
-        })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+        const chatHistory = await MemoryService.getRecentMessagesForAgent(chatId, MemoryAgentName.HINT);
         if (chatHistory.length === 0) {
             throw new Error("Chat history not found");
         }

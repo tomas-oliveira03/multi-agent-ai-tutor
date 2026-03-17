@@ -6,6 +6,8 @@ import { AppDataSource } from "@/db";
 import { Message } from "@/db/entities/Message";
 import { Profile } from "@/db/entities/Profile";
 import { ProfileHistory } from "@/db/entities/ProfileHistory";
+import { MemoryAgentName } from "@/helpers/types";
+import MemoryService from "@/server/services/MemoryService";
 
 
 class ProfilingAgent {
@@ -31,15 +33,7 @@ class ProfilingAgent {
             throw new Error("Profile not found");
         }
 
-        const chatHistory = (await AppDataSource.getRepository(Message).find({
-            where: {
-                chatId: chatId
-            },
-            order: {
-                createdAt: "DESC"
-            },
-            take: 10
-        })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());;
+        const chatHistory = await MemoryService.getRecentMessagesForAgent(chatId, MemoryAgentName.PROFILING);
         if (chatHistory.length === 0) {
             throw new Error("Chat history not found");
         }
@@ -49,7 +43,7 @@ class ProfilingAgent {
         // if (updatedProfile.confidence < 50){
         //     return
         // }
-        
+
         const safeGlobalLevel = this.safetyProfileCheck(profile.globalLevel, updatedProfile.globalLevel);
         const dateNow = new Date();
 
@@ -84,7 +78,7 @@ class ProfilingAgent {
             summary: updatedProfile.summary,
             createdAt: dateNow
         });
-        
+
 
         return;
     }

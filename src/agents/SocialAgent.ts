@@ -1,7 +1,8 @@
 import { b } from "@/baml/baml_client";
 import { convertSocialAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
-import { AppDataSource } from "@/db";
 import { Message } from "@/db/entities/Message";
+import MemoryService from "@/server/services/MemoryService";
+import { MemoryAgentName } from "@/helpers/types";
 
 class SocialAgent {
 
@@ -13,15 +14,7 @@ class SocialAgent {
     }
 
     async handleRequest(chatId: string): Promise<string> {
-        const chatHistory = (await AppDataSource.getRepository(Message).find({
-            where: {
-                chatId: chatId
-            },
-            order: {
-                createdAt: "DESC"
-            },
-            take: 5
-        })).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+        const chatHistory = await MemoryService.getRecentMessagesForAgent(chatId, MemoryAgentName.SOCIAL);
 
         return this.generate(chatHistory);
     }

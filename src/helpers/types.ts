@@ -1,6 +1,6 @@
 export enum Style {
-  DIRECT = "direct",
-  SOCRATIC = "socratic",
+    DIRECT = "direct",
+    SOCRATIC = "socratic",
 }
 
 export enum BloomLevel {
@@ -13,15 +13,15 @@ export enum BloomLevel {
 }
 
 export enum Detail {
-  SHORT = "short",
-  MEDIUM = "medium",
-  LONG = "long",
+    SHORT = "short",
+    MEDIUM = "medium",
+    LONG = "long",
 }
 
 export enum Tone {
-  ENCOURAGING = "encouraging",
-  NEUTRAL = "neutral",
-  FORMAL = "formal",
+    ENCOURAGING = "encouraging",
+    NEUTRAL = "neutral",
+    FORMAL = "formal",
 }
 
 
@@ -29,7 +29,7 @@ export enum SenderType {
     STUDENT = "student",
     TUTOR = "tutor"
 }
-    
+
 
 export enum QuestionType {
     TRUE_FALSE = "true_false",
@@ -97,4 +97,20 @@ export enum AgentForwardingType {
     SOCIAL_AGENT = "social_agent",
     OUT_OF_SCOPE_FALLBACK = "out_of_scope_fallback",
     GENERIC_FALLBACK = "generic_fallback",
+}
+
+export enum MemoryConsolidationJobStatus {
+    PENDING = "pending",
+    PROCESSING = "processing",
+    COMPLETED = "completed",
+    FAILED = "failed",
+}
+
+
+export enum MemoryAgentName {
+    EXPLANATION = "explanation",
+    ORCHESTRATOR = "orchestrator",
+    SOCIAL = "social",
+    HINT = "hint",
+    PROFILING = "profiling",
 }

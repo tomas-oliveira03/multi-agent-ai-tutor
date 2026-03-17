@@ -9,6 +9,7 @@ import { Message } from "@/db/entities/Message";
 import { SenderType } from "@/helpers/types";
 import TaskDispatcher from "../services/TaskDispatcher";
 import { updateChatPreview } from "../services/chatPreview";
+import { logger } from "@/lib/logger";
 
 const router = express.Router();
 

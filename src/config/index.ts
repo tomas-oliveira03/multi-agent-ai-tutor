@@ -20,7 +20,7 @@ class Envs {
     );
     public readonly REDIS_URL: string = this.getString(
         "REDIS_URL",
-        "redis://localhost:6420",
+        "redis://localhost:6381",
     );
     public readonly ENCRYPTION_SECRET_IV: string = this.getString(
         "ENCRYPTION_SECRET_IV",

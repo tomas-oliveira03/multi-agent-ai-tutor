@@ -11,5 +11,12 @@ services:
       POSTGRES_PASSWORD: 'thesis-service'
       POSTGRES_USER: 'thesis-service'
 
+  thesis-service-redis:
+    container_name: thesis-service-redis
+    image: redis:6.2.6-alpine
+    ports:
+      - '6381:6379'
+    restart: always
+
 volumes:
   thesis-service-db-data:

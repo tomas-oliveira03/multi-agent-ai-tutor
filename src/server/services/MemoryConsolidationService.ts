@@ -4,13 +4,23 @@ import { ChatRole } from "@/baml/baml_client";
 import { AppDataSource } from "@/db";
 import { MemoryCheckpoint } from "@/db/entities/MemoryCheckpoint";
 import { MemoryEpisode } from "@/db/entities/MemoryEpisode";
+import { MemoryItem } from "@/db/entities/MemoryItem";
 import { Message } from "@/db/entities/Message";
 import { Profile } from "@/db/entities/Profile";
-import { SenderType } from "@/helpers/types";
-import { Brackets } from "typeorm";
+import { MemoryItemKind, SenderType } from "@/helpers/types";
+import { createHash } from "crypto";
+import { Brackets, EntityManager } from "typeorm";
 
 const MIN_MESSAGES_TO_CONSOLIDATE = 4;
 const MAX_MESSAGES_PER_EPISODE = 8;
+const VALID_MEMORY_ITEM_KINDS = new Set(Object.values(MemoryItemKind));
+
+type DistilledMemoryItem = {
+    kind: string;
+    content: string;
+    confidence: number;
+    salience: number;
+};
 
 class MemoryConsolidationService {
     async consolidateChat(chatId: string, userId: string): Promise<boolean> {
@@ -31,21 +41,34 @@ class MemoryConsolidationService {
         const distillation = await this.distillMessages(messages, profile?.summary ?? null);
         const startMessage = messages[0]!;
         const endMessage = messages[messages.length - 1]!;
+        const themeKey = this.normalizeThemeKey(distillation.theme_key, distillation.theme_label);
+        const themeLabel = this.normalizeThemeLabel(distillation.theme_label, distillation.theme_key);
 
         await AppDataSource.transaction(async (manager) => {
-            await manager.getRepository(MemoryEpisode).insert({
+            const insertedEpisode = await manager.getRepository(MemoryEpisode).insert({
                 userId,
                 chatId,
                 startMessageId: startMessage.id,
                 endMessageId: endMessage.id,
                 summaryShort: distillation.summary_short.trim(),
                 summaryLong: distillation.summary_long?.trim() || null,
-                themeKey: this.normalizeThemeKey(distillation.theme_key, distillation.theme_label),
-                themeLabel: this.normalizeThemeLabel(distillation.theme_label, distillation.theme_key),
+                themeKey,
+                themeLabel,
                 importance: this.clampScore(distillation.importance),
                 confidence: this.clampScore(distillation.confidence),
                 sourceMessageCount: messages.length,
             });
+            const sourceEpisodeId = insertedEpisode.identifiers[0]?.id as string | undefined;
+
+            if (sourceEpisodeId) {
+                await this.upsertMemoryItems(manager, {
+                    userId,
+                    sourceEpisodeId,
+                    themeKey,
+                    memoryItems: distillation.memory_items ?? [],
+                    referenceTime: endMessage.createdAt,
+                });
+            }
 
             if (!checkpoint) {
                 await manager.getRepository(MemoryCheckpoint).insert({
@@ -108,6 +131,69 @@ class MemoryConsolidationService {
         return b.MemoryDistillerRequest(payload);
     }
 
+    private async upsertMemoryItems(
+        manager: EntityManager,
+        params: {
+            userId: string;
+            sourceEpisodeId: string;
+            themeKey: string;
+            memoryItems: DistilledMemoryItem[];
+            referenceTime: Date;
+        },
+    ): Promise<void> {
+        const { userId, sourceEpisodeId, themeKey, memoryItems, referenceTime } = params;
+        const memoryItemRepository = manager.getRepository(MemoryItem);
+
+        for (const memoryItem of memoryItems) {
+            const normalized = this.normalizeMemoryItem(memoryItem, themeKey);
+            if (!normalized) {
+                continue;
+            }
+
+            const existing = await memoryItemRepository.findOne({
+                where: {
+                    userId,
+                    dedupeKey: normalized.dedupeKey,
+                },
+            });
+
+            if (!existing) {
+                await memoryItemRepository.insert({
+                    userId,
+                    sourceEpisodeId,
+                    kind: normalized.kind,
+                    themeKey: normalized.themeKey,
+                    content: normalized.content,
+                    dedupeKey: normalized.dedupeKey,
+                    confidence: normalized.confidence,
+                    salience: normalized.salience,
+                    reinforcementCount: 1,
+                    firstSeenAt: referenceTime,
+                    lastSeenAt: referenceTime,
+                    updatedAt: new Date(),
+                    archivedAt: null,
+                });
+                continue;
+            }
+
+            await memoryItemRepository.update(
+                { id: existing.id },
+                {
+                    sourceEpisodeId,
+                    kind: normalized.kind,
+                    themeKey: normalized.themeKey,
+                    content: normalized.content,
+                    confidence: Math.max(existing.confidence, normalized.confidence),
+                    salience: Math.max(existing.salience, normalized.salience),
+                    reinforcementCount: existing.reinforcementCount + 1,
+                    lastSeenAt: referenceTime,
+                    updatedAt: new Date(),
+                    archivedAt: null,
+                },
+            );
+        }
+    }
+
     private normalizeThemeKey(themeKey: string, themeLabel: string): string {
         const base = (themeKey || themeLabel || "chat_memory")
             .normalize("NFD")
@@ -122,6 +208,49 @@ class MemoryConsolidationService {
     private normalizeThemeLabel(themeLabel: string, themeKey: string): string {
         const value = (themeLabel || themeKey || "Memoria da conversa").trim();
         return value.slice(0, 200);
+    }
+
+    private normalizeMemoryItem(memoryItem: DistilledMemoryItem, themeKey: string) {
+        const kind = this.normalizeMemoryItemKind(memoryItem.kind);
+        if (!kind) {
+            return null;
+        }
+
+        const content = memoryItem.content.trim().replace(/\s+/g, " ").slice(0, 400);
+        if (content.length < 12) {
+            return null;
+        }
+
+        return {
+            kind,
+            themeKey,
+            content,
+            dedupeKey: this.buildMemoryItemDedupeKey(kind, themeKey, content),
+            confidence: this.clampScore(memoryItem.confidence),
+            salience: this.clampScore(memoryItem.salience),
+        };
+    }
+
+    private normalizeMemoryItemKind(value: string): MemoryItemKind | null {
+        const normalized = value.trim().toLowerCase() as MemoryItemKind;
+        if (!VALID_MEMORY_ITEM_KINDS.has(normalized)) {
+            return null;
+        }
+
+        return normalized;
+    }
+
+    private buildMemoryItemDedupeKey(kind: MemoryItemKind, themeKey: string, content: string): string {
+        const normalizedContent = content
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
+
+        return createHash("sha1")
+            .update(`${kind}:${themeKey}:${normalizedContent}`)
+            .digest("hex");
     }
 
     private clampScore(value: number): number {

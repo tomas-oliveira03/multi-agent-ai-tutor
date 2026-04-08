@@ -1,7 +1,8 @@
 import { Chat } from "./Chat";
+import { MemoryItem } from "./MemoryItem";
 import { Message } from "./Message";
 import { User } from "./User";
-import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, Index, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class MemoryEpisode {
@@ -58,4 +59,7 @@ export class MemoryEpisode {
 
     @ManyToOne(() => Message)
     endMessage!: Message;
+
+    @OneToMany(() => MemoryItem, (memoryItem) => memoryItem.sourceEpisode)
+    memoryItems!: MemoryItem[];
 }

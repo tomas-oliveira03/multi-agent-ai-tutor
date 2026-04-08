@@ -3,6 +3,13 @@ class MemoryDistillerInput {
   profile_summary string?
 }
 
+class MemoryItemCandidate {
+  kind string
+  content string
+  confidence int
+  salience int
+}
+
 class MemoryEpisodeSummary {
   summary_short string
   summary_long string?
@@ -10,6 +17,7 @@ class MemoryEpisodeSummary {
   theme_label string
   importance int
   confidence int
+  memory_items MemoryItemCandidate[]
 }
 
 function MemoryDistillerRequest(input: MemoryDistillerInput) -> MemoryEpisodeSummary {
@@ -33,6 +41,15 @@ function MemoryDistillerRequest(input: MemoryDistillerInput) -> MemoryEpisodeSum
     - `theme_label`: tema humano curto, em pt-PT.
     - `importance`: inteiro de 0 a 100. Mais alto quando o segmento contém uma dúvida importante, recorrente ou central ao estudo.
     - `confidence`: inteiro de 0 a 100. Mais alto quando o tema e o resumo são claros e explícitos.
+    - `memory_items`: 0 a 4 memórias semânticas duráveis extraídas do segmento.
+    - cada item em `memory_items` deve ser realmente útil em conversas futuras, não apenas um detalhe momentâneo.
+    - `kind` só pode ser um destes valores: `preference`, `goal`, `misconception`, `strength`, `difficulty`, `topic_interest`, `conversation_callback`.
+    - `content` deve ser uma frase curta em pt-PT, reutilizável em chats futuros e fiel ao que está explícito no segmento.
+    - usa `misconception` apenas quando o erro ou a confusão do aluno estiver clara.
+    - usa `difficulty` quando o segmento mostrar uma dificuldade recorrente ou relevante, mesmo que não haja erro explícito.
+    - usa `conversation_callback` quando houver um assunto que faça sentido retomar mais tarde.
+    - não cries itens redundantes com o `summary_short`.
+    - se o segmento não justificar memória semântica estável, devolve `memory_items` vazio.
     - Se o segmento for social ou pouco informativo, usa um tema simples e baixa importance.
 
     PERFIL (apenas contexto, pode estar vazio):

@@ -79,6 +79,7 @@ export function convertExplanationAgentToBaml(
     question: string,
     contextChunks: string[],
     chatHistory: Message[],
+    relevantMemories: string[],
     relevantEpisodes: string[],
 ): ExplanationAgentInput {
     const chat = convertChatHistoryToBaml(chatHistory);
@@ -87,6 +88,7 @@ export function convertExplanationAgentToBaml(
         question: question,
         student_profile: convertProfileToStudentProfile(profile),
         context_chunks: contextChunks,
+        relevant_memories: relevantMemories,
         relevant_episodes: relevantEpisodes,
     }
 }

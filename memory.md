@@ -18,12 +18,13 @@ The backend already has the beginnings of a memory system:
 - `Message` is the raw source of truth for conversation history.
 - there is already a `MemoryService` that centralizes recent-message retrieval with agent-specific windows.
 - `OrchestratorAgent`, `SocialAgent`, `HintAgent`, and `ProfilingAgent` already use that shared short-term memory service.
-- `ExplanationAgent` is still reading recent `Message` rows directly instead of going through the shared memory layer.
+- `ExplanationAgent` now also goes through the shared memory layer for recent chat history.
 - `Profile` is already a compact long-term semantic memory about the student.
 - `ProfileHistory` is already an example of "recent evidence in, compressed durable state out".
-- the repo already has `ioredis` and worker scripts in `package.json`, which is a strong fit for async memory consolidation.
+- there is now a first episodic memory layer with `MemoryEpisode`, `MemoryCheckpoint`, `MemoryRetrievalService`, and `MemoryConsolidationService`.
+- the repo already has `ioredis`, BullMQ workers, and Docker Redis setup, which fits async memory consolidation well.
 
-So the missing part is not basic storage. The missing part is a memory layer between `Message` and the agents.
+So the missing part is no longer the first memory layer. The missing part is typed long-term memory and better retrieval quality on top of the current episodic foundation.
 
 ## Recommendation in one sentence
 
@@ -319,7 +320,7 @@ The user-facing request should never wait for this.
 Operational note:
 
 - if you enqueue after every response, deduplicate jobs by `chat_id` so multiple fast messages do not create pointless overlapping work;
-- this repo has `ioredis`, but `docker-compose.yml` does not currently start Redis, so you should either add a Redis service or start with a Postgres-backed outbox/job table first.
+- Redis is already present in `docker-compose.yml`, so the remaining queue concern is deduplication and operational robustness, not missing infra.
 
 ## How to group conversations into themes
 
@@ -478,41 +479,51 @@ That keeps the prompt surface small and explicit.
 
 - `MemoryService` exists
 - agent-specific short-term windows exist
-- `OrchestratorAgent`, `SocialAgent`, `HintAgent`, and `ProfilingAgent` already use it
-- `ExplanationAgent` still needs to be moved onto the shared memory path
-- episodic and semantic long-term memory do not exist yet
+- `OrchestratorAgent`, `SocialAgent`, `HintAgent`, `ProfilingAgent`, and `ExplanationAgent` already use shared short-term retrieval
+- `memory_episode` and `memory_checkpoint` exist
+- async consolidation exists and is enqueued after tutor responses
+- `ExplanationAgent` already receives 1-2 relevant episodic summaries
+- semantic memory as typed `memory_item` rows does not exist yet
 
 ## Updated implementation plan
 
 ### Phase 1
 
-- do not rebuild `MemoryService`
-- finish short-term memory adoption by moving `ExplanationAgent` onto the shared memory path
-- add `memory_episode`
-- add `memory_checkpoint`
-- add the enqueue/checkpoint plumbing for async consolidation
-- add `MemoryDistillerRequest`
-- add an async worker that summarizes unsummarized message segments into episodes
-- inject 1-2 relevant episodes into `ExplanationAgent` only
+Completed.
+
+What landed:
+
+- `MemoryService` remains the short-term memory entry point
+- `ExplanationAgent` now uses the shared short-term memory path
+- `memory_episode` exists
+- `memory_checkpoint` exists
+- async consolidation is enqueued after tutor responses
+- `MemoryDistillerRequest` exists
+- a worker summarizes unconsolidated message segments into episodes
+- `ExplanationAgent` receives relevant episodic summaries
 
 ### Phase 2
 
 - create `memory_item`
 - extract typed memory items from episodes
 - retrieve top 3-5 memory items for `ExplanationAgent`
-- add theme normalization
+- deduplicate memory consolidation jobs by `chat_id`
+
+Notes:
+
+- basic theme normalization already exists on episode write;
+- this phase should focus on semantic memory, not on redoing episodic plumbing.
 
 ### Phase 3
 
-- add `memory_theme`
-- support cross-chat resume by theme
-- add embedding-based retrieval
-- add recency decay and reinforcement scoring
+- optionally add `memory_theme` if theme-based cross-chat resume is a real product requirement
+- improve retrieval quality for older memories with recency decay and reinforcement scoring
+- consider embedding-based retrieval only after `memory_item` exists and simple retrieval shows real misses
 
-### Phase 4
+Notes:
 
-- optionally add fuzzy recall behavior behind a flag
-- keep the source transcript and memory summaries separate
+- a first version of cross-chat episodic recall already exists through episode retrieval by `user_id`;
+- this phase should be about improving retrieval quality, not adding complexity by default.
 
 ## My recommendation for this codebase
 

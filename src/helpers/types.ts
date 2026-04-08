@@ -106,6 +106,16 @@ export enum MemoryConsolidationJobStatus {
     FAILED = "failed",
 }
 
+export enum MemoryItemKind {
+    PREFERENCE = "preference",
+    GOAL = "goal",
+    MISCONCEPTION = "misconception",
+    STRENGTH = "strength",
+    DIFFICULTY = "difficulty",
+    TOPIC_INTEREST = "topic_interest",
+    CONVERSATION_CALLBACK = "conversation_callback",
+}
+
 
 export enum MemoryAgentName {
     EXPLANATION = "explanation",

@@ -107,6 +107,7 @@ export interface ExplanationAgentInput {
   question: string
   student_profile: StudentProfile
   context_chunks: string[]
+  relevant_memories: string[]
   relevant_episodes: string[]
   
 }
@@ -160,6 +161,15 @@ export interface MemoryEpisodeSummary {
   theme_label: string
   importance: number
   confidence: number
+  memory_items: MemoryItemCandidate[]
+  
+}
+
+export interface MemoryItemCandidate {
+  kind: string
+  content: string
+  confidence: number
+  salience: number
   
 }
 

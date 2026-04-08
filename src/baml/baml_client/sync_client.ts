@@ -22,7 +22,7 @@ import type { BamlRuntime, FunctionResult, BamlCtxManager, Image, Audio, Pdf, Vi
 import { toBamlError, BamlAbortError, ClientRegistry, type HTTPRequest } from "@boundaryml/baml"
 import type { Checked, Check, RecursivePartialNull as MovedRecursivePartialNull } from "./types"
 import type * as types from "./types"
-import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MemoryDistillerInput, MemoryEpisodeSummary, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
+import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MemoryDistillerInput, MemoryEpisodeSummary, MemoryItemCandidate, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
 import type TypeBuilder from "./type_builder"
 import { HttpRequest, HttpStreamRequest } from "./sync_request"
 import { LlmResponseParser, LlmStreamParser } from "./parser"

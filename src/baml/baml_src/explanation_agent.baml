@@ -3,6 +3,7 @@ class ExplanationAgentInput {
   question string
   student_profile StudentProfile
   context_chunks string[]
+  relevant_memories string[]
   relevant_episodes string[]
 }
 
@@ -26,6 +27,7 @@ function ExplanationAgentRequest(payload: ExplanationAgentInput) -> string {
     - o perfil do aluno, com nível global, níveis por tópico, pontos fortes, dificuldades e preferências;
     - o histórico completo da conversa entre aluno e tutor;
     - a pergunta atual do aluno;
+    - pequenas memórias semânticas relevantes sobre padrões do aluno, quando existirem;
     - pequenos resumos de memórias episódicas passadas, quando existirem;
     - excertos de texto adicionais, quando disponíveis.
 
@@ -205,6 +207,13 @@ function ExplanationAgentRequest(payload: ExplanationAgentInput) -> string {
     HISTÓRICO DA CONVERSA:
     {% for message in payload.chatHistory %}
     {{ message.role }}: {{ message.content }}
+    {% endfor %}
+
+    ---
+
+    MEMÓRIAS SEMÂNTICAS RELEVANTES:
+    {% for memory in payload.relevant_memories %}
+    {{ memory }}
     {% endfor %}
 
     ---

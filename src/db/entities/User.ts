@@ -5,6 +5,7 @@ import { ChatQuestion } from "./ChatQuestion";
 import { ProfileHistory } from "./ProfileHistory";
 import { MemoryEpisode } from "./MemoryEpisode";
 import { MemoryCheckpoint } from "./MemoryCheckpoint";
+import { MemoryItem } from "./MemoryItem";
 
 @Entity()
 export class User {
@@ -47,5 +48,8 @@ export class User {
 
     @OneToMany(() => MemoryCheckpoint, (memoryCheckpoint) => memoryCheckpoint.user)
     memoryCheckpoints!: MemoryCheckpoint[];
+
+    @OneToMany(() => MemoryItem, (memoryItem) => memoryItem.user)
+    memoryItems!: MemoryItem[];
 
 }

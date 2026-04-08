@@ -15,10 +15,11 @@ class ExplanationAgent {
         question: string,
         contextChunks: string[],
         chatHistory: Message[],
+        relevantMemories: string[],
         relevantEpisodes: string[],
     ): Promise<string> {
         
-        const bamlInput = convertExplanationAgentToBaml(profile, question, contextChunks, chatHistory, relevantEpisodes);
+        const bamlInput = convertExplanationAgentToBaml(profile, question, contextChunks, chatHistory, relevantMemories, relevantEpisodes);
 
         const bamlResponse = await b.ExplanationAgentRequest(bamlInput);
 
@@ -43,6 +44,11 @@ class ExplanationAgent {
 
         const question = chatHistory[chatHistory.length - 1]!;
         const previousMessages = chatHistory.slice(0, -1);
+        const relevantMemories = await MemoryRetrievalService.getRelevantMemories({
+            userId: profile.userId,
+            query: question.content,
+            limit: 4,
+        });
         const relevantEpisodes = await MemoryRetrievalService.getRelevantEpisodes({
             userId: profile.userId,
             chatId,
@@ -52,7 +58,7 @@ class ExplanationAgent {
 
         const contextChunks = await RagHandler.query(question.content);
 
-        const answer = await this.generate(profile, question.content, contextChunks, previousMessages, relevantEpisodes);
+        const answer = await this.generate(profile, question.content, contextChunks, previousMessages, relevantMemories, relevantEpisodes);
 
         return answer;
     }

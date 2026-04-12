@@ -4,7 +4,9 @@ import { AppDataSource } from "@/db";
 import { Profile } from "@/db/entities/Profile";
 import { convertExplanationAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
 import { MemoryAgentName } from "@/helpers/types";
-import RagHandler from "@/server/services/RagHandler";
+import RagHandler, {
+    QDRANT_SUBJECT_COLLECTION,
+} from "@/server/services/RagHandler";
 import MemoryRetrievalService from "@/server/services/MemoryRetrievalService";
 import MemoryService from "@/server/services/MemoryService";
 
@@ -56,7 +58,10 @@ class ExplanationAgent {
             limit: 2,
         });
 
-        const contextChunks = await RagHandler.query(question.content);
+        const contextChunks = await RagHandler.query(
+            question.content,
+            QDRANT_SUBJECT_COLLECTION,
+        );
 
         const answer = await this.generate(profile, question.content, contextChunks, previousMessages, relevantMemories, relevantEpisodes);
 

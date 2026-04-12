@@ -1,14 +1,11 @@
 import { Message } from "@/db/entities/Message";
 import { b } from "@/baml/baml_client";
 import { AppDataSource } from "@/db";
-import { Profile } from "@/db/entities/Profile";
 import { convertGraderAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
-import RagHandler from "@/server/services/RagHandler";
 import { Question } from "@/db/entities/Question";
-import { QuestionStatus, QuestionType } from "@/helpers/types";
+import { QuestionStatus } from "@/helpers/types";
 import { convertGradeAgentFromBaml } from "@/baml/baml_converter/convert-from-baml";
 import { ChatQuestion } from "@/db/entities/ChatQuestion";
-import { Chat } from "@/db/entities/Chat";
 
 class GraderAgent {
 

@@ -39,7 +39,12 @@ class Envs {
         EnvName.LOCAL,
     );
     public readonly LOGDNA_KEY: string = this.getString("LOGDNA_KEY", "");
-    public readonly PINECONE_API_KEY: string = this.getString("PINECONE_API_KEY", "");
+
+    public readonly OPENAI_API_KEY: string = this.getString("OPENAI_API_KEY", "");
+
+    public readonly QDRANT_URL: string = this.getString("QDRANT_URL", "http://localhost:6333");
+    public readonly QDRANT_API_KEY: string = this.getString("QDRANT_API_KEY", "");
+    
     public readonly JWT_SECRET: string = this.getString("JWT_SECRET", "changeme_jwt_secret");
     public readonly OMMIT_BAML_LOGS: boolean = this.getBool("OMMIT_BAML_LOGS", false);
     

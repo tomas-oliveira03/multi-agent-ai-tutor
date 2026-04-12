@@ -2,13 +2,13 @@ import ExplanationAgent from "@/agents/ExplanationAgent";
 import GraderAgent from "@/agents/GraderAgent";
 import HintAgent from "@/agents/HintAgent";
 import OrchestratorAgent from "@/agents/OrchestratorAgent";
-import ProfilingAgent from "@/agents/ProfilingAgent";
 import QuestionAgent from "@/agents/QuestionAgent";
 import QuestionSelectorAgent from "@/agents/QuestionSelectorAgent";
 import SocialAgent from "@/agents/SocialAgent";
 import { AppDataSource } from "@/db";
 import { Chat } from "@/db/entities/Chat";
 import { ActionType, AgentForwardingType, RequestedItemsStatus } from "@/helpers/types";
+import { sendProfiling } from "@/queues/tasks";
 
 
 class TaskDispatcher {
@@ -95,7 +95,10 @@ class TaskDispatcher {
             const chatMessageCount = chat.messageCount
             if (chatMessageCount % 10 === 0 && chatMessageCount !== 0) {
                 console.log(`Triggering profiling task for chat ${chatId} at message count ${chatMessageCount}`);
-                await ProfilingAgent.handleRequest(profileId, chatId);
+                await sendProfiling({
+                    chatId,
+                    profileId,
+                });
             }
 
         } 

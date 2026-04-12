@@ -2,10 +2,10 @@ import { TaskWork } from "../types";
 import { buildHandler, useWorker } from "../utils";
 import { TASK_QUEUE_NAME } from "./queue";
 import { logger } from "@/lib/logger";
-import { inspect } from "./inspect/send-inspect";
 import { envs } from "@/config";
 import Redis from "ioredis";
 import { memoryConsolidation, sendMemoryConsolidation } from "./memory";
+import { profiling, sendProfiling } from "./profiling";
 
 export { tasksQueue, TASK_QUEUE_NAME } from './queue'
 
@@ -14,8 +14,8 @@ export const createTaskWorker = async () => {
 
 	const tasks: TaskWork[] = [
 		// Add your background jobs here
-		inspect,
 		memoryConsolidation,
+		profiling,
 	]
 
 	const mainHandler = buildHandler(tasks)
@@ -39,8 +39,5 @@ export const createTaskWorker = async () => {
 
 	return worker
 }
-
-
-
-export { sendInspect } from './inspect'
 export { sendMemoryConsolidation } from "./memory"
+export { sendProfiling } from "./profiling"

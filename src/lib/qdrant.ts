@@ -15,6 +15,48 @@ export type QdrantPoint = {
     payload?: Record<string, unknown>;
 };
 
+type QdrantMatchValue = string | number | boolean;
+
+type QdrantFieldCondition = {
+    key: string;
+    match?: {
+        value?: QdrantMatchValue;
+        any?: QdrantMatchValue[];
+    };
+    range?: {
+        gt?: number | string;
+        gte?: number | string;
+        lt?: number | string;
+        lte?: number | string;
+    };
+};
+
+type QdrantIsNullCondition = {
+    is_null: {
+        key: string;
+    };
+};
+
+export type QdrantCondition = QdrantFieldCondition | QdrantIsNullCondition;
+
+export type QdrantFilter = {
+    must?: QdrantCondition[];
+    must_not?: QdrantCondition[];
+    should?: QdrantCondition[];
+};
+
+export type QdrantScoredPoint<TPayload extends Record<string, unknown>> = {
+    id: string | number;
+    score?: number;
+    payload?: TPayload;
+};
+
+type QdrantQueryResponse<TPayload extends Record<string, unknown>> = {
+    result?: {
+        points?: Array<QdrantScoredPoint<TPayload>>;
+    };
+};
+
 export type QdrantCollectionInfoResponse = {
     result?: {
         config?: {
@@ -106,6 +148,35 @@ export async function upsertPoints(
             body: JSON.stringify({ points }),
         },
     );
+}
+
+export async function queryPoints<TPayload extends Record<string, unknown>>(
+    collectionName: string,
+    vector: number[],
+    params: {
+        limit: number;
+        filter?: QdrantFilter;
+        scoreThreshold?: number;
+        withPayload?: boolean;
+        withVector?: boolean;
+    },
+): Promise<Array<QdrantScoredPoint<TPayload>>> {
+    const response = await fetchQdrantJson<QdrantQueryResponse<TPayload>>(
+        `/collections/${encodeURIComponent(collectionName)}/points/query`,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                query: vector,
+                limit: params.limit,
+                filter: params.filter,
+                score_threshold: params.scoreThreshold,
+                with_payload: params.withPayload ?? true,
+                with_vector: params.withVector ?? false,
+            }),
+        },
+    );
+
+    return response.result?.points ?? [];
 }
 
 export function extractVectorSize(collection: QdrantCollectionInfoResponse): number | undefined {

@@ -8,8 +8,10 @@ import { MemoryItem } from "@/db/entities/MemoryItem";
 import { Message } from "@/db/entities/Message";
 import { Profile } from "@/db/entities/Profile";
 import { MemoryItemKind, SenderType } from "@/helpers/types";
+import { logger } from "@/lib/logger";
 import { createHash } from "crypto";
-import { Brackets, EntityManager } from "typeorm";
+import { Brackets, EntityManager, In } from "typeorm";
+import MemoryVectorIndexService from "./MemoryVectorIndexService";
 
 const MIN_MESSAGES_TO_CONSOLIDATE = 4;
 const MAX_MESSAGES_PER_EPISODE = 8;
@@ -43,6 +45,8 @@ class MemoryConsolidationService {
         const endMessage = messages[messages.length - 1]!;
         const themeKey = this.normalizeThemeKey(distillation.theme_key, distillation.theme_label);
         const themeLabel = this.normalizeThemeLabel(distillation.theme_label, distillation.theme_key);
+        let sourceEpisodeId: string | undefined;
+        let indexedMemoryItemIds: string[] = [];
 
         await AppDataSource.transaction(async (manager) => {
             const insertedEpisode = await manager.getRepository(MemoryEpisode).insert({
@@ -58,10 +62,10 @@ class MemoryConsolidationService {
                 confidence: this.clampScore(distillation.confidence),
                 sourceMessageCount: messages.length,
             });
-            const sourceEpisodeId = insertedEpisode.identifiers[0]?.id as string | undefined;
+            sourceEpisodeId = insertedEpisode.identifiers[0]?.id as string | undefined;
 
             if (sourceEpisodeId) {
-                await this.upsertMemoryItems(manager, {
+                indexedMemoryItemIds = await this.upsertMemoryItems(manager, {
                     userId,
                     sourceEpisodeId,
                     themeKey,
@@ -90,6 +94,10 @@ class MemoryConsolidationService {
                 },
             );
         });
+
+        if (sourceEpisodeId) {
+            await this.indexConsolidatedMemory(sourceEpisodeId, indexedMemoryItemIds);
+        }
 
         return true;
     }
@@ -140,9 +148,10 @@ class MemoryConsolidationService {
             memoryItems: DistilledMemoryItem[];
             referenceTime: Date;
         },
-    ): Promise<void> {
+    ): Promise<string[]> {
         const { userId, sourceEpisodeId, themeKey, memoryItems, referenceTime } = params;
         const memoryItemRepository = manager.getRepository(MemoryItem);
+        const affectedIds: string[] = [];
 
         for (const memoryItem of memoryItems) {
             const normalized = this.normalizeMemoryItem(memoryItem, themeKey);
@@ -158,7 +167,7 @@ class MemoryConsolidationService {
             });
 
             if (!existing) {
-                await memoryItemRepository.insert({
+                const insertedMemoryItem = await memoryItemRepository.insert({
                     userId,
                     sourceEpisodeId,
                     kind: normalized.kind,
@@ -173,6 +182,10 @@ class MemoryConsolidationService {
                     updatedAt: new Date(),
                     archivedAt: null,
                 });
+                const insertedId = insertedMemoryItem.identifiers[0]?.id as string | undefined;
+                if (insertedId) {
+                    affectedIds.push(insertedId);
+                }
                 continue;
             }
 
@@ -191,7 +204,10 @@ class MemoryConsolidationService {
                     archivedAt: null,
                 },
             );
+            affectedIds.push(existing.id);
         }
+
+        return affectedIds;
     }
 
     private normalizeThemeKey(themeKey: string, themeLabel: string): string {
@@ -259,6 +275,34 @@ class MemoryConsolidationService {
         }
 
         return Math.max(0, Math.min(100, Math.round(value)));
+    }
+
+    private async indexConsolidatedMemory(
+        sourceEpisodeId: string,
+        memoryItemIds: string[],
+    ): Promise<void> {
+        try {
+            const episode = await AppDataSource.getRepository(MemoryEpisode).findOne({
+                where: { id: sourceEpisodeId },
+            });
+            if (!episode) {
+                return;
+            }
+
+            const memoryItems = memoryItemIds.length > 0
+                ? await AppDataSource.getRepository(MemoryItem).find({
+                    where: { id: In(memoryItemIds) },
+                })
+                : [];
+
+            await MemoryVectorIndexService.upsertEpisodeAndItems(episode, memoryItems);
+        } catch (error) {
+            logger.error("Failed to index consolidated memory in Qdrant", {
+                sourceEpisodeId,
+                memoryItemIds,
+                error: error instanceof Error ? error.message : String(error),
+            });
+        }
     }
 }
 

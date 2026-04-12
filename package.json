@@ -9,6 +9,7 @@
     "start": "ts-node src/index.ts",
     "seed:profile-history": "ts-node -r tsconfig-paths/register src/scripts/mockProfileHistory.ts",
     "hydrate:collection": "ts-node -r tsconfig-paths/register src/scripts/collectionHydration.ts",
+    "backfill:memory": "ts-node -r tsconfig-paths/register src/scripts/memoryBackfill.ts",
     "start:worker": "node dist/src/worker.js",
     "dev": "node -r @swc-node/register src/server.ts",
     "dev:server": "NODE_NO_WARNINGS=1 nodemon -w src --exec ts-node -r tsconfig-paths/register src/server.ts",

@@ -1,7 +1,11 @@
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
-import { envs } from "@/config";
+import {
+    OPENAI_EMBEDDING_DIMENSION,
+    OPENAI_EMBEDDING_MODEL,
+    createEmbeddings,
+} from "@/lib/openaiEmbeddings";
 import {
     countPoints,
     createCollectionIfMissing,
@@ -12,10 +16,11 @@ import {
 import {
     QDRANT_MEMORY_COLLECTION,
     QDRANT_SUBJECT_COLLECTION,
-    RAG_EMBEDDING_DIMENSION,
-    RAG_EMBEDDING_MODEL,
-    RagCollectionName,
-} from "@/server/services/RagHandler";
+} from "@/server/services/vectorCollections";
+
+type RagCollectionName =
+    | typeof QDRANT_SUBJECT_COLLECTION
+    | typeof QDRANT_MEMORY_COLLECTION;
 
 const QDRANT_COLLECTIONS: RagCollectionName[] = [
     QDRANT_SUBJECT_COLLECTION,
@@ -36,17 +41,10 @@ type HistoryChunk = {
     text: string;
 };
 
-type OpenAIEmbeddingResponse = {
-    data?: Array<{
-        index: number;
-        embedding?: number[];
-    }>;
-};
-
 async function hydrateCollection(collectionName: RagCollectionName): Promise<boolean> {
     const created = await createCollectionIfMissing(
         collectionName,
-        RAG_EMBEDDING_DIMENSION,
+        OPENAI_EMBEDDING_DIMENSION,
     );
 
     const collection = await getCollection(collectionName);
@@ -57,10 +55,10 @@ async function hydrateCollection(collectionName: RagCollectionName): Promise<boo
     const configuredVectorSize = extractVectorSize(collection);
     if (
         configuredVectorSize !== undefined &&
-        configuredVectorSize !== RAG_EMBEDDING_DIMENSION
+        configuredVectorSize !== OPENAI_EMBEDDING_DIMENSION
     ) {
         throw new Error(
-            `Qdrant collection '${collectionName}' uses vector size ${configuredVectorSize}, expected ${RAG_EMBEDDING_DIMENSION} for ${RAG_EMBEDDING_MODEL}.`,
+            `Qdrant collection '${collectionName}' uses vector size ${configuredVectorSize}, expected ${OPENAI_EMBEDDING_DIMENSION} for ${OPENAI_EMBEDDING_MODEL}.`,
         );
     }
 
@@ -150,48 +148,6 @@ function normalizeHistoryChunk(raw: unknown, index: number): HistoryChunk {
     }
 
     return chunk as HistoryChunk;
-}
-
-async function createEmbeddings(inputs: string[]): Promise<number[][]> {
-    if (!envs.OPENAI_API_KEY) {
-        throw new Error("OPENAI_API_KEY is required to hydrate subject embeddings.");
-    }
-
-    const response = await fetch("https://api.openai.com/v1/embeddings", {
-        method: "POST",
-        signal: AbortSignal.timeout(30_000),
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${envs.OPENAI_API_KEY}`,
-        },
-        body: JSON.stringify({
-            input: inputs,
-            model: RAG_EMBEDDING_MODEL,
-            encoding_format: "float",
-        }),
-    });
-
-    if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(
-            `Embedding request failed with ${response.status}: ${errorText}`,
-        );
-    }
-
-    const body = (await response.json()) as OpenAIEmbeddingResponse;
-    const embeddings = (body.data ?? [])
-        .slice()
-        .sort((a, b) => a.index - b.index)
-        .map((item) => item.embedding)
-        .filter((embedding): embedding is number[] => Array.isArray(embedding));
-
-    if (embeddings.length !== inputs.length) {
-        throw new Error(
-            `Expected ${inputs.length} embeddings, received ${embeddings.length}.`,
-        );
-    }
-
-    return embeddings;
 }
 
 async function main(): Promise<void> {

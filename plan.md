@@ -1,358 +1,411 @@
-# Memory Architecture Plan
+# Memory Retrieval Migration Plan
 
-This plan describes how to evolve the current memory system into a cleaner and more robust architecture.
+## Goal
 
-The goal is to keep the current layered memory design, but improve long-term retrieval in a way that is both technically sound and easy to justify in the thesis.
+Replace the current lexical retrieval logic for `MemoryEpisode` and `MemoryItem` with a Qdrant-based vector retrieval pipeline, while keeping Postgres as the source of truth for writes and relational data.
 
-The recommended direction is:
+The target design is:
 
-- `Pinecone` for RAG content retrieval
-- `Postgres` as the source of truth for memory
-- `pgvector` inside Postgres for semantic memory retrieval
+- one shared Qdrant memory collection: `QDRANT_MEMORY_COLLECTION`
+- both episodes and memory items stored in that collection
+- `entity_type` payload field used to distinguish `episode` vs `memory_item`
+- hard filter by `userId`
+- soft boost for same `chatId` on episodic retrieval
+- hybrid ranking: vector similarity first, metadata boosts second
+- immediate upsert to Qdrant on write
+- one-time backfill for existing Postgres memory data
 
-This keeps external knowledge retrieval separate from user memory retrieval.
+## Current Problems
 
-## 1. Architectural Goal
+The current `MemoryRetrievalService` has several structural limits:
 
-Build a memory architecture with clear separation of concerns:
+- retrieval is lexical only, based on token overlap
+- retrieval only considers a recent window instead of the full user memory set
+- semantic matches with different wording are likely missed
+- memory episodes and memory items are ranked with hand-tuned heuristics before any semantic retrieval step
+- nothing written by `MemoryConsolidationService` is embedded or indexed in Qdrant
 
-- `Postgres` as the source of truth for structured memory state
-- `pgvector` as the semantic retrieval layer for long-term memory
-- `Pinecone` as the semantic retrieval layer for external RAG content
-- background workers as the consolidation and indexing pipeline
-- retrieval services as the ranking and filtering layer
-- agents as the memory-aware generation layer
+This means the current memory system is useful but shallow. It favors recent exact-token overlap over durable semantic relevance.
 
-This makes the system easier to explain academically:
+## Target Architecture
 
-- structured persistence lives in the relational database
-- semantic memory retrieval stays close to application state
-- external factual retrieval remains isolated in the RAG subsystem
-- retrieval logic sits between storage and generation
+### Source of Truth
 
-## 2. Why This Separation Is Better
+Postgres remains the source of truth for:
 
-The project has two different retrieval problems:
+- `MemoryEpisode`
+- `MemoryItem`
+- dedupe rules
+- update history
+- foreign keys and relational integrity
 
-### External knowledge retrieval
+Qdrant becomes a retrieval index only.
 
-This is classic RAG:
+### Qdrant Collection Shape
 
-- historical content
-- document chunks
-- read-heavy retrieval
-- large corpus search
+Use a single collection: `QDRANT_MEMORY_COLLECTION`.
 
-This fits `Pinecone` well.
+Each point should contain:
 
-### User memory retrieval
+- `id`: UUID
+- `vector`: OpenAI `text-embedding-3-small`
+- `payload.id`: Postgres row id
+- `payload.entity_type`: `"episode"` or `"memory_item"`
+- `payload.user_id`
+- `payload.chat_id` for episodes, nullable for memory items if needed
+- `payload.source_episode_id` for memory items
+- `payload.theme_key`
+- `payload.kind` for memory items
+- `payload.confidence`
+- `payload.importance` for episodes
+- `payload.salience` for memory items
+- `payload.reinforcement_count` for memory items
+- `payload.created_at`
+- `payload.last_seen_at`
+- `payload.archived_at`
+- `payload.content_text`: retrieval text used to build the embedding
 
-This is not classic RAG.
-It is application memory with:
+### Embedding Text Strategy
 
-- user ownership
-- chat ownership
-- relational links
-- archival and supersede logic
-- reinforcement logic
-- transactional consistency needs
+Define explicit embedding text builders instead of embedding raw fields ad hoc.
 
-This fits `Postgres` much better.
+For episodes, embed something like:
 
-Adding `pgvector` allows semantic search over memory while keeping the memory subsystem inside the main database.
+- `Tema: {themeLabel}`
+- `Chave: {themeKey}`
+- `Resumo curto: {summaryShort}`
+- `Resumo longo: {summaryLong}`
 
-For the thesis, this gives a stronger architecture than putting both concerns into Pinecone.
+For memory items, embed something like:
 
-## 3. Proposed Component Roles
+- `Tipo: {kind}`
+- `Tema: {themeKey}`
+- `Conteúdo: {content}`
 
-### Postgres
+This should be implemented in one dedicated mapper module so write and backfill paths use the exact same text construction.
 
-Postgres should continue to own:
+## Retrieval Strategy
 
-- `Profile`
-- `memory_checkpoint`
-- `memory_episode`
-- `memory_item`
-- chat and message history
+### Query Flow
 
-Postgres remains the authoritative source for:
+For both episodes and memory items:
 
-- correctness
-- relationships
-- lifecycle state
-- transactional updates
+1. create a query embedding with `text-embedding-3-small`
+2. search `QDRANT_MEMORY_COLLECTION`
+3. hard-filter by `user_id`
+4. hard-filter by `entity_type`
+5. apply hybrid reranking in application code
+6. return formatted strings to the calling agent
 
-### pgvector
+### Hard Filters
 
-`pgvector` should support semantic retrieval over:
+Always filter by:
 
-- `memory_episode`
-- `memory_item`
+- `user_id`
+- `entity_type`
 
-The embeddings should stay attached to the same memory subsystem rather than being moved into a separate external service.
+Additionally for memory items:
 
-This keeps:
+- exclude `archived_at != null`
 
-- memory writes simpler
-- lifecycle control local
-- retrieval consistent with relational state
+Do not hard-filter episodes by `chatId`. That should remain a ranking boost, not a retrieval boundary.
 
-### Pinecone
+### Hybrid Ranking
 
-`Pinecone` should remain dedicated to RAG over external knowledge content.
+Vector similarity should be the primary signal, but not the only one.
 
-It should not be responsible for user memory.
+Recommended ranking formula:
 
-This keeps the RAG subsystem clean and avoids mixing:
+- base score: Qdrant similarity score
+- same `chatId` boost for episodes
+- recency boost
+- `importance` boost for episodes
+- `confidence` boost for both
+- `salience` boost for memory items
+- `reinforcementCount` boost for memory items
+- `kind` boost for memory items, preserving the current preference for misconception/difficulty/callback memories
 
-- student memory
-- tutoring state
-- external historical knowledge
+Important constraint:
 
-### Background Worker
+- metadata boosts should be small enough that a semantically bad match cannot beat a strong semantic match
 
-The background worker should:
+### Retrieval Limits
 
-- consolidate recent raw messages into episodes and memory items
-- generate embeddings for new memory entries
-- store those embeddings in Postgres with `pgvector`
-- keep indexing asynchronous and outside the main response path
+Recommended initial retrieval pattern:
 
-### Retrieval Layer
+- query Qdrant for a larger candidate pool, e.g. `top 12` or `top 16`
+- rerank in application code
+- return final `limit` values to callers
 
-The retrieval layer should be split by concern:
+This is better than asking Qdrant for exactly the final count because hybrid reranking needs slack.
 
-- one service for long-term memory retrieval from Postgres + `pgvector`
-- one service for RAG retrieval from Pinecone
+## Write Path Changes
 
-Then the explanation agent consumes both outputs in a controlled way.
+### Immediate Upsert on Write
 
-## 4. Proposed Retrieval Flow
+`MemoryConsolidationService` should upsert vectors immediately after Postgres write success.
 
-At answer time:
+The transaction boundary should be:
 
-1. Load recent chat history from `Message`
-2. Load the student `Profile`
-3. Extract the current user question
-4. Generate an embedding for that question
-5. Query Postgres + `pgvector` for:
-   - relevant `memory_item` candidates
-   - relevant `memory_episode` candidates
-6. Filter memory candidates by metadata:
-   - same user
-   - not archived
-   - optional same-chat preference
-7. Rerank memory candidates using application logic:
-   - semantic similarity
-   - confidence
-   - salience
-   - reinforcement count
-   - freshness
-   - type boosts such as `misconception` or `difficulty`
-8. Query Pinecone for relevant RAG content
-9. Inject into the explanation agent:
-   - recent history
-   - profile
-   - selected semantic memories
-   - selected episodic memories
-   - selected RAG chunks
+1. write episode and memory items in Postgres
+2. commit transaction
+3. upsert corresponding vectors to Qdrant
 
-This creates a hybrid retrieval model with two parallel semantic sources:
+Do not put Qdrant network calls inside the DB transaction.
 
-- memory retrieval for personalization and continuity
-- RAG retrieval for factual support
+Reason:
 
-## 5. Proposed Write / Indexing Flow
+- database transactions should stay short
+- Qdrant/OpenAI failures should not roll back already-valid Postgres memory writes
 
-After a tutor interaction completes:
+### Failure Handling
 
-1. Save the student and tutor messages
-2. Trigger memory consolidation
-3. Read unprocessed messages after the checkpoint
-4. Distill them into:
-   - one `memory_episode`
-   - zero or more `memory_item`s
-5. Save those records in Postgres
-6. Generate embeddings for the new episode and memory items
-7. Store embeddings in Postgres through `pgvector`
-8. Advance the checkpoint
+If Qdrant upsert fails after Postgres commit:
 
-This preserves a strong separation:
+- log the failure clearly
+- keep Postgres state intact
+- mark the record for retry or rely on a reconciliation/backfill script
 
-- relational write path for memory truth
-- semantic indexing inside the same memory database
-- independent RAG indexing in Pinecone
+This means the migration plan should include a resync mechanism, not assume real-time upserts never fail.
 
-## 6. Data Model Strategy
+## Backfill and Sync
 
-### Keep in Postgres
+### One-Time Backfill Script
 
-- all canonical memory records
-- all relationships
-- all lifecycle state
-- all update logic
-- embeddings for `memory_episode`
-- embeddings for `memory_item`
+Create a dedicated script to backfill existing `MemoryEpisode` and `MemoryItem` rows into `QDRANT_MEMORY_COLLECTION`.
 
-This means the memory subsystem stays self-contained.
+The script should:
 
-### Keep in Pinecone
+- page through Postgres rows by user
+- build embedding text deterministically
+- create embeddings in batches
+- upsert points into Qdrant
+- skip archived memory items if desired, or include them with payload and filter later
+- be resumable
 
-- RAG document chunk embeddings
-- chunk metadata needed for external knowledge retrieval
+### Stable Point IDs
 
-This means the RAG subsystem also stays self-contained.
+For memory indexing, use stable deterministic point ids derived from Postgres ids, not random UUIDs.
 
-## 7. Retrieval Strategy Recommendation
+Reason:
 
-Do not use semantic similarity alone.
+- backfills and retries must be idempotent
+- updates to existing episodes/items should replace the same point
+- resync logic becomes simple and safe
 
-Use hybrid retrieval for memory:
+This is different from the current subject-content hydrator, where random ids were accepted because the collection is only loaded once when empty.
 
-- `pgvector` similarity as the primary recall step
-- metadata filtering to avoid invalid candidates
-- custom reranking to preserve tutoring logic
+### Reconciliation Script
 
-Recommended reranking factors:
+Add a second script or mode that:
 
-- similarity score
-- memory kind
-- confidence
-- salience
-- reinforcement count
-- recency
-- same-chat bonus for episodes
+- scans for memory rows missing from Qdrant
+- reindexes rows whose content changed
+- can be run manually after incidents
 
-This is more defensible than either:
+This is the safety net for any OpenAI or Qdrant failure during normal writes.
 
-- pure keyword search
-- pure nearest-neighbor vector search
+## Implementation Plan
 
-For RAG, Pinecone can continue using its current semantic retrieval behavior.
+### Phase 1: Shared Vector Mapping Layer
 
-## 8. Memory Lifecycle Strategy
+Create a memory-vector mapping module responsible for:
 
-The architecture should define how memory changes over time.
+- converting `MemoryEpisode` to embedding text + payload
+- converting `MemoryItem` to embedding text + payload
+- generating deterministic Qdrant point ids from Postgres ids
 
-Recommended rules:
+Deliverables:
 
-- active memories can be reinforced by repeated evidence
-- stale memories can decay in weight
-- contradictory memories can be archived or superseded
-- resolved misconceptions should stop being retrieved
-- preferences can be updated when newer evidence appears
+- one mapper for episodes
+- one mapper for memory items
+- unit-testable pure functions
 
-This is important because good memory retrieval is not only about relevance.
-It is also about validity over time.
+### Phase 2: Qdrant Memory Index Service
 
-## 9. Reliability Requirements
+Create a dedicated service, separate from `RagHandler`, for memory indexing and retrieval.
 
-Before or during semantic memory adoption, the memory pipeline should become safer.
+Suggested responsibilities:
 
-Required improvements:
+- `upsertEpisode`
+- `upsertMemoryItem`
+- `upsertEpisodeAndItems`
+- `searchEpisodes`
+- `searchMemoryItems`
 
-- serialize consolidation per chat
-- make consolidation idempotent
-- prevent duplicate episodes from concurrent jobs
-- protect embedding updates from duplicate writes
-- add retry-safe upserts
+Deliverables:
 
-Without this, the semantic memory layer may index noisy or duplicated memory.
+- a `MemoryVectorIndexService`
+- shared Qdrant filter builders
+- shared embedding helper for memory queries
 
-## 10. Evaluation Plan
+### Phase 3: Backfill Script
 
-To justify the architecture in the thesis, compare:
+Add a script to index all historical memory data into `QDRANT_MEMORY_COLLECTION`.
 
-- current lexical retrieval
-- semantic retrieval with `pgvector`
-- hybrid retrieval with reranking
+Deliverables:
 
-Evaluate using scenarios such as:
+- paginated Postgres reader
+- batched embeddings
+- batched Qdrant upserts
+- progress logging
 
-- direct topic repetition
-- paraphrased follow-up questions
-- vague references to previous discussions
-- recurring misconceptions
-- long-gap recall of old but relevant memory
+### Phase 4: Retrieval Migration
 
-Useful evaluation criteria:
+Refactor `MemoryRetrievalService` so it:
 
-- retrieval relevance
-- personalization quality
-- continuity across sessions
-- reduction of repeated explanations
-- robustness to wording variation
+- stops using token overlap as the primary retrieval mechanism
+- calls `MemoryVectorIndexService`
+- applies hybrid reranking after Qdrant search
+- preserves the current output formatting contract
 
-You can also explain why the final architecture uses two semantic retrieval systems:
+Deliverables:
 
-- one for internal memory
-- one for external knowledge
+- vector-first `getRelevantEpisodes`
+- vector-first `getRelevantMemories`
+- temporary debug logging for score inspection
 
-That is a strong architectural argument, not a weakness.
+### Phase 5: Write-Side Integration
 
-## 11. Suggested Implementation Phases
+Update `MemoryConsolidationService` so new episodes and memory items are indexed into Qdrant immediately after DB commit.
 
-### Phase 1: Memory Schema Upgrade
+Deliverables:
 
-- add `pgvector` support
-- add embedding columns for `memory_episode`
-- add embedding columns for `memory_item`
-- keep the current lexical retrieval as fallback
+- post-commit upsert flow
+- logging for success/failure
+- retry/reconciliation note in code comments or docs
 
-### Phase 2: Embedding and Indexing
+### Phase 6: Cleanup
 
-- generate embeddings for `memory_episode`
-- generate embeddings for `memory_item`
-- persist embeddings in Postgres
+After vector retrieval is stable:
 
-### Phase 3: Hybrid Memory Retrieval
+- remove old lexical ranking code from `MemoryRetrievalService`
+- keep only formatting and any lightweight reranking helpers still needed
+- update docs to reflect the new retrieval model
 
-- query `pgvector` at answer time
-- rerank candidates with current business logic
-- integrate results into `ExplanationAgent`
+## Recommended Data Model Decisions
 
-### Phase 4: Reliability and Lifecycle
+### Keep Postgres Fields
 
-- fix concurrency and idempotency
-- add archive/supersede logic
-- refine reinforcement and decay rules
+Do not add embedding columns to Postgres.
 
-### Phase 5: Evaluation
+Reason:
 
-- compare lexical and semantic retrieval
-- measure quality improvements
-- document tradeoffs and architectural benefits
+- embeddings are already externalized to Qdrant
+- storing them in Postgres adds weight without helping the runtime path
 
-## 12. Recommended Thesis Positioning
+### Keep Existing Memory Tables
 
-The thesis argument should be:
+No major schema redesign is needed to start.
 
-- the system uses layered memory rather than raw transcript replay
-- structured memory is persisted relationally
-- semantic access to long-term user memory is handled inside Postgres with `pgvector`
-- external knowledge retrieval is handled separately through Pinecone
-- retrieval is hybrid, not purely lexical and not purely vector-based
-- asynchronous workers decouple memory creation from interactive response generation
+The existing `MemoryEpisode` and `MemoryItem` tables already hold enough information for:
 
-This gives a strong architectural narrative:
+- embedding text construction
+- filtering
+- reranking
+- backfill
 
-- persistence layer
-- semantic memory retrieval layer
-- external knowledge retrieval layer
-- generation layer
+Possible future schema additions, only if useful:
 
-That is cleaner than collapsing both memory and RAG into the same vector store.
+- `vectorIndexedAt`
+- `vectorContentHash`
+- `vectorSyncStatus`
 
-## 13. Final Recommendation
+These are optional, not required for the first migration.
 
-Yes, this is the recommended structure:
+## Retrieval Quality Plan
 
-- `Pinecone` for RAG
-- `Postgres` + `pgvector` for long-term memory
+### Baseline Evaluation
 
-That gives the project a cleaner, more mature, and more defensible architecture.
+Before deleting the lexical code, compare old vs new retrieval on a fixed set of real prompts.
 
-It also matches the actual nature of the two problems:
+Create a small evaluation set of:
 
-- RAG is external knowledge retrieval
-- memory is application state plus semantic recall
+- explanation questions
+- follow-up questions on prior confusion
+- prompts that should retrieve memory items
+- prompts that should retrieve episodic summaries
+
+For each query, inspect:
+
+- whether relevant memory is returned
+- ranking quality of top results
+- whether same-chat episodes are boosted appropriately
+- whether archived memory items stay excluded
+
+### Debug Logging
+
+Temporarily log:
+
+- vector score
+- reranked score
+- returned entity id
+- entity type
+- short preview
+
+This should be especially useful during rollout and can later be reduced.
+
+## Risks
+
+### Partial Index Drift
+
+Postgres may succeed while Qdrant/OpenAI fails.
+
+Mitigation:
+
+- post-commit indexing only
+- reconciliation script
+- clear logs
+
+### Overweight Metadata Boosts
+
+If metadata boosts are too large, semantically weaker matches can outrank better matches.
+
+Mitigation:
+
+- start with small boosts
+- validate on real prompts
+
+### Single Shared Collection Complexity
+
+A shared memory collection is the right tradeoff, but payload filters must stay disciplined.
+
+Mitigation:
+
+- centralize payload schema
+- centralize filter builders
+
+## Concrete File-Level Work
+
+Expected files to add or change:
+
+- `src/server/services/MemoryRetrievalService.ts`
+- `src/server/services/MemoryConsolidationService.ts`
+- `src/server/services/MemoryVectorIndexService.ts`
+- `src/server/services/memoryVectorMapper.ts`
+- `src/lib/qdrant.ts`
+- `src/scripts/memoryBackfill.ts`
+- `src/config/index.ts` only if new env vars become necessary
+
+## Recommended Order of Execution
+
+1. Add memory vector mapping helpers.
+2. Add `MemoryVectorIndexService`.
+3. Add backfill script for historical episodes/items.
+4. Run backfill into `QDRANT_MEMORY_COLLECTION`.
+5. Refactor `MemoryRetrievalService` to use vector search + hybrid reranking.
+6. Integrate immediate post-commit upserts into `MemoryConsolidationService`.
+7. Evaluate retrieval quality and tune boosts.
+8. Remove obsolete lexical retrieval code.
+
+## Success Criteria
+
+The migration is complete when:
+
+- memory retrieval no longer depends on token overlap over recent rows
+- both episodes and memory items are searchable through `QDRANT_MEMORY_COLLECTION`
+- writes to memory data are reflected in Qdrant automatically
+- backfill exists for historical memory data
+- retrieval is filtered by `userId`
+- episodes receive same-chat soft boosts, not hard filters
+- the old lexical path can be safely removed

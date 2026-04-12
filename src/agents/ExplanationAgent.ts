@@ -4,9 +4,7 @@ import { AppDataSource } from "@/db";
 import { Profile } from "@/db/entities/Profile";
 import { convertExplanationAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
 import { MemoryAgentName } from "@/helpers/types";
-import RagHandler, {
-    QDRANT_SUBJECT_COLLECTION,
-} from "@/server/services/RagHandler";
+import RagHandler, { QDRANT_SUBJECT_COLLECTION } from "@/server/services/RagHandler";
 import MemoryRetrievalService from "@/server/services/MemoryRetrievalService";
 import MemoryService from "@/server/services/MemoryService";
 

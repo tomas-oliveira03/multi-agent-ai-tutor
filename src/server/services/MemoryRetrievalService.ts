@@ -1,25 +1,26 @@
-import { AppDataSource } from "@/db";
-import { MemoryEpisode } from "@/db/entities/MemoryEpisode";
-import { MemoryItem } from "@/db/entities/MemoryItem";
 import { MemoryItemKind } from "@/helpers/types";
-import { IsNull } from "typeorm";
+import MemoryVectorIndexService, {
+    MemoryEpisodeVectorCandidate,
+    MemoryItemVectorCandidate,
+} from "./MemoryVectorIndexService";
+import {
+    MemoryEpisodePayload,
+    MemoryItemPayload,
+} from "./memoryVectorMapper";
 
-const EPISODE_SEARCH_LIMIT = 20;
-const MEMORY_ITEM_SEARCH_LIMIT = 30;
-const PORTUGUESE_STOP_WORDS = new Set([
-    "a", "ao", "aos", "as", "com", "da", "das", "de", "do", "dos", "e", "em",
-    "esta", "este", "foi", "na", "nas", "no", "nos", "o", "os", "ou", "para",
-    "por", "que", "se", "sem", "sobre", "um", "uma",
-]);
+const EPISODE_CANDIDATE_LIMIT = 12;
+const MEMORY_ITEM_CANDIDATE_LIMIT = 16;
 
-type EpisodeCandidate = {
-    episode: MemoryEpisode;
-    score: number;
+type RankedEpisodeCandidate = {
+    payload: MemoryEpisodePayload;
+    vectorScore: number;
+    finalScore: number;
 };
 
-type MemoryItemCandidate = {
-    memoryItem: MemoryItem;
-    score: number;
+type RankedMemoryItemCandidate = {
+    payload: MemoryItemPayload;
+    vectorScore: number;
+    finalScore: number;
 };
 
 class MemoryRetrievalService {
@@ -30,23 +31,21 @@ class MemoryRetrievalService {
         limit?: number;
     }): Promise<string[]> {
         const { userId, chatId, query, limit = 2 } = params;
-        const episodeRepository = AppDataSource.getRepository(MemoryEpisode);
-        const episodes = await episodeRepository.find({
-            where: { userId },
-            order: { createdAt: "DESC", id: "DESC" },
-            take: EPISODE_SEARCH_LIMIT,
+
+        const candidates = await MemoryVectorIndexService.searchEpisodes({
+            userId,
+            query,
+            candidateLimit: EPISODE_CANDIDATE_LIMIT,
         });
 
-        const rankedEpisodes = episodes
-            .map((episode, index) => ({
-                episode,
-                score: this.scoreEpisode(episode, query, chatId, index),
-            }))
-            .filter((candidate) => candidate.score > 0)
-            .sort((left, right) => right.score - left.score)
+        const rankedEpisodes = candidates
+            .map((candidate) => this.rankEpisodeCandidate(candidate, chatId))
+            .sort((left, right) => right.finalScore - left.finalScore)
             .slice(0, limit);
 
-        return rankedEpisodes.map(({ episode }) => this.formatEpisode(episode));
+        this.logEpisodeCandidates(query, rankedEpisodes);
+
+        return rankedEpisodes.map(({ payload }) => this.formatEpisode(payload));
     }
 
     async getRelevantMemories(params: {
@@ -55,126 +54,110 @@ class MemoryRetrievalService {
         limit?: number;
     }): Promise<string[]> {
         const { userId, query, limit = 4 } = params;
-        const memoryItemRepository = AppDataSource.getRepository(MemoryItem);
-        const memoryItems = await memoryItemRepository.find({
-            where: {
-                userId,
-                archivedAt: IsNull(),
-            },
-            order: { lastSeenAt: "DESC", id: "DESC" },
-            take: MEMORY_ITEM_SEARCH_LIMIT,
+
+        const candidates = await MemoryVectorIndexService.searchMemoryItems({
+            userId,
+            query,
+            candidateLimit: MEMORY_ITEM_CANDIDATE_LIMIT,
         });
 
-        const rankedMemories = memoryItems
-            .map((memoryItem, index) => ({
-                memoryItem,
-                score: this.scoreMemoryItem(memoryItem, query, index),
-            }))
-            .filter((candidate) => candidate.score > 0)
-            .sort((left, right) => right.score - left.score)
+        const rankedMemories = candidates
+            .map((candidate) => this.rankMemoryItemCandidate(candidate))
+            .sort((left, right) => right.finalScore - left.finalScore)
             .slice(0, limit);
 
-        return rankedMemories.map(({ memoryItem }) => this.formatMemoryItem(memoryItem));
+        this.logMemoryCandidates(query, rankedMemories);
+
+        return rankedMemories.map(({ payload }) => this.formatMemoryItem(payload));
     }
 
-    private scoreEpisode(episode: MemoryEpisode, query: string, chatId: string, recencyIndex: number): number {
-        const queryTokens = this.tokenize(query);
-        if (queryTokens.size === 0) {
+    private rankEpisodeCandidate(
+        candidate: MemoryEpisodeVectorCandidate,
+        chatId: string,
+    ): RankedEpisodeCandidate {
+        const { payload, vectorScore } = candidate;
+
+        let score = vectorScore;
+        score += payload.chat_id === chatId ? 0.08 : 0;
+        score += Math.min(payload.importance, 100) / 600;
+        score += Math.min(payload.confidence, 100) / 800;
+        score += this.getDateRecencyBoost(payload.created_at, 45, 0.06);
+
+        return {
+            payload,
+            vectorScore,
+            finalScore: score,
+        };
+    }
+
+    private rankMemoryItemCandidate(
+        candidate: MemoryItemVectorCandidate,
+    ): RankedMemoryItemCandidate {
+        const { payload, vectorScore } = candidate;
+
+        let score = vectorScore;
+        score += Math.min(payload.salience, 100) / 700;
+        score += Math.min(payload.confidence, 100) / 800;
+        score += Math.min(payload.reinforcement_count, 10) / 40;
+        score += this.getDateRecencyBoost(payload.last_seen_at, 60, 0.08);
+        score += this.getKindScoreBoost(payload.kind);
+
+        return {
+            payload,
+            vectorScore,
+            finalScore: score,
+        };
+    }
+
+    private getDateRecencyBoost(
+        value: string,
+        windowDays: number,
+        maxBoost: number,
+    ): number {
+        const timestamp = Date.parse(value);
+        if (Number.isNaN(timestamp)) {
             return 0;
         }
 
-        const themeTokens = this.tokenize(`${episode.themeKey} ${episode.themeLabel}`);
-        const summaryTokens = this.tokenize(`${episode.summaryShort} ${episode.summaryLong ?? ""}`);
+        const ageMs = Date.now() - timestamp;
+        if (ageMs <= 0) {
+            return maxBoost;
+        }
 
-        let score = this.overlapScore(queryTokens, themeTokens) * 4;
-        score += this.overlapScore(queryTokens, summaryTokens) * 2;
-        score += episode.chatId === chatId ? 0.5 : 0;
-        score += Math.max(0, 0.4 - recencyIndex * 0.05);
-        score += Math.min(episode.importance, 100) / 250;
-        score += Math.min(episode.confidence, 100) / 300;
-
-        return score;
-    }
-
-    private scoreMemoryItem(memoryItem: MemoryItem, query: string, recencyIndex: number): number {
-        const queryTokens = this.tokenize(query);
-        if (queryTokens.size === 0) {
+        const ageDays = ageMs / (1000 * 60 * 60 * 24);
+        if (ageDays >= windowDays) {
             return 0;
         }
 
-        const themeTokens = this.tokenize(memoryItem.themeKey);
-        const contentTokens = this.tokenize(memoryItem.content);
-        const themeOverlap = this.overlapScore(queryTokens, themeTokens);
-        const contentOverlap = this.overlapScore(queryTokens, contentTokens);
-        const lexicalOverlap = themeOverlap + contentOverlap;
-
-        if (lexicalOverlap === 0) {
-            return 0;
-        }
-
-        let score = themeOverlap * 3.5;
-        score += contentOverlap * 3;
-        score += Math.min(memoryItem.salience, 100) / 220;
-        score += Math.min(memoryItem.confidence, 100) / 260;
-        score += Math.min(memoryItem.reinforcementCount, 10) / 12;
-        score += Math.max(0, 0.35 - recencyIndex * 0.04);
-        score += this.getKindScoreBoost(memoryItem.kind);
-
-        return score;
+        return maxBoost * (1 - ageDays / windowDays);
     }
 
-    private tokenize(value: string): Set<string> {
-        return new Set(
-            value
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .toLowerCase()
-                .split(/[^a-z0-9]+/)
-                .filter((token) => token.length > 2 && !PORTUGUESE_STOP_WORDS.has(token)),
-        );
-    }
-
-    private overlapScore(left: Set<string>, right: Set<string>): number {
-        if (left.size === 0 || right.size === 0) {
-            return 0;
-        }
-
-        let overlap = 0;
-        for (const token of left) {
-            if (right.has(token)) {
-                overlap += 1;
-            }
-        }
-
-        return overlap / left.size;
-    }
-
-    private formatEpisode(episode: MemoryEpisode): string {
+    private formatEpisode(episode: MemoryEpisodePayload): string {
         const confidenceLabel = episode.confidence < 60 ? "Confiança moderada" : "Confiança alta";
-        return `Tema: ${episode.themeLabel}. ${confidenceLabel}. Resumo: ${episode.summaryShort}`;
+        return `Tema: ${episode.theme_label}. ${confidenceLabel}. Resumo: ${episode.summary_short}`;
+    }
+
+    private formatMemoryItem(memoryItem: MemoryItemPayload): string {
+        const kindLabel = this.getKindLabel(memoryItem.kind);
+        const confidenceLabel = memoryItem.confidence < 60 ? "Confiança moderada" : "Confiança alta";
+        return `${kindLabel}: ${memoryItem.content}. ${confidenceLabel}.`;
     }
 
     private getKindScoreBoost(kind: MemoryItemKind): number {
         switch (kind) {
             case MemoryItemKind.MISCONCEPTION:
-                return 0.35;
+                return 0.08;
             case MemoryItemKind.DIFFICULTY:
-                return 0.3;
+                return 0.06;
             case MemoryItemKind.CONVERSATION_CALLBACK:
-                return 0.25;
+                return 0.05;
             case MemoryItemKind.GOAL:
-                return 0.15;
+                return 0.03;
             case MemoryItemKind.TOPIC_INTEREST:
-                return 0.1;
+                return 0.02;
             default:
                 return 0;
         }
-    }
-
-    private formatMemoryItem(memoryItem: MemoryItem): string {
-        const kindLabel = this.getKindLabel(memoryItem.kind);
-        const confidenceLabel = memoryItem.confidence < 60 ? "Confiança moderada" : "Confiança alta";
-        return `${kindLabel}: ${memoryItem.content}. ${confidenceLabel}.`;
     }
 
     private getKindLabel(kind: MemoryItemKind): string {
@@ -194,6 +177,29 @@ class MemoryRetrievalService {
             case MemoryItemKind.CONVERSATION_CALLBACK:
                 return "Assunto a retomar";
         }
+    }
+
+    private logEpisodeCandidates(query: string, candidates: RankedEpisodeCandidate[]): void {
+        console.log(
+            `Episode retrieval for "${query}" returned ${candidates.length} candidates.`,
+        );
+        candidates.forEach((candidate, index) => {
+            console.log(
+                `Episode ${index + 1}: vector=${candidate.vectorScore.toFixed(4)} final=${candidate.finalScore.toFixed(4)} theme="${candidate.payload.theme_label}"`,
+            );
+        });
+    }
+
+    private logMemoryCandidates(query: string, candidates: RankedMemoryItemCandidate[]): void {
+        console.log(
+            `Memory item retrieval for "${query}" returned ${candidates.length} candidates.`,
+        );
+        candidates.forEach((candidate, index) => {
+            const preview = candidate.payload.content.slice(0, 120).replace(/\s+/g, " ");
+            console.log(
+                `Memory ${index + 1}: vector=${candidate.vectorScore.toFixed(4)} final=${candidate.finalScore.toFixed(4)} kind=${candidate.payload.kind} preview="${preview}"`,
+            );
+        });
     }
 }
 

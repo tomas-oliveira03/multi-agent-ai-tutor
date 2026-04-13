@@ -31,7 +31,6 @@ enum GradeLabel {
 }
 
 class GradeAgentResult {
-  is_correct bool
   grade GradeLabel
   student_answer_interpreted string
   rationale string
@@ -103,7 +102,6 @@ function GraderAgentRequest(gradeRequest: GradeRequest) -> GradeAgentResult {
 
     REGRAS DE OUTPUT:
     - grade ∈ {correct, partial, incorrect}
-    - is_correct só pode ser true se grade == correct
     - student_answer_interpreted: curto (ex.: "Verdadeiro", "Opção B", etc.)
 
     DADOS:

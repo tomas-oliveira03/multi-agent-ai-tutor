@@ -1,5 +1,5 @@
-import { OrchestratorAgentResult, RequestType, BloomLevel as BamlBloomLevel, RequestedItemsStatus as BamlRequestedItemsStatus, QuestionType as BamlQuestionType } from "@/baml/baml_client";
-import { ActionType, BloomLevel, Detail, QuestionSelectorResult, QuestionType, RequestedItemsStatus, Style, Tone } from "@/helpers/types";
+import { GradeLabel as BamlGradeLabel, OrchestratorAgentResult, RequestType, BloomLevel as BamlBloomLevel, RequestedItemsStatus as BamlRequestedItemsStatus, QuestionType as BamlQuestionType } from "@/baml/baml_client";
+import { ActionType, BloomLevel, Detail, QuestionGradeLabel, QuestionSelectorResult, QuestionType, RequestedItemsStatus, Style, Tone } from "@/helpers/types";
 import type { GradeAgentResult, QuestionAnalyzerResult, QuestionSelectorAgentResult as BamlQuestionSelectorAgentResult, StudentProfile } from "@/baml/baml_client";
 
 
@@ -52,9 +52,14 @@ export function convertProfilingAgentFromBaml(bamlResponse: StudentProfile) {
 }
 
 export function convertGradeAgentFromBaml(bamlResponse: GradeAgentResult) {
+    const gradeMap: Record<BamlGradeLabel, QuestionGradeLabel> = {
+        [BamlGradeLabel.Correct]: QuestionGradeLabel.CORRECT,
+        [BamlGradeLabel.Partial]: QuestionGradeLabel.PARTIAL,
+        [BamlGradeLabel.Incorrect]: QuestionGradeLabel.INCORRECT,
+    };
+
     return {
-        isCorrect: bamlResponse.is_correct,
-        grade: bamlResponse.grade,
+        grade: gradeMap[bamlResponse.grade],
         studentAnswerInterpreted: bamlResponse.student_answer_interpreted,
         rationale: bamlResponse.rationale,
     }

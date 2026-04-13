@@ -1,5 +1,5 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm"
-import { QuestionStatus } from "@/helpers/types";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm"
+import { QuestionGradeLabel, QuestionStatus } from "@/helpers/types";
 import { Chat } from "./Chat";
 import { Question } from "./Question";
 
@@ -22,6 +22,12 @@ export class ChatQuestion {
 
     @Column({ type: 'timestamptz', nullable: true })
     answeredAt!: Date | null;
+
+    @Column({ type: "varchar", nullable: true })
+    gradeLabel!: QuestionGradeLabel | null;
+
+    @Column({ type: "timestamptz", nullable: true })
+    gradedAt!: Date | null;
 
     @ManyToOne(() => Chat)
     chat!: Chat;

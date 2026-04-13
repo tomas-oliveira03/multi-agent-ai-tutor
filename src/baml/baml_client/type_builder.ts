@@ -33,7 +33,7 @@ export default class TypeBuilder {
     
     ExplanationAgentInput: ClassViewer<'ExplanationAgentInput', "chatHistory" | "question" | "student_profile" | "context_chunks" | "relevant_memories" | "relevant_episodes">;
     
-    GradeAgentResult: ClassViewer<'GradeAgentResult', "is_correct" | "grade" | "student_answer_interpreted" | "rationale">;
+    GradeAgentResult: ClassViewer<'GradeAgentResult', "grade" | "student_answer_interpreted" | "rationale">;
     
     GradeRequest: ClassViewer<'GradeRequest', "question" | "topic" | "type" | "true_false_payload" | "multiple_choice_payload" | "example_answer_payload" | "student_answer">;
     
@@ -105,7 +105,7 @@ export default class TypeBuilder {
         ]);
         
         this.GradeAgentResult = this.tb.classViewer("GradeAgentResult", [
-          "is_correct","grade","student_answer_interpreted","rationale",
+          "grade","student_answer_interpreted","rationale",
         ]);
         
         this.GradeRequest = this.tb.classViewer("GradeRequest", [

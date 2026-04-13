@@ -52,7 +52,6 @@ export namespace partial_types {
       relevant_episodes: string[]
     }
     export interface GradeAgentResult {
-      is_correct?: boolean | null
       grade?: types.GradeLabel | null
       student_answer_interpreted?: string | null
       rationale?: string | null

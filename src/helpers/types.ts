@@ -57,6 +57,12 @@ export enum QuestionStatus {
     SKIPPED = "skipped"
 }
 
+export enum QuestionGradeLabel {
+    CORRECT = "correct",
+    PARTIAL = "partial",
+    INCORRECT = "incorrect",
+}
+
 export interface TrueFalseAnswer {
     correctOption: boolean;
 }

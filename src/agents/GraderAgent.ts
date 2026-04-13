@@ -54,13 +54,16 @@ class GraderAgent {
         }
 
         const answer = await this.generate(latestChatQuestion.question, lastMessage.content);
+        const gradedAt = new Date();
 
         
         await AppDataSource.getRepository(ChatQuestion).update({
             id: latestChatQuestion.id
         }, {
             status: QuestionStatus.ANSWERED,
-            answeredAt: new Date()
+            answeredAt: gradedAt,
+            gradeLabel: answer.grade,
+            gradedAt,
         });
 
         return answer.rationale;

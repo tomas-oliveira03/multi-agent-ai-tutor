@@ -113,7 +113,6 @@ export interface ExplanationAgentInput {
 }
 
 export interface GradeAgentResult {
-  is_correct: boolean
   grade: GradeLabel
   student_answer_interpreted: string
   rationale: string

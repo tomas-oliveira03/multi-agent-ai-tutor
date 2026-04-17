@@ -64,12 +64,11 @@ class TaskDispatcher {
 
                 
                 case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:
-                    return "Sou um tutor de História de Portugal (7.º–9.º ano) só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios, o que preferes?";
+                    return "Sou um tutor de História de Portugal (7.º–9.º ano) e só consigo ajudar com conteúdos dessa disciplina. Posso explicar, propor ou corrigir exercícios.";
 
 
                 default:
-                    // Implement Generic Fallback handling here
-                    return "Generic Fallback response placeholder";
+                    return "Não percebi o teu pedido. Podes reformular ou dizer se queres uma explicação, um exercício, uma correção ou uma dica?";
             }
 
         } 

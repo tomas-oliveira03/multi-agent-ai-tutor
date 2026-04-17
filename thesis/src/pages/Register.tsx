@@ -46,6 +46,11 @@ export default function Register() {
         return;
       }
 
+      if (response.status === 409) {
+        setErrorMessage("An account with this email already exists.");
+        return;
+      }
+
       setErrorMessage("Unable to register with the provided data.");
     } catch {
       setErrorMessage("Connection error. Please verify the server is running.");

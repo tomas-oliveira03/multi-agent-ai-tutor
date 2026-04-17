@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  type FormEvent,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -251,6 +252,285 @@ function PlaceholderPage({
               </svg>
               Back to chats
             </Link>
+          </div>
+        </div>
+      </div>
+    </UtilityPageFrame>
+  );
+}
+
+function SettingsPage({
+  buildHeaders,
+}: {
+  buildHeaders: (includeJsonContentType?: boolean) => HeadersInit;
+}) {
+  const settingSections = [
+    {
+      id: "password",
+      label: "Password",
+      title: "Change password",
+      description: "Update the password used to sign in to your account.",
+      available: true,
+    },
+    {
+      id: "profile",
+      label: "Profile",
+      title: "Profile settings",
+      description: "Manage personal account details and preferences.",
+      available: false,
+    },
+    {
+      id: "notifications",
+      label: "Notifications",
+      title: "Notification settings",
+      description: "Control email and in-app communication preferences.",
+      available: false,
+    },
+    {
+      id: "sessions",
+      label: "Sessions",
+      title: "Session management",
+      description: "Review active sessions and device access.",
+      available: false,
+    },
+  ] as const;
+
+  const [activeSection, setActiveSection] = useState<(typeof settingSections)[number]["id"]>("password");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const selectedSection =
+    settingSections.find((section) => section.id === activeSection) ?? settingSections[0];
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!currentPassword || !newPassword || !confirmNewPassword || isSubmitting) {
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setSuccessMessage(null);
+      setErrorMessage("New password confirmation does not match.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/password`, {
+        method: "PATCH",
+        headers: buildHeaders(true),
+        body: JSON.stringify({
+          currentPassword,
+          newPassword,
+        }),
+      });
+
+      if (response.status === 401) {
+        setErrorMessage("Current password is incorrect.");
+        return;
+      }
+
+      if (!response.ok) {
+        setErrorMessage("Unable to update password right now. Please try again.");
+        return;
+      }
+
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmNewPassword("");
+      setSuccessMessage("Password updated successfully.");
+    } catch {
+      setErrorMessage("Connection error. Please verify the server is running.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <UtilityPageFrame
+      title="Settings"
+      subtitle="Manage your account security"
+      headerAction={
+        <Link
+          to="/chats"
+          className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back To Chats
+        </Link>
+      }
+    >
+      <div className="h-full overflow-y-auto">
+        <div className="mx-auto flex min-h-full w-full max-w-6xl items-start px-6 py-8">
+          <div className="grid w-full gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]">
+            <section className="soft-panel rounded-3xl border border-white/10 p-5 sm:p-6">
+              <div className="mb-5 px-2">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
+                  Settings Menu
+                </div>
+                <h2 className="font-display mt-3 text-2xl font-bold text-white">
+                  Account settings
+                </h2>
+                <p className="mt-2 text-sm leading-7 text-slate-400">
+                  Choose a settings area. Password change is available now; the
+                  rest are reserved for the next iterations.
+                </p>
+              </div>
+              <div className="space-y-2">
+                {settingSections.map((section) => {
+                  const isActive = activeSection === section.id;
+
+                  return (
+                    <button
+                      key={section.id}
+                      type="button"
+                      onClick={() => setActiveSection(section.id)}
+                      className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${
+                        isActive
+                          ? "border-cyan-300/45 bg-cyan-400/15 shadow-lg shadow-cyan-950/20"
+                          : "border-white/8 bg-slate-900/35 hover:border-cyan-300/20 hover:bg-slate-900/55"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <div className="text-sm font-semibold text-white">{section.label}</div>
+                          <div className="mt-1 text-xs leading-6 text-slate-400">
+                            {section.description}
+                          </div>
+                        </div>
+                        <span
+                          className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
+                            section.available
+                              ? "border border-emerald-300/25 bg-emerald-400/10 text-emerald-200"
+                              : "border border-white/10 bg-slate-800/80 text-slate-400"
+                          }`}
+                        >
+                          {section.available ? "Live" : "Soon"}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {selectedSection.id === "password" ? (
+              <section className="soft-panel rounded-3xl border border-white/10 p-7 sm:p-8">
+                <div className="mb-8">
+                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
+                    Security
+                  </div>
+                  <h2 className="font-display text-3xl font-bold text-white">
+                    {selectedSection.title}
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+                    Update your password for this account. The request is sent to
+                    the authenticated password endpoint using your current bearer token.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <label className="block">
+                    <span className="mb-2 block text-sm text-slate-300">Current password</span>
+                    <div className="field-shell rounded-xl px-4 py-3">
+                      <input
+                        type="password"
+                        value={currentPassword}
+                        onChange={(event) => setCurrentPassword(event.target.value)}
+                        placeholder="Enter your current password"
+                        autoComplete="current-password"
+                        required
+                        className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
+                      />
+                    </div>
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-2 block text-sm text-slate-300">New password</span>
+                    <div className="field-shell rounded-xl px-4 py-3">
+                      <input
+                        type="password"
+                        value={newPassword}
+                        onChange={(event) => setNewPassword(event.target.value)}
+                        placeholder="Enter your new password"
+                        autoComplete="new-password"
+                        required
+                        className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
+                      />
+                    </div>
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-2 block text-sm text-slate-300">Confirm new password</span>
+                    <div className="field-shell rounded-xl px-4 py-3">
+                      <input
+                        type="password"
+                        value={confirmNewPassword}
+                        onChange={(event) => setConfirmNewPassword(event.target.value)}
+                        placeholder="Repeat your new password"
+                        autoComplete="new-password"
+                        required
+                        className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
+                      />
+                    </div>
+                  </label>
+
+                  {errorMessage && (
+                    <p className="rounded-xl border border-rose-300/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+                      {errorMessage}
+                    </p>
+                  )}
+
+                  {successMessage && (
+                    <p className="rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+                      {successMessage}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="accent-button inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isSubmitting ? "Updating..." : "Update Password"}
+                  </button>
+                </form>
+              </section>
+            ) : (
+              <section className="soft-panel rounded-3xl border border-white/10 p-7 sm:p-8">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/60">
+                  <svg className="h-6 w-6 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 8v4m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"
+                    />
+                  </svg>
+                </div>
+                <div className="mt-6">
+                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+                    Coming Soon
+                  </div>
+                  <h2 className="font-display text-3xl font-bold text-white">
+                    {selectedSection.title}
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+                    {selectedSection.description} This area is listed in settings,
+                    but it is not implemented yet.
+                  </p>
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </div>
@@ -879,12 +1159,7 @@ export default function Chat() {
           <Route
             path="settings"
             element={
-              <PlaceholderPage
-                title="Settings"
-                description="This is a dummy settings page for now."
-                isSidebarHidden={isSidebarHidden}
-                onToggleSidebar={toggleSidebar}
-              />
+              <SettingsPage buildHeaders={buildHeaders} />
             }
           />
           <Route

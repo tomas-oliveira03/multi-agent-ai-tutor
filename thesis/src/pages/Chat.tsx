@@ -427,12 +427,17 @@ export default function Chat() {
   const isStatisticsRoute = location.pathname === "/chats/statistics";
   const shouldShowSidebar = !isSidebarHidden && !isStatisticsRoute;
 
-  const handleUnauthorized = useCallback(() => {
+  const clearClientSession = useCallback(() => {
     clearAuthSession();
     setAuthToken(null);
     setAuthUser(null);
+    setWsConnectionStatus(null);
+  }, []);
+
+  const handleUnauthorized = useCallback(() => {
+    clearClientSession();
     navigate("/login", { replace: true });
-  }, [navigate]);
+  }, [clearClientSession, navigate]);
 
   const buildHeaders = useCallback(
     (includeJsonContentType = false): HeadersInit => {
@@ -776,12 +781,27 @@ export default function Chat() {
     [dispatch, navigate, currentChatId, buildHeaders, handleUnauthorized]
   );
 
-  const handleLogout = useCallback(() => {
-    clearAuthSession();
-    setAuthToken(null);
-    setAuthUser(null);
-    navigate("/login", { replace: true });
-  }, [navigate]);
+  const handleLogout = useCallback(async () => {
+    try {
+      if (authToken) {
+        const response = await fetch(`${API_BASE_URL}/api/auth/logout`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${authToken}`,
+          },
+        });
+
+        if (!response.ok && response.status !== 401) {
+          console.error(`Failed to log out via API: ${response.status}`);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to log out via API:", error);
+    } finally {
+      clearClientSession();
+      navigate("/login", { replace: true });
+    }
+  }, [authToken, clearClientSession, navigate]);
 
   if (isLoadingChats) {
     return (

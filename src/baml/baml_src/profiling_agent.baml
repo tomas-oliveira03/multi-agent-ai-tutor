@@ -4,6 +4,13 @@ class Preferences {
   tone "encouraging" | "neutral" | "formal"
 }
 
+class RecentQuestionPerformance {
+  question string
+  topic string
+  type QuestionType
+  grade GradeLabel
+}
+
 class StudentProfile {
   global_level int
   confidence int
@@ -18,6 +25,7 @@ class ProfileAgentInput {
   last_profile_review StudentProfile
   current_proficiency_level int
   chatHistory ChatHistory
+  recent_question_performance RecentQuestionPerformance[]
 }
 
 function ProfilingAgentRequest(input: ProfileAgentInput) -> StudentProfile {
@@ -28,6 +36,7 @@ function ProfilingAgentRequest(input: ProfileAgentInput) -> StudentProfile {
     O teu objetivo é atualizar o perfil do aluno com base em evidência observável, usando:
     - o nível atual do aluno (input.current_proficiency_level) como ponto de partida;
     - o histórico recente da conversa (input.history);
+    - o desempenho recente em perguntas avaliadas, quando esse desempenho aconteceu dentro desta mesma janela recente;
     - a última avaliação (input.last_profile_review) apenas como contexto.
 
     Recebes o histórico recente de uma conversa entre um aluno e um tutor.
@@ -65,6 +74,10 @@ function ProfilingAgentRequest(input: ProfileAgentInput) -> StudentProfile {
 
     Regras adicionais:
     - Não inventes informação.
+    - Usa o desempenho recente em perguntas avaliadas apenas como evidência complementar.
+    - Não assumes que uma única resposta errada significa dificuldade estável; procura padrões.
+    - Não assumes que uma única resposta correta significa domínio estável; procura consistência.
+    - Se o histórico da conversa e o desempenho recente apontarem em direções diferentes, baixa confidence e mantém o perfil mais conservador.
     - Não inventes tópicos; só preenche topic_levels quando houver evidência clara no histórico.
     - strengths e difficulties: 1–3 pontos curtos, pt-PT.
     - summary: 1–2 frases curtas, pt-PT.
@@ -78,6 +91,14 @@ function ProfilingAgentRequest(input: ProfileAgentInput) -> StudentProfile {
     Histórico recente:
     {% for message in input.chatHistory %}
     {{ message.role }}: {{ message.content }}
+    {% endfor %}
+
+    Desempenho recente em perguntas avaliadas:
+    {% for result in input.recent_question_performance %}
+    - Pergunta: {{ result.question }}
+      Tópico: {{ result.topic }}
+      Tipo: {{ result.type }}
+      Resultado: {{ result.grade }}
     {% endfor %}
 
 
@@ -113,6 +134,14 @@ test profiling_agent_test {
         summary "Aluno em fase inicial de aprendizagem, demonstrando curiosidade sobre temas científicos."
       }
       current_proficiency_level 2
+      recent_question_performance [
+        {
+          question "Qual destas opções explica melhor a origem da crise do Antigo Regime?"
+          topic "Revolução Francesa"
+          type Multiple_choice
+          grade Partial
+        }
+      ]
       chatHistory [
         {
           role Student

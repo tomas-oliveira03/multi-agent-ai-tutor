@@ -1,20 +1,28 @@
 import { b } from "@/baml/baml_client";
-import type { StudentProfile } from "@/baml/baml_client";
+import type { RecentQuestionPerformance, StudentProfile } from "@/baml/baml_client";
 import { convertProfilingAgentFromBaml } from "@/baml/baml_converter/convert-from-baml";
-import { convertProfilingAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
+import {
+    convertProfilingAgentToBaml,
+    convertRecentQuestionPerformanceToBaml,
+} from "@/baml/baml_converter/convert-to-baml";
 import { AppDataSource } from "@/db";
+import { ChatQuestion } from "@/db/entities/ChatQuestion";
 import { Message } from "@/db/entities/Message";
 import { Profile } from "@/db/entities/Profile";
 import { ProfileHistory } from "@/db/entities/ProfileHistory";
-import { MemoryAgentName } from "@/helpers/types";
+import {
+    MemoryAgentName,
+    QuestionGradeLabel,
+    QuestionStatus,
+} from "@/helpers/types";
 import MemoryService from "@/server/services/MemoryService";
 
 
 class ProfilingAgent {
 
-    async generate(profile: Profile, chatHistory: Message[]) {
+    async generate(profile: Profile, chatHistory: Message[], recentQuestionPerformance: RecentQuestionPerformance[]) {
 
-        const bamlInput = convertProfilingAgentToBaml(profile, chatHistory);
+        const bamlInput = convertProfilingAgentToBaml(profile, chatHistory, recentQuestionPerformance);
 
         const bamlResponse = await b.ProfilingAgentRequest(bamlInput);
 
@@ -38,7 +46,8 @@ class ProfilingAgent {
             throw new Error("Chat history not found");
         }
 
-        const updatedProfile = await this.generate(profile, chatHistory);
+        const recentQuestionPerformance = await this.getRecentQuestionPerformance(chatId, chatHistory);
+        const updatedProfile = await this.generate(profile, chatHistory, recentQuestionPerformance);
 
         // if (updatedProfile.confidence < 50){
         //     return
@@ -101,6 +110,63 @@ class ProfilingAgent {
         }
 
         return newGlobalLevel;
+    }
+
+    private async getRecentQuestionPerformance(chatId: string, chatHistory: Message[]): Promise<RecentQuestionPerformance[]> {
+        if (chatHistory.length === 0) {
+            return [];
+        }
+
+        const windowStart = chatHistory[0]!.createdAt.getTime();
+        const windowEnd = chatHistory[chatHistory.length - 1]!.createdAt.getTime();
+
+        const answeredQuestions = await AppDataSource.getRepository(ChatQuestion).find({
+            where: {
+                chatId,
+                status: QuestionStatus.ANSWERED,
+            },
+            relations: {
+                question: true,
+            },
+            order: {
+                createdAt: "DESC",
+            },
+        });
+
+        return answeredQuestions
+            .filter((chatQuestion) => {
+                if (
+                    !chatQuestion.question ||
+                    !chatQuestion.gradeLabel ||
+                    !this.isProfileRelevantGrade(chatQuestion.gradeLabel)
+                ) {
+                    return false;
+                }
+
+                const referenceTime = (
+                    chatQuestion.gradedAt ??
+                    chatQuestion.answeredAt ??
+                    chatQuestion.createdAt
+                ).getTime();
+
+                return referenceTime >= windowStart && referenceTime <= windowEnd;
+            })
+            .slice()
+            .reverse()
+            .map((chatQuestion) => convertRecentQuestionPerformanceToBaml({
+                question: chatQuestion.question.content,
+                topic: chatQuestion.question.topic,
+                type: chatQuestion.question.type,
+                grade: chatQuestion.gradeLabel!,
+            }));
+    }
+
+    private isProfileRelevantGrade(
+        gradeLabel: QuestionGradeLabel | null,
+    ): gradeLabel is QuestionGradeLabel {
+        return gradeLabel === QuestionGradeLabel.CORRECT
+            || gradeLabel === QuestionGradeLabel.PARTIAL
+            || gradeLabel === QuestionGradeLabel.INCORRECT;
     }
 
 }

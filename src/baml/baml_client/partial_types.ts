@@ -20,7 +20,7 @@ $ pnpm add @boundaryml/baml
 
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
-import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MemoryDistillerInput,  MemoryEpisodeSummary,  MemoryItemCandidate,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
+import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MemoryDistillerInput,  MemoryEpisodeSummary,  MemoryItemCandidate,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RecentQuestionPerformance,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
 import type * as types from "./types"
 
 /******************************************************************************
@@ -115,6 +115,7 @@ export namespace partial_types {
       last_profile_review?: StudentProfile | null
       current_proficiency_level?: number | null
       chatHistory: ChatMessage[]
+      recent_question_performance: RecentQuestionPerformance[]
     }
     export interface QuestionAnalyzerResult {
       predicted_bloom_level?: types.BloomLevel | null
@@ -139,6 +140,12 @@ export namespace partial_types {
       topics?: string[] | null
       type_status?: types.RequestedItemsStatus | null
       types?: types.QuestionType[] | null
+    }
+    export interface RecentQuestionPerformance {
+      question?: string | null
+      topic?: string | null
+      type?: types.QuestionType | null
+      grade?: types.GradeLabel | null
     }
     export interface StudentProfile {
       global_level?: number | null

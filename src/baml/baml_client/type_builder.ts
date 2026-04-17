@@ -53,7 +53,7 @@ export default class TypeBuilder {
     
     Preferences: ClassViewer<'Preferences', "style" | "detail" | "tone">;
     
-    ProfileAgentInput: ClassViewer<'ProfileAgentInput', "last_profile_review" | "current_proficiency_level" | "chatHistory">;
+    ProfileAgentInput: ClassViewer<'ProfileAgentInput', "last_profile_review" | "current_proficiency_level" | "chatHistory" | "recent_question_performance">;
     
     QuestionAnalyzerResult: ClassViewer<'QuestionAnalyzerResult', "predicted_bloom_level" | "difficulty_level">;
     
@@ -62,6 +62,8 @@ export default class TypeBuilder {
     QuestionPayload: ClassViewer<'QuestionPayload', "question" | "topic" | "type" | "options">;
     
     QuestionSelectorAgentResult: ClassViewer<'QuestionSelectorAgentResult', "topic_status" | "topics" | "type_status" | "types">;
+    
+    RecentQuestionPerformance: ClassViewer<'RecentQuestionPerformance', "question" | "topic" | "type" | "grade">;
     
     StudentProfile: ClassViewer<'StudentProfile', "global_level" | "confidence" | "topic_levels" | "strengths" | "difficulties" | "preferences" | "summary">;
     
@@ -84,7 +86,7 @@ export default class TypeBuilder {
     constructor() {
         this.tb = new _TypeBuilder({
           classes: new Set([
-            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","HintAgentInput","MCOption","MemoryDistillerInput","MemoryEpisodeSummary","MemoryItemCandidate","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","StudentProfile","TrueFalseCorrectionPayload",
+            "ChatMessage","ExampleAnswerCorrectionPayload","ExplanationAgentInput","GradeAgentResult","GradeRequest","HintAgentInput","MCOption","MemoryDistillerInput","MemoryEpisodeSummary","MemoryItemCandidate","MultipleChoiceCorrectionPayload","OrchestratorAgentResult","Preferences","ProfileAgentInput","QuestionAnalyzerResult","QuestionData","QuestionPayload","QuestionSelectorAgentResult","RecentQuestionPerformance","StudentProfile","TrueFalseCorrectionPayload",
           ]),
           enums: new Set([
             "BloomLevel","ChatRole","GradeLabel","QuestionType","RequestType","RequestedItemsStatus",
@@ -145,7 +147,7 @@ export default class TypeBuilder {
         ]);
         
         this.ProfileAgentInput = this.tb.classViewer("ProfileAgentInput", [
-          "last_profile_review","current_proficiency_level","chatHistory",
+          "last_profile_review","current_proficiency_level","chatHistory","recent_question_performance",
         ]);
         
         this.QuestionAnalyzerResult = this.tb.classViewer("QuestionAnalyzerResult", [
@@ -162,6 +164,10 @@ export default class TypeBuilder {
         
         this.QuestionSelectorAgentResult = this.tb.classViewer("QuestionSelectorAgentResult", [
           "topic_status","topics","type_status","types",
+        ]);
+        
+        this.RecentQuestionPerformance = this.tb.classViewer("RecentQuestionPerformance", [
+          "question","topic","type","grade",
         ]);
         
         this.StudentProfile = this.tb.classViewer("StudentProfile", [

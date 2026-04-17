@@ -196,6 +196,7 @@ export interface ProfileAgentInput {
   last_profile_review: StudentProfile
   current_proficiency_level: number
   chatHistory: ChatMessage[]
+  recent_question_performance: RecentQuestionPerformance[]
   
 }
 
@@ -228,6 +229,14 @@ export interface QuestionSelectorAgentResult {
   topics?: string[] | null
   type_status: RequestedItemsStatus
   types?: QuestionType[] | null
+  
+}
+
+export interface RecentQuestionPerformance {
+  question: string
+  topic: string
+  type: QuestionType
+  grade: GradeLabel
   
 }
 

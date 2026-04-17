@@ -1,7 +1,7 @@
 import { Message } from "@/db/entities/Message";
-import { ChatRole, QuestionType as QuestionTypeBaml } from "@/baml/baml_client";
-import type { ChatMessage, ExplanationAgentInput, GradeRequest, HintAgentInput, ProfileAgentInput, QuestionData, QuestionPayload, StudentProfile } from "@/baml/baml_client";
-import { MultipleChoiceAnswer, OpenAnswer, QuestionAnswer, QuestionType, SenderType, TrueFalseAnswer } from "@/helpers/types";
+import { ChatRole, GradeLabel as GradeLabelBaml, QuestionType as QuestionTypeBaml } from "@/baml/baml_client";
+import type { ChatMessage, ExplanationAgentInput, GradeRequest, HintAgentInput, ProfileAgentInput, QuestionData, QuestionPayload, RecentQuestionPerformance, StudentProfile } from "@/baml/baml_client";
+import { MultipleChoiceAnswer, OpenAnswer, QuestionAnswer, QuestionGradeLabel, QuestionType, SenderType, TrueFalseAnswer } from "@/helpers/types";
 import { Profile } from "@/db/entities/Profile";
 import { Question } from "@/db/entities/Question";
 
@@ -93,11 +93,43 @@ export function convertExplanationAgentToBaml(
     }
 }
 
-export function convertProfilingAgentToBaml(profile: Profile, chatHistory: Message[]): ProfileAgentInput {
+export function convertProfilingAgentToBaml(
+    profile: Profile,
+    chatHistory: Message[],
+    recentQuestionPerformance: RecentQuestionPerformance[] = [],
+): ProfileAgentInput {
     return {
         last_profile_review: convertProfileToStudentProfile(profile),
         current_proficiency_level: profile.globalLevel,
         chatHistory: convertChatHistoryToBaml(chatHistory),
+        recent_question_performance: recentQuestionPerformance,
+    };
+}
+
+function convertQuestionGradeToBaml(gradeLabel: QuestionGradeLabel): GradeLabelBaml {
+    switch (gradeLabel) {
+        case QuestionGradeLabel.CORRECT:
+            return GradeLabelBaml.Correct;
+        case QuestionGradeLabel.PARTIAL:
+            return GradeLabelBaml.Partial;
+        case QuestionGradeLabel.INCORRECT:
+            return GradeLabelBaml.Incorrect;
+        default:
+            throw new Error("Invalid question grade");
+    }
+}
+
+export function convertRecentQuestionPerformanceToBaml(input: {
+    question: string;
+    topic: string;
+    type: QuestionType;
+    grade: QuestionGradeLabel;
+}): RecentQuestionPerformance {
+    return {
+        question: input.question,
+        topic: input.topic,
+        type: convertQuestionTypeToBaml(input.type),
+        grade: convertQuestionGradeToBaml(input.grade),
     };
 }
 

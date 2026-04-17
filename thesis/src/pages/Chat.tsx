@@ -1,4 +1,12 @@
-import { useReducer, useState, useCallback, useEffect, useRef, type ReactNode } from "react";
+import {
+  useReducer,
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import {
   Link,
   Routes,
@@ -91,6 +99,13 @@ function ChatsHome({
 }) {
   const [inputValue, setInputValue] = useState("");
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      handleSend();
+    }
+  };
+
   const handleSend = () => {
     const trimmed = inputValue.trim();
     if (!trimmed || isLoading) return;
@@ -117,6 +132,7 @@ function ChatsHome({
           <textarea
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder="Type your question..."
             className="w-full bg-transparent text-white placeholder-slate-500 resize-none min-h-[64px] max-h-[160px] px-5 py-4 pr-14 focus:outline-none text-sm leading-relaxed"
             rows={2}

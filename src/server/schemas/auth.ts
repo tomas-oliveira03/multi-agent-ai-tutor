@@ -15,3 +15,22 @@ export const RegisterUserSchema = z.object({
         .date()
         .transform((date) => new Date(date))
 });
+
+export const UpdateUserProfileSchema = z.object({
+    name: z.string().optional(),
+    dateOfBirth: z
+        .string()
+        .date()
+        .transform((date) => new Date(date))
+        .optional()
+}).refine(
+    (data) => data.name !== undefined || data.dateOfBirth !== undefined,
+    {
+        message: "At least one field must be provided",
+    }
+);
+
+export const ChangePasswordSchema = z.object({
+    currentPassword: z.string(),
+    newPassword: z.string(),
+});

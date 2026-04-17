@@ -1,35 +1,31 @@
-import { envs } from "@/config";
+import { AuthService, JWTPayload } from "@/lib/auth";
+import redisClient from "@/lib/redis";
 import { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
-
-export interface JwtPayload {
-    userId: string;
-    email: string;
-}
 
 declare global {
     namespace Express {
         interface Request {
-            user?: JwtPayload;
+            user?: JWTPayload;
         }
     }
 }
 
-export function authMiddleware(req: Request, res: Response, next: NextFunction): void {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        res.status(401).json({ message: "Missing or invalid authorization header" });
-        return;
-    }
-
-    const token = authHeader.slice(7);
-
+export const authenticate = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const decoded = jwt.verify(token, envs.JWT_SECRET) as JwtPayload;
+        const token = AuthService.extractTokenFromHeader(req.headers.authorization);
+        if (!token) {
+            return res.status(401).json({ message: 'Access token required' });
+        }
+        // Check if token is blacklisted in Redis
+        const isBlacklisted = await redisClient.get(`blacklist:${token}`);
+        if (isBlacklisted) {
+            return res.status(401).json({ message: 'Token has been revoked' });
+        }
+        const decoded = AuthService.verifyToken(token);
         req.user = decoded;
-        next();
-    } catch {
-        res.status(401).json({ message: "Invalid or expired token" });
+        return next();
+    } catch (error) {
+        return res.status(401).json({ message: 'Invalid or expired token' });
     }
-}
+};
+

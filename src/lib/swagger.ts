@@ -4,7 +4,7 @@ import { envs } from '@/config';
 import { CreateChatSchema } from '@/server/schemas/chat';
 import { CreateMessageSchema } from '@/server/schemas/message';
 import { ActionType, Detail, SenderType, Style, Tone } from '@/helpers/types';
-import { LoginUserSchema, RegisterUserSchema } from '@/server/schemas/auth';
+import { ChangePasswordSchema, LoginUserSchema, RegisterUserSchema, UpdateUserProfileSchema } from '@/server/schemas/auth';
 
 // Must be called before any .openapi() usage
 extendZodWithOpenApi(z);
@@ -108,6 +108,9 @@ const LoginResponseSchema = z.object({
     user: UserResponseSchema,
 });
 const RegisterResponseSchema = z.object({
+    message: z.string(),
+});
+const MessageResponseOnlySchema = z.object({
     message: z.string(),
 });
 
@@ -242,6 +245,99 @@ registry.registerPath({
     },
 });
 
+registry.registerPath({
+    method: 'patch',
+    path: '/auth/password',
+    tags: ['Auth'],
+    summary: 'Change authenticated user password',
+    security: [{ bearerAuth: [] }],
+    request: {
+        body: {
+            content: {
+                'application/json': {
+                    schema: ChangePasswordSchema,
+                },
+            },
+        },
+    },
+    responses: {
+        200: {
+            description: 'Password updated',
+            content: {
+                'application/json': {
+                    schema: MessageResponseOnlySchema,
+                },
+            },
+        },
+        400: {
+            description: 'Validation error',
+            content: {
+                'application/json': {
+                    schema: ValidationErrorResponseSchema,
+                },
+            },
+        },
+        401: {
+            description: 'Missing, invalid, or incorrect credentials',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'User not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+registry.registerPath({
+    method: 'post',
+    path: '/auth/logout',
+    tags: ['Auth'],
+    summary: 'Logout authenticated user',
+    security: [{ bearerAuth: [] }],
+    responses: {
+        200: {
+            description: 'Logout successful',
+            content: {
+                'application/json': {
+                    schema: MessageResponseOnlySchema,
+                },
+            },
+        },
+        401: {
+            description: 'Missing, invalid, expired, or revoked token',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
 // ─── Users ────────────────────────────────────────────────────────────────────
 registry.registerPath({
     method: 'get',
@@ -280,6 +376,74 @@ registry.registerPath({
             content: {
                 'application/json': {
                     schema: UserResponseSchema,
+                },
+            },
+        },
+        404: {
+            description: 'User not found',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        500: {
+            description: 'Server error',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+    },
+});
+
+registry.registerPath({
+    method: 'put',
+    path: '/user/{userId}',
+    tags: ['User'],
+    summary: 'Update user by ID',
+    security: [{ bearerAuth: [] }],
+    request: {
+        params: userIdParam,
+        body: {
+            content: {
+                'application/json': {
+                    schema: UpdateUserProfileSchema,
+                },
+            },
+        },
+    },
+    responses: {
+        200: {
+            description: 'User updated',
+            content: {
+                'application/json': {
+                    schema: UserResponseSchema,
+                },
+            },
+        },
+        400: {
+            description: 'Validation error',
+            content: {
+                'application/json': {
+                    schema: ValidationErrorResponseSchema,
+                },
+            },
+        },
+        401: {
+            description: 'Missing or invalid token',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+        },
+        403: {
+            description: 'Forbidden',
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
                 },
             },
         },

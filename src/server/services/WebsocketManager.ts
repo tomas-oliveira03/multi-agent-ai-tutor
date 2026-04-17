@@ -1,11 +1,11 @@
 import http from 'http';
 import { WebSocket, WebSocketServer } from 'ws';
 import { envs } from '@/config';
-import { JwtPayload } from '@/server/middleware/auth';
 import { logger } from '@/lib/logger';
 import jwt from "jsonwebtoken";
 import { WebSocketMessage } from '@/helpers/websocket-types';
 import { webSocketEvents } from './WebSocketEvents';
+import { JWTPayload } from '@/lib/auth';
 
 class WebSocketManager {
     private connections: Map<string, WebSocket> = new Map();
@@ -34,9 +34,9 @@ class WebSocketManager {
                 return;
             }
 
-            let decoded: JwtPayload;
+            let decoded: JWTPayload;
             try {
-                decoded = jwt.verify(token, envs.JWT_SECRET) as JwtPayload;
+                decoded = jwt.verify(token, envs.JWT_SECRET) as JWTPayload;
             } catch {
                 logger.websocket('WebSocket upgrade rejected: invalid or expired token');
                 socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');

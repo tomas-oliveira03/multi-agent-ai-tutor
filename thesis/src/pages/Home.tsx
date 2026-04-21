@@ -1,8 +1,52 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { isAuthenticated } from "../lib/auth";
 
+const HERO_WORDS = ["moderna", "limpa", "precisa"] as const;
+const TYPING_DELAY_MS = 125;
+const DELETING_DELAY_MS = 80;
+const WORD_HOLD_DELAY_MS = 2000;
+const WORD_RESET_DELAY_MS = 220;
+
 export default function Home() {
   const authenticated = isAuthenticated();
+  const [wordIndex, setWordIndex] = useState(0);
+  const [displayedWord, setDisplayedWord] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = HERO_WORDS[wordIndex];
+    const hasCompletedWord = displayedWord === currentWord;
+    const hasClearedWord = displayedWord.length === 0;
+
+    const timeout = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (hasCompletedWord) {
+          setIsDeleting(true);
+          return;
+        }
+
+        setDisplayedWord(currentWord.slice(0, displayedWord.length + 1));
+        return;
+      }
+
+      if (!hasClearedWord) {
+        setDisplayedWord(currentWord.slice(0, displayedWord.length - 1));
+        return;
+      }
+
+      setIsDeleting(false);
+      setWordIndex((currentIndex) => (currentIndex + 1) % HERO_WORDS.length);
+    }, !isDeleting && hasCompletedWord
+      ? WORD_HOLD_DELAY_MS
+      : isDeleting && hasClearedWord
+        ? WORD_RESET_DELAY_MS
+        : isDeleting
+          ? DELETING_DELAY_MS
+          : TYPING_DELAY_MS);
+
+    return () => window.clearTimeout(timeout);
+  }, [displayedWord, isDeleting, wordIndex]);
 
   return (
     <div className="app-shell h-dvh w-full overflow-hidden">
@@ -42,7 +86,14 @@ export default function Home() {
             </p>
             <h1 className="font-display max-w-4xl text-5xl font-bold leading-[1.04] text-slate-100 sm:text-6xl lg:text-7xl">
               Aprenda mais depressa com uma interface
-              <span className="brand-text"> moderna, limpa e precisa.</span>
+              {" "}
+              <span className="brand-text inline-grid min-w-[8ch] align-baseline">
+                <span className="invisible col-start-1 row-start-1">moderna</span>
+                <span className="col-start-1 row-start-1 whitespace-nowrap">
+                  {displayedWord}
+                  <span className="ml-1 inline-block h-[0.95em] w-[0.08em] animate-pulse rounded-full bg-cyan-200 align-[-0.08em]" />
+                </span>
+              </span>
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">
               Obtenha explicações imediatas, mantenha o contexto entre perguntas e trabalhe num ambiente focado, tão rigoroso como o trabalho que faz nele.
@@ -64,7 +115,7 @@ export default function Home() {
                 <p>Apoio permanente</p>
               </div>
               <div>
-                <p className="font-display text-3xl text-teal-200">&lt;2s</p>
+                <p className="font-display text-3xl text-teal-200">&lt;5s</p>
                 <p>Respostas rápidas</p>
               </div>
               <div>

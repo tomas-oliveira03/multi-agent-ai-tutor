@@ -29,11 +29,11 @@ const TONE_OPTIONS = [Tone.ENCOURAGING, Tone.NEUTRAL, Tone.FORMAL] as const;
 
 const PREFERENCE_META = {
   preferedStyle: {
-    title: "Style",
+    title: "Estilo",
     options: STYLE_OPTIONS,
     labels: {
-      [Style.DIRECT]: "Direct",
-      [Style.SOCRATIC]: "Socratic",
+      [Style.DIRECT]: "Direto",
+      [Style.SOCRATIC]: "Socrático",
     },
     optionClassNames: {
       [Style.DIRECT]: "bg-cyan-400/20 border-cyan-300/40 text-cyan-100",
@@ -41,12 +41,12 @@ const PREFERENCE_META = {
     },
   },
   preferedDetail: {
-    title: "Detail",
+    title: "Detalhe",
     options: DETAIL_OPTIONS,
     labels: {
-      [Detail.SHORT]: "Short",
-      [Detail.MEDIUM]: "Medium",
-      [Detail.LONG]: "Long",
+      [Detail.SHORT]: "Curto",
+      [Detail.MEDIUM]: "Médio",
+      [Detail.LONG]: "Longo",
     },
     optionClassNames: {
       [Detail.SHORT]: "bg-blue-400/20 border-blue-300/40 text-blue-100",
@@ -55,11 +55,11 @@ const PREFERENCE_META = {
     },
   },
   preferedTone: {
-    title: "Tone",
+    title: "Tom",
     options: TONE_OPTIONS,
     labels: {
-      [Tone.ENCOURAGING]: "Encouraging",
-      [Tone.NEUTRAL]: "Neutral",
+      [Tone.ENCOURAGING]: "Encorajador",
+      [Tone.NEUTRAL]: "Neutro",
       [Tone.FORMAL]: "Formal",
     },
     optionClassNames: {
@@ -169,35 +169,35 @@ function normalizeHistoryEntry(value: unknown): ProfileHistoryEntry | null {
     preferedStyle: toStyle(value.preferedStyle),
     preferedDetail: toDetail(value.preferedDetail),
     preferedTone: toTone(value.preferedTone),
-    summary: toText(value.summary, "No summary available for this snapshot."),
+    summary: toText(value.summary, "Não existe resumo disponível para este registo."),
     createdAt: toIsoDateString(value.createdAt),
   };
 }
 
 function formatCompactDate(value: string): string {
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat("pt-PT", {
       month: "short",
       day: "numeric",
     }).format(new Date(value));
   } catch {
-    return "Unknown date";
+    return "Data desconhecida";
   }
 }
 
 function formatLongDate(value: string): string {
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat("pt-PT", {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date(value));
   } catch {
-    return "Unknown date";
+    return "Data desconhecida";
   }
 }
 
 function formatDelta(value: number): string {
-  if (value === 0) return "No change";
+  if (value === 0) return "Sem alteração";
   return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
 }
 
@@ -265,10 +265,10 @@ function getAverageStepChange(
 }
 
 function getSignalLabel(score: number): string {
-  if (score >= 78) return "Surging";
-  if (score >= 58) return "Locked in";
-  if (score >= 38) return "Building";
-  return "Unstable";
+  if (score >= 78) return "Em aceleração";
+  if (score >= 58) return "Estável";
+  if (score >= 38) return "A crescer";
+  return "Instável";
 }
 
 function getSignalTone(score: number): string {
@@ -291,18 +291,18 @@ function buildPulseSummary(
   focusScore: number
 ): string {
   if (momentumScore >= 70 && stabilityScore >= 60) {
-    return "The learning signal is accelerating without losing shape. This is the moment to push into harder material.";
+    return "O sinal de aprendizagem está a acelerar sem perder consistência. Este é o momento certo para avançar para matéria mais exigente.";
   }
 
   if (momentumScore >= 55 && focusScore >= 65) {
-    return "The signal is focused and rising. The learner is narrowing attention and converting it into real progress.";
+    return "O sinal está focado e em subida. O aluno está a concentrar a atenção e a convertê-la em progresso real.";
   }
 
   if (stabilityScore < 40) {
-    return "The signal is noisy. Preference shifts and uneven jumps suggest the learner needs tighter pacing and clearer structure.";
+    return "O sinal está instável. As mudanças de preferência e as variações irregulares sugerem que o aluno precisa de um ritmo mais controlado e de uma estrutura mais clara.";
   }
 
-  return "The signal is forming but not fully locked. There is traction, but the next gains depend on consistency across snapshots.";
+  return "O sinal está a ganhar forma, mas ainda não está totalmente consolidado. Há progresso, mas os próximos ganhos dependem da consistência entre registos.";
 }
 
 function TrendChart({
@@ -361,7 +361,7 @@ function TrendChart({
             {values.at(-1)?.toFixed(1) ?? "0.0"}
             {valueSuffix}
           </div>
-          <div className="text-xs text-slate-500">Latest reading</div>
+          <div className="text-xs text-slate-500">Leitura mais recente</div>
         </div>
       </div>
 
@@ -378,10 +378,10 @@ function TrendChart({
             }}
           >
             <div className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-              Snapshot
+              Registo
             </div>
             <div className="mt-2 text-sm font-semibold text-white">
-              Rating: {hoveredPoint.value.toFixed(1)}
+              Valor: {hoveredPoint.value.toFixed(1)}
               {valueSuffix}
             </div>
             <div className="mt-1 text-xs text-slate-400">
@@ -490,15 +490,15 @@ function TopicBars({ topicLevels }: { topicLevels: Record<string, number> }) {
     <section className="soft-panel rounded-3xl px-6 py-6">
       <div className="mb-6">
         <h3 className="font-display text-2xl font-semibold text-white">
-          Current topic levels
+          Níveis atuais por tema
         </h3>
         <p className="text-sm text-slate-400 mt-1">
-          Breakdown from the most recent profile snapshot.
+          Distribuição do registo de perfil mais recente.
         </p>
       </div>
 
       {entries.length === 0 ? (
-        <div className="text-sm text-slate-500">No topic data available yet.</div>
+        <div className="text-sm text-slate-500">Ainda não existem dados por tema.</div>
       ) : (
         <div className="space-y-4">
           {entries.map(([topic, value]) => (
@@ -580,12 +580,12 @@ function PreferenceTimelineRow({
             {meta.title}
           </h3>
           <p className="text-sm text-slate-400 mt-1">
-            {switchCount} {switchCount === 1 ? "change" : "changes"} across {data.length} snapshots
+            {switchCount} {switchCount === 1 ? "alteração" : "alterações"} em {data.length} registos
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em]">
-            Current
+            Atual
           </span>
           <span className={`inline-flex rounded-full border px-4 py-2 text-sm font-semibold ${getPreferenceOptionClass(preferenceKey, currentValue)}`}>
             {formatPreferenceLabel(currentValue, preferenceKey)}
@@ -638,10 +638,10 @@ function PreferenceTimelineSection({ data }: { data: ProfileHistoryEntry[] }) {
     <section className="soft-panel rounded-3xl px-6 py-6">
       <div className="mb-6">
         <h3 className="font-display text-2xl font-semibold text-white">
-          Preference trends
+          Tendências de preferências
         </h3>
         <p className="text-sm text-slate-400 mt-1">
-          Compact timelines for style, detail, and tone across all snapshots.
+          Linhas temporais compactas para estilo, detalhe e tom em todos os registos.
         </p>
       </div>
       <div className="grid gap-4">
@@ -674,47 +674,47 @@ function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
         <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/90">
-              Summary stream
+              Fluxo de resumos
             </div>
             <h3 className="mt-4 font-display text-3xl font-bold text-white">
-              Narrative evolution
+              Evolução narrativa
             </h3>
             <p className="mt-3 text-sm leading-7 text-slate-400">
-              Browse every summary snapshot in chronological order. The archive shows multiple summaries at once so the narrative stays readable as history grows.
+              Consulte cada resumo por ordem cronológica. O arquivo mostra vários resumos ao mesmo tempo para manter a leitura clara à medida que o histórico cresce.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3 xl:w-[28rem]">
             <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Snapshots
+                Registos
               </div>
               <div className="mt-2 text-3xl font-display font-bold text-white">
                 {data.length}
               </div>
               <div className="mt-1 text-sm text-slate-400">
-                Total summaries available
+                Total de resumos disponíveis
               </div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Viewing
+                Em visualização
               </div>
               <div className="mt-2 text-3xl font-display font-bold text-white">
                 {visibleRangeStart}-{visibleRangeEnd}
               </div>
               <div className="mt-1 text-sm text-slate-400">
-                Summaries in this window
+                Resumos nesta janela
               </div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Pages
+                Páginas
               </div>
               <div className="mt-2 text-3xl font-display font-bold text-white">
                 {totalPages}
               </div>
               <div className="mt-1 text-sm text-slate-400">
-                Archive windows available
+                Janelas de arquivo disponíveis
               </div>
             </div>
           </div>
@@ -724,10 +724,10 @@ function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
-                Summary archive
+                Arquivo de resumos
               </div>
               <div className="mt-2 text-sm text-slate-400">
-                Page {currentPage + 1} of {totalPages}
+                Página {currentPage + 1} de {totalPages}
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -737,7 +737,7 @@ function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
                 disabled={currentPage === 0}
                 className="ghost-button rounded-xl px-4 py-2 text-sm disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Previous
+                Anterior
               </button>
               <button
                 type="button"
@@ -745,7 +745,7 @@ function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
                 disabled={currentPage === totalPages - 1}
                 className="ghost-button rounded-xl px-4 py-2 text-sm disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Next
+                Seguinte
               </button>
             </div>
           </div>
@@ -769,7 +769,7 @@ function SummaryDeckSection({ data }: { data: ProfileHistoryEntry[] }) {
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-                      Snapshot {pageStart + index + 1}
+                      Registo {pageStart + index + 1}
                     </div>
                     <div className="text-xs text-slate-500">
                       {formatCompactDate(entry.createdAt)}
@@ -831,24 +831,24 @@ function LearningPulseSection({ data }: { data: ProfileHistoryEntry[] }) {
   );
   const metrics = [
     {
-      label: "Momentum",
+      label: "Impulso",
       value: `${Math.round(momentumScore)}%`,
-      hint: `${formatDelta(recentGlobalDelta)} recent level drift`,
+      hint: `${formatDelta(recentGlobalDelta)} de variação recente no nível`,
       colorClassName: "from-cyan-300 to-sky-400",
     },
     {
-      label: "Stability",
+      label: "Estabilidade",
       value: `${Math.round(stabilityScore)}%`,
-      hint: `${preferenceTurbulence} preference shifts tracked`,
+      hint: `${preferenceTurbulence} mudanças de preferência registadas`,
       colorClassName: "from-emerald-300 to-teal-400",
     },
     {
-      label: "Focus",
+      label: "Foco",
       value: `${Math.round(focusScore)}%`,
       hint:
         topicValues.length === 0
-          ? "No topic weighting yet"
-          : `${topTopicLevel.toFixed(1)} strongest topic intensity`,
+          ? "Ainda não existe ponderação por tema"
+          : `${topTopicLevel.toFixed(1)} de intensidade máxima no tema dominante`,
       colorClassName: "from-fuchsia-300 to-rose-400",
     },
   ];
@@ -863,14 +863,14 @@ function LearningPulseSection({ data }: { data: ProfileHistoryEntry[] }) {
         <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/90">
-              Learning pulse
+              Pulso de aprendizagem
             </div>
             <div className="mt-4 flex items-end gap-4">
               <div className={`font-display text-5xl font-black tracking-[-0.04em] ${getSignalTone(pulseScore)}`}>
                 {pulseLabel}
               </div>
               <div className="mb-1 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-semibold text-slate-200">
-                Pulse {pulseScore}
+                Pulso {pulseScore}
               </div>
             </div>
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
@@ -890,7 +890,7 @@ function LearningPulseSection({ data }: { data: ProfileHistoryEntry[] }) {
               </div>
               <div className="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-500">
                 <span>{formatCompactDate(recentWindow[0].createdAt)}</span>
-                <span>Recent signal arc</span>
+                <span>Arco recente do sinal</span>
                 <span>{formatCompactDate(recentWindow[recentWindow.length - 1].createdAt)}</span>
               </div>
             </div>
@@ -972,7 +972,7 @@ export default function StatisticsDashboard({
       } catch (err) {
         if (!isDisposed) {
           console.error("Failed to fetch profile history:", err);
-          setError("Could not load statistics right now.");
+          setError("Não foi possível carregar as estatísticas neste momento.");
         }
       } finally {
         if (!isDisposed) {
@@ -998,7 +998,7 @@ export default function StatisticsDashboard({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20V10m5 10V4m5 16v-7" />
               </svg>
             </div>
-            <p className="text-slate-400">Loading statistics...</p>
+            <p className="text-slate-400">A carregar estatísticas...</p>
           </div>
         </div>
       </div>
@@ -1010,7 +1010,7 @@ export default function StatisticsDashboard({
       <div className="h-full overflow-y-auto">
         <div className="max-w-6xl mx-auto px-6 py-8">
           <div className="soft-panel rounded-3xl px-8 py-12 text-center">
-            <div className="text-rose-300 font-semibold mb-3">Statistics unavailable</div>
+            <div className="text-rose-300 font-semibold mb-3">Estatísticas indisponíveis</div>
             <p className="text-slate-400">{error}</p>
           </div>
         </div>
@@ -1023,9 +1023,9 @@ export default function StatisticsDashboard({
       <div className="h-full overflow-y-auto">
         <div className="max-w-6xl mx-auto px-6 py-8">
           <div className="soft-panel rounded-3xl px-8 py-12 text-center">
-            <div className="text-cyan-200 font-semibold mb-3">No statistics yet</div>
+            <div className="text-cyan-200 font-semibold mb-3">Ainda não existem estatísticas</div>
             <p className="text-slate-400">
-              Your dashboard will appear once profile snapshots are available.
+              O seu painel vai aparecer assim que existirem registos de perfil disponíveis.
             </p>
           </div>
         </div>
@@ -1045,44 +1045,44 @@ export default function StatisticsDashboard({
           <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-2xl">
               <div className="text-xs font-semibold text-cyan-300 uppercase tracking-[0.2em] mb-3">
-                Current profile snapshot
+                Registo atual do perfil
               </div>
               <h2 className="font-display text-3xl font-bold text-white">
-                Live learning dashboard
+                Painel de aprendizagem em tempo real
               </h2>
               <p className="text-slate-400 mt-3 leading-relaxed">
-                Showing the latest profile state from {formatLongDate(current.createdAt)}.
+                A mostrar o estado mais recente do perfil de {formatLongDate(current.createdAt)}.
               </p>
               <div className="mt-6 rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-5">
                 <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-3">
-                  Latest summary
+                  Resumo mais recente
                 </div>
                 <p className="text-slate-200 leading-relaxed">
-                  {current.summary || "No summary available for this snapshot."}
+                  {current.summary || "Não existe resumo disponível para este registo."}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:w-[26rem]">
               <MetricCard
-                label="Global Level"
+                label="Nível global"
                 value={current.globalLevel.toFixed(1)}
-                helper={`${formatDelta(globalDelta)} since first snapshot`}
+                helper={`${formatDelta(globalDelta)} desde o primeiro registo`}
               />
               <MetricCard
-                label="Confidence"
+                label="Confiança"
                 value={current.confidence.toFixed(1)}
-                helper={`${formatDelta(confidenceDelta)} since first snapshot`}
+                helper={`${formatDelta(confidenceDelta)} desde o primeiro registo`}
               />
               <MetricCard
-                label="Preferred Style"
-                value={current.preferedStyle}
-                helper={`Detail: ${current.preferedDetail}`}
+                label="Estilo preferido"
+                value={formatPreferenceLabel(current.preferedStyle, "preferedStyle")}
+                helper={`Detalhe: ${formatPreferenceLabel(current.preferedDetail, "preferedDetail")}`}
               />
               <MetricCard
-                label="Preferred Tone"
-                value={current.preferedTone}
-                helper={`${history.length} snapshots tracked`}
+                label="Tom preferido"
+                value={formatPreferenceLabel(current.preferedTone, "preferedTone")}
+                helper={`${history.length} registos acompanhados`}
               />
             </div>
           </div>
@@ -1090,15 +1090,15 @@ export default function StatisticsDashboard({
 
         <div className="grid gap-6 xl:grid-cols-2">
           <PillList
-            title="Current strengths"
+            title="Pontos fortes atuais"
             items={current.strengths}
-            emptyText="No strengths listed in the latest snapshot."
+            emptyText="Não existem pontos fortes indicados no registo mais recente."
             tone="positive"
           />
           <PillList
-            title="Current difficulties"
+            title="Dificuldades atuais"
             items={current.difficulties}
-            emptyText="No difficulties listed in the latest snapshot."
+            emptyText="Não existem dificuldades indicadas no registo mais recente."
             tone="negative"
           />
         </div>
@@ -1107,15 +1107,15 @@ export default function StatisticsDashboard({
           <TrendChart
             data={history}
             dataKey="globalLevel"
-            title="Global level over time"
-            subtitle="Evolution of the overall learning level across profile snapshots."
+            title="Nível global ao longo do tempo"
+            subtitle="Evolução do nível global de aprendizagem ao longo dos registos do perfil."
             accentClassName="text-cyan-200"
           />
           <TrendChart
             data={history}
             dataKey="confidence"
-            title="Confidence over time"
-            subtitle="How learner confidence changes across the recorded history."
+            title="Confiança ao longo do tempo"
+            subtitle="Como a confiança do aluno evolui ao longo do histórico registado."
             accentClassName="text-teal-200"
           />
         </div>
@@ -1126,40 +1126,40 @@ export default function StatisticsDashboard({
           <TopicBars topicLevels={current.topicLevels} />
           <section className="soft-panel rounded-3xl px-6 py-6">
             <h3 className="font-display text-2xl font-semibold text-white">
-              Snapshot overview
+              Visão geral dos registos
             </h3>
             <div className="mt-6 space-y-5">
               <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-4">
                 <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2">
-                  History range
+                  Intervalo do histórico
                 </div>
                 <div className="text-slate-200">
                   {formatLongDate(first.createdAt)}
                 </div>
                 <div className="text-sm text-slate-500 mt-1">
-                  First recorded snapshot
+                  Primeiro registo disponível
                 </div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-4">
                 <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2">
-                  Most recent update
+                  Atualização mais recente
                 </div>
                 <div className="text-slate-200">
                   {formatLongDate(current.createdAt)}
                 </div>
                 <div className="text-sm text-slate-500 mt-1">
-                  Latest recorded snapshot
+                  Último registo disponível
                 </div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-slate-950/45 px-5 py-4">
                 <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2">
-                  Data points
+                  Pontos de dados
                 </div>
                 <div className="text-3xl font-display font-bold text-white">
                   {history.length}
                 </div>
                 <div className="text-sm text-slate-500 mt-1">
-                  Snapshots available for trend analysis
+                  Registos disponíveis para análise de tendências
                 </div>
               </div>
             </div>

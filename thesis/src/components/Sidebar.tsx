@@ -41,10 +41,10 @@ export default function Sidebar({
     const hours = Math.floor(diff / 3600000);
     const days = Math.floor(diff / 86400000);
 
-    if (minutes < 1) return "Just now";
-    if (minutes < 60) return `${minutes}m ago`;
-    if (hours < 24) return `${hours}h ago`;
-    return `${days}d ago`;
+    if (minutes < 1) return "Agora mesmo";
+    if (minutes < 60) return `há ${minutes} min`;
+    if (hours < 24) return `há ${hours} h`;
+    return `há ${days} d`;
   };
 
   const handleDeleteClick = (chat: Chat, e: React.MouseEvent) => {
@@ -116,7 +116,7 @@ export default function Sidebar({
             </div>
             <div>
               <div className="font-display text-lg font-bold brand-text">TutorApp</div>
-              <div className="text-xs text-slate-400">Professional Learning Workspace</div>
+              <div className="text-xs text-slate-400">Espaço profissional de aprendizagem</div>
             </div>
           </div>
 
@@ -137,18 +137,18 @@ export default function Sidebar({
                 d="M12 4v16m8-8H4"
               />
             </svg>
-            New Chat
+            Nova conversa
           </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto p-3">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-[0.15em] px-3 py-2">
-            Recent Chats
+            Conversas recentes
           </div>
 
           {sortedChats.length === 0 ? (
             <div className="text-slate-500 text-sm text-center py-10 px-4">
-              No conversations yet.
+              Ainda não existem conversas.
             </div>
           ) : (
             <ul className="space-y-1">
@@ -198,7 +198,7 @@ export default function Sidebar({
                   <button
                     onClick={(e) => handleDeleteClick(chat, e)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-1.5 rounded-lg bg-slate-900/90 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 transition-all"
-                    title="Delete chat"
+                    title="Eliminar conversa"
                   >
                     <svg
                       className="h-4 w-4"
@@ -236,7 +236,7 @@ export default function Sidebar({
                     <svg className="h-4 w-4 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20V10m5 10V4m5 16v-7" />
                     </svg>
-                    Statistics
+                    Estatísticas
                   </Link>
                   <Link
                     to="/chats/settings"
@@ -255,7 +255,7 @@ export default function Sidebar({
                       />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 12a2 2 0 100-4 2 2 0 000 4z" />
                     </svg>
-                    Settings
+                    Definições
                   </Link>
                 </div>
               )}
@@ -268,10 +268,10 @@ export default function Sidebar({
                     ? "bg-cyan-400/15 border border-cyan-300/45 shadow-lg shadow-cyan-800/20"
                     : "border border-transparent hover:bg-slate-800/70"
                 }`}
-                aria-label="Open user options"
+                aria-label="Abrir opções do utilizador"
                 aria-expanded={isUserMenuOpen}
                 aria-haspopup="menu"
-                title="Open user options"
+                title="Abrir opções do utilizador"
               >
                 <div className="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-300 to-teal-400 flex items-center justify-center text-slate-900 text-xs font-bold">
                   {userInitial}
@@ -280,7 +280,7 @@ export default function Sidebar({
                   <div className="text-sm font-medium text-slate-200 truncate">
                     {userName}
                   </div>
-                  <div className="text-xs text-slate-500">Scholar Plan</div>
+                  <div className="text-xs text-slate-500">Plano Scholar</div>
                 </div>
                 <svg
                   className={`h-4 w-4 text-slate-400 transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}
@@ -295,9 +295,9 @@ export default function Sidebar({
             <button
               onClick={onLogout}
               className="ghost-button rounded-lg px-3 py-1.5 text-xs"
-              title="Logout"
+              title="Terminar sessão"
             >
-              Logout
+              Terminar sessão
             </button>
           </div>
         </div>
@@ -305,10 +305,10 @@ export default function Sidebar({
 
       <ConfirmDialog
         isOpen={deleteConfirm.isOpen}
-        title="Delete Chat"
-        message={`Are you sure you want to delete "${deleteConfirm.chatTitle}"? This action cannot be undone.`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        title="Eliminar conversa"
+        message={`Tem a certeza de que pretende eliminar "${deleteConfirm.chatTitle}"? Esta ação não pode ser anulada.`}
+        confirmText="Eliminar"
+        cancelText="Cancelar"
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
         isDestructive

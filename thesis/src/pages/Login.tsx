@@ -47,12 +47,12 @@ export default function Login() {
       });
 
       if (response.status === 401) {
-        setErrorMessage("Invalid credentials.");
+        setErrorMessage("Credenciais inválidas.");
         return;
       }
 
       if (!response.ok) {
-        setErrorMessage("Unable to sign in right now. Please try again.");
+        setErrorMessage("Não foi possível iniciar sessão neste momento. Tente novamente.");
         return;
       }
 
@@ -60,7 +60,7 @@ export default function Login() {
       setAuthSession(data.token, data.user, data.ws);
       navigate("/chats", { replace: true });
     } catch {
-      setErrorMessage("Connection error. Please verify the server is running.");
+      setErrorMessage("Erro de ligação. Confirme se o servidor está em execução.");
     } finally {
       setIsSubmitting(false);
     }
@@ -71,13 +71,13 @@ export default function Login() {
       <div className="mx-auto flex h-full w-full max-w-[1600px] items-center justify-center py-6 sm:py-8">
         <div className="soft-panel w-full max-w-xl rounded-3xl p-7 sm:p-10">
           <div className="mb-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-cyan-200/90">Welcome Back</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-cyan-200/90">Bem-vindo de volta</p>
             <h1 className="font-display mt-3 text-4xl font-bold text-slate-100 sm:text-5xl">
-              Sign in to
+              Inicie sessão na
               <span className="brand-text"> TutorApp</span>
             </h1>
             <p className="mt-4 text-sm leading-7 text-slate-400">
-              Continue your focused study sessions and pick up right where you left off.
+              Continue as suas sessões de estudo focadas e retome exatamente onde ficou.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="name@example.com"
+                  placeholder="nome@exemplo.pt"
                   autoComplete="email"
                   required
                   className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
@@ -98,13 +98,13 @@ export default function Login() {
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm text-slate-300">Password</span>
+              <span className="mb-2 block text-sm text-slate-300">Palavra-passe</span>
               <div className="field-shell rounded-xl px-4 py-3">
                 <input
                   type="password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Enter your password"
+                  placeholder="Introduza a sua palavra-passe"
                   autoComplete="current-password"
                   required
                   className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
@@ -123,14 +123,14 @@ export default function Login() {
               disabled={isSubmitting}
               className="accent-button inline-flex w-full items-center justify-center rounded-xl px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? "Signing in..." : "Sign In"}
+              {isSubmitting ? "A iniciar sessão..." : "Iniciar sessão"}
             </button>
           </form>
 
           <p className="mt-6 text-sm text-slate-400">
-            New here?{" "}
+            É novo por aqui?{" "}
             <Link to="/register" className="font-medium text-cyan-200 hover:text-cyan-100">
-              Create an account
+              Criar conta
             </Link>
           </p>
         </div>

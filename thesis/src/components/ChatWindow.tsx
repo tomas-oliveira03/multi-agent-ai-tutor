@@ -57,7 +57,7 @@ export default function ChatWindow({
   };
 
   const formatTime = (timestamp: number): string => {
-    return new Date(timestamp).toLocaleTimeString([], {
+    return new Date(timestamp).toLocaleTimeString("pt-PT", {
       hour: "2-digit",
       minute: "2-digit",
     });
@@ -72,9 +72,9 @@ export default function ChatWindow({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 10a4 4 0 108 0 4 4 0 00-8 0zm0 0l-6 6" />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold text-white mb-3">Chat not found</h2>
+          <h2 className="text-2xl font-bold text-white mb-3">Conversa não encontrada</h2>
           <p className="text-slate-400 mb-6">
-            The conversation you're looking for doesn't exist or has been deleted.
+            A conversa que procura não existe ou foi eliminada.
           </p>
           <Link
             to="/chats"
@@ -83,7 +83,7 @@ export default function ChatWindow({
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to Home
+            Voltar ao início
           </Link>
         </div>
       </div>
@@ -97,15 +97,15 @@ export default function ChatWindow({
           <button
             onClick={onToggleSidebar}
             className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
-            aria-label={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
-            title={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+            aria-label={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
+            title={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
               <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
             </svg>
             <span className="hidden sm:inline">
-              {isSidebarHidden ? "Show Sidebar" : "Hide Sidebar"}
+              {isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
             </span>
           </button>
           <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300/35 to-teal-300/35 border border-cyan-300/35 flex items-center justify-center">
@@ -115,7 +115,7 @@ export default function ChatWindow({
           </div>
           <div className="min-w-0">
             <div className="font-display text-sm text-cyan-100 font-semibold truncate">{chat.title}</div>
-            <div className="text-xs text-slate-500">AI tutor session</div>
+            <div className="text-xs text-slate-500">Sessão com tutor de IA</div>
           </div>
         </div>
       </header>
@@ -130,10 +130,10 @@ export default function ChatWindow({
                 </svg>
               </div>
               <h3 className="text-lg font-semibold text-white mb-2">
-                Start a conversation
+                Inicie uma conversa
               </h3>
               <p className="text-slate-400 text-sm max-w-sm mx-auto">
-                Type your message below to begin chatting.
+                Escreva a sua mensagem abaixo para começar a conversar.
               </p>
             </div>
           ) : (
@@ -150,7 +150,7 @@ export default function ChatWindow({
           {isLoading && (
             <div className="w-full flex gap-4 message-animate">
               <div className="flex-shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300 to-teal-300 text-slate-900 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-                <span className="text-sm font-bold">AI</span>
+                <span className="text-sm font-bold">IA</span>
               </div>
               <div className="flex-1">
                 <div className="inline-flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-slate-900/90 border border-white/10 px-5 py-4">
@@ -173,7 +173,7 @@ export default function ChatWindow({
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Type your message..."
+              placeholder="Escreva a sua mensagem..."
               className="w-full bg-transparent text-slate-100 placeholder-slate-500 resize-none min-h-[56px] max-h-[150px] px-5 py-4 pr-14 focus:outline-none text-sm leading-relaxed"
               rows={1}
               disabled={isLoading}
@@ -189,7 +189,7 @@ export default function ChatWindow({
             </button>
           </div>
           <p className="text-center text-xs text-slate-500 mt-3">
-            Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Enter</kbd> to send · <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Shift + Enter</kbd> for new line
+            Prima <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Enter</kbd> para enviar · <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Shift + Enter</kbd> para nova linha
           </p>
         </div>
       </div>

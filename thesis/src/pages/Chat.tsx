@@ -123,18 +123,18 @@ function ChatsHome({
           </svg>
         </div>
         <h2 className="font-display text-3xl font-bold text-white mb-3">
-          Ask your first question
+          Faça a sua primeira pergunta
         </h2>
         <p className="text-slate-400 mb-8 leading-relaxed">
-          Start a new conversation right away. Your message will create a chat
-          and send automatically.
+          Inicie já uma nova conversa. A sua mensagem vai criar uma conversa
+          e será enviada automaticamente.
         </p>
         <div className="field-shell relative rounded-2xl shadow-xl">
           <textarea
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type your question..."
+            placeholder="Escreva a sua pergunta..."
             className="w-full bg-transparent text-white placeholder-slate-500 resize-none min-h-[64px] max-h-[160px] px-5 py-4 pr-14 focus:outline-none text-sm leading-relaxed"
             rows={2}
             disabled={isLoading}
@@ -143,7 +143,7 @@ function ChatsHome({
             onClick={handleSend}
             disabled={!inputValue.trim() || isLoading}
             className="accent-button absolute right-3 bottom-3 h-10 w-10 rounded-xl flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 disabled:hover:scale-100"
-            aria-label="Send first message"
+            aria-label="Enviar primeira mensagem"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -151,12 +151,12 @@ function ChatsHome({
           </button>
         </div>
         <div className="mt-6 flex items-center justify-center gap-3 text-sm text-slate-500">
-          <span>or</span>
+          <span>ou</span>
           <button
             onClick={onNewChat}
             className="ghost-button px-4 py-2 rounded-lg font-medium"
           >
-            Start Blank Chat
+            Iniciar conversa vazia
           </button>
         </div>
       </div>
@@ -210,20 +210,20 @@ function PlaceholderPage({
   return (
     <UtilityPageFrame
       title={title}
-      subtitle="Workspace utility page"
+      subtitle="Página utilitária do espaço de trabalho"
       headerAction={
         <button
           onClick={onToggleSidebar}
           className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
-          aria-label={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
-          title={isSidebarHidden ? "Show sidebar" : "Hide sidebar"}
+          aria-label={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
+          title={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
             <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
           </svg>
           <span className="hidden sm:inline">
-            {isSidebarHidden ? "Show Sidebar" : "Hide Sidebar"}
+            {isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
           </span>
         </button>
       }
@@ -237,7 +237,7 @@ function PlaceholderPage({
               </svg>
             </div>
             <div className="text-xs font-semibold text-cyan-300 uppercase tracking-[0.2em] mb-3">
-              Placeholder
+              Em breve
             </div>
             <h2 className="font-display text-3xl font-bold text-white mb-3">
               {title}
@@ -250,7 +250,7 @@ function PlaceholderPage({
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
-              Back to chats
+              Voltar às conversas
             </Link>
           </div>
         </div>
@@ -267,30 +267,30 @@ function SettingsPage({
   const settingSections = [
     {
       id: "password",
-      label: "Password",
-      title: "Change password",
-      description: "Update the password used to sign in to your account.",
+      label: "Palavra-passe",
+      title: "Alterar palavra-passe",
+      description: "Atualize a palavra-passe usada para iniciar sessão na sua conta.",
       available: true,
     },
     {
       id: "profile",
-      label: "Profile",
-      title: "Profile settings",
-      description: "Manage personal account details and preferences.",
+      label: "Perfil",
+      title: "Definições de perfil",
+      description: "Gira os dados pessoais e as preferências da conta.",
       available: false,
     },
     {
       id: "notifications",
-      label: "Notifications",
-      title: "Notification settings",
-      description: "Control email and in-app communication preferences.",
+      label: "Notificações",
+      title: "Definições de notificações",
+      description: "Controle as preferências de comunicação por email e na aplicação.",
       available: false,
     },
     {
       id: "sessions",
-      label: "Sessions",
-      title: "Session management",
-      description: "Review active sessions and device access.",
+      label: "Sessões",
+      title: "Gestão de sessões",
+      description: "Reveja as sessões ativas e o acesso por dispositivo.",
       available: false,
     },
   ] as const;
@@ -314,7 +314,7 @@ function SettingsPage({
 
     if (newPassword !== confirmNewPassword) {
       setSuccessMessage(null);
-      setErrorMessage("New password confirmation does not match.");
+      setErrorMessage("A confirmação da nova palavra-passe não coincide.");
       return;
     }
 
@@ -333,21 +333,21 @@ function SettingsPage({
       });
 
       if (response.status === 401) {
-        setErrorMessage("Current password is incorrect.");
+        setErrorMessage("A palavra-passe atual está incorreta.");
         return;
       }
 
       if (!response.ok) {
-        setErrorMessage("Unable to update password right now. Please try again.");
+        setErrorMessage("Não foi possível atualizar a palavra-passe neste momento. Tente novamente.");
         return;
       }
 
       setCurrentPassword("");
       setNewPassword("");
       setConfirmNewPassword("");
-      setSuccessMessage("Password updated successfully.");
+      setSuccessMessage("Palavra-passe atualizada com sucesso.");
     } catch {
-      setErrorMessage("Connection error. Please verify the server is running.");
+      setErrorMessage("Erro de ligação. Confirme se o servidor está em execução.");
     } finally {
       setIsSubmitting(false);
     }
@@ -355,8 +355,8 @@ function SettingsPage({
 
   return (
     <UtilityPageFrame
-      title="Settings"
-      subtitle="Manage your account security"
+      title="Definições"
+      subtitle="Gira a segurança da sua conta"
       headerAction={
         <Link
           to="/chats"
@@ -365,7 +365,7 @@ function SettingsPage({
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
-          Back To Chats
+          Voltar às conversas
         </Link>
       }
     >
@@ -375,14 +375,13 @@ function SettingsPage({
             <section className="soft-panel rounded-3xl border border-white/10 p-5 sm:p-6">
               <div className="mb-5 px-2">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
-                  Settings Menu
+                  Menu de definições
                 </div>
                 <h2 className="font-display mt-3 text-2xl font-bold text-white">
-                  Account settings
+                  Definições da conta
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-slate-400">
-                  Choose a settings area. Password change is available now; the
-                  rest are reserved for the next iterations.
+                  Escolha uma área das definições. A alteração da palavra-passe já está disponível; as restantes ficam reservadas para próximas versões.
                 </p>
               </div>
               <div className="space-y-2">
@@ -414,7 +413,7 @@ function SettingsPage({
                               : "border border-white/10 bg-slate-800/80 text-slate-400"
                           }`}
                         >
-                          {section.available ? "Live" : "Soon"}
+                          {section.available ? "Ativo" : "Em breve"}
                         </span>
                       </div>
                     </button>
@@ -427,26 +426,25 @@ function SettingsPage({
               <section className="soft-panel rounded-3xl border border-white/10 p-7 sm:p-8">
                 <div className="mb-8">
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
-                    Security
+                    Segurança
                   </div>
                   <h2 className="font-display text-3xl font-bold text-white">
                     {selectedSection.title}
                   </h2>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-                    Update your password for this account. The request is sent to
-                    the authenticated password endpoint using your current bearer token.
+                    Atualize a palavra-passe desta conta. O pedido é enviado para o endpoint autenticado de palavra-passe com o seu token bearer atual.
                   </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <label className="block">
-                    <span className="mb-2 block text-sm text-slate-300">Current password</span>
+                    <span className="mb-2 block text-sm text-slate-300">Palavra-passe atual</span>
                     <div className="field-shell rounded-xl px-4 py-3">
                       <input
                         type="password"
                         value={currentPassword}
                         onChange={(event) => setCurrentPassword(event.target.value)}
-                        placeholder="Enter your current password"
+                        placeholder="Introduza a sua palavra-passe atual"
                         autoComplete="current-password"
                         required
                         className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
@@ -455,13 +453,13 @@ function SettingsPage({
                   </label>
 
                   <label className="block">
-                    <span className="mb-2 block text-sm text-slate-300">New password</span>
+                    <span className="mb-2 block text-sm text-slate-300">Nova palavra-passe</span>
                     <div className="field-shell rounded-xl px-4 py-3">
                       <input
                         type="password"
                         value={newPassword}
                         onChange={(event) => setNewPassword(event.target.value)}
-                        placeholder="Enter your new password"
+                        placeholder="Introduza a sua nova palavra-passe"
                         autoComplete="new-password"
                         required
                         className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
@@ -470,13 +468,13 @@ function SettingsPage({
                   </label>
 
                   <label className="block">
-                    <span className="mb-2 block text-sm text-slate-300">Confirm new password</span>
+                    <span className="mb-2 block text-sm text-slate-300">Confirmar nova palavra-passe</span>
                     <div className="field-shell rounded-xl px-4 py-3">
                       <input
                         type="password"
                         value={confirmNewPassword}
                         onChange={(event) => setConfirmNewPassword(event.target.value)}
-                        placeholder="Repeat your new password"
+                        placeholder="Repita a sua nova palavra-passe"
                         autoComplete="new-password"
                         required
                         className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
@@ -501,7 +499,7 @@ function SettingsPage({
                     disabled={isSubmitting}
                     className="accent-button inline-flex items-center justify-center rounded-xl px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {isSubmitting ? "Updating..." : "Update Password"}
+                    {isSubmitting ? "A atualizar..." : "Atualizar palavra-passe"}
                   </button>
                 </form>
               </section>
@@ -519,14 +517,14 @@ function SettingsPage({
                 </div>
                 <div className="mt-6">
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
-                    Coming Soon
+                    Em breve
                   </div>
                   <h2 className="font-display text-3xl font-bold text-white">
                     {selectedSection.title}
                   </h2>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-                    {selectedSection.description} This area is listed in settings,
-                    but it is not implemented yet.
+                    {selectedSection.description} Esta área aparece nas definições,
+                    mas ainda não está implementada.
                   </p>
                 </div>
               </section>
@@ -660,7 +658,7 @@ function ChatPage({
         const errorMessage: Message = {
           id: generateId(),
           senderType: "tutor",
-          content: "Sorry, I encountered an error. Please try again.",
+          content: "Desculpe, ocorreu um erro. Tente novamente.",
           timestamp: Date.now(),
         };
         dispatch({
@@ -768,7 +766,7 @@ export default function Chat() {
 
         const fetchedChats: Chat[] = data.map((apiChat) => ({
           id: apiChat.id,
-          title: apiChat.previewText ?? "New Chat",
+          title: apiChat.previewText ?? "Nova conversa",
           updatedAt: Date.parse(apiChat.updatedAt) || Date.now(),
           messages: [],
         }));
@@ -814,7 +812,7 @@ export default function Chat() {
             type: "UPDATE_CHAT_TITLE",
             payload: {
               chatId: wsMessage.data.chatId,
-              title: wsMessage.data.previewText || "New Chat",
+              title: wsMessage.data.previewText || "Nova conversa",
             },
           });
         }
@@ -891,7 +889,7 @@ export default function Chat() {
 
       const newChat: Chat = {
         id: data.id,
-        title: "New Chat",
+        title: "Nova conversa",
         updatedAt: Date.parse(data.updatedAt) || Date.now(),
         messages: [],
       };
@@ -902,7 +900,7 @@ export default function Chat() {
       console.error("Failed to create chat via API, falling back:", err);
       const fallbackChat: Chat = {
         id: generateId(),
-        title: "New Chat",
+        title: "Nova conversa",
         updatedAt: Date.now(),
         messages: [],
       };
@@ -945,7 +943,7 @@ export default function Chat() {
 
         newChat = {
           id: data.id,
-          title: "New Chat",
+          title: "Nova conversa",
           updatedAt: Date.parse(data.updatedAt) || Date.now(),
           messages: [],
         };
@@ -953,7 +951,7 @@ export default function Chat() {
         console.error("Failed to create chat via API, falling back:", err);
         newChat = {
           id: generateId(),
-          title: "New Chat",
+          title: "Nova conversa",
           updatedAt: Date.now(),
           messages: [],
         };
@@ -1018,7 +1016,7 @@ export default function Chat() {
         const errorMessage: Message = {
           id: generateId(),
           senderType: "tutor",
-          content: "Sorry, I encountered an error. Please try again.",
+          content: "Desculpe, ocorreu um erro. Tente novamente.",
           timestamp: Date.now(),
         };
         dispatch({
@@ -1092,7 +1090,7 @@ export default function Chat() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-5 4v-4H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
             </svg>
           </div>
-          <p className="text-slate-400">Loading chats...</p>
+          <p className="text-slate-400">A carregar conversas...</p>
         </div>
       </div>
     );
@@ -1105,7 +1103,7 @@ export default function Chat() {
           chats={state.chats}
           onNewChat={handleNewChat}
           onDeleteChat={handleDeleteChat}
-          userName={authUser?.name ?? "User"}
+          userName={authUser?.name ?? "Utilizador"}
           onLogout={handleLogout}
         />
       )}
@@ -1125,8 +1123,8 @@ export default function Chat() {
             path="statistics"
             element={
               <UtilityPageFrame
-                title="Statistics"
-                subtitle="Profile history and learning trends"
+                title="Estatísticas"
+                subtitle="Histórico do perfil e tendências de aprendizagem"
                 headerAction={
                   <Link
                     to="/chats"
@@ -1135,7 +1133,7 @@ export default function Chat() {
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
-                    Back To Menu
+                    Voltar ao menu
                   </Link>
                 }
               >
@@ -1147,8 +1145,8 @@ export default function Chat() {
                   />
                 ) : (
                   <PlaceholderPage
-                    title="Statistics"
-                    description="Statistics are unavailable because no authenticated user was found."
+                    title="Estatísticas"
+                    description="As estatísticas não estão disponíveis porque não foi encontrado nenhum utilizador autenticado."
                     isSidebarHidden={isSidebarHidden}
                     onToggleSidebar={toggleSidebar}
                   />
@@ -1181,8 +1179,8 @@ export default function Chat() {
             path="*"
             element={
               <PlaceholderPage
-                title="Page not found"
-                description="This section does not exist."
+                title="Página não encontrada"
+                description="Esta secção não existe."
                 isSidebarHidden={isSidebarHidden}
                 onToggleSidebar={toggleSidebar}
               />

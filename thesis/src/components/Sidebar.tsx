@@ -280,7 +280,6 @@ export default function Sidebar({
                   <div className="text-sm font-medium text-slate-200 truncate">
                     {userName}
                   </div>
-                  <div className="text-xs text-slate-500">Plano Scholar</div>
                 </div>
                 <svg
                   className={`h-4 w-4 text-slate-400 transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}

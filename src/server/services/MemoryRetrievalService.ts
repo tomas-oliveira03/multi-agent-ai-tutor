@@ -14,12 +14,14 @@ const MEMORY_ITEM_CANDIDATE_LIMIT = 16;
 type RankedEpisodeCandidate = {
     payload: MemoryEpisodePayload;
     vectorScore: number;
+    retentionScore: number;
     finalScore: number;
 };
 
 type RankedMemoryItemCandidate = {
     payload: MemoryItemPayload;
     vectorScore: number;
+    retentionScore: number;
     finalScore: number;
 };
 
@@ -76,16 +78,18 @@ class MemoryRetrievalService {
         chatId: string,
     ): RankedEpisodeCandidate {
         const { payload, vectorScore } = candidate;
+        const retentionScore = this.getEpisodeRetentionScore(payload);
 
         let score = vectorScore;
         score += payload.chat_id === chatId ? 0.08 : 0;
-        score += Math.min(payload.importance, 100) / 600;
-        score += Math.min(payload.confidence, 100) / 800;
-        score += this.getDateRecencyBoost(payload.created_at, 45, 0.06);
+        score += Math.min(payload.importance, 100) / 700;
+        score += Math.min(payload.confidence, 100) / 900;
+        score += retentionScore * 0.18;
 
         return {
             payload,
             vectorScore,
+            retentionScore,
             finalScore: score,
         };
     }
@@ -94,42 +98,99 @@ class MemoryRetrievalService {
         candidate: MemoryItemVectorCandidate,
     ): RankedMemoryItemCandidate {
         const { payload, vectorScore } = candidate;
+        const retentionScore = this.getMemoryItemRetentionScore(payload);
 
         let score = vectorScore;
-        score += Math.min(payload.salience, 100) / 700;
-        score += Math.min(payload.confidence, 100) / 800;
-        score += Math.min(payload.reinforcement_count, 10) / 40;
-        score += this.getDateRecencyBoost(payload.last_seen_at, 60, 0.08);
+        score += Math.min(payload.salience, 100) / 900;
+        score += Math.min(payload.confidence, 100) / 900;
+        score += retentionScore * 0.24;
         score += this.getKindScoreBoost(payload.kind);
 
         return {
             payload,
             vectorScore,
+            retentionScore,
             finalScore: score,
         };
     }
 
-    private getDateRecencyBoost(
-        value: string,
-        windowDays: number,
-        maxBoost: number,
-    ): number {
+    private getEpisodeRetentionScore(payload: MemoryEpisodePayload): number {
+        const effectiveHalfLifeDays = this.getEpisodeBaseHalfLifeDays(payload)
+            * this.getEpisodeStabilityMultiplier(payload);
+
+        return this.getRetentionScore(payload.created_at, effectiveHalfLifeDays);
+    }
+
+    private getMemoryItemRetentionScore(payload: MemoryItemPayload): number {
+        const effectiveHalfLifeDays = this.getMemoryItemBaseHalfLifeDays(payload.kind)
+            * this.getMemoryItemStabilityMultiplier(payload);
+
+        return this.getRetentionScore(payload.last_seen_at, effectiveHalfLifeDays);
+    }
+
+    private getRetentionScore(value: string, effectiveHalfLifeDays: number): number {
+        const ageDays = this.getAgeInDays(value);
+        if (ageDays === null) {
+            return 0;
+        }
+
+        if (ageDays <= 0) {
+            return 1;
+        }
+
+        const clampedHalfLifeDays = Math.max(1, effectiveHalfLifeDays);
+        return Math.exp(-ageDays / clampedHalfLifeDays);
+    }
+
+    private getAgeInDays(value: string): number | null {
         const timestamp = Date.parse(value);
         if (Number.isNaN(timestamp)) {
-            return 0;
+            return null;
         }
 
-        const ageMs = Date.now() - timestamp;
-        if (ageMs <= 0) {
-            return maxBoost;
+        return (Date.now() - timestamp) / (1000 * 60 * 60 * 24);
+    }
+
+    private getEpisodeBaseHalfLifeDays(payload: MemoryEpisodePayload): number {
+        if (payload.importance >= 80 || payload.confidence >= 85) {
+            return 30;
         }
 
-        const ageDays = ageMs / (1000 * 60 * 60 * 24);
-        if (ageDays >= windowDays) {
-            return 0;
+        if (payload.importance >= 60 || payload.confidence >= 70) {
+            return 21;
         }
 
-        return maxBoost * (1 - ageDays / windowDays);
+        return 14;
+    }
+
+    private getEpisodeStabilityMultiplier(payload: MemoryEpisodePayload): number {
+        return 1
+            + Math.min(payload.importance, 100) / 200
+            + Math.min(payload.confidence, 100) / 300;
+    }
+
+    private getMemoryItemBaseHalfLifeDays(kind: MemoryItemKind): number {
+        switch (kind) {
+            case MemoryItemKind.CONVERSATION_CALLBACK:
+                return 21;
+            case MemoryItemKind.TOPIC_INTEREST:
+                return 60;
+            case MemoryItemKind.GOAL:
+                return 90;
+            case MemoryItemKind.PREFERENCE:
+                return 180;
+            case MemoryItemKind.MISCONCEPTION:
+            case MemoryItemKind.STRENGTH:
+            case MemoryItemKind.DIFFICULTY:
+                return 120;
+        }
+    }
+
+    private getMemoryItemStabilityMultiplier(payload: MemoryItemPayload): number {
+        return 1
+            + Math.min(payload.reinforcement_count, 10) * 0.35
+            + Math.min(payload.salience, 100) / 200
+            + Math.min(payload.confidence, 100) / 250;
     }
 
     private formatEpisode(episode: MemoryEpisodePayload): string {
@@ -185,7 +246,7 @@ class MemoryRetrievalService {
         );
         candidates.forEach((candidate, index) => {
             console.log(
-                `Episode ${index + 1}: vector=${candidate.vectorScore.toFixed(4)} final=${candidate.finalScore.toFixed(4)} theme="${candidate.payload.theme_label}"`,
+                `Episode ${index + 1}: vector=${candidate.vectorScore.toFixed(4)} retention=${candidate.retentionScore.toFixed(4)} final=${candidate.finalScore.toFixed(4)} theme="${candidate.payload.theme_label}"`,
             );
         });
     }
@@ -197,7 +258,7 @@ class MemoryRetrievalService {
         candidates.forEach((candidate, index) => {
             const preview = candidate.payload.content.slice(0, 120).replace(/\s+/g, " ");
             console.log(
-                `Memory ${index + 1}: vector=${candidate.vectorScore.toFixed(4)} final=${candidate.finalScore.toFixed(4)} kind=${candidate.payload.kind} preview="${preview}"`,
+                `Memory ${index + 1}: vector=${candidate.vectorScore.toFixed(4)} retention=${candidate.retentionScore.toFixed(4)} final=${candidate.finalScore.toFixed(4)} kind=${candidate.payload.kind} preview="${preview}"`,
             );
         });
     }

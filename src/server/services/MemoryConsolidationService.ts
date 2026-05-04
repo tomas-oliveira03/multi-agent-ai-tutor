@@ -7,7 +7,7 @@ import { MemoryEpisode } from "@/db/entities/MemoryEpisode";
 import { MemoryItem } from "@/db/entities/MemoryItem";
 import { Message } from "@/db/entities/Message";
 import { Profile } from "@/db/entities/Profile";
-import { MemoryItemKind, SenderType } from "@/helpers/types";
+import { MemoryItemKind, MemoryItemState, SenderType } from "@/helpers/types";
 import { logger } from "@/lib/logger";
 import { createHash } from "crypto";
 import { Brackets, EntityManager, In } from "typeorm";
@@ -177,8 +177,13 @@ class MemoryConsolidationService {
                     confidence: normalized.confidence,
                     salience: normalized.salience,
                     reinforcementCount: 1,
+                    state: MemoryItemState.ACTIVE,
                     firstSeenAt: referenceTime,
                     lastSeenAt: referenceTime,
+                    lastRetrievedAt: null,
+                    retrievalCount: 0,
+                    lastReviewedAt: null,
+                    forgetReason: null,
                     updatedAt: new Date(),
                     archivedAt: null,
                 });
@@ -199,7 +204,9 @@ class MemoryConsolidationService {
                     confidence: Math.max(existing.confidence, normalized.confidence),
                     salience: Math.max(existing.salience, normalized.salience),
                     reinforcementCount: existing.reinforcementCount + 1,
+                    state: MemoryItemState.ACTIVE,
                     lastSeenAt: referenceTime,
+                    forgetReason: null,
                     updatedAt: new Date(),
                     archivedAt: null,
                 },

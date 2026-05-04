@@ -1,4 +1,4 @@
-import { MemoryItemKind } from "@/helpers/types";
+import { MemoryItemKind, MemoryItemState } from "@/helpers/types";
 import MemoryVectorIndexService, {
     MemoryEpisodeVectorCandidate,
     MemoryItemVectorCandidate,
@@ -7,6 +7,7 @@ import {
     MemoryEpisodePayload,
     MemoryItemPayload,
 } from "./memoryVectorMapper";
+import MemoryRetentionPolicy from "./MemoryRetentionPolicy";
 
 const EPISODE_CANDIDATE_LIMIT = 12;
 const MEMORY_ITEM_CANDIDATE_LIMIT = 16;
@@ -23,6 +24,12 @@ type RankedMemoryItemCandidate = {
     vectorScore: number;
     retentionScore: number;
     finalScore: number;
+};
+
+export type RetrievedMemoryMatch = {
+    id: string;
+    state: MemoryItemState;
+    text: string;
 };
 
 class MemoryRetrievalService {
@@ -55,6 +62,15 @@ class MemoryRetrievalService {
         query: string;
         limit?: number;
     }): Promise<string[]> {
+        const matches = await this.getRelevantMemoryMatches(params);
+        return matches.map((match) => match.text);
+    }
+
+    async getRelevantMemoryMatches(params: {
+        userId: string;
+        query: string;
+        limit?: number;
+    }): Promise<RetrievedMemoryMatch[]> {
         const { userId, query, limit = 4 } = params;
 
         const candidates = await MemoryVectorIndexService.searchMemoryItems({
@@ -70,7 +86,11 @@ class MemoryRetrievalService {
 
         this.logMemoryCandidates(query, rankedMemories);
 
-        return rankedMemories.map(({ payload }) => this.formatMemoryItem(payload));
+        return rankedMemories.map(({ payload }) => ({
+            id: payload.id,
+            state: payload.state,
+            text: this.formatMemoryItem(payload),
+        }));
     }
 
     private rankEpisodeCandidate(
@@ -105,6 +125,7 @@ class MemoryRetrievalService {
         score += Math.min(payload.confidence, 100) / 900;
         score += retentionScore * 0.24;
         score += this.getKindScoreBoost(payload.kind);
+        score += this.getStateAdjustment(payload.state);
 
         return {
             payload,
@@ -122,10 +143,13 @@ class MemoryRetrievalService {
     }
 
     private getMemoryItemRetentionScore(payload: MemoryItemPayload): number {
-        const effectiveHalfLifeDays = this.getMemoryItemBaseHalfLifeDays(payload.kind)
-            * this.getMemoryItemStabilityMultiplier(payload);
-
-        return this.getRetentionScore(payload.last_seen_at, effectiveHalfLifeDays);
+        return MemoryRetentionPolicy.getRetentionScore({
+            confidence: payload.confidence,
+            kind: payload.kind,
+            lastSeenAt: new Date(payload.last_seen_at),
+            reinforcementCount: payload.reinforcement_count,
+            salience: payload.salience,
+        });
     }
 
     private getRetentionScore(value: string, effectiveHalfLifeDays: number): number {
@@ -169,30 +193,6 @@ class MemoryRetrievalService {
             + Math.min(payload.confidence, 100) / 300;
     }
 
-    private getMemoryItemBaseHalfLifeDays(kind: MemoryItemKind): number {
-        switch (kind) {
-            case MemoryItemKind.CONVERSATION_CALLBACK:
-                return 21;
-            case MemoryItemKind.TOPIC_INTEREST:
-                return 60;
-            case MemoryItemKind.GOAL:
-                return 90;
-            case MemoryItemKind.PREFERENCE:
-                return 180;
-            case MemoryItemKind.MISCONCEPTION:
-            case MemoryItemKind.STRENGTH:
-            case MemoryItemKind.DIFFICULTY:
-                return 120;
-        }
-    }
-
-    private getMemoryItemStabilityMultiplier(payload: MemoryItemPayload): number {
-        return 1
-            + Math.min(payload.reinforcement_count, 10) * 0.35
-            + Math.min(payload.salience, 100) / 200
-            + Math.min(payload.confidence, 100) / 250;
-    }
-
     private formatEpisode(episode: MemoryEpisodePayload): string {
         const confidenceLabel = episode.confidence < 60 ? "Confiança moderada" : "Confiança alta";
         return `Tema: ${episode.theme_label}. ${confidenceLabel}. Resumo: ${episode.summary_short}`;
@@ -218,6 +218,17 @@ class MemoryRetrievalService {
                 return 0.02;
             default:
                 return 0;
+        }
+    }
+
+    private getStateAdjustment(state: MemoryItemState): number {
+        switch (state) {
+            case MemoryItemState.ACTIVE:
+                return 0.03;
+            case MemoryItemState.WEAK:
+                return -0.05;
+            case MemoryItemState.ARCHIVED:
+                return -1;
         }
     }
 

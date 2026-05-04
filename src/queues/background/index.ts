@@ -4,6 +4,7 @@ import { logger } from "@/lib/logger";
 import { BackgroundWork } from "../types";
 import { buildHandler, useWorker } from "../utils";
 import { BACKGROUND_QUEUE_NAME, backgroundQueue } from "./queue";
+import { memoryReview } from "./memory-review";
 
 
 // for all jobs that need to be processed in the background (housekeeping, etc...)
@@ -12,6 +13,7 @@ export const createBackgroundWorker = async () => {
 
 	const workers: BackgroundWork[] = [
 		// Add your background jobs here
+		memoryReview,
 	]
 
 	// enqueue tasks to be processed in the background

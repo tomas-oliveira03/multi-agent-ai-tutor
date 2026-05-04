@@ -1,6 +1,6 @@
 import { MemoryEpisode } from "@/db/entities/MemoryEpisode";
 import { MemoryItem } from "@/db/entities/MemoryItem";
-import { MemoryItemKind } from "@/helpers/types";
+import { MemoryItemKind, MemoryItemState } from "@/helpers/types";
 import { QdrantPoint } from "@/lib/qdrant";
 import { createHash } from "crypto";
 
@@ -33,6 +33,7 @@ export type MemoryItemPayload = Record<string, unknown> & {
     user_id: string;
     source_episode_id: string;
     kind: MemoryItemKind;
+    state: MemoryItemState;
     theme_key: string;
     content: string;
     dedupe_key: string;
@@ -41,6 +42,10 @@ export type MemoryItemPayload = Record<string, unknown> & {
     reinforcement_count: number;
     first_seen_at: string;
     last_seen_at: string;
+    last_retrieved_at: string | null;
+    retrieval_count: number;
+    last_reviewed_at: string | null;
+    forget_reason: string | null;
     archived_at: string | null;
     content_text: string;
 };
@@ -89,6 +94,7 @@ export function toMemoryItemPayload(memoryItem: MemoryItem): MemoryItemPayload {
         user_id: memoryItem.userId,
         source_episode_id: memoryItem.sourceEpisodeId,
         kind: memoryItem.kind,
+        state: memoryItem.state,
         theme_key: memoryItem.themeKey,
         content: memoryItem.content,
         dedupe_key: memoryItem.dedupeKey,
@@ -97,6 +103,10 @@ export function toMemoryItemPayload(memoryItem: MemoryItem): MemoryItemPayload {
         reinforcement_count: memoryItem.reinforcementCount,
         first_seen_at: memoryItem.firstSeenAt.toISOString(),
         last_seen_at: memoryItem.lastSeenAt.toISOString(),
+        last_retrieved_at: memoryItem.lastRetrievedAt?.toISOString() ?? null,
+        retrieval_count: memoryItem.retrievalCount,
+        last_reviewed_at: memoryItem.lastReviewedAt?.toISOString() ?? null,
+        forget_reason: memoryItem.forgetReason ?? null,
         archived_at: memoryItem.archivedAt?.toISOString() ?? null,
         content_text: buildMemoryItemEmbeddingText(memoryItem),
     };

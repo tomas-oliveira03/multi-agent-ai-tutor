@@ -1,4 +1,4 @@
-import { MemoryItemKind } from "@/helpers/types";
+import { MemoryItemKind, MemoryItemState } from "@/helpers/types";
 import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { MemoryEpisode } from "./MemoryEpisode";
 import { User } from "./User";
@@ -39,11 +39,27 @@ export class MemoryItem {
     @Column({ type: "int", default: 1 })
     reinforcementCount!: number;
 
+    @Index()
+    @Column({ type: "varchar", length: 20, default: MemoryItemState.ACTIVE })
+    state!: MemoryItemState;
+
     @Column({ type: "timestamptz" })
     firstSeenAt!: Date;
 
     @Column({ type: "timestamptz" })
     lastSeenAt!: Date;
+
+    @Column({ type: "timestamptz", nullable: true })
+    lastRetrievedAt!: Date | null;
+
+    @Column({ type: "int", default: 0 })
+    retrievalCount!: number;
+
+    @Column({ type: "timestamptz", nullable: true })
+    lastReviewedAt!: Date | null;
+
+    @Column({ type: "varchar", length: 120, nullable: true })
+    forgetReason!: string | null;
 
     @Column({ type: "timestamptz", default: () => "CURRENT_TIMESTAMP" })
     createdAt!: Date;

@@ -6,6 +6,7 @@ import { convertExplanationAgentToBaml } from "@/baml/baml_converter/convert-to-
 import { MemoryAgentName } from "@/helpers/types";
 import RagHandler, { QDRANT_SUBJECT_COLLECTION } from "@/server/services/RagHandler";
 import MemoryRetrievalService from "@/server/services/MemoryRetrievalService";
+import MemoryReviewService from "@/server/services/MemoryReviewService";
 import MemoryService from "@/server/services/MemoryService";
 
 class ExplanationAgent {
@@ -44,11 +45,12 @@ class ExplanationAgent {
 
         const question = chatHistory[chatHistory.length - 1]!;
         const previousMessages = chatHistory.slice(0, -1);
-        const relevantMemories = await MemoryRetrievalService.getRelevantMemories({
+        const relevantMemoryMatches = await MemoryRetrievalService.getRelevantMemoryMatches({
             userId: profile.userId,
             query: question.content,
             limit: 4,
         });
+        const relevantMemories = relevantMemoryMatches.map((match) => match.text);
         const relevantEpisodes = await MemoryRetrievalService.getRelevantEpisodes({
             userId: profile.userId,
             chatId,
@@ -62,6 +64,10 @@ class ExplanationAgent {
         );
 
         const answer = await this.generate(profile, question.content, contextChunks, previousMessages, relevantMemories, relevantEpisodes);
+
+        await MemoryReviewService.markMemoriesRetrieved(
+            relevantMemoryMatches.map((match) => match.id),
+        );
 
         return answer;
     }

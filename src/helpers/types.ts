@@ -122,6 +122,12 @@ export enum MemoryItemKind {
     CONVERSATION_CALLBACK = "conversation_callback",
 }
 
+export enum MemoryItemState {
+    ACTIVE = "active",
+    WEAK = "weak",
+    ARCHIVED = "archived",
+}
+
 
 export enum MemoryAgentName {
     EXPLANATION = "explanation",

@@ -11,18 +11,24 @@ export type MemoryItemReviewDecision = {
     reason: string | null;
 };
 
+type MemoryItemRetentionSnapshot = Pick<
+    MemoryItem,
+    | "archivedAt"
+    | "confidence"
+    | "kind"
+    | "lastRetrievedAt"
+    | "lastSeenAt"
+    | "reinforcementCount"
+    | "retrievalCount"
+    | "salience"
+    | "state"
+>;
+
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
+
 class MemoryRetentionPolicy {
-    evaluateMemoryItem(memoryItem: Pick<
-        MemoryItem,
-        | "archivedAt"
-        | "confidence"
-        | "kind"
-        | "lastRetrievedAt"
-        | "lastSeenAt"
-        | "reinforcementCount"
-        | "retrievalCount"
-        | "salience"
-    >): MemoryItemReviewDecision {
+    evaluateMemoryItem(memoryItem: Omit<MemoryItemRetentionSnapshot, "state">): MemoryItemReviewDecision {
         if (memoryItem.archivedAt) {
             return {
                 healthScore: 0,
@@ -77,6 +83,46 @@ class MemoryRetentionPolicy {
             shouldArchive: false,
             reason: null,
         };
+    }
+
+    getNextReviewAt(
+        memoryItem: MemoryItemRetentionSnapshot,
+        params?: {
+            decision?: MemoryItemReviewDecision;
+            effectiveState?: MemoryItemState;
+            reviewTime?: Date;
+        },
+    ): Date | null {
+        const decision = params?.decision ?? this.evaluateMemoryItem(memoryItem);
+        if (decision.shouldArchive || memoryItem.archivedAt) {
+            return null;
+        }
+
+        const reviewTime = params?.reviewTime ?? new Date();
+        const baseHalfLifeDays = this.getMemoryItemBaseHalfLifeDays(memoryItem.kind);
+        const stabilityMultiplier = this.getMemoryItemStabilityMultiplier(memoryItem);
+        const effectiveState = params?.effectiveState ?? decision.nextState;
+        const stateMultiplier = effectiveState === MemoryItemState.WEAK ? 0.35 : 0.8;
+        const evidenceMultiplier = 0.55 + decision.evidenceScore * 0.65;
+        const usageMultiplier = 0.65 + decision.usageScore * 0.7;
+
+        const rawIntervalMs = (
+            baseHalfLifeDays
+            * stabilityMultiplier
+            * stateMultiplier
+            * evidenceMultiplier
+            * usageMultiplier
+            * DAY_MS
+        );
+
+        const [minIntervalMs, maxIntervalMs] = this.getReviewBounds(memoryItem.kind, effectiveState);
+        const intervalMs = this.clamp(
+            rawIntervalMs,
+            minIntervalMs,
+            maxIntervalMs,
+        );
+
+        return new Date(reviewTime.getTime() + intervalMs);
     }
 
     getRetentionScore(memoryItem: Pick<
@@ -154,6 +200,43 @@ class MemoryRetentionPolicy {
         return (Date.now() - value.getTime()) / (1000 * 60 * 60 * 24);
     }
 
+    private getReviewBounds(
+        kind: MemoryItemKind,
+        state: MemoryItemState,
+    ): [number, number] {
+        if (state === MemoryItemState.WEAK) {
+            switch (kind) {
+                case MemoryItemKind.CONVERSATION_CALLBACK:
+                    return [2 * HOUR_MS, 5 * DAY_MS];
+                case MemoryItemKind.TOPIC_INTEREST:
+                    return [6 * HOUR_MS, 14 * DAY_MS];
+                case MemoryItemKind.GOAL:
+                    return [8 * HOUR_MS, 21 * DAY_MS];
+                case MemoryItemKind.PREFERENCE:
+                    return [12 * HOUR_MS, 30 * DAY_MS];
+                case MemoryItemKind.MISCONCEPTION:
+                case MemoryItemKind.STRENGTH:
+                case MemoryItemKind.DIFFICULTY:
+                    return [4 * HOUR_MS, 14 * DAY_MS];
+            }
+        }
+
+        switch (kind) {
+            case MemoryItemKind.CONVERSATION_CALLBACK:
+                return [6 * HOUR_MS, 21 * DAY_MS];
+            case MemoryItemKind.TOPIC_INTEREST:
+                return [1 * DAY_MS, 45 * DAY_MS];
+            case MemoryItemKind.GOAL:
+                return [1 * DAY_MS, 60 * DAY_MS];
+            case MemoryItemKind.PREFERENCE:
+                return [2 * DAY_MS, 120 * DAY_MS];
+            case MemoryItemKind.MISCONCEPTION:
+            case MemoryItemKind.STRENGTH:
+            case MemoryItemKind.DIFFICULTY:
+                return [12 * HOUR_MS, 45 * DAY_MS];
+        }
+    }
+
     private buildReason(
         retentionScore: number,
         evidenceScore: number,
@@ -173,6 +256,10 @@ class MemoryRetentionPolicy {
 
     private clamp01(value: number): number {
         return Math.max(0, Math.min(1, value));
+    }
+
+    private clamp(value: number, min: number, max: number): number {
+        return Math.max(min, Math.min(max, value));
     }
 }
 

@@ -7,7 +7,6 @@ import MemoryRetentionPolicy from "./MemoryRetentionPolicy";
 import MemoryVectorIndexService from "./MemoryVectorIndexService";
 
 const DEFAULT_REVIEW_BATCH_SIZE = 100;
-const REVIEW_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 type ReviewBatchResult = {
     reviewed: number;
@@ -37,13 +36,24 @@ class MemoryReviewService {
         for (const memoryItem of candidates) {
             const decision = MemoryRetentionPolicy.evaluateMemoryItem(memoryItem);
             const nextArchivedAt = decision.shouldArchive ? reviewTime : null;
+            const nextReviewAt = decision.shouldArchive
+                ? null
+                : MemoryRetentionPolicy.getNextReviewAt(
+                    {
+                        ...memoryItem,
+                        archivedAt: null,
+                    },
+                    {
+                        decision,
+                        reviewTime,
+                    },
+                );
 
             const stateChanged = memoryItem.state !== decision.nextState;
             const archiveChanged = (
                 memoryItem.archivedAt?.getTime() ?? null
             ) !== (nextArchivedAt?.getTime() ?? null);
             const reasonChanged = (memoryItem.forgetReason ?? null) !== (decision.reason ?? null);
-
             await AppDataSource.getRepository(MemoryItem).update(
                 { id: memoryItem.id },
                 {
@@ -51,6 +61,7 @@ class MemoryReviewService {
                     archivedAt: nextArchivedAt,
                     forgetReason: decision.reason,
                     lastReviewedAt: reviewTime,
+                    nextReviewAt,
                     updatedAt: stateChanged || archiveChanged || reasonChanged ? reviewTime : memoryItem.updatedAt,
                 },
             );
@@ -100,11 +111,21 @@ class MemoryReviewService {
 
         const now = new Date();
         for (const memoryItem of memoryItems) {
+            const nextRetrievalCount = memoryItem.retrievalCount + 1;
+            const nextReviewAt = MemoryRetentionPolicy.getNextReviewAt({
+                ...memoryItem,
+                lastRetrievedAt: now,
+                retrievalCount: nextRetrievalCount,
+            }, {
+                effectiveState: memoryItem.state,
+            });
+
             await repository.update(
                 { id: memoryItem.id },
                 {
                     lastRetrievedAt: now,
-                    retrievalCount: memoryItem.retrievalCount + 1,
+                    retrievalCount: nextRetrievalCount,
+                    nextReviewAt,
                     updatedAt: memoryItem.updatedAt,
                 },
             );
@@ -112,17 +133,16 @@ class MemoryReviewService {
     }
 
     private async getReviewCandidates(limit: number): Promise<MemoryItem[]> {
-        const reviewDueBefore = new Date(Date.now() - REVIEW_INTERVAL_MS);
+        const now = new Date();
 
         return AppDataSource.getRepository(MemoryItem)
             .createQueryBuilder("memoryItem")
             .where("memoryItem.archivedAt IS NULL")
             .andWhere(new Brackets((qb) => {
-                qb.where("memoryItem.lastReviewedAt IS NULL")
-                    .orWhere("memoryItem.lastReviewedAt < :reviewDueBefore", { reviewDueBefore })
-                    .orWhere("memoryItem.updatedAt > memoryItem.lastReviewedAt");
+                qb.where("memoryItem.nextReviewAt IS NULL")
+                    .orWhere("memoryItem.nextReviewAt <= :now", { now });
             }))
-            .orderBy("COALESCE(memoryItem.lastReviewedAt, memoryItem.createdAt)", "ASC")
+            .orderBy("COALESCE(memoryItem.nextReviewAt, memoryItem.createdAt)", "ASC")
             .addOrderBy("memoryItem.lastSeenAt", "ASC")
             .limit(limit)
             .getMany();

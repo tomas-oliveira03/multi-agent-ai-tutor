@@ -11,6 +11,7 @@ import { MemoryItemKind, MemoryItemState, SenderType } from "@/helpers/types";
 import { logger } from "@/lib/logger";
 import { createHash } from "crypto";
 import { Brackets, EntityManager, In } from "typeorm";
+import MemoryRetentionPolicy from "./MemoryRetentionPolicy";
 import MemoryVectorIndexService from "./MemoryVectorIndexService";
 
 const MIN_MESSAGES_TO_CONSOLIDATE = 4;
@@ -167,6 +168,18 @@ class MemoryConsolidationService {
             });
 
             if (!existing) {
+                const nextReviewAt = MemoryRetentionPolicy.getNextReviewAt({
+                    archivedAt: null,
+                    confidence: normalized.confidence,
+                    kind: normalized.kind,
+                    lastRetrievedAt: null,
+                    lastSeenAt: referenceTime,
+                    reinforcementCount: 1,
+                    retrievalCount: 0,
+                    salience: normalized.salience,
+                    state: MemoryItemState.ACTIVE,
+                });
+
                 const insertedMemoryItem = await memoryItemRepository.insert({
                     userId,
                     sourceEpisodeId,
@@ -183,6 +196,7 @@ class MemoryConsolidationService {
                     lastRetrievedAt: null,
                     retrievalCount: 0,
                     lastReviewedAt: null,
+                    nextReviewAt,
                     forgetReason: null,
                     updatedAt: new Date(),
                     archivedAt: null,
@@ -194,6 +208,21 @@ class MemoryConsolidationService {
                 continue;
             }
 
+            const nextReinforcementCount = existing.reinforcementCount + 1;
+            const nextConfidence = Math.max(existing.confidence, normalized.confidence);
+            const nextSalience = Math.max(existing.salience, normalized.salience);
+            const nextReviewAt = MemoryRetentionPolicy.getNextReviewAt({
+                archivedAt: null,
+                confidence: nextConfidence,
+                kind: normalized.kind,
+                lastRetrievedAt: existing.lastRetrievedAt,
+                lastSeenAt: referenceTime,
+                reinforcementCount: nextReinforcementCount,
+                retrievalCount: existing.retrievalCount,
+                salience: nextSalience,
+                state: MemoryItemState.ACTIVE,
+            });
+
             await memoryItemRepository.update(
                 { id: existing.id },
                 {
@@ -201,12 +230,13 @@ class MemoryConsolidationService {
                     kind: normalized.kind,
                     themeKey: normalized.themeKey,
                     content: normalized.content,
-                    confidence: Math.max(existing.confidence, normalized.confidence),
-                    salience: Math.max(existing.salience, normalized.salience),
-                    reinforcementCount: existing.reinforcementCount + 1,
+                    confidence: nextConfidence,
+                    salience: nextSalience,
+                    reinforcementCount: nextReinforcementCount,
                     state: MemoryItemState.ACTIVE,
                     lastSeenAt: referenceTime,
                     forgetReason: null,
+                    nextReviewAt,
                     updatedAt: new Date(),
                     archivedAt: null,
                 },

@@ -18,6 +18,6 @@ export const memoryReview: BackgroundWork = {
     name: MEMORY_REVIEW,
     handler: handleMemoryReview,
     repeat: {
-        pattern: CronExpression.EVERY_6_HOURS,
+        pattern: CronExpression.EVERY_HOUR,
     },
 };

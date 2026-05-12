@@ -58,6 +58,10 @@ export class MemoryItem {
     @Column({ type: "timestamptz", nullable: true })
     lastReviewedAt!: Date | null;
 
+    @Index()
+    @Column({ type: "timestamptz", nullable: true })
+    nextReviewAt!: Date | null;
+
     @Column({ type: "varchar", length: 120, nullable: true })
     forgetReason!: string | null;
 

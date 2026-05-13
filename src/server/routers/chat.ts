@@ -133,7 +133,8 @@ router.post("/message", async (req: Request, res: Response) => {
         });
 
         await AppDataSource.getRepository(Chat).update(validatedData.chatId, {
-            messageCount: () => "messageCount + 1"
+            messageCount: () => "messageCount + 1",
+            updatedAt: new Date()
         });
 
 
@@ -158,7 +159,8 @@ router.post("/message", async (req: Request, res: Response) => {
         });
 
         await AppDataSource.getRepository(Chat).update(validatedData.chatId, {
-            messageCount: () => "messageCount + 1"
+            messageCount: () => "messageCount + 1",
+            updatedAt: new Date()
         });
 
         TaskDispatcher.checkProfilingTaskTrigger(validatedData.chatId, user.profile.id);
@@ -169,8 +171,9 @@ router.post("/message", async (req: Request, res: Response) => {
 
         const newMesageId = newMessage.identifiers[0]!.id;
 
-        // Update chat preview only if it's the first message (i.e., chat was just created)
-        if (chat.createdAt.getTime() === chat.updatedAt.getTime()) {
+        // Refresh the placeholder preview only for the chat's first exchange.
+        const shouldRefreshPreview = chat.messageCount === 0;
+        if (shouldRefreshPreview) {
             updateChatPreview(chat.userId, validatedData.chatId);
         }
 

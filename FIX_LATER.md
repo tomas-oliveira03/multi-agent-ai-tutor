@@ -14,3 +14,5 @@
   - a CI gate that runs build, lint, migrations, and tests
 
 - Medium: observability is too weak for architectural analysis. There is logging, but there are no request IDs, no per-agent latency metrics, no queue timing metrics, no success/failure dashboards, and no structured audit trail linking a user request to orchestrator choice, retrieved memories, selected question, and profiling update. Without that traceability, it is difficult to argue about system behavior, failure modes, or empirical performance in the thesis.
+
+- High: Add chat info to a queue and notify frontend through websockets.

@@ -126,15 +126,17 @@ router.post("/message", async (req: Request, res: Response) => {
             return res.status(404).json({ message: "Chat not found" });
         }
 
-        await AppDataSource.getRepository(Message).insert({
-            chatId: validatedData.chatId,
-            senderType: SenderType.STUDENT,
-            content: validatedData.content
-        });
+        await AppDataSource.transaction(async (tx) => {
+            await tx.getRepository(Message).insert({
+                chatId: validatedData.chatId,
+                senderType: SenderType.STUDENT,
+                content: validatedData.content
+            });
 
-        await AppDataSource.getRepository(Chat).update(validatedData.chatId, {
-            messageCount: () => "messageCount + 1",
-            updatedAt: new Date()
+            await tx.getRepository(Chat).update(validatedData.chatId, {
+                messageCount: () => "messageCount + 1",
+                updatedAt: new Date()
+            });
         });
 
 
@@ -152,15 +154,19 @@ router.post("/message", async (req: Request, res: Response) => {
 
         const response = await TaskDispatcher.dispatchOrchestratorTask(validatedData.chatId, user.profile.id);
 
-        const newMessage = await AppDataSource.getRepository(Message).insert({
-            chatId: validatedData.chatId,
-            senderType: SenderType.TUTOR,
-            content: response
-        });
+        const newMessage = await AppDataSource.transaction(async (tx) => {
+            const insertedMessage = await tx.getRepository(Message).insert({
+                chatId: validatedData.chatId,
+                senderType: SenderType.TUTOR,
+                content: response
+            });
 
-        await AppDataSource.getRepository(Chat).update(validatedData.chatId, {
-            messageCount: () => "messageCount + 1",
-            updatedAt: new Date()
+            await tx.getRepository(Chat).update(validatedData.chatId, {
+                messageCount: () => "messageCount + 1",
+                updatedAt: new Date()
+            });
+
+            return insertedMessage;
         });
 
         TaskDispatcher.checkProfilingTaskTrigger(validatedData.chatId, user.profile.id);

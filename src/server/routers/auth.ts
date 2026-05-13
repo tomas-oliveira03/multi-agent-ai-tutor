@@ -87,17 +87,6 @@ router.post("/register", async (req: Request, res: Response) => {
 
         const passwordHash = await bcrypt.hash(validatedData.password, SALT_ROUNDS);
 
-        const user = await AppDataSource.getRepository(User).insert({
-            email: validatedData.email,
-            passwordHash,
-            name: validatedData.name,
-            dateOfBirth: validatedData.dateOfBirth,
-            createdAt: currentDate,
-            updatedAt: currentDate
-        });
-
-        const userId = user.identifiers[0]!.id;
-
         const dateNow = new Date()
         const profileInitialPayload = {
             globalLevel: 1,
@@ -111,17 +100,30 @@ router.post("/register", async (req: Request, res: Response) => {
             summary: "Perfil inicial. Ainda não existe dados sobre o aluno.",
         }
 
-        await AppDataSource.getRepository(Profile).insert({
-            userId: userId,
-            ...profileInitialPayload,
-            createdAt: dateNow,
-            updatedAt: dateNow
-        });
+        await AppDataSource.transaction(async (tx) => {
+            const user = await tx.getRepository(User).insert({
+                email: validatedData.email,
+                passwordHash,
+                name: validatedData.name,
+                dateOfBirth: validatedData.dateOfBirth,
+                createdAt: currentDate,
+                updatedAt: currentDate
+            });
 
-        await AppDataSource.getRepository(ProfileHistory).insert({
-            userId: userId,
-            ...profileInitialPayload,
-            createdAt: dateNow,
+            const userId = user.identifiers[0]!.id;
+
+            await tx.getRepository(Profile).insert({
+                userId: userId,
+                ...profileInitialPayload,
+                createdAt: dateNow,
+                updatedAt: dateNow
+            });
+
+            await tx.getRepository(ProfileHistory).insert({
+                userId: userId,
+                ...profileInitialPayload,
+                createdAt: dateNow,
+            });
         });
             
         return res.status(201).json({

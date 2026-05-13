@@ -23,9 +23,9 @@ type RankedQuestion = {
 
 class QuestionAgent {
 
-    async generate(question: Question): Promise<string> {
+    async generate(question: Question, profile: Profile): Promise<string> {
         
-        const bamlInput = convertQuestionAgentToBaml(question);
+        const bamlInput = convertQuestionAgentToBaml(question, profile);
 
         const bamlResponse = await b.QuestionAgentRequest(bamlInput);
 
@@ -70,7 +70,7 @@ class QuestionAgent {
             questionTypes,
         );
         const selectedQuestion = this.pickQuestion(rankedQuestions);
-        const answer = await this.generate(selectedQuestion);
+        const answer = await this.generate(selectedQuestion, profile);
         const closedAt = new Date();
 
         await AppDataSource.getRepository(ChatQuestion).update({

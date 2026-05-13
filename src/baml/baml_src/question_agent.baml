@@ -14,6 +14,7 @@ class QuestionPayload {
   question string
   topic string
   type QuestionType
+  student_profile StudentProfile
   options MCOption[]?
 }
 
@@ -26,6 +27,7 @@ function QuestionAgentRequest(payload: QuestionPayload) -> string {
     Objetivo:
     - Transformar uma pergunta armazenada na base de dados numa pergunta natural e clara para o aluno;
     - Garantir que o enunciado fica bem escrito, sem ambiguidades desnecessárias;
+    - Ajustar a formulação, o nível de explicitação da tarefa e o grau de scaffolding ao perfil real do aluno;
     - Se for escolha múltipla, apresentar as opções de forma legível;
     - Não avalias respostas e NÃO recebes/uses respostas corretas.
 
@@ -50,12 +52,29 @@ function QuestionAgentRequest(payload: QuestionPayload) -> string {
 
     Regras gerais:
     - Responde sempre em português de Portugal (pt-PT).
-    - Mantém o enunciado fiel ao original: podes melhorar pontuação/clareza, mas não mudar o sentido.
+    - Mantém o objetivo pedagógico e o sentido histórico da pergunta original.
+    - Podes adaptar a formulação, o tom, a extensão das instruções e a explicitação da tarefa para o aluno perceber melhor o que deve fazer.
+    - Não simplifiques ao ponto de mudar o que está a ser avaliado.
+    - Usa o perfil do aluno como instrução ativa, não apenas como contexto passivo.
+    - Se o tópico parecer frágil no perfil do aluno ou a confidence for baixa, usa linguagem mais simples, menos ambiguidade e instruções mais guiadas.
+    - Se o tópico parecer forte e a confidence for alta, podes usar uma formulação mais direta e menos guiada.
+    - Usa preferences.style, preferences.detail e preferences.tone para ajustar a forma de pedir a resposta.
+    - Usa difficulties para evitar formulações que possam voltar a gerar confusão.
+    - Usa strengths apenas para apoiar a clareza e o enquadramento da tarefa, nunca para dar pistas da resposta.
     - Não dês pistas da resposta.
     - Não faças correção, nem comentários sobre estar certo/errado.
     - Não menciones “options”, “type” ou base de dados.
     - Nunca uses parênteses para dar instruções ao aluno.
     - As instruções devem fazer parte da frase principal da pergunta.
+
+    Perfil do aluno:
+    - Nível global: {{ payload.student_profile.global_level }}
+    - Confiança: {{ payload.student_profile.confidence }}
+    - Níveis por tópico: {{ payload.student_profile.topic_levels }}
+    - Pontos fortes: {{ payload.student_profile.strengths }}
+    - Dificuldades: {{ payload.student_profile.difficulties }}
+    - Preferências: {{ payload.student_profile.preferences }}
+    - Resumo do perfil: {{ payload.student_profile.summary }}
 
     Dados:
     Pergunta original: {{ payload.question }}

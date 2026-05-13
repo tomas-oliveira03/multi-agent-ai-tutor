@@ -220,6 +220,7 @@ export interface QuestionPayload {
   question: string
   topic: string
   type: QuestionType
+  student_profile: StudentProfile
   options?: MCOption[] | null
   
 }

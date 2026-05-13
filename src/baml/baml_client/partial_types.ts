@@ -133,6 +133,7 @@ export namespace partial_types {
       question?: string | null
       topic?: string | null
       type?: types.QuestionType | null
+      student_profile?: StudentProfile | null
       options?: MCOption[] | null
     }
     export interface QuestionSelectorAgentResult {

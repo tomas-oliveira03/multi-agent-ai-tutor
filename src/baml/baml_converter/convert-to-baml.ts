@@ -133,11 +133,12 @@ export function convertRecentQuestionPerformanceToBaml(input: {
     };
 }
 
-export function convertQuestionAgentToBaml(question: Question): QuestionPayload {
+export function convertQuestionAgentToBaml(question: Question, profile: Profile): QuestionPayload {
     const payload: QuestionPayload = {
         question: question.content,
         topic: question.topic,
         type: convertQuestionTypeToBaml(question.type),
+        student_profile: convertProfileToStudentProfile(profile),
         options: null,
     };
 

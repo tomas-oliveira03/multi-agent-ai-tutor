@@ -59,7 +59,7 @@ export default class TypeBuilder {
     
     QuestionData: ClassViewer<'QuestionData', "question" | "topic" | "type" | "true_false_payload" | "multiple_choice_payload" | "example_answer_payload">;
     
-    QuestionPayload: ClassViewer<'QuestionPayload', "question" | "topic" | "type" | "options">;
+    QuestionPayload: ClassViewer<'QuestionPayload', "question" | "topic" | "type" | "student_profile" | "options">;
     
     QuestionSelectorAgentResult: ClassViewer<'QuestionSelectorAgentResult', "topic_status" | "topics" | "type_status" | "types">;
     
@@ -159,7 +159,7 @@ export default class TypeBuilder {
         ]);
         
         this.QuestionPayload = this.tb.classViewer("QuestionPayload", [
-          "question","topic","type","options",
+          "question","topic","type","student_profile","options",
         ]);
         
         this.QuestionSelectorAgentResult = this.tb.classViewer("QuestionSelectorAgentResult", [

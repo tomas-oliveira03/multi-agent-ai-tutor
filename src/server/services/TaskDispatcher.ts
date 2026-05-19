@@ -44,7 +44,7 @@ class TaskDispatcher {
                 case AgentForwardingType.GRADER_AGENT:
                     const graderAgentResponse = await GraderAgent.handleRequest(chatId);
                     if (graderAgentResponse === null) {
-                        return "Ainda não há nenhuma resposta tua para corrigir! Responde primeiro a uma pergunta e depois posso corrigir a tua resposta.";
+                        return ExplanationAgent.handleRequest(profileId, chatId);
                     }
 
                     return graderAgentResponse;
@@ -53,7 +53,7 @@ class TaskDispatcher {
                 case AgentForwardingType.HINT_AGENT:
                     const hintAgentResponse = await HintAgent.handleRequest(chatId);
                     if (hintAgentResponse === null) {
-                        return "Ainda não há nenhuma pergunta ativa para a qual possa dar uma dica! Responde primeiro a uma pergunta e depois posso ajudar-te com uma dica.";
+                        return ExplanationAgent.handleRequest(profileId, chatId);
                     }
 
                     return hintAgentResponse;

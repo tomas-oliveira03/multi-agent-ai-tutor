@@ -6,7 +6,6 @@ enum RequestType {
   Rephrasing
   Social
   OutOfScope
-  Other
 }
 
 enum ChatRole {
@@ -48,7 +47,6 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Social: conversa social, saudações, agradecimentos e perguntas básicas sobre o tutor
       ("olá", "obrigado", "até amanhã", "quem és?", "o que és?", "o que fazes?", "como me podes ajudar?").
     - OutOfScope: pedido fora do contexto da tutoria de História e fora do objetivo pedagógico da conversa (por exemplo: pedir ajuda sobre matemática, falar de temas aleatórios sem relação com História, pedir ações que não pertencem ao tutor de História).
-    - Other: opção residual/fallback quando a mensagem ainda está dentro do contexto geral da conversa, mas não encaixa claramente em Explanation, Exercise, Correction, Hint, Rephrasing, Social ou OutOfScope (por exemplo: "não sei", "talvez", "estou confuso", mensagens vagas/ambíguas/incompletas).
 
     REGRAS IMPORTANTES:
     - Regra de prioridade:
@@ -59,9 +57,7 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
       5) Exercise
       6) Social
       7) OutOfScope
-      8) Other
     - Usa OutOfScope apenas quando a última mensagem do Student estiver claramente fora do contexto da tutoria de História.
-    - Usa Other apenas como última opção, quando a mensagem não se enquadrar em mais nenhuma categoria, mas também não estiver fora do contexto.
     - Usa Hint quando o aluno pede explicitamente uma pista, dica, ajuda parcial ou orientação para resolver uma pergunta/exercício sem querer a resposta completa.
     - Se o aluno disser que está indeciso entre opções (por exemplo: "estou indeciso entre A e B", "estou entre C e D", "não sei se é A ou B"), isso é Hint, porque está a pedir ajuda para decidir, não a submeter uma resposta final.
     - Se o aluno pedir uma pista sobre uma pergunta/exercício ativo ou acabado de mencionar, classifica como Hint, não Explanation.
@@ -92,6 +88,7 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     - Se o Student disser apenas "sim", "ok", "obrigado" → Social.
     - Se o Student fizer uma pergunta curta sobre a identidade, função ou capacidades do tutor → Social.
     - Se houver ambiguidade, escolhe a opção mais provável dada a última mensagem do Student e o histórico.
+    - Se a mensagem for vaga, incompleta ou mostrar confusão dentro do contexto pedagógico (por exemplo: "não sei", "talvez", "estou confuso"), classifica como Explanation.
 
     EXEMPLOS (calibração):
     Student: "Podes explicar a Revolução Francesa?" -> Explanation
@@ -114,7 +111,6 @@ function OrchestratorAgentRequest(chatHistory: ChatHistory) -> OrchestratorAgent
     Student: "Obrigado!" -> Social
     Student: "O que és?" -> Social
     Student: "Ajuda-me com equações do 2.º grau." -> OutOfScope
-    Student: "Não sei..." -> Other
 
     HISTÓRICO (ordem cronológica):
     {% for message in chatHistory %}

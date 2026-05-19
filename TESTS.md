@@ -137,7 +137,6 @@ Create a labeled dataset of chat snippets where only the final student message i
 - `Rephrasing`
 - `Social`
 - `OutOfScope`
-- `Other`
 
 Include hard cases:
 

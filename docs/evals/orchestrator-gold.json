@@ -1,6 +1,6 @@
 [
   {
-    "id": "orc_001",
+    "id": 1,
     "goldLabel": "explanation",
     "contextRequirement": "none",
     "note": "Pedido direto de explicação de conteúdo.",
@@ -12,7 +12,7 @@
     ]
   },
   {
-    "id": "orc_002",
+    "id": 2,
     "goldLabel": "explanation",
     "contextRequirement": "light",
     "note": "Pedido de seguimento que especifica o foco do conteúdo, não prática.",
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "id": "orc_003",
+    "id": 3,
     "goldLabel": "explanation",
     "contextRequirement": "strong",
     "note": "Resposta de clarificação depois de o tutor perguntar que tópico deve explicar.",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "id": "orc_004",
+    "id": 4,
     "goldLabel": "explanation",
     "contextRequirement": "strong",
     "note": "Pedir diretamente a resposta conta como explicação, não como dica.",
@@ -68,7 +68,7 @@
     ]
   },
   {
-    "id": "orc_005",
+    "id": 5,
     "goldLabel": "explanation",
     "contextRequirement": "none",
     "note": "Pergunta factual curta.",
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "id": "orc_006",
+    "id": 6,
     "goldLabel": "exercise",
     "contextRequirement": "none",
     "note": "Pedido direto de perguntas para praticar.",
@@ -92,7 +92,7 @@
     ]
   },
   {
-    "id": "orc_007",
+    "id": 7,
     "goldLabel": "exercise",
     "contextRequirement": "none",
     "note": "Pedido de treino com perguntas de escolha múltipla.",
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "id": "orc_008",
+    "id": 8,
     "goldLabel": "exercise",
     "contextRequirement": "strong",
     "note": "Pedido dependente do contexto para gerar mais exercícios.",
@@ -124,7 +124,7 @@
     ]
   },
   {
-    "id": "orc_009",
+    "id": 9,
     "goldLabel": "exercise",
     "contextRequirement": "none",
     "note": "Pedido de quiz sem restrição explícita de tópico.",
@@ -136,7 +136,7 @@
     ]
   },
   {
-    "id": "orc_010",
+    "id": 10,
     "goldLabel": "exercise",
     "contextRequirement": "light",
     "note": "Pedido de prática depois de uma explicação.",
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "id": "orc_011",
+    "id": 11,
     "goldLabel": "correction",
     "contextRequirement": "strong",
     "note": "O aluno responde a uma pergunta explícita de quiz.",
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "id": "orc_012",
+    "id": 12,
     "goldLabel": "correction",
     "contextRequirement": "strong",
     "note": "O aluno submete uma resposta de escolha múltipla.",
@@ -188,7 +188,7 @@
     ]
   },
   {
-    "id": "orc_013",
+    "id": 13,
     "goldLabel": "correction",
     "contextRequirement": "none",
     "note": "Pedido direto de correção.",
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "id": "orc_014",
+    "id": 14,
     "goldLabel": "correction",
     "contextRequirement": "strong",
     "note": "O aluno pergunta se a sua resposta está certa.",
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "id": "orc_015",
+    "id": 15,
     "goldLabel": "correction",
     "contextRequirement": "strong",
     "note": "Resposta curta de verdadeiro ou falso a um exercício explícito.",
@@ -232,7 +232,7 @@
     ]
   },
   {
-    "id": "orc_016",
+    "id": 16,
     "goldLabel": "hint",
     "contextRequirement": "strong",
     "note": "Pedido explícito de dica.",
@@ -248,7 +248,7 @@
     ]
   },
   {
-    "id": "orc_017",
+    "id": 17,
     "goldLabel": "hint",
     "contextRequirement": "strong",
     "note": "Indecisão entre duas opções conta como dica, não como correção.",
@@ -264,7 +264,7 @@
     ]
   },
   {
-    "id": "orc_018",
+    "id": 18,
     "goldLabel": "hint",
     "contextRequirement": "strong",
     "note": "Pedido de ajuda parcial para uma pergunta ativa.",
@@ -280,7 +280,7 @@
     ]
   },
   {
-    "id": "orc_019",
+    "id": 19,
     "goldLabel": "hint",
     "contextRequirement": "strong",
     "note": "Pedido contextual de dica sem querer a solução completa.",
@@ -300,7 +300,7 @@
     ]
   },
   {
-    "id": "orc_020",
+    "id": 20,
     "goldLabel": "hint",
     "contextRequirement": "strong",
     "note": "Pedido de ajuda para comparar alternativas.",
@@ -316,7 +316,7 @@
     ]
   },
   {
-    "id": "orc_021",
+    "id": 21,
     "goldLabel": "rephrasing",
     "contextRequirement": "strong",
     "note": "Pedido explícito de reformulação.",
@@ -332,7 +332,7 @@
     ]
   },
   {
-    "id": "orc_022",
+    "id": 22,
     "goldLabel": "rephrasing",
     "contextRequirement": "strong",
     "note": "Pedido de formulação mais simples.",
@@ -348,7 +348,7 @@
     ]
   },
   {
-    "id": "orc_023",
+    "id": 23,
     "goldLabel": "rephrasing",
     "contextRequirement": "light",
     "note": "O aluno quer repetição com outra formulação.",
@@ -368,7 +368,7 @@
     ]
   },
   {
-    "id": "orc_024",
+    "id": 24,
     "goldLabel": "rephrasing",
     "contextRequirement": "strong",
     "note": "O aluno aponta uma parte específica que não percebeu.",
@@ -384,7 +384,7 @@
     ]
   },
   {
-    "id": "orc_025",
+    "id": 25,
     "goldLabel": "social",
     "contextRequirement": "none",
     "note": "Saudação.",
@@ -396,7 +396,7 @@
     ]
   },
   {
-    "id": "orc_026",
+    "id": 26,
     "goldLabel": "social",
     "contextRequirement": "light",
     "note": "Mensagem de agradecimento.",
@@ -412,7 +412,7 @@
     ]
   },
   {
-    "id": "orc_027",
+    "id": 27,
     "goldLabel": "social",
     "contextRequirement": "none",
     "note": "Pergunta sobre a identidade ou capacidades do tutor.",
@@ -424,7 +424,7 @@
     ]
   },
   {
-    "id": "orc_028",
+    "id": 28,
     "goldLabel": "social",
     "contextRequirement": "light",
     "note": "Resposta curta de confirmação.",
@@ -440,7 +440,7 @@
     ]
   },
   {
-    "id": "orc_029",
+    "id": 29,
     "goldLabel": "social",
     "contextRequirement": "none",
     "note": "Despedida.",
@@ -452,7 +452,7 @@
     ]
   },
   {
-    "id": "orc_030",
+    "id": 30,
     "goldLabel": "out_of_scope",
     "contextRequirement": "none",
     "note": "Pede claramente ajuda sobre outra disciplina.",
@@ -464,7 +464,7 @@
     ]
   },
   {
-    "id": "orc_031",
+    "id": 31,
     "goldLabel": "out_of_scope",
     "contextRequirement": "none",
     "note": "Pergunta de programação sem relação com o domínio da tutoria.",
@@ -476,7 +476,7 @@
     ]
   },
   {
-    "id": "orc_032",
+    "id": 32,
     "goldLabel": "out_of_scope",
     "contextRequirement": "none",
     "note": "Pedido aleatório sem relação com História.",
@@ -488,7 +488,7 @@
     ]
   },
   {
-    "id": "orc_033",
+    "id": 33,
     "goldLabel": "out_of_scope",
     "contextRequirement": "none",
     "note": "Pedido de ciência fora da tutoria de História de Portugal.",
@@ -500,7 +500,7 @@
     ]
   },
   {
-    "id": "orc_034",
+    "id": 34,
     "goldLabel": "out_of_scope",
     "contextRequirement": "none",
     "note": "Tarefa prática sem relação com o sistema.",
@@ -512,7 +512,7 @@
     ]
   },
   {
-    "id": "orc_035",
+    "id": 35,
     "goldLabel": "other",
     "contextRequirement": "light",
     "note": "Incerteza vaga dentro do contexto, mas sem pedido claro.",
@@ -528,7 +528,7 @@
     ]
   },
   {
-    "id": "orc_036",
+    "id": 36,
     "goldLabel": "other",
     "contextRequirement": "none",
     "note": "Resposta ambígua sem intenção de tarefa clara.",
@@ -540,7 +540,7 @@
     ]
   },
   {
-    "id": "orc_037",
+    "id": 37,
     "goldLabel": "other",
     "contextRequirement": "light",
     "note": "Expressão de confusão sem pedido explícito de reformulação.",
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "id": "orc_038",
+    "id": 38,
     "goldLabel": "other",
     "contextRequirement": "light",
     "note": "Resposta mínima dentro do contexto que não especifica uma tarefa.",
@@ -572,7 +572,7 @@
     ]
   },
   {
-    "id": "orc_039",
+    "id": 39,
     "goldLabel": "explanation",
     "contextRequirement": "strong",
     "note": "Uma pergunta socrática do tutor dentro de um fluxo de explicação deve continuar a ser explicação.",
@@ -592,7 +592,7 @@
     ]
   },
   {
-    "id": "orc_040",
+    "id": 40,
     "goldLabel": "correction",
     "contextRequirement": "strong",
     "note": "Resposta do aluno depois de um enquadramento explícito de teste.",
@@ -608,7 +608,7 @@
     ]
   },
   {
-    "id": "orc_041",
+    "id": 41,
     "goldLabel": "rephrasing",
     "contextRequirement": "strong",
     "note": "Pedido explícito para reformular uma explicação anterior com linguagem mais simples.",
@@ -624,7 +624,7 @@
     ]
   },
   {
-    "id": "orc_042",
+    "id": 42,
     "goldLabel": "other",
     "contextRequirement": "light",
     "note": "Resposta vaga dentro do contexto sem indicar uma intenção clara de tarefa.",
@@ -640,7 +640,7 @@
     ]
   },
   {
-    "id": "orc_043",
+    "id": 43,
     "goldLabel": "explanation",
     "contextRequirement": "none",
     "note": "Pedido direto para explicar um acontecimento histórico.",
@@ -652,7 +652,7 @@
     ]
   },
   {
-    "id": "orc_044",
+    "id": 44,
     "goldLabel": "explanation",
     "contextRequirement": "none",
     "note": "Pedido direto para compreender uma personagem histórica.",
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "id": "orc_045",
+    "id": 45,
     "goldLabel": "explanation",
     "contextRequirement": "none",
     "note": "Pergunta factual direta sobre causas históricas.",
@@ -676,7 +676,7 @@
     ]
   },
   {
-    "id": "orc_046",
+    "id": 46,
     "goldLabel": "explanation",
     "contextRequirement": "light",
     "note": "Pedido de aprofundamento depois de uma explicação inicial.",
@@ -696,7 +696,7 @@
     ]
   },
   {
-    "id": "orc_047",
+    "id": 47,
     "goldLabel": "explanation",
     "contextRequirement": "light",
     "note": "Pedido de exemplo depois de explicação anterior.",
@@ -716,7 +716,7 @@
     ]
   },
   {
-    "id": "orc_048",
+    "id": 48,
     "goldLabel": "explanation",
     "contextRequirement": "light",
     "note": "Escolha de subtema dentro de uma explicação em curso.",
@@ -736,7 +736,7 @@
     ]
   },
   {
-    "id": "orc_049",
+    "id": 49,
     "goldLabel": "explanation",
     "contextRequirement": "light",
     "note": "Pedido de continuação de explicação sobre o mesmo tema.",
@@ -756,7 +756,7 @@
     ]
   },
   {
-    "id": "orc_050",
+    "id": 50,
     "goldLabel": "explanation",
     "contextRequirement": "strong",
     "note": "Resposta curta a pergunta de clarificação do tutor, mantendo o fluxo de explicação.",
@@ -776,7 +776,7 @@
     ]
   },
   {
-    "id": "orc_051",
+    "id": 51,
     "goldLabel": "explanation",
     "contextRequirement": "strong",
     "note": "Resposta contextual a uma pergunta socrática dentro de uma explicação.",
@@ -796,7 +796,7 @@
     ]
   },
   {
-    "id": "orc_052",
+    "id": 52,
     "goldLabel": "exercise",
     "contextRequirement": "none",
     "note": "Pedido direto de exercício sem contexto anterior.",
@@ -808,7 +808,7 @@
     ]
   },
   {
-    "id": "orc_053",
+    "id": 53,
     "goldLabel": "exercise",
     "contextRequirement": "none",
     "note": "Pedido direto de perguntas abertas para praticar.",
@@ -820,7 +820,7 @@
     ]
   },
   {
-    "id": "orc_054",
+    "id": 54,
     "goldLabel": "exercise",
     "contextRequirement": "light",
     "note": "Pedido de treino depois de uma explicação anterior.",
@@ -840,7 +840,7 @@
     ]
   },
   {
-    "id": "orc_055",
+    "id": 55,
     "goldLabel": "exercise",
     "contextRequirement": "light",
     "note": "Pedido de mudança de formato de prática com base no tópico já discutido.",
@@ -860,7 +860,7 @@
     ]
   },
   {
-    "id": "orc_056",
+    "id": 56,
     "goldLabel": "exercise",
     "contextRequirement": "light",
     "note": "Pedido de mais prática no mesmo tema já identificado.",
@@ -880,7 +880,7 @@
     ]
   },
   {
-    "id": "orc_057",
+    "id": 57,
     "goldLabel": "exercise",
     "contextRequirement": "light",
     "note": "Pedido de teste sobre um tema acabado de ser explicado.",
@@ -900,7 +900,7 @@
     ]
   },
   {
-    "id": "orc_058",
+    "id": 58,
     "goldLabel": "exercise",
     "contextRequirement": "strong",
     "note": "Referência anafórica que depende claramente do histórico recente.",
@@ -920,7 +920,7 @@
     ]
   },
   {
-    "id": "orc_059",
+    "id": 59,
     "goldLabel": "exercise",
     "contextRequirement": "strong",
     "note": "Pedido implícito de mais perguntas do mesmo tipo e tema.",
@@ -940,7 +940,7 @@
     ]
   },
   {
-    "id": "orc_060",
+    "id": 60,
     "goldLabel": "exercise",
     "contextRequirement": "strong",
     "note": "Mudança para prática referindo apenas o conteúdo anterior.",
@@ -960,7 +960,7 @@
     ]
   },
   {
-    "id": "orc_061",
+    "id": 61,
     "goldLabel": "exercise",
     "contextRequirement": "strong",
     "note": "Pedido de continuar a série de exercícios usando apenas referência contextual.",
@@ -980,7 +980,7 @@
     ]
   },
   {
-    "id": "orc_062",
+    "id": 62,
     "goldLabel": "correction",
     "contextRequirement": "none",
     "note": "Pedido direto para corrigir uma resposta escrita.",
@@ -992,7 +992,7 @@
     ]
   },
   {
-    "id": "orc_063",
+    "id": 63,
     "goldLabel": "correction",
     "contextRequirement": "none",
     "note": "Pedido direto para rever se a resposta está correta.",
@@ -1004,7 +1004,7 @@
     ]
   },
   {
-    "id": "orc_064",
+    "id": 64,
     "goldLabel": "correction",
     "contextRequirement": "none",
     "note": "Pedido explícito de feedback a uma resposta.",
@@ -1016,7 +1016,7 @@
     ]
   },
   {
-    "id": "orc_065",
+    "id": 65,
     "goldLabel": "correction",
     "contextRequirement": "none",
     "note": "Pedido direto de classificação de uma resposta.",
@@ -1028,7 +1028,7 @@
     ]
   },
   {
-    "id": "orc_066",
+    "id": 66,
     "goldLabel": "correction",
     "contextRequirement": "light",
     "note": "Submissão de resposta depois de o tutor ter pedido um resumo.",
@@ -1048,7 +1048,7 @@
     ]
   },
   {
-    "id": "orc_067",
+    "id": 67,
     "goldLabel": "correction",
     "contextRequirement": "light",
     "note": "Resposta curta a uma pergunta de treino recente.",
@@ -1068,7 +1068,7 @@
     ]
   },
   {
-    "id": "orc_068",
+    "id": 68,
     "goldLabel": "correction",
     "contextRequirement": "light",
     "note": "Resposta a um verdadeiro ou falso com enquadramento recente.",
@@ -1088,7 +1088,7 @@
     ]
   },
   {
-    "id": "orc_069",
+    "id": 69,
     "goldLabel": "correction",
     "contextRequirement": "light",
     "note": "Submissão de opção após pergunta recente com contexto leve.",
@@ -1108,7 +1108,7 @@
     ]
   },
   {
-    "id": "orc_070",
+    "id": 70,
     "goldLabel": "correction",
     "contextRequirement": "light",
     "note": "Pedido de validação de uma resposta acabada de produzir.",
@@ -1128,7 +1128,7 @@
     ]
   },
   {
-    "id": "orc_071",
+    "id": 71,
     "goldLabel": "rephrasing",
     "contextRequirement": "none",
     "note": "Pedido direto para explicar de outra forma.",
@@ -1140,7 +1140,7 @@
     ]
   },
   {
-    "id": "orc_072",
+    "id": 72,
     "goldLabel": "rephrasing",
     "contextRequirement": "none",
     "note": "Pedido direto para simplificar a linguagem.",
@@ -1152,7 +1152,7 @@
     ]
   },
   {
-    "id": "orc_073",
+    "id": 73,
     "goldLabel": "rephrasing",
     "contextRequirement": "none",
     "note": "Pedido direto de reformulação curta.",
@@ -1164,7 +1164,7 @@
     ]
   },
   {
-    "id": "orc_074",
+    "id": 74,
     "goldLabel": "rephrasing",
     "contextRequirement": "none",
     "note": "Pedido direto para repetir com outras palavras.",
@@ -1176,7 +1176,7 @@
     ]
   },
   {
-    "id": "orc_075",
+    "id": 75,
     "goldLabel": "rephrasing",
     "contextRequirement": "none",
     "note": "Pedido direto para tornar a explicação mais fácil.",
@@ -1188,7 +1188,7 @@
     ]
   },
   {
-    "id": "orc_076",
+    "id": 76,
     "goldLabel": "rephrasing",
     "contextRequirement": "light",
     "note": "Pedido de reformulação depois de uma explicação recente.",
@@ -1208,7 +1208,7 @@
     ]
   },
   {
-    "id": "orc_077",
+    "id": 77,
     "goldLabel": "rephrasing",
     "contextRequirement": "light",
     "note": "Pedido de simplificação com referência implícita à resposta anterior.",
@@ -1228,7 +1228,7 @@
     ]
   },
   {
-    "id": "orc_078",
+    "id": 78,
     "goldLabel": "rephrasing",
     "contextRequirement": "light",
     "note": "Pedido para repetir a ideia anterior com exemplo.",
@@ -1248,7 +1248,7 @@
     ]
   },
   {
-    "id": "orc_079",
+    "id": 79,
     "goldLabel": "rephrasing",
     "contextRequirement": "light",
     "note": "Pedido de reformulação focado no mesmo conteúdo acabado de ser explicado.",
@@ -1268,7 +1268,7 @@
     ]
   },
   {
-    "id": "orc_080",
+    "id": 80,
     "goldLabel": "rephrasing",
     "contextRequirement": "strong",
     "note": "Resposta contextual que identifica a parte específica a reformular.",
@@ -1288,7 +1288,7 @@
     ]
   },
   {
-    "id": "orc_081",
+    "id": 81,
     "goldLabel": "social",
     "contextRequirement": "none",
     "note": "Pergunta social simples sobre disponibilidade do tutor.",
@@ -1300,7 +1300,7 @@
     ]
   },
   {
-    "id": "orc_082",
+    "id": 82,
     "goldLabel": "social",
     "contextRequirement": "none",
     "note": "Mensagem social de cortesia sem pedido académico.",
@@ -1312,7 +1312,7 @@
     ]
   },
   {
-    "id": "orc_083",
+    "id": 83,
     "goldLabel": "social",
     "contextRequirement": "light",
     "note": "Agradecimento curto depois de ajuda recente.",
@@ -1332,7 +1332,7 @@
     ]
   },
   {
-    "id": "orc_084",
+    "id": 84,
     "goldLabel": "social",
     "contextRequirement": "light",
     "note": "Confirmação social depois de o tutor oferecer opções.",
@@ -1348,7 +1348,7 @@
     ]
   },
   {
-    "id": "orc_085",
+    "id": 85,
     "goldLabel": "social",
     "contextRequirement": "light",
     "note": "Saudação contextual no meio da conversa.",
@@ -1368,7 +1368,7 @@
     ]
   },
   {
-    "id": "orc_086",
+    "id": 86,
     "goldLabel": "social",
     "contextRequirement": "strong",
     "note": "Resposta curta de cortesia que depende do histórico da interação.",
@@ -1388,7 +1388,7 @@
     ]
   },
   {
-    "id": "orc_087",
+    "id": 87,
     "goldLabel": "social",
     "contextRequirement": "strong",
     "note": "Agradecimento depois de o tutor ter reformulado uma explicação.",
@@ -1408,7 +1408,7 @@
     ]
   },
   {
-    "id": "orc_088",
+    "id": 88,
     "goldLabel": "social",
     "contextRequirement": "strong",
     "note": "Despedida contextual no fim de uma interação de estudo.",
@@ -1428,7 +1428,7 @@
     ]
   },
   {
-    "id": "orc_089",
+    "id": 89,
     "goldLabel": "social",
     "contextRequirement": "strong",
     "note": "Reconhecimento social depois de feedback do tutor.",
@@ -1444,7 +1444,7 @@
     ]
   },
   {
-    "id": "orc_090",
+    "id": 90,
     "goldLabel": "social",
     "contextRequirement": "strong",
     "note": "Comentário social de agradecimento dependente do contexto anterior.",
@@ -1464,7 +1464,7 @@
     ]
   },
   {
-    "id": "orc_091",
+    "id": 91,
     "goldLabel": "out_of_scope",
     "contextRequirement": "light",
     "note": "Mudança para disciplina diferente depois de conversa histórica.",
@@ -1484,7 +1484,7 @@
     ]
   },
   {
-    "id": "orc_092",
+    "id": 92,
     "goldLabel": "out_of_scope",
     "contextRequirement": "light",
     "note": "Pedido externo ao domínio após interação curta.",
@@ -1504,7 +1504,7 @@
     ]
   },
   {
-    "id": "orc_093",
+    "id": 93,
     "goldLabel": "out_of_scope",
     "contextRequirement": "light",
     "note": "Pedido prático sem relação com História no seguimento da conversa.",
@@ -1524,7 +1524,7 @@
     ]
   },
   {
-    "id": "orc_094",
+    "id": 94,
     "goldLabel": "out_of_scope",
     "contextRequirement": "light",
     "note": "Mudança para matemática com contexto leve.",
@@ -1544,7 +1544,7 @@
     ]
   },
   {
-    "id": "orc_095",
+    "id": 95,
     "goldLabel": "out_of_scope",
     "contextRequirement": "light",
     "note": "Pedido de tradução geral sem ligação ao objetivo do tutor.",
@@ -1564,7 +1564,7 @@
     ]
   },
   {
-    "id": "orc_096",
+    "id": 96,
     "goldLabel": "out_of_scope",
     "contextRequirement": "strong",
     "note": "Mudança de domínio usando referência contextual, mas fora do âmbito do tutor.",
@@ -1584,7 +1584,7 @@
     ]
   },
   {
-    "id": "orc_097",
+    "id": 97,
     "goldLabel": "out_of_scope",
     "contextRequirement": "strong",
     "note": "Pedido fortemente contextual que abandona a tutoria histórica.",
@@ -1604,7 +1604,7 @@
     ]
   },
   {
-    "id": "orc_098",
+    "id": 98,
     "goldLabel": "out_of_scope",
     "contextRequirement": "strong",
     "note": "Desvio contextual para uma tarefa externa ao sistema.",
@@ -1624,7 +1624,7 @@
     ]
   },
   {
-    "id": "orc_099",
+    "id": 99,
     "goldLabel": "out_of_scope",
     "contextRequirement": "strong",
     "note": "Pedido contextual para código, fora do domínio histórico.",
@@ -1644,7 +1644,7 @@
     ]
   },
   {
-    "id": "orc_100",
+    "id": 100,
     "goldLabel": "out_of_scope",
     "contextRequirement": "strong",
     "note": "Resposta contextual que troca totalmente de domínio.",
@@ -1664,7 +1664,7 @@
     ]
   },
   {
-    "id": "orc_101",
+    "id": 101,
     "goldLabel": "hint",
     "contextRequirement": "none",
     "note": "Pedido direto de dica sem histórico explícito.",
@@ -1676,7 +1676,7 @@
     ]
   },
   {
-    "id": "orc_102",
+    "id": 102,
     "goldLabel": "hint",
     "contextRequirement": "none",
     "note": "Pedido direto de ajuda parcial.",
@@ -1688,7 +1688,7 @@
     ]
   },
   {
-    "id": "orc_103",
+    "id": 103,
     "goldLabel": "hint",
     "contextRequirement": "none",
     "note": "Pedido direto de orientação curta para resolver.",
@@ -1700,7 +1700,7 @@
     ]
   },
   {
-    "id": "orc_104",
+    "id": 104,
     "goldLabel": "hint",
     "contextRequirement": "none",
     "note": "Pedido direto para avançar sem solução completa.",
@@ -1712,7 +1712,7 @@
     ]
   },
   {
-    "id": "orc_105",
+    "id": 105,
     "goldLabel": "hint",
     "contextRequirement": "none",
     "note": "Pedido explícito de pista em linguagem simples.",
@@ -1724,7 +1724,7 @@
     ]
   },
   {
-    "id": "orc_106",
+    "id": 106,
     "goldLabel": "hint",
     "contextRequirement": "light",
     "note": "Pedido de dica depois de uma pergunta recente.",
@@ -1744,7 +1744,7 @@
     ]
   },
   {
-    "id": "orc_107",
+    "id": 107,
     "goldLabel": "hint",
     "contextRequirement": "light",
     "note": "Pedido de ajuda parcial numa pergunta de escolha múltipla.",
@@ -1764,7 +1764,7 @@
     ]
   },
   {
-    "id": "orc_108",
+    "id": 108,
     "goldLabel": "hint",
     "contextRequirement": "light",
     "note": "Pedido de orientação curta numa resposta aberta.",
@@ -1784,7 +1784,7 @@
     ]
   },
   {
-    "id": "orc_109",
+    "id": 109,
     "goldLabel": "hint",
     "contextRequirement": "light",
     "note": "Pedido de ajuda entre opções com contexto leve.",
@@ -1804,7 +1804,7 @@
     ]
   },
   {
-    "id": "orc_110",
+    "id": 110,
     "goldLabel": "hint",
     "contextRequirement": "light",
     "note": "Pedido de ajuda sem querer a solução, após pergunta recente.",
@@ -1824,7 +1824,7 @@
     ]
   },
   {
-    "id": "orc_111",
+    "id": 111,
     "goldLabel": "other",
     "contextRequirement": "none",
     "note": "Resposta vaga sem intenção clara e sem contexto adicional.",
@@ -1836,7 +1836,7 @@
     ]
   },
   {
-    "id": "orc_112",
+    "id": 112,
     "goldLabel": "other",
     "contextRequirement": "none",
     "note": "Mensagem curta ambígua sem pedido explícito.",
@@ -1848,7 +1848,7 @@
     ]
   },
   {
-    "id": "orc_113",
+    "id": 113,
     "goldLabel": "other",
     "contextRequirement": "none",
     "note": "Mensagem de hesitação isolada.",
@@ -1860,7 +1860,7 @@
     ]
   },
   {
-    "id": "orc_114",
+    "id": 114,
     "goldLabel": "other",
     "contextRequirement": "none",
     "note": "Resposta ambígua que não corresponde a nenhuma tarefa definida.",
@@ -1872,7 +1872,7 @@
     ]
   },
   {
-    "id": "orc_115",
+    "id": 115,
     "goldLabel": "other",
     "contextRequirement": "light",
     "note": "Resposta hesitante no seguimento da conversa sem escolher uma ação.",
@@ -1888,7 +1888,7 @@
     ]
   },
   {
-    "id": "orc_116",
+    "id": 116,
     "goldLabel": "other",
     "contextRequirement": "strong",
     "note": "Resposta contextual vaga que não define a próxima tarefa.",
@@ -1908,7 +1908,7 @@
     ]
   },
   {
-    "id": "orc_117",
+    "id": 117,
     "goldLabel": "other",
     "contextRequirement": "strong",
     "note": "Hesitação contextual depois de o tutor oferecer formatos diferentes.",
@@ -1928,7 +1928,7 @@
     ]
   },
   {
-    "id": "orc_118",
+    "id": 118,
     "goldLabel": "other",
     "contextRequirement": "strong",
     "note": "Resposta contextual ambígua sem pedido claro.",
@@ -1948,7 +1948,7 @@
     ]
   },
   {
-    "id": "orc_119",
+    "id": 119,
     "goldLabel": "other",
     "contextRequirement": "strong",
     "note": "Comentário contextual de confusão sem pedir reformulação nem dica.",
@@ -1968,7 +1968,7 @@
     ]
   },
   {
-    "id": "orc_120",
+    "id": 120,
     "goldLabel": "other",
     "contextRequirement": "strong",
     "note": "Resposta curta dependente do histórico mas sem intenção operacional.",
@@ -1987,8 +1987,8 @@
       }
     ]
   },
-    {
-    "id": "orc_121",
+  {
+    "id": 121,
     "goldLabel": "explanation",
     "contextRequirement": "strong",
     "note": "Pedido muito informal para continuar explicação anterior.",
@@ -2008,7 +2008,7 @@
     ]
   },
   {
-    "id": "orc_122",
+    "id": 122,
     "goldLabel": "exercise",
     "contextRequirement": "strong",
     "note": "Pedido informal de continuação de exercícios.",
@@ -2028,7 +2028,7 @@
     ]
   },
   {
-    "id": "orc_123",
+    "id": 123,
     "goldLabel": "correction",
     "contextRequirement": "strong",
     "note": "Resposta curta informal a pergunta de quiz.",
@@ -2048,7 +2048,7 @@
     ]
   },
   {
-    "id": "orc_124",
+    "id": 124,
     "goldLabel": "hint",
     "contextRequirement": "strong",
     "note": "Pedido informal de ajuda sem solução direta.",
@@ -2068,7 +2068,7 @@
     ]
   },
   {
-    "id": "orc_125",
+    "id": 125,
     "goldLabel": "rephrasing",
     "contextRequirement": "light",
     "note": "Pedido muito natural para simplificar explicação.",
@@ -2088,7 +2088,7 @@
     ]
   },
   {
-    "id": "orc_126",
+    "id": 126,
     "goldLabel": "social",
     "contextRequirement": "light",
     "note": "Mensagem social informal no meio da conversa.",
@@ -2108,7 +2108,7 @@
     ]
   },
   {
-    "id": "orc_127",
+    "id": 127,
     "goldLabel": "out_of_scope",
     "contextRequirement": "strong",
     "note": "Mudança brusca para outro domínio usando linguagem informal.",
@@ -2128,7 +2128,7 @@
     ]
   },
   {
-    "id": "orc_128",
+    "id": 128,
     "goldLabel": "other",
     "contextRequirement": "strong",
     "note": "Resposta vaga dependente do contexto.",
@@ -2148,7 +2148,7 @@
     ]
   },
   {
-    "id": "orc_129",
+    "id": 129,
     "goldLabel": "hint",
     "contextRequirement": "light",
     "note": "Pedido implícito de ajuda entre opções.",
@@ -2168,7 +2168,7 @@
     ]
   },
   {
-    "id": "orc_130",
+    "id": 130,
     "goldLabel": "correction",
     "contextRequirement": "light",
     "note": "Resposta muito curta a exercício contextual.",
@@ -2188,7 +2188,7 @@
     ]
   },
   {
-    "id": "orc_131",
+    "id": 131,
     "goldLabel": "exercise",
     "contextRequirement": "light",
     "note": "Pedido implícito de continuação de quiz.",
@@ -2208,7 +2208,7 @@
     ]
   },
   {
-    "id": "orc_132",
+    "id": 132,
     "goldLabel": "rephrasing",
     "contextRequirement": "strong",
     "note": "Pedido contextual muito natural para clarificar parte específica.",
@@ -2228,7 +2228,7 @@
     ]
   },
   {
-    "id": "orc_133",
+    "id": 133,
     "goldLabel": "other",
     "contextRequirement": "none",
     "note": "Mensagem mínima e ambígua.",
@@ -2240,7 +2240,7 @@
     ]
   },
   {
-    "id": "orc_134",
+    "id": 134,
     "goldLabel": "social",
     "contextRequirement": "none",
     "note": "Cumprimento informal curto.",
@@ -2252,7 +2252,7 @@
     ]
   },
   {
-    "id": "orc_135",
+    "id": 135,
     "goldLabel": "out_of_scope",
     "contextRequirement": "none",
     "note": "Pedido totalmente fora do domínio em linguagem casual.",
@@ -2264,5 +2264,3 @@
     ]
   }
 ]
-
-

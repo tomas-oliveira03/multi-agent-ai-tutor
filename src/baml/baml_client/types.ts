@@ -82,7 +82,6 @@ export enum RequestType {
   Rephrasing = "Rephrasing",
   Social = "Social",
   OutOfScope = "OutOfScope",
-  Other = "Other",
 }
 
 export enum RequestedItemsStatus {

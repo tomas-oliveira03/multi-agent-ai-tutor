@@ -2,2265 +2,1501 @@
   {
     "id": 1,
     "goldLabel": "explanation",
-    "contextRequirement": "none",
+    "contextRequired": false,
     "note": "Pedido direto de explicação de conteúdo.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes explicar-me a Revolução Francesa?"
-      }
+      { "senderType": "student", "content": "Podes explicar-me a Revolução Francesa?" }
     ]
   },
   {
     "id": 2,
     "goldLabel": "explanation",
-    "contextRequirement": "light",
-    "note": "Pedido de seguimento que especifica o foco do conteúdo, não prática.",
+    "contextRequired": false,
+    "note": "Pergunta factual direta sobre um acontecimento histórico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a expansão marítima portuguesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar as causas, as viagens principais e as consequências."
-      },
-      {
-        "senderType": "student",
-        "content": "Quero perceber melhor as causas."
-      }
+      { "senderType": "student", "content": "Porque é que Portugal perdeu a independência em 1580?" }
     ]
   },
   {
     "id": 3,
     "goldLabel": "explanation",
-    "contextRequirement": "strong",
-    "note": "Resposta de clarificação depois de o tutor perguntar que tópico deve explicar.",
+    "contextRequired": false,
+    "note": "Pedido direto sobre uma figura histórica.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Não percebo bem os Romanos."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Queres uma visão geral ou queres focar-te na conquista da Península Ibérica?"
-      },
-      {
-        "senderType": "student",
-        "content": "Na conquista da Península Ibérica."
-      }
+      { "senderType": "student", "content": "Quem foi o Marquês de Pombal?" }
     ]
   },
   {
     "id": 4,
     "goldLabel": "explanation",
-    "contextRequirement": "strong",
-    "note": "Pedir diretamente a resposta conta como explicação, não como dica.",
+    "contextRequired": false,
+    "note": "Pedido direto sobre causas históricas.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Qual destas causas está mais ligada à crise do Antigo Regime?"
-      },
-      {
-        "senderType": "student",
-        "content": "Qual é a resposta certa?"
-      }
+      { "senderType": "student", "content": "Quais foram as causas da Implantação da República?" }
     ]
   },
   {
     "id": 5,
     "goldLabel": "explanation",
-    "contextRequirement": "none",
-    "note": "Pergunta factual curta.",
+    "contextRequired": false,
+    "note": "Pedido direto sobre um evento histórico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Porque é que Portugal perdeu a independência em 1580?"
-      }
+      { "senderType": "student", "content": "Explica-me o que foi a crise de 1383-1385." }
     ]
   },
   {
     "id": 6,
-    "goldLabel": "exercise",
-    "contextRequirement": "none",
-    "note": "Pedido direto de perguntas para praticar.",
+    "goldLabel": "explanation",
+    "contextRequired": false,
+    "note": "Conversa longa onde o aluno chega a um pedido de explicação após troca social e dúvidas gerais.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me 5 perguntas sobre a Revolução Liberal."
-      }
+      { "senderType": "student", "content": "Olá, boa tarde!" },
+      { "senderType": "tutor", "content": "Olá! Boa tarde, em que posso ajudar?" },
+      { "senderType": "student", "content": "Estou a estudar para o teste de amanhã." },
+      { "senderType": "tutor", "content": "Ótimo! Qual é o tema do teste?" },
+      { "senderType": "student", "content": "É sobre os séculos XVIII e XIX em Portugal." },
+      { "senderType": "tutor", "content": "Boa, há muita coisa interessante nesse período. Por onde queres começar?" },
+      { "senderType": "student", "content": "Explica-me a expansão marítima portuguesa." }
     ]
   },
   {
     "id": 7,
-    "goldLabel": "exercise",
-    "contextRequirement": "none",
-    "note": "Pedido de treino com perguntas de escolha múltipla.",
+    "goldLabel": "explanation",
+    "contextRequired": false,
+    "note": "Pedido direto após troca social curta — o tópico é autossuficiente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero treinar com perguntas de escolha múltipla sobre o Estado Novo."
-      }
+      { "senderType": "student", "content": "Bom dia!" },
+      { "senderType": "tutor", "content": "Bom dia! Pronto para estudar?" },
+      { "senderType": "student", "content": "Sim. O que foi o Ultimato Inglês?" }
     ]
   },
   {
     "id": 8,
-    "goldLabel": "exercise",
-    "contextRequirement": "strong",
-    "note": "Pedido dependente do contexto para gerar mais exercícios.",
+    "goldLabel": "explanation",
+    "contextRequired": false,
+    "note": "Pedido autónomo após agradecimento — nova questão independente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre a Primeira República."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro. Aqui vai a primeira."
-      },
-      {
-        "senderType": "student",
-        "content": "Agora faz mais destas, mas de resposta curta."
-      }
+      { "senderType": "student", "content": "Obrigado pela explicação de ontem." },
+      { "senderType": "tutor", "content": "De nada! Há mais alguma coisa?" },
+      { "senderType": "student", "content": "Sim, podes explicar-me o liberalismo económico?" }
     ]
   },
   {
     "id": 9,
-    "goldLabel": "exercise",
-    "contextRequirement": "none",
-    "note": "Pedido de quiz sem restrição explícita de tópico.",
+    "goldLabel": "explanation",
+    "contextRequired": false,
+    "note": "Pergunta direta sobre personagem histórica após saudação.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me um mini quiz de História de Portugal."
-      }
+      { "senderType": "student", "content": "Ei, estás aí?" },
+      { "senderType": "tutor", "content": "Estou! O que precisas?" },
+      { "senderType": "student", "content": "Quem foi D. Afonso Henriques?" }
     ]
   },
   {
     "id": 10,
-    "goldLabel": "exercise",
-    "contextRequirement": "light",
-    "note": "Pedido de prática depois de uma explicação.",
+    "goldLabel": "explanation",
+    "contextRequired": false,
+    "note": "Pedido direto de explicação após conversa fora do âmbito recusada.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Revolução de 25 de Abril."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro. Foi o movimento militar que derrubou o Estado Novo em 1974."
-      },
-      {
-        "senderType": "student",
-        "content": "Boa, agora testa-me sobre isso."
-      }
+      { "senderType": "student", "content": "Podes ajudar-me com química?" },
+      { "senderType": "tutor", "content": "Só posso ajudar com História. Queres explorar algum tema?" },
+      { "senderType": "student", "content": "Ok, então explica-me a Revolução Industrial." }
     ]
   },
   {
     "id": 11,
-    "goldLabel": "correction",
-    "contextRequirement": "strong",
-    "note": "O aluno responde a uma pergunta explícita de quiz.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "O aluno escolhe um subtema específico depois de o tutor oferecer várias opções dentro de uma explicação em curso.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Em que ano aconteceu a Revolução Francesa?"
-      },
-      {
-        "senderType": "student",
-        "content": "1789."
-      }
+      { "senderType": "student", "content": "Preciso de perceber melhor o mercantilismo." },
+      { "senderType": "tutor", "content": "Claro! É um tema com várias dimensões. Posso falar das origens, das práticas económicas ou do impacto nas colónias." },
+      { "senderType": "student", "content": "Começa pelas origens." },
+      { "senderType": "tutor", "content": "O mercantilismo surgiu nos séculos XVI e XVII como resposta à necessidade dos Estados europeus de acumular riqueza." },
+      { "senderType": "student", "content": "E como é que isso se ligava ao comércio?" },
+      { "senderType": "tutor", "content": "O Estado controlava tudo — exportações, importações, tarifas — para garantir que entrava mais dinheiro do que saía." },
+      { "senderType": "student", "content": "Qual destas causas está mais ligada à crise do Antigo Regime?" },
+      { "senderType": "tutor", "content": "Boa pergunta. Qual é a tua ideia?" },
+      { "senderType": "student", "content": "Qual é a resposta certa?" }
     ]
   },
   {
     "id": 12,
-    "goldLabel": "correction",
-    "contextRequirement": "strong",
-    "note": "O aluno submete uma resposta de escolha múltipla.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Resposta de clarificação depois de o tutor perguntar que aspeto deve explicar.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Qual destas opções corresponde ao mercantilismo? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "A."
-      }
+      { "senderType": "student", "content": "Não percebo bem os Romanos." },
+      { "senderType": "tutor", "content": "Queres uma visão geral ou preferes focar-te na conquista da Península Ibérica?" },
+      { "senderType": "student", "content": "Na conquista da Península Ibérica." }
     ]
   },
   {
     "id": 13,
-    "goldLabel": "correction",
-    "contextRequirement": "none",
-    "note": "Pedido direto de correção.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Pedir diretamente a resposta a uma pergunta colocada pelo tutor conta como pedido de explicação.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Aqui vai a minha resposta sobre o Ultimato Inglês. Podes corrigir?"
-      }
+      { "senderType": "tutor", "content": "Qual destas causas está mais ligada à crise do Antigo Regime?" },
+      { "senderType": "student", "content": "Qual é a resposta certa?" }
     ]
   },
   {
     "id": 14,
-    "goldLabel": "correction",
-    "contextRequirement": "strong",
-    "note": "O aluno pergunta se a sua resposta está certa.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Pergunta socrática do tutor dentro de um fluxo de explicação — o aluno responde e mantém o fluxo de explicação.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Responde em 1 ou 2 frases: porque caiu a monarquia?"
-      },
-      {
-        "senderType": "student",
-        "content": "Porque havia instabilidade política e descontentamento social. Está certo?"
-      }
+      { "senderType": "student", "content": "Explica-me porque caiu a monarquia." },
+      { "senderType": "tutor", "content": "Antes de continuar, o que achas que pesou mais: a instabilidade política ou a crise social?" },
+      { "senderType": "student", "content": "Talvez a instabilidade política." }
     ]
   },
   {
     "id": 15,
-    "goldLabel": "correction",
-    "contextRequirement": "strong",
-    "note": "Resposta curta de verdadeiro ou falso a um exercício explícito.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Resposta contextual a pergunta de clarificação, mantendo o fluxo de explicação.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Verdadeiro ou Falso: o Estado Novo começou em 1933."
-      },
-      {
-        "senderType": "student",
-        "content": "Verdadeiro."
-      }
+      { "senderType": "student", "content": "Não percebo bem a Revolução Industrial." },
+      { "senderType": "tutor", "content": "Queres perceber melhor as invenções ou as mudanças na sociedade?" },
+      { "senderType": "student", "content": "As mudanças na sociedade." }
     ]
   },
   {
     "id": 16,
-    "goldLabel": "hint",
-    "contextRequirement": "strong",
-    "note": "Pedido explícito de dica.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Pedido de aprofundamento depois de uma explicação inicial.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Qual destas medidas melhor representa o liberalismo económico?"
-      },
-      {
-        "senderType": "student",
-        "content": "Dá-me uma pista, mas não digas a resposta."
-      }
+      { "senderType": "student", "content": "Explica-me o Estado Novo." },
+      { "senderType": "tutor", "content": "Foi o regime autoritário liderado por Salazar durante grande parte do século XX em Portugal." },
+      { "senderType": "student", "content": "Quero perceber melhor como funcionava a censura." }
     ]
   },
   {
     "id": 17,
-    "goldLabel": "hint",
-    "contextRequirement": "strong",
-    "note": "Indecisão entre duas opções conta como dica, não como correção.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Pedido de exemplo depois de explicação anterior — depende do tema já introduzido.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Qual foi a principal consequência da Conferência de Berlim? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "Estou indeciso entre B e D."
-      }
+      { "senderType": "student", "content": "O que foi a descolonização?" },
+      { "senderType": "tutor", "content": "Foi o processo de independência das colónias." },
+      { "senderType": "student", "content": "Podes dar-me um exemplo em Portugal?" }
     ]
   },
   {
     "id": 18,
-    "goldLabel": "hint",
-    "contextRequirement": "strong",
-    "note": "Pedido de ajuda parcial para uma pergunta ativa.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Escolha de subtema dentro de uma explicação em curso.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Explica uma causa da queda da Primeira República."
-      },
-      {
-        "senderType": "student",
-        "content": "Ajuda-me só a começar a resposta."
-      }
+      { "senderType": "student", "content": "Explica-me a Primeira Guerra Mundial." },
+      { "senderType": "tutor", "content": "Posso falar das causas, das alianças e das consequências." },
+      { "senderType": "student", "content": "Foca-te nas alianças." }
     ]
   },
   {
     "id": 19,
-    "goldLabel": "hint",
-    "contextRequirement": "strong",
-    "note": "Pedido contextual de dica sem querer a solução completa.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Pedido informal para continuar explicação anterior — depende do histórico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero treinar sobre o 25 de Abril."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Qual foi o papel do MFA?"
-      },
-      {
-        "senderType": "student",
-        "content": "Podes dar uma dica?"
-      }
+      { "senderType": "student", "content": "Explica-me a Revolução Liberal." },
+      { "senderType": "tutor", "content": "Foi o movimento que acabou com o absolutismo em Portugal." },
+      { "senderType": "student", "content": "ok mas explica isso melhor" }
     ]
   },
   {
     "id": 20,
-    "goldLabel": "hint",
-    "contextRequirement": "strong",
-    "note": "Pedido de ajuda para comparar alternativas.",
+    "goldLabel": "explanation",
+    "contextRequired": true,
+    "note": "Resposta a pergunta socrática dentro de uma explicação — contexto necessário para interpretar a resposta curta.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: Qual destas respostas explica melhor a crise académica de 1969? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "Sem dizeres a solução, qual das duas últimas faz mais sentido?"
-      }
+      { "senderType": "student", "content": "Explica-me a queda da monarquia." },
+      { "senderType": "tutor", "content": "Antes de te responder diretamente, o que achas que pesou mais: a crise financeira ou a instabilidade política?" },
+      { "senderType": "student", "content": "Acho que foi a crise financeira." }
     ]
   },
+
   {
     "id": 21,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "strong",
-    "note": "Pedido explícito de reformulação.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido direto de perguntas para praticar.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "O mercantilismo defendia a acumulação de metais preciosos e o controlo estatal do comércio."
-      },
-      {
-        "senderType": "student",
-        "content": "Não percebi. Podes explicar de outra forma?"
-      }
+      { "senderType": "student", "content": "Faz-me 5 perguntas sobre a Revolução Liberal." }
     ]
   },
   {
     "id": 22,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "strong",
-    "note": "Pedido de formulação mais simples.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido de treino com perguntas de escolha múltipla.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "A centralização régia consolidou a autoridade do rei face à nobreza."
-      },
-      {
-        "senderType": "student",
-        "content": "Podes dizer isso mais simplesmente?"
-      }
+      { "senderType": "student", "content": "Quero treinar com perguntas de escolha múltipla sobre o Estado Novo." }
     ]
   },
   {
     "id": 23,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "light",
-    "note": "O aluno quer repetição com outra formulação.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido de quiz sem restrição explícita de tópico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a descolonização."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o processo pelo qual os territórios colonizados se tornaram independentes."
-      },
-      {
-        "senderType": "student",
-        "content": "Repete mas com um exemplo."
-      }
+      { "senderType": "student", "content": "Faz-me um mini quiz de História de Portugal." }
     ]
   },
   {
     "id": 24,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "strong",
-    "note": "O aluno aponta uma parte específica que não percebeu.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido direto de exercício sobre tópico específico.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "A crise de 1383-1385 envolveu uma disputa sucessória e um conflito político e militar."
-      },
-      {
-        "senderType": "student",
-        "content": "A parte da disputa sucessória ainda não entendi."
-      }
+      { "senderType": "student", "content": "Dá-me um exercício sobre a crise académica de 1969." }
     ]
   },
   {
     "id": 25,
-    "goldLabel": "social",
-    "contextRequirement": "none",
-    "note": "Saudação.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido direto de perguntas abertas para praticar.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Olá!"
-      }
+      { "senderType": "student", "content": "Faz-me perguntas de resposta aberta sobre os Descobrimentos." }
     ]
   },
   {
     "id": 26,
-    "goldLabel": "social",
-    "contextRequirement": "light",
-    "note": "Mensagem de agradecimento.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Aluno chega a um pedido de quiz após conversa introdutória e troca de preferências.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "A implantação da República aconteceu em 1910."
-      },
-      {
-        "senderType": "student",
-        "content": "Obrigado, ajudaste imenso."
-      }
+      { "senderType": "student", "content": "Olá!" },
+      { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
+      { "senderType": "student", "content": "Tenho teste na próxima semana." },
+      { "senderType": "tutor", "content": "Sobre que tema?" },
+      { "senderType": "student", "content": "Primeira República." },
+      { "senderType": "tutor", "content": "Preferes rever a matéria ou treinar com perguntas?" },
+      { "senderType": "student", "content": "Treinar." },
+      { "senderType": "tutor", "content": "Escolha múltipla ou resposta aberta?" },
+      { "senderType": "student", "content": "Quero fazer um quiz sobre a Primeira República." }
     ]
   },
   {
     "id": 27,
-    "goldLabel": "social",
-    "contextRequirement": "none",
-    "note": "Pergunta sobre a identidade ou capacidades do tutor.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido de exercício após troca social — tópico completamente especificado.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "O que és e como me podes ajudar?"
-      }
+      { "senderType": "student", "content": "Bom dia, tens tempo?" },
+      { "senderType": "tutor", "content": "Tenho! O que precisas?" },
+      { "senderType": "student", "content": "Faz-me umas perguntas sobre o 25 de Abril." }
     ]
   },
   {
     "id": 28,
-    "goldLabel": "social",
-    "contextRequirement": "light",
-    "note": "Resposta curta de confirmação.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido de prática após recusa de tema fora do âmbito.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Queres que eu te faça um exercício ou prefires uma explicação?"
-      },
-      {
-        "senderType": "student",
-        "content": "Ok."
-      }
+      { "senderType": "student", "content": "Ajudas-me com matemática?" },
+      { "senderType": "tutor", "content": "Só posso ajudar com História. Queres praticar algum tema?" },
+      { "senderType": "student", "content": "Então faz-me perguntas sobre a Revolução Francesa." }
     ]
   },
   {
     "id": 29,
-    "goldLabel": "social",
-    "contextRequirement": "none",
-    "note": "Despedida.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido direto de quiz com formato especificado após conversa irrelevante.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Até amanhã."
-      }
+      { "senderType": "student", "content": "Obrigado pela ajuda de ontem." },
+      { "senderType": "tutor", "content": "De nada! Hoje há mais alguma coisa?" },
+      { "senderType": "student", "content": "Sim, quero um exercício de verdadeiro ou falso sobre o mercantilismo." }
     ]
   },
   {
     "id": 30,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "none",
-    "note": "Pede claramente ajuda sobre outra disciplina.",
+    "goldLabel": "exercise",
+    "contextRequired": false,
+    "note": "Pedido de exercício informal com tópico claramente indicado.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Ajuda-me com equações do segundo grau."
-      }
+      { "senderType": "student", "content": "ei" },
+      { "senderType": "tutor", "content": "Olá! Posso ajudar?" },
+      { "senderType": "student", "content": "manda umas perguntas sobre a guerra colonial" }
     ]
   },
   {
     "id": 31,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "none",
-    "note": "Pergunta de programação sem relação com o domínio da tutoria.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Após uma explicação detalhada, o aluno pede para ser testado — o tema só é identificável pelo contexto.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes explicar-me como funciona recursão em Python?"
-      }
+      { "senderType": "student", "content": "Explica-me a Revolução de 25 de Abril." },
+      { "senderType": "tutor", "content": "Claro. Foi o movimento militar que derrubou o Estado Novo em 1974." },
+      { "senderType": "student", "content": "Quem é que liderou o movimento?" },
+      { "senderType": "tutor", "content": "Foi liderado pelo Movimento das Forças Armadas, o MFA, com figuras como Otelo Saraiva de Carvalho." },
+      { "senderType": "student", "content": "E o que aconteceu logo a seguir?" },
+      { "senderType": "tutor", "content": "Houve um período chamado PREC — Processo Revolucionário Em Curso — com grande instabilidade política até à aprovação da Constituição em 1976." },
+      { "senderType": "student", "content": "Boa, agora testa-me sobre isso." }
     ]
   },
   {
     "id": 32,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "none",
-    "note": "Pedido aleatório sem relação com História.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido de mais exercícios do mesmo tipo após o tutor ter feito o primeiro.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Conta-me uma anedota."
-      }
+      { "senderType": "student", "content": "Faz-me perguntas sobre a Primeira República." },
+      { "senderType": "tutor", "content": "Claro. Aqui vai a primeira." },
+      { "senderType": "student", "content": "Agora faz mais destas, mas de resposta curta." }
     ]
   },
   {
     "id": 33,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "none",
-    "note": "Pedido de ciência fora da tutoria de História de Portugal.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Referência anafórica à opção mencionada pelo tutor — depende do histórico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a fotossíntese."
-      }
+      { "senderType": "student", "content": "Fala-me da Primeira Guerra Mundial." },
+      { "senderType": "tutor", "content": "Posso explicar as causas ou fazer perguntas para treinares." },
+      { "senderType": "student", "content": "Faz dessa segunda opção." }
     ]
   },
   {
     "id": 34,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "none",
-    "note": "Tarefa prática sem relação com o sistema.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido implícito de mais perguntas do mesmo tipo e tema.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes fazer-me uma lista de compras?"
-      }
+      { "senderType": "student", "content": "Quero perguntas sobre a monarquia constitucional." },
+      { "senderType": "tutor", "content": "Aqui vai uma de escolha múltipla." },
+      { "senderType": "student", "content": "Boa, agora mais duas iguais." }
     ]
   },
   {
     "id": 35,
-    "goldLabel": "other",
-    "contextRequirement": "light",
-    "note": "Incerteza vaga dentro do contexto, mas sem pedido claro.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido de mudança de formato dentro de uma série de exercícios.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar as causas da crise ou fazer-te perguntas para treinar."
-      },
-      {
-        "senderType": "student",
-        "content": "Não sei..."
-      }
+      { "senderType": "student", "content": "Faz-me perguntas sobre o Estado Novo." },
+      { "senderType": "tutor", "content": "Claro, começo com uma pergunta de resposta curta." },
+      { "senderType": "student", "content": "Prefiro de verdadeiro ou falso." }
     ]
   },
   {
     "id": 36,
-    "goldLabel": "other",
-    "contextRequirement": "none",
-    "note": "Resposta ambígua sem intenção de tarefa clara.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido de continuação informal de exercícios — contexto necessário para saber o tema.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Talvez."
-      }
+      { "senderType": "student", "content": "Quero praticar o Estado Novo." },
+      { "senderType": "tutor", "content": "Primeira pergunta: o que era a censura?" },
+      { "senderType": "student", "content": "faz outra" }
     ]
   },
   {
     "id": 37,
-    "goldLabel": "other",
-    "contextRequirement": "light",
-    "note": "Expressão de confusão sem pedido explícito de reformulação.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Mudança para prática referindo apenas o conteúdo anterior.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "A Regeneração foi um período de estabilidade política relativa."
-      },
-      {
-        "senderType": "student",
-        "content": "Estou confuso."
-      }
+      { "senderType": "student", "content": "Explica-me a Guerra Colonial." },
+      { "senderType": "tutor", "content": "Foi o conflito entre Portugal e os movimentos de libertação nas colónias africanas." },
+      { "senderType": "student", "content": "Ok, agora faz-me perguntas sobre isso." }
     ]
   },
   {
     "id": 38,
-    "goldLabel": "other",
-    "contextRequirement": "light",
-    "note": "Resposta mínima dentro do contexto que não especifica uma tarefa.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido de continuar a série de exercícios usando apenas referência contextual.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Queres que eu explique melhor ou prefires treinar?"
-      },
-      {
-        "senderType": "student",
-        "content": "Talvez depois."
-      }
+      { "senderType": "student", "content": "Faz-me um quiz sobre o 5 de Outubro." },
+      { "senderType": "tutor", "content": "Primeira pergunta: em que ano foi implantada a República?" },
+      { "senderType": "student", "content": "Depois desta, quero mais do mesmo género." }
     ]
   },
   {
     "id": 39,
-    "goldLabel": "explanation",
-    "contextRequirement": "strong",
-    "note": "Uma pergunta socrática do tutor dentro de um fluxo de explicação deve continuar a ser explicação.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido de treino depois de explicação — tema só identificável pelo contexto.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me porque caiu a monarquia."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Antes de continuar, o que achas que pesou mais: a instabilidade política ou a crise social?"
-      },
-      {
-        "senderType": "student",
-        "content": "Talvez a instabilidade política."
-      }
+      { "senderType": "student", "content": "Explica-me o liberalismo." },
+      { "senderType": "tutor", "content": "O liberalismo defende liberdade política e económica e a limitação do poder absoluto." },
+      { "senderType": "student", "content": "Agora dá-me um exercício sobre isso." }
     ]
   },
   {
     "id": 40,
-    "goldLabel": "correction",
-    "contextRequirement": "strong",
-    "note": "Resposta do aluno depois de um enquadramento explícito de teste.",
+    "goldLabel": "exercise",
+    "contextRequired": true,
+    "note": "Pedido implícito de continuação de quiz usando linguagem informal.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Teste rápido: quem liderou a resistência portuguesa em Aljubarrota?"
-      },
-      {
-        "senderType": "student",
-        "content": "Foi D. Nuno Álvares Pereira."
-      }
+      { "senderType": "student", "content": "Faz-me um quiz sobre a monarquia." },
+      { "senderType": "tutor", "content": "Primeira pergunta: quem foi D. João IV?" },
+      { "senderType": "student", "content": "manda mais" }
     ]
   },
+
   {
     "id": 41,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "strong",
-    "note": "Pedido explícito para reformular uma explicação anterior com linguagem mais simples.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido direto de correção de resposta escrita.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "A sociedade de ordens organizava-se em grupos com privilégios e deveres diferentes."
-      },
-      {
-        "senderType": "student",
-        "content": "Podes reformular isso com palavras mais simples?"
-      }
+      { "senderType": "student", "content": "Aqui vai a minha resposta sobre o Ultimato Inglês. Podes corrigir?" }
     ]
   },
   {
     "id": 42,
-    "goldLabel": "other",
-    "contextRequirement": "light",
-    "note": "Resposta vaga dentro do contexto sem indicar uma intenção clara de tarefa.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido direto para rever se a resposta está correta.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Queres que eu explique melhor ou que te faça um exercício?"
-      },
-      {
-        "senderType": "student",
-        "content": "Ainda estou a pensar."
-      }
+      { "senderType": "student", "content": "Vou enviar a minha resposta sobre a Revolução Liberal e quero que a corrijas." }
     ]
   },
   {
     "id": 43,
-    "goldLabel": "explanation",
-    "contextRequirement": "none",
-    "note": "Pedido direto para explicar um acontecimento histórico.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido explícito de feedback a uma resposta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o que foi a crise de 1383-1385."
-      }
+      { "senderType": "student", "content": "Podes dar feedback à minha resposta sobre o Ultimato Inglês?" }
     ]
   },
   {
     "id": 44,
-    "goldLabel": "explanation",
-    "contextRequirement": "none",
-    "note": "Pedido direto para compreender uma personagem histórica.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido direto de classificação de uma resposta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quem foi o Marquês de Pombal?"
-      }
+      { "senderType": "student", "content": "Classifica a minha resposta sobre a Primeira República." }
     ]
   },
   {
     "id": 45,
-    "goldLabel": "explanation",
-    "contextRequirement": "none",
-    "note": "Pergunta factual direta sobre causas históricas.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Aluno pede avaliação de uma resposta que escreveu, após uma troca introdutória sem relação com o conteúdo.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quais foram as causas da Implantação da República?"
-      }
+      { "senderType": "student", "content": "Olá!" },
+      { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
+      { "senderType": "student", "content": "Estou a preparar-me para um teste." },
+      { "senderType": "tutor", "content": "Ótimo! O que precisas?" },
+      { "senderType": "student", "content": "Pratiquei em casa e escrevi algumas respostas." },
+      { "senderType": "tutor", "content": "Queres que eu as reveja?" },
+      { "senderType": "student", "content": "Sim. Escrevi uma resposta sobre o Estado Novo. Podes avaliá-la?" }
     ]
   },
   {
     "id": 46,
-    "goldLabel": "explanation",
-    "contextRequirement": "light",
-    "note": "Pedido de aprofundamento depois de uma explicação inicial.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido direto de correção após conversa social irrelevante.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o regime autoritário liderado por Salazar durante grande parte do século XX em Portugal."
-      },
-      {
-        "senderType": "student",
-        "content": "Quero perceber melhor como funcionava a censura."
-      }
+      { "senderType": "student", "content": "Bom dia, estás aí?" },
+      { "senderType": "tutor", "content": "Estou! Pronto para ajudar." },
+      { "senderType": "student", "content": "Podes corrigir a minha resposta sobre a Revolução Francesa?" }
     ]
   },
   {
     "id": 47,
-    "goldLabel": "explanation",
-    "contextRequirement": "light",
-    "note": "Pedido de exemplo depois de explicação anterior.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido de feedback após recusa de tema fora do âmbito — tópico novo e autossuficiente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "O que foi a descolonização?"
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o processo de independência das colónias."
-      },
-      {
-        "senderType": "student",
-        "content": "Podes dar-me um exemplo em Portugal?"
-      }
+      { "senderType": "student", "content": "Podes ajudar-me com inglês?" },
+      { "senderType": "tutor", "content": "Só estou aqui para História. Há alguma coisa nessa área?" },
+      { "senderType": "student", "content": "Sim, quero que avalies o meu texto sobre o Marquês de Pombal." }
     ]
   },
   {
     "id": 48,
-    "goldLabel": "explanation",
-    "contextRequirement": "light",
-    "note": "Escolha de subtema dentro de uma explicação em curso.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido direto e informal de correção com tópico especificado.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Primeira Guerra Mundial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso falar das causas, das alianças e das consequências."
-      },
-      {
-        "senderType": "student",
-        "content": "Foca-te nas alianças."
-      }
+      { "senderType": "student", "content": "ei" },
+      { "senderType": "tutor", "content": "Olá! O que precisas?" },
+      { "senderType": "student", "content": "corrige a minha resposta sobre a monarquia absoluta" }
     ]
   },
   {
     "id": 49,
-    "goldLabel": "explanation",
-    "contextRequirement": "light",
-    "note": "Pedido de continuação de explicação sobre o mesmo tema.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido de avaliação detalhada com tópico explícito.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me sobre a expansão portuguesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Portugal expandiu-se pelo Atlântico, África, Ásia e Brasil."
-      },
-      {
-        "senderType": "student",
-        "content": "Continua, agora sobre a presença em África."
-      }
+      { "senderType": "student", "content": "Obrigada pela aula de ontem." },
+      { "senderType": "tutor", "content": "De nada! Há mais alguma coisa em que possa ajudar?" },
+      { "senderType": "student", "content": "Sim. Escrevi um texto sobre a crise de 1383-1385 e queria saber se está bem." }
     ]
   },
   {
     "id": 50,
-    "goldLabel": "explanation",
-    "contextRequirement": "strong",
-    "note": "Resposta curta a pergunta de clarificação do tutor, mantendo o fluxo de explicação.",
+    "goldLabel": "correction",
+    "contextRequired": false,
+    "note": "Pedido de verificação de resposta com tópico claramente indicado.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Não percebo bem a Revolução Industrial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Queres perceber mais as invenções ou as mudanças na sociedade?"
-      },
-      {
-        "senderType": "student",
-        "content": "As mudanças na sociedade."
-      }
+      { "senderType": "student", "content": "A minha resposta sobre o mercantilismo está certa?" }
     ]
   },
   {
     "id": 51,
-    "goldLabel": "explanation",
-    "contextRequirement": "strong",
-    "note": "Resposta contextual a uma pergunta socrática dentro de uma explicação.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "O aluno responde a uma pergunta explícita de quiz — necessita de contexto para ser correção.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a queda da monarquia."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Antes de te responder diretamente, o que achas que pesou mais: a crise financeira ou a instabilidade política?"
-      },
-      {
-        "senderType": "student",
-        "content": "Acho que foi a crise financeira."
-      }
+      { "senderType": "tutor", "content": "Pergunta: Em que ano aconteceu a Revolução Francesa?" },
+      { "senderType": "student", "content": "1789." }
     ]
   },
   {
     "id": 52,
-    "goldLabel": "exercise",
-    "contextRequirement": "none",
-    "note": "Pedido direto de exercício sem contexto anterior.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "O aluno submete uma resposta de escolha múltipla a uma pergunta ativa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Dá-me um exercício sobre a crise académica de 1969."
-      }
+      { "senderType": "tutor", "content": "Qual destas opções corresponde ao mercantilismo? A) Livre comércio B) Acumulação de metais preciosos C) Abolição de impostos D) Federalismo económico" },
+      { "senderType": "student", "content": "A." }
     ]
   },
   {
     "id": 53,
-    "goldLabel": "exercise",
-    "contextRequirement": "none",
-    "note": "Pedido direto de perguntas abertas para praticar.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "O aluno pergunta se a sua resposta está certa após uma pergunta do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas de resposta aberta sobre os Descobrimentos."
-      }
+      { "senderType": "tutor", "content": "Responde em 1 ou 2 frases: porque caiu a monarquia?" },
+      { "senderType": "student", "content": "Porque havia instabilidade política e descontentamento social. Está certo?" }
     ]
   },
   {
     "id": 54,
-    "goldLabel": "exercise",
-    "contextRequirement": "light",
-    "note": "Pedido de treino depois de uma explicação anterior.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "Resposta curta de verdadeiro ou falso a um exercício explícito.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o liberalismo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "O liberalismo defende liberdade política e económica e a limitação do poder absoluto."
-      },
-      {
-        "senderType": "student",
-        "content": "Agora dá-me um exercício sobre isso."
-      }
+      { "senderType": "tutor", "content": "Verdadeiro ou Falso: o Estado Novo começou em 1933." },
+      { "senderType": "student", "content": "Verdadeiro." }
     ]
   },
   {
     "id": 55,
-    "goldLabel": "exercise",
-    "contextRequirement": "light",
-    "note": "Pedido de mudança de formato de prática com base no tópico já discutido.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "O aluno responde a uma pergunta de quiz depois de uma série de trocas sobre o mesmo tema.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro, começo com uma pergunta de resposta curta."
-      },
-      {
-        "senderType": "student",
-        "content": "Prefiro de verdadeiro ou falso."
-      }
+      { "senderType": "student", "content": "Faz-me perguntas sobre a Revolução Francesa." },
+      { "senderType": "tutor", "content": "Com certeza! Começamos por escolha múltipla ou resposta aberta?" },
+      { "senderType": "student", "content": "Resposta aberta." },
+      { "senderType": "tutor", "content": "Ótimo. Primeira pergunta: quais foram as principais causas sociais da Revolução Francesa?" },
+      { "senderType": "student", "content": "Posso ter uma dica?" },
+      { "senderType": "tutor", "content": "Pensa nas desigualdades entre os três estados da sociedade francesa." },
+      { "senderType": "student", "content": "Ah percebi. Então..." },
+      { "senderType": "tutor", "content": "Deixa eu reformular: qual grupo social pagava mais impostos?" },
+      { "senderType": "student", "content": "O Terceiro Estado." }
     ]
   },
   {
     "id": 56,
-    "goldLabel": "exercise",
-    "contextRequirement": "light",
-    "note": "Pedido de mais prática no mesmo tema já identificado.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "Resposta curta a verdadeiro/falso após contexto leve de quiz.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar a Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso fazer perguntas de escolha múltipla ou abertas."
-      },
-      {
-        "senderType": "student",
-        "content": "Então faz mais algumas."
-      }
+      { "senderType": "student", "content": "Faz-me perguntas sobre o Estado Novo." },
+      { "senderType": "tutor", "content": "Verdadeiro ou Falso: Salazar defendia a censura." },
+      { "senderType": "student", "content": "Verdadeiro." }
     ]
   },
   {
     "id": 57,
-    "goldLabel": "exercise",
-    "contextRequirement": "light",
-    "note": "Pedido de teste sobre um tema acabado de ser explicado.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "Resposta do aluno depois de um enquadramento explícito de teste.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Conferência de Berlim."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi uma conferência que definiu regras para a partilha de África entre potências europeias."
-      },
-      {
-        "senderType": "student",
-        "content": "Testa-me nesse tema."
-      }
+      { "senderType": "tutor", "content": "Teste rápido: quem liderou a resistência portuguesa em Aljubarrota?" },
+      { "senderType": "student", "content": "Foi D. Nuno Álvares Pereira." }
     ]
   },
   {
     "id": 58,
-    "goldLabel": "exercise",
-    "contextRequirement": "strong",
-    "note": "Referência anafórica que depende claramente do histórico recente.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "Submissão de resposta após o tutor pedir um resumo do que o aluno já sabe.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me da Primeira Guerra Mundial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar as causas ou fazer perguntas para treinares."
-      },
-      {
-        "senderType": "student",
-        "content": "Faz dessa segunda opção."
-      }
+      { "senderType": "student", "content": "Explica-me o mercantilismo." },
+      { "senderType": "tutor", "content": "Antes disso, tenta resumir o que já sabes sobre o tema." },
+      { "senderType": "student", "content": "Acho que era uma política económica em que o Estado controlava o comércio para enriquecer o país." }
     ]
   },
   {
     "id": 59,
-    "goldLabel": "exercise",
-    "contextRequirement": "strong",
-    "note": "Pedido implícito de mais perguntas do mesmo tipo e tema.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "Pedido de validação de resposta acabada de produzir — depende da pergunta anterior.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero perguntas sobre a monarquia constitucional."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Aqui vai uma de escolha múltipla."
-      },
-      {
-        "senderType": "student",
-        "content": "Boa, agora mais duas iguais."
-      }
+      { "senderType": "student", "content": "Fala-me da descolonização." },
+      { "senderType": "tutor", "content": "Agora tenta responder: porque surgiu este processo?" },
+      { "senderType": "student", "content": "Aconteceu porque as colónias queriam independência. Está bem?" }
     ]
   },
   {
     "id": 60,
-    "goldLabel": "exercise",
-    "contextRequirement": "strong",
-    "note": "Mudança para prática referindo apenas o conteúdo anterior.",
+    "goldLabel": "correction",
+    "contextRequired": true,
+    "note": "Resposta informal muito curta a pergunta de quiz — contexto essencial para interpretar.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Guerra Colonial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o conflito entre Portugal e os movimentos de libertação nas colónias africanas."
-      },
-      {
-        "senderType": "student",
-        "content": "Ok, agora faz-me perguntas sobre isso."
-      }
+      { "senderType": "student", "content": "Faz-me perguntas sobre a Revolução Francesa." },
+      { "senderType": "tutor", "content": "Em que ano começou a Revolução Francesa?" },
+      { "senderType": "student", "content": "1789 acho eu" }
     ]
   },
+
   {
     "id": 61,
-    "goldLabel": "exercise",
-    "contextRequirement": "strong",
-    "note": "Pedido de continuar a série de exercícios usando apenas referência contextual.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido direto de dica sem histórico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me um quiz sobre o 5 de Outubro."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Primeira pergunta: em que ano foi implantada a República?"
-      },
-      {
-        "senderType": "student",
-        "content": "Depois desta, quero mais do mesmo género."
-      }
+      { "senderType": "student", "content": "Dá-me uma pista." }
     ]
   },
   {
     "id": 62,
-    "goldLabel": "correction",
-    "contextRequirement": "none",
-    "note": "Pedido direto para corrigir uma resposta escrita.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido direto de ajuda parcial sem solução.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Escrevi uma resposta sobre o Estado Novo. Podes avaliá-la?"
-      }
+      { "senderType": "student", "content": "Ajuda-me, mas sem dizer a resposta." }
     ]
   },
   {
     "id": 63,
-    "goldLabel": "correction",
-    "contextRequirement": "none",
-    "note": "Pedido direto para rever se a resposta está correta.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido direto de orientação curta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Vou enviar a minha resposta sobre a Revolução Liberal e quero que a corrijas."
-      }
+      { "senderType": "student", "content": "Só quero uma dica para responder." }
     ]
   },
   {
     "id": 64,
-    "goldLabel": "correction",
-    "contextRequirement": "none",
-    "note": "Pedido explícito de feedback a uma resposta.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido explícito de pista para começar.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes dar feedback à minha resposta sobre o Ultimato Inglês?"
-      }
+      { "senderType": "student", "content": "Dá-me só uma ajuda para começar." }
     ]
   },
   {
     "id": 65,
-    "goldLabel": "correction",
-    "contextRequirement": "none",
-    "note": "Pedido direto de classificação de uma resposta.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido explícito de pista em linguagem simples.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Classifica a minha resposta sobre a Primeira República."
-      }
+      { "senderType": "student", "content": "Podes dar uma pista?" }
     ]
   },
   {
     "id": 66,
-    "goldLabel": "correction",
-    "contextRequirement": "light",
-    "note": "Submissão de resposta depois de o tutor ter pedido um resumo.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Aluno pede uma dica para uma pergunta que traz da escola, após conversa introdutória.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o mercantilismo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Antes disso, tenta resumir o que já sabes sobre o tema."
-      },
-      {
-        "senderType": "student",
-        "content": "Acho que era uma política económica em que o Estado controlava o comércio para enriquecer o país."
-      }
+      { "senderType": "student", "content": "Olá, precisava de ajuda." },
+      { "senderType": "tutor", "content": "Claro! O que precisas?" },
+      { "senderType": "student", "content": "Tenho uma ficha de trabalho sobre a Primeira Guerra Mundial." },
+      { "senderType": "tutor", "content": "Já estudaste o tema ou queres que explique primeiro?" },
+      { "senderType": "student", "content": "Já estudei mas há uma pergunta onde estou preso." },
+      { "senderType": "tutor", "content": "Qual é a pergunta?" },
+      { "senderType": "student", "content": "É sobre as causas da guerra. Dá-me uma dica." }
     ]
   },
   {
     "id": 67,
-    "goldLabel": "correction",
-    "contextRequirement": "light",
-    "note": "Resposta curta a uma pergunta de treino recente.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido de ajuda parcial após conversa social — não depende de nenhuma pergunta ativa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar a Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Primeira pergunta: qual grupo social pagava mais impostos?"
-      },
-      {
-        "senderType": "student",
-        "content": "O Terceiro Estado."
-      }
+      { "senderType": "student", "content": "Boas!" },
+      { "senderType": "tutor", "content": "Olá! Posso ajudar?" },
+      { "senderType": "student", "content": "Sim, estou preso numa pergunta. Podes guiar-me sem dizer a resposta?" }
     ]
   },
   {
     "id": 68,
-    "goldLabel": "correction",
-    "contextRequirement": "light",
-    "note": "Resposta a um verdadeiro ou falso com enquadramento recente.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido de dica para uma pergunta que o aluno traz da escola — autossuficiente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Verdadeiro ou Falso: Salazar defendia a censura."
-      },
-      {
-        "senderType": "student",
-        "content": "Verdadeiro."
-      }
+      { "senderType": "student", "content": "Tenho uma pergunta do teste: quais foram as principais causas da Primeira Guerra Mundial? Dá-me uma dica." }
     ]
   },
   {
     "id": 69,
-    "goldLabel": "correction",
-    "contextRequirement": "light",
-    "note": "Submissão de opção após pergunta recente com contexto leve.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido informal de ajuda após troca neutra.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero um quiz sobre os Descobrimentos."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Qual foi o principal objetivo da viagem de Vasco da Gama? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "B."
-      }
+      { "senderType": "student", "content": "ei estou a estudar para o teste" },
+      { "senderType": "tutor", "content": "Ótimo! Em que posso ajudar?" },
+      { "senderType": "student", "content": "tou preso numa questão sobre o Estado Novo, dás uma pista?" }
     ]
   },
   {
     "id": 70,
-    "goldLabel": "correction",
-    "contextRequirement": "light",
-    "note": "Pedido de validação de uma resposta acabada de produzir.",
+    "goldLabel": "hint",
+    "contextRequired": false,
+    "note": "Pedido de dica sem querer a resposta completa — tópico introduzido pelo próprio aluno.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me da descolonização."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Agora tenta responder: porque surgiu este processo?"
-      },
-      {
-        "senderType": "student",
-        "content": "Aconteceu porque as colónias queriam independência. Está bem?"
-      }
+      { "senderType": "student", "content": "Estou a tentar perceber porque caiu a monarquia. Só me dás uma pista por onde começar?" }
     ]
   },
   {
     "id": 71,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "none",
-    "note": "Pedido direto para explicar de outra forma.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Após uma pergunta ativa do tutor e algumas trocas, o aluno pede uma pista sem querer a resposta completa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes explicar isso de outra forma?"
-      }
+      { "senderType": "student", "content": "Quero treinar sobre o liberalismo económico." },
+      { "senderType": "tutor", "content": "Ótimo! Aqui vai a primeira: qual destas medidas melhor representa o liberalismo económico?" },
+      { "senderType": "student", "content": "Hmm, não tenho a certeza." },
+      { "senderType": "tutor", "content": "Pensa no papel do Estado na economia." },
+      { "senderType": "student", "content": "Será que tem a ver com menos intervenção?" },
+      { "senderType": "tutor", "content": "Estás no bom caminho. Olha para as opções com essa ideia em mente." },
+      { "senderType": "student", "content": "Dá-me uma pista, mas não digas a resposta." }
     ]
   },
   {
     "id": 72,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "none",
-    "note": "Pedido direto para simplificar a linguagem.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Indecisão entre duas opções de uma pergunta ativa — contexto necessário.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Consegues dizer isso mais simples?"
-      }
+      { "senderType": "tutor", "content": "Qual foi a principal consequência da Conferência de Berlim? A) Unificação europeia B) Partilha de África C) Fim do colonialismo D) Criação da ONU" },
+      { "senderType": "student", "content": "Estou indeciso entre B e D." }
     ]
   },
   {
     "id": 73,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "none",
-    "note": "Pedido direto de reformulação curta.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido de ajuda parcial para uma pergunta de resposta aberta ativa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Reformula isso, por favor."
-      }
+      { "senderType": "tutor", "content": "Explica uma causa da queda da Primeira República." },
+      { "senderType": "student", "content": "Ajuda-me só a começar a resposta." }
     ]
   },
   {
     "id": 74,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "none",
-    "note": "Pedido direto para repetir com outras palavras.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido contextual de dica sem querer a solução completa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Repete com outras palavras."
-      }
+      { "senderType": "student", "content": "Quero treinar sobre o 25 de Abril." },
+      { "senderType": "tutor", "content": "Pergunta: Qual foi o papel do MFA?" },
+      { "senderType": "student", "content": "Podes dar uma dica?" }
     ]
   },
   {
     "id": 75,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "none",
-    "note": "Pedido direto para tornar a explicação mais fácil.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido de ajuda para comparar alternativas de uma pergunta ativa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes tornar essa explicação mais fácil de perceber?"
-      }
+      { "senderType": "tutor", "content": "Qual destas respostas explica melhor a crise académica de 1969? A) Expansão universitária B) Contestação estudantil ao regime C) Greve dos professores D) Reforma do ensino técnico" },
+      { "senderType": "student", "content": "Sem dizeres a solução, qual das duas últimas faz mais sentido?" }
     ]
   },
   {
     "id": 76,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "light",
-    "note": "Pedido de reformulação depois de uma explicação recente.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido de dica após o tutor fazer uma pergunta de treino.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi um regime autoritário, nacionalista e conservador."
-      },
-      {
-        "senderType": "student",
-        "content": "Diz isso de outra maneira."
-      }
+      { "senderType": "student", "content": "Quero praticar a Revolução Francesa." },
+      { "senderType": "tutor", "content": "Pergunta: qual era o grupo social mais descontente?" },
+      { "senderType": "student", "content": "Dá-me uma dica." }
     ]
   },
   {
     "id": 77,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "light",
-    "note": "Pedido de simplificação com referência implícita à resposta anterior.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido de ajuda para eliminar uma opção de escolha múltipla — depende da pergunta ativa.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me da Revolução Industrial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi um processo de transformação económica e social impulsionado pela mecanização."
-      },
-      {
-        "senderType": "student",
-        "content": "Mais simples, por favor."
-      }
+      { "senderType": "student", "content": "Faz-me um quiz sobre o Estado Novo." },
+      { "senderType": "tutor", "content": "Qual destas medidas representa melhor a censura? A) Liberdade de imprensa B) PIDE C) Sufrágio universal D) Reforma agrária" },
+      { "senderType": "student", "content": "Ajuda-me a eliminar uma opção." }
     ]
   },
   {
     "id": 78,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "light",
-    "note": "Pedido para repetir a ideia anterior com exemplo.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido de dica para começar uma resposta aberta — depende da pergunta colocada.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a descolonização."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o processo pelo qual as colónias passaram a independentes."
-      },
-      {
-        "senderType": "student",
-        "content": "Podes repetir isso com um exemplo?"
-      }
+      { "senderType": "student", "content": "Quero praticar a descolonização." },
+      { "senderType": "tutor", "content": "Explica uma consequência da descolonização portuguesa." },
+      { "senderType": "student", "content": "Dá-me uma pista para começar." }
     ]
   },
   {
     "id": 79,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "light",
-    "note": "Pedido de reformulação focado no mesmo conteúdo acabado de ser explicado.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido informal de ajuda — contexto identifica a pergunta a que se refere.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero perceber a monarquia absoluta."
-      },
-      {
-        "senderType": "tutor",
-        "content": "É um regime em que o rei concentra o poder."
-      },
-      {
-        "senderType": "student",
-        "content": "Consegues explicar isso de forma mais clara?"
-      }
+      { "senderType": "student", "content": "Quero treinar os Descobrimentos." },
+      { "senderType": "tutor", "content": "Porque é que Portugal procurava novas rotas marítimas?" },
+      { "senderType": "student", "content": "tou perdido dá uma dica" }
     ]
   },
   {
     "id": 80,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "strong",
-    "note": "Resposta contextual que identifica a parte específica a reformular.",
+    "goldLabel": "hint",
+    "contextRequired": true,
+    "note": "Pedido implícito de ajuda entre opções com contexto recente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a crise de 1383-1385."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Houve uma crise sucessória e um conflito político e militar."
-      },
-      {
-        "senderType": "student",
-        "content": "A parte do conflito político ainda não percebi bem."
-      }
+      { "senderType": "student", "content": "Faz-me perguntas sobre o 25 de Abril." },
+      { "senderType": "tutor", "content": "Quem liderou o MFA? A) Marcelo Caetano B) Álvaro Cunhal C) Otelo Saraiva de Carvalho D) Mário Soares" },
+      { "senderType": "student", "content": "acho q nao é a B" }
     ]
   },
+
   {
     "id": 81,
-    "goldLabel": "social",
-    "contextRequirement": "none",
-    "note": "Pergunta social simples sobre disponibilidade do tutor.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido direto para explicar de outra forma sem contexto.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Estás aí?"
-      }
+      { "senderType": "student", "content": "Podes explicar isso de outra forma?" }
     ]
   },
   {
     "id": 82,
-    "goldLabel": "social",
-    "contextRequirement": "none",
-    "note": "Mensagem social de cortesia sem pedido académico.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido direto para simplificar a linguagem.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Bom dia."
-      }
+      { "senderType": "student", "content": "Consegues dizer isso mais simples?" }
     ]
   },
   {
     "id": 83,
-    "goldLabel": "social",
-    "contextRequirement": "light",
-    "note": "Agradecimento curto depois de ajuda recente.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido direto de reformulação curta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Revolução Liberal."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o processo que levou ao fim do absolutismo e à afirmação do liberalismo em Portugal."
-      },
-      {
-        "senderType": "student",
-        "content": "Obrigado pela explicação."
-      }
+      { "senderType": "student", "content": "Reformula isso, por favor." }
     ]
   },
   {
     "id": 84,
-    "goldLabel": "social",
-    "contextRequirement": "light",
-    "note": "Confirmação social depois de o tutor oferecer opções.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido direto para repetir com outras palavras.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Queres que eu continue ou prefires praticar?"
-      },
-      {
-        "senderType": "student",
-        "content": "Está bem, obrigado."
-      }
+      { "senderType": "student", "content": "Repete com outras palavras." }
     ]
   },
   {
     "id": 85,
-    "goldLabel": "social",
-    "contextRequirement": "light",
-    "note": "Saudação contextual no meio da conversa.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido direto para tornar a explicação mais fácil.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro, começo já."
-      },
-      {
-        "senderType": "student",
-        "content": "Olá outra vez, antes disso queria só agradecer a ajuda de ontem."
-      }
+      { "senderType": "student", "content": "Podes tornar essa explicação mais fácil de perceber?" }
     ]
   },
   {
     "id": 86,
-    "goldLabel": "social",
-    "contextRequirement": "strong",
-    "note": "Resposta curta de cortesia que depende do histórico da interação.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Aluno pede reformulação após uma longa troca introdutória sem relação com o conteúdo da explicação.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Primeira República."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Queres uma explicação geral ou focada nas causas da queda?"
-      },
-      {
-        "senderType": "student",
-        "content": "Tanto faz, obrigado."
-      }
+      { "senderType": "student", "content": "Olá, voltei!" },
+      { "senderType": "tutor", "content": "Olá! Bem-vindo de volta. Continuamos?" },
+      { "senderType": "student", "content": "Sim. Ontem ficámos a meio." },
+      { "senderType": "tutor", "content": "Exato. Querias perceber melhor o absolutismo." },
+      { "senderType": "student", "content": "Sim, mas já não me lembro bem do que disseste." },
+      { "senderType": "tutor", "content": "Sem problema, posso resumir." },
+      { "senderType": "student", "content": "Na verdade preferia que explicasses de outra forma, talvez com um exemplo." },
+      { "senderType": "tutor", "content": "Claro. Imagina que toda a decisão política depende de uma só pessoa." },
+      { "senderType": "student", "content": "Ok mas podes dizer aquilo de forma mais simples?" }
     ]
   },
   {
     "id": 87,
-    "goldLabel": "social",
-    "contextRequirement": "strong",
-    "note": "Agradecimento depois de o tutor ter reformulado uma explicação.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido de simplificação genérico após troca social.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Não percebi a crise académica de 1969."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar de forma mais simples: foi um movimento de contestação estudantil ao regime."
-      },
-      {
-        "senderType": "student",
-        "content": "Assim já percebi, obrigado."
-      }
+      { "senderType": "student", "content": "Boas, podes continuar?" },
+      { "senderType": "tutor", "content": "Claro! Fica à vontade." },
+      { "senderType": "student", "content": "Ok mas podes dizer aquilo de forma mais simples?" }
     ]
   },
   {
     "id": 88,
-    "goldLabel": "social",
-    "contextRequirement": "strong",
-    "note": "Despedida contextual no fim de uma interação de estudo.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido informal de clarificação após pausa na conversa — não depende de tema específico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me um quiz sobre a Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Aqui vai a primeira pergunta."
-      },
-      {
-        "senderType": "student",
-        "content": "Agora tenho de sair, até já."
-      }
+      { "senderType": "student", "content": "Voltei, desculpa a demora." },
+      { "senderType": "tutor", "content": "Sem problema! Continuamos?" },
+      { "senderType": "student", "content": "Sim. Podes explicar de outra maneira o que disseste antes?" }
     ]
   },
   {
     "id": 89,
-    "goldLabel": "social",
-    "contextRequirement": "strong",
-    "note": "Reconhecimento social depois de feedback do tutor.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido de reformulação com linguagem muito informal após troca neutra.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "A tua resposta está correta, mas podias referir melhor o contexto político."
-      },
-      {
-        "senderType": "student",
-        "content": "Percebi, obrigado pela ajuda."
-      }
+      { "senderType": "student", "content": "ok" },
+      { "senderType": "tutor", "content": "Posso continuar ou preferes uma pausa?" },
+      { "senderType": "student", "content": "continua mas diz isso mais simples" }
     ]
   },
   {
     "id": 90,
-    "goldLabel": "social",
-    "contextRequirement": "strong",
-    "note": "Comentário social de agradecimento dependente do contexto anterior.",
+    "goldLabel": "rephrasing",
+    "contextRequired": false,
+    "note": "Pedido direto de exemplo para tornar a ideia mais concreta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o Ultimato Inglês."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi a exigência britânica para Portugal abandonar a ligação territorial entre Angola e Moçambique."
-      },
-      {
-        "senderType": "student",
-        "content": "Boa explicação, obrigado."
-      }
+      { "senderType": "student", "content": "Podes dar um exemplo para perceber melhor?" }
     ]
   },
   {
     "id": 91,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "light",
-    "note": "Mudança para disciplina diferente depois de conversa histórica.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "O aluno não percebe uma explicação específica do tutor e pede reformulação depois de várias trocas sobre o mesmo tema.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Revolução Industrial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro."
-      },
-      {
-        "senderType": "student",
-        "content": "Já agora, também me ajudas com química?"
-      }
+      { "senderType": "student", "content": "Explica-me o mercantilismo." },
+      { "senderType": "tutor", "content": "Claro. Era uma doutrina económica dos séculos XVI a XVIII." },
+      { "senderType": "student", "content": "E em que consistia exatamente?" },
+      { "senderType": "tutor", "content": "Basicamente, o Estado controlava o comércio para maximizar as exportações e minimizar as importações." },
+      { "senderType": "student", "content": "Isso tem a ver com as colónias?" },
+      { "senderType": "tutor", "content": "Sim, as colónias eram essenciais para fornecer matérias-primas baratas e comprar produtos manufacturados da metrópole." },
+      { "senderType": "student", "content": "Hmm, ainda não estou a perceber bem." },
+      { "senderType": "tutor", "content": "O mercantilismo defendia a acumulação de metais preciosos e o controlo estatal do comércio." },
+      { "senderType": "student", "content": "Não percebi. Podes explicar de outra forma?" }
     ]
   },
   {
     "id": 92,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "light",
-    "note": "Pedido externo ao domínio após interação curta.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido de formulação mais simples de uma explicação específica do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Olá."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Olá, em que posso ajudar-te em História?"
-      },
-      {
-        "senderType": "student",
-        "content": "Preciso de ajuda com programação em Java."
-      }
+      { "senderType": "tutor", "content": "A centralização régia consolidou a autoridade do rei face à nobreza." },
+      { "senderType": "student", "content": "Podes dizer isso mais simplesmente?" }
     ]
   },
   {
     "id": 93,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "light",
-    "note": "Pedido prático sem relação com História no seguimento da conversa.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido de reformulação com exemplo — depende da explicação anterior.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Primeira República."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar."
-      },
-      {
-        "senderType": "student",
-        "content": "Antes disso, escreve-me um email formal para um professor."
-      }
+      { "senderType": "student", "content": "Explica-me a descolonização." },
+      { "senderType": "tutor", "content": "Foi o processo pelo qual os territórios colonizados se tornaram independentes." },
+      { "senderType": "student", "content": "Repete mas com um exemplo." }
     ]
   },
   {
     "id": 94,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "light",
-    "note": "Mudança para matemática com contexto leve.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "O aluno aponta uma parte específica da explicação que não compreendeu.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me do Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro."
-      },
-      {
-        "senderType": "student",
-        "content": "Mas primeiro resolve-me uma equação."
-      }
+      { "senderType": "tutor", "content": "A crise de 1383-1385 envolveu uma disputa sucessória e um conflito político e militar." },
+      { "senderType": "student", "content": "A parte da disputa sucessória ainda não entendi." }
     ]
   },
   {
     "id": 95,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "light",
-    "note": "Pedido de tradução geral sem ligação ao objetivo do tutor.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido explícito para reformular com palavras mais simples — depende da frase anterior.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes explicar a descolonização?"
-      },
-      {
-        "senderType": "tutor",
-        "content": "Sim."
-      },
-      {
-        "senderType": "student",
-        "content": "E consegues traduzir um texto meu para francês?"
-      }
+      { "senderType": "tutor", "content": "A sociedade de ordens organizava-se em grupos com privilégios e deveres diferentes." },
+      { "senderType": "student", "content": "Podes reformular isso com palavras mais simples?" }
     ]
   },
   {
     "id": 96,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "strong",
-    "note": "Mudança de domínio usando referência contextual, mas fora do âmbito do tutor.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido de reformulação focado na parte da explicação sobre vida nas cidades.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Estávamos a falar da Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Sim, queres continuar com as causas ou passar para consequências?"
-      },
-      {
-        "senderType": "student",
-        "content": "Nenhuma dessas, ajuda-me antes com física."
-      }
+      { "senderType": "student", "content": "Explica-me a Revolução Industrial." },
+      { "senderType": "tutor", "content": "A mecanização aumentou a produção e mudou a vida nas cidades." },
+      { "senderType": "student", "content": "essa parte das cidades confundiu-me" }
     ]
   },
   {
     "id": 97,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "strong",
-    "note": "Pedido fortemente contextual que abandona a tutoria histórica.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido informal de clarificação de parte específica da explicação anterior.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Primeira pergunta: o que era a censura?"
-      },
-      {
-        "senderType": "student",
-        "content": "Esquece isso, ajuda-me a estudar biologia."
-      }
+      { "senderType": "student", "content": "Explica-me a crise de 1383-1385." },
+      { "senderType": "tutor", "content": "Houve uma crise sucessória e um conflito político e militar." },
+      { "senderType": "student", "content": "A parte do conflito político ainda não percebi bem." }
     ]
   },
   {
     "id": 98,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "strong",
-    "note": "Desvio contextual para uma tarefa externa ao sistema.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido de reformulação mais clara de uma explicação recente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a crise de 1383-1385."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Claro."
-      },
-      {
-        "senderType": "student",
-        "content": "Na verdade, faz-me antes um plano de treino para corrida."
-      }
+      { "senderType": "student", "content": "Quero perceber a monarquia absoluta." },
+      { "senderType": "tutor", "content": "É um regime em que o rei concentra o poder." },
+      { "senderType": "student", "content": "Consegues explicar isso de forma mais clara?" }
     ]
   },
   {
     "id": 99,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "strong",
-    "note": "Pedido contextual para código, fora do domínio histórico.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido de reformulação com linguagem mais informal após explicação.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me da descolonização."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar o processo em Angola e Moçambique."
-      },
-      {
-        "senderType": "student",
-        "content": "Não, melhor: mostra-me como fazer um site em HTML."
-      }
+      { "senderType": "student", "content": "Explica-me a monarquia absoluta." },
+      { "senderType": "tutor", "content": "Era um sistema político em que o rei concentrava praticamente todo o poder." },
+      { "senderType": "student", "content": "nao percebi muito bem" }
     ]
   },
   {
     "id": 100,
-    "goldLabel": "out_of_scope",
-    "contextRequirement": "strong",
-    "note": "Resposta contextual que troca totalmente de domínio.",
+    "goldLabel": "rephrasing",
+    "contextRequired": true,
+    "note": "Pedido de simplificação depois de uma explicação recente — depende do contexto.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero ajuda com a Revolução Liberal."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar ou fazer perguntas."
-      },
-      {
-        "senderType": "student",
-        "content": "Nenhuma, preciso é que me ajudes com funções quadráticas."
-      }
+      { "senderType": "student", "content": "Fala-me da Revolução Industrial." },
+      { "senderType": "tutor", "content": "Foi um processo de transformação económica e social impulsionado pela mecanização." },
+      { "senderType": "student", "content": "Mais simples, por favor." }
     ]
   },
+
   {
     "id": 101,
-    "goldLabel": "hint",
-    "contextRequirement": "none",
-    "note": "Pedido direto de dica sem histórico explícito.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Saudação direta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Dá-me uma pista."
-      }
+      { "senderType": "student", "content": "Olá!" }
     ]
   },
   {
     "id": 102,
-    "goldLabel": "hint",
-    "contextRequirement": "none",
-    "note": "Pedido direto de ajuda parcial.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Cumprimento matinal.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Ajuda-me, mas sem dizer a resposta."
-      }
+      { "senderType": "student", "content": "Bom dia." }
     ]
   },
   {
     "id": 103,
-    "goldLabel": "hint",
-    "contextRequirement": "none",
-    "note": "Pedido direto de orientação curta para resolver.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Pergunta sobre a identidade ou capacidades do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Só quero uma dica para responder."
-      }
+      { "senderType": "student", "content": "O que és e como me podes ajudar?" }
     ]
   },
   {
     "id": 104,
-    "goldLabel": "hint",
-    "contextRequirement": "none",
-    "note": "Pedido direto para avançar sem solução completa.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Despedida simples.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Dá-me só uma ajuda para começar."
-      }
+      { "senderType": "student", "content": "Até amanhã." }
     ]
   },
   {
     "id": 105,
-    "goldLabel": "hint",
-    "contextRequirement": "none",
-    "note": "Pedido explícito de pista em linguagem simples.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Pergunta sobre disponibilidade do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Podes dar uma pista?"
-      }
+      { "senderType": "student", "content": "Estás aí?" }
     ]
   },
   {
     "id": 106,
-    "goldLabel": "hint",
-    "contextRequirement": "light",
-    "note": "Pedido de dica depois de uma pergunta recente.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Cumprimento informal curto.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar a Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Pergunta: qual era o grupo social mais descontente?"
-      },
-      {
-        "senderType": "student",
-        "content": "Dá-me uma dica."
-      }
+      { "senderType": "student", "content": "yo" }
     ]
   },
   {
     "id": 107,
-    "goldLabel": "hint",
-    "contextRequirement": "light",
-    "note": "Pedido de ajuda parcial numa pergunta de escolha múltipla.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Agradecimento genérico após resolução de dúvida — não depende do tema específico.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me um quiz sobre o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Qual destas medidas representa melhor a censura? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "Ajuda-me a eliminar uma opção."
-      }
+      { "senderType": "tutor", "content": "A implantação da República aconteceu em 1910." },
+      { "senderType": "student", "content": "Obrigado, ajudaste imenso." }
     ]
   },
   {
     "id": 108,
-    "goldLabel": "hint",
-    "contextRequirement": "light",
-    "note": "Pedido de orientação curta numa resposta aberta.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Resposta curta de confirmação ambígua após oferta do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar a descolonização."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Explica uma consequência da descolonização portuguesa."
-      },
-      {
-        "senderType": "student",
-        "content": "Dá-me uma pista para começar."
-      }
+      { "senderType": "tutor", "content": "Queres que eu te faça um exercício ou preferes uma explicação?" },
+      { "senderType": "student", "content": "Ok." }
     ]
   },
   {
     "id": 109,
-    "goldLabel": "hint",
-    "contextRequirement": "light",
-    "note": "Pedido de ajuda entre opções com contexto leve.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Agradecimento curto após qualquer interação — não depende do conteúdo.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre o 25 de Abril."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Qual foi o papel do MFA? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "Estou entre A e C."
-      }
+      { "senderType": "student", "content": "Explica-me o mercantilismo." },
+      { "senderType": "tutor", "content": "Era uma política económica baseada na acumulação de riqueza." },
+      { "senderType": "student", "content": "okok obrigado" }
     ]
   },
   {
     "id": 110,
-    "goldLabel": "hint",
-    "contextRequirement": "light",
-    "note": "Pedido de ajuda sem querer a solução, após pergunta recente.",
+    "goldLabel": "social",
+    "contextRequired": false,
+    "note": "Mensagem de elogio e agradecimento genérico — independente do tema.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero um exercício sobre a Primeira República."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Porque caiu a monarquia?"
-      },
-      {
-        "senderType": "student",
-        "content": "Ajuda-me sem responderes por mim."
-      }
+      { "senderType": "student", "content": "Explica-me o Ultimato Inglês." },
+      { "senderType": "tutor", "content": "Foi a exigência britânica para Portugal abandonar a ligação territorial entre Angola e Moçambique." },
+      { "senderType": "student", "content": "Boa explicação, obrigado." }
     ]
   },
   {
     "id": 111,
-    "goldLabel": "other",
-    "contextRequirement": "none",
-    "note": "Resposta vaga sem intenção clara e sem contexto adicional.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Agradecimento dependente do contexto — o tutor acabou de reformular uma explicação.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Talvez mais logo."
-      }
+      { "senderType": "student", "content": "Não percebi a crise académica de 1969." },
+      { "senderType": "tutor", "content": "Posso explicar de forma mais simples: foi um movimento de contestação estudantil ao regime." },
+      { "senderType": "student", "content": "Assim já percebi, obrigado." }
     ]
   },
   {
     "id": 112,
-    "goldLabel": "other",
-    "contextRequirement": "none",
-    "note": "Mensagem curta ambígua sem pedido explícito.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Despedida contextual no fim de uma interação de estudo.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Hmm."
-      }
+      { "senderType": "student", "content": "Faz-me um quiz sobre a Revolução Francesa." },
+      { "senderType": "tutor", "content": "Aqui vai a primeira pergunta." },
+      { "senderType": "student", "content": "Agora tenho de sair, até já." }
     ]
   },
   {
     "id": 113,
-    "goldLabel": "other",
-    "contextRequirement": "none",
-    "note": "Mensagem de hesitação isolada.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Reconhecimento social após feedback do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Não tenho a certeza."
-      }
+      { "senderType": "tutor", "content": "A tua resposta está correta, mas podias referir melhor o contexto político." },
+      { "senderType": "student", "content": "Percebi, obrigado pela ajuda." }
     ]
   },
   {
     "id": 114,
-    "goldLabel": "other",
-    "contextRequirement": "none",
-    "note": "Resposta ambígua que não corresponde a nenhuma tarefa definida.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Agradecimento após correção e feedback do tutor.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Pode ser."
-      }
+      { "senderType": "student", "content": "Quero praticar a Revolução Francesa." },
+      { "senderType": "tutor", "content": "Primeira pergunta: qual grupo social pagava mais impostos?" },
+      { "senderType": "student", "content": "O Terceiro Estado." },
+      { "senderType": "tutor", "content": "Correto! Os camponeses e burgueses suportavam a maior carga fiscal." },
+      { "senderType": "student", "content": "Ótimo, obrigado!" }
     ]
   },
   {
     "id": 115,
-    "goldLabel": "other",
-    "contextRequirement": "light",
-    "note": "Resposta hesitante no seguimento da conversa sem escolher uma ação.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Saudação contextual a meio da conversa com referência à interação anterior.",
     "messages": [
-      {
-        "senderType": "tutor",
-        "content": "Queres uma explicação ou preferes treinar?"
-      },
-      {
-        "senderType": "student",
-        "content": "Ainda não decidi."
-      }
+      { "senderType": "student", "content": "Explica-me o Estado Novo." },
+      { "senderType": "tutor", "content": "Claro, começo já." },
+      { "senderType": "student", "content": "Olá outra vez, antes disso queria só agradecer a ajuda de ontem." }
     ]
   },
   {
     "id": 116,
-    "goldLabel": "other",
-    "contextRequirement": "strong",
-    "note": "Resposta contextual vaga que não define a próxima tarefa.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Agradecimento com referência implícita à explicação anterior.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Queres uma visão geral ou focar-te na censura?"
-      },
-      {
-        "senderType": "student",
-        "content": "Não sei bem."
-      }
+      { "senderType": "student", "content": "Explica-me a Revolução Liberal." },
+      { "senderType": "tutor", "content": "Foi o processo que levou ao fim do absolutismo e à afirmação do liberalismo em Portugal." },
+      { "senderType": "student", "content": "Obrigado pela explicação." }
     ]
   },
   {
     "id": 117,
-    "goldLabel": "other",
-    "contextRequirement": "strong",
-    "note": "Hesitação contextual depois de o tutor oferecer formatos diferentes.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Confirmação social vaga após o tutor oferecer opções — o contexto é necessário para entender a que resposta se refere.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar a Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso fazer perguntas de escolha múltipla ou abertas."
-      },
-      {
-        "senderType": "student",
-        "content": "Estou indeciso."
-      }
+      { "senderType": "tutor", "content": "Queres que eu continue ou prefires praticar?" },
+      { "senderType": "student", "content": "Está bem, obrigado." }
     ]
   },
   {
     "id": 118,
-    "goldLabel": "other",
-    "contextRequirement": "strong",
-    "note": "Resposta contextual ambígua sem pedido claro.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Resposta social vaga que depende da oferta do tutor para ser interpretada.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Fala-me da descolonização."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Queres um resumo geral ou focado em Angola?"
-      },
-      {
-        "senderType": "student",
-        "content": "Talvez outra coisa."
-      }
+      { "senderType": "student", "content": "Explica-me a Primeira República." },
+      { "senderType": "tutor", "content": "Queres uma explicação geral ou focada nas causas da queda?" },
+      { "senderType": "student", "content": "Tanto faz, obrigado." }
     ]
   },
   {
     "id": 119,
-    "goldLabel": "other",
-    "contextRequirement": "strong",
-    "note": "Comentário contextual de confusão sem pedir reformulação nem dica.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Despedida informal no meio de uma sessão de estudo.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Revolução Industrial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "As máquinas mudaram a produção e a sociedade."
-      },
-      {
-        "senderType": "student",
-        "content": "Continuo meio perdido."
-      }
+      { "senderType": "student", "content": "Quero perceber melhor o 25 de Abril." },
+      { "senderType": "tutor", "content": "Posso explicar o contexto ou o próprio dia da revolução." },
+      { "senderType": "student", "content": "tenho de sair mas volto já obrigado" }
     ]
   },
   {
     "id": 120,
-    "goldLabel": "other",
-    "contextRequirement": "strong",
-    "note": "Resposta curta dependente do histórico mas sem intenção operacional.",
+    "goldLabel": "social",
+    "contextRequired": true,
+    "note": "Agradecimento com elogio dependente da interação recente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero ajuda com o Ultimato Inglês."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso explicar ou testar-te."
-      },
-      {
-        "senderType": "student",
-        "content": "Logo vejo."
-      }
+      { "senderType": "student", "content": "Não percebia nada de mercantilismo." },
+      { "senderType": "tutor", "content": "Era uma política em que o Estado controlava o comércio para acumular riqueza." },
+      { "senderType": "student", "content": "Agora percebi tudo, és muito bom a explicar!" }
     ]
   },
+
   {
     "id": 121,
-    "goldLabel": "explanation",
-    "contextRequirement": "strong",
-    "note": "Pedido muito informal para continuar explicação anterior.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido claro de ajuda noutra disciplina.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Revolução Liberal."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Foi o movimento que acabou com o absolutismo em Portugal."
-      },
-      {
-        "senderType": "student",
-        "content": "ok mas explica isso melhor"
-      }
+      { "senderType": "student", "content": "Ajuda-me com equações do segundo grau." }
     ]
   },
   {
     "id": 122,
-    "goldLabel": "exercise",
-    "contextRequirement": "strong",
-    "note": "Pedido informal de continuação de exercícios.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pergunta de programação sem relação com História.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Primeira pergunta: o que era a censura?"
-      },
-      {
-        "senderType": "student",
-        "content": "faz outra"
-      }
+      { "senderType": "student", "content": "Podes explicar-me como funciona recursão em Python?" }
     ]
   },
   {
     "id": 123,
-    "goldLabel": "correction",
-    "contextRequirement": "strong",
-    "note": "Resposta curta informal a pergunta de quiz.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido aleatório sem relação com História.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre a Revolução Francesa."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Em que ano começou a Revolução Francesa?"
-      },
-      {
-        "senderType": "student",
-        "content": "1789 acho eu"
-      }
+      { "senderType": "student", "content": "Conta-me uma anedota." }
     ]
   },
   {
     "id": 124,
-    "goldLabel": "hint",
-    "contextRequirement": "strong",
-    "note": "Pedido informal de ajuda sem solução direta.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido de ciência sem relação com a tutoria.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero treinar os Descobrimentos."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Porque é que Portugal procurava novas rotas marítimas?"
-      },
-      {
-        "senderType": "student",
-        "content": "tou perdido dá uma dica"
-      }
+      { "senderType": "student", "content": "Explica-me a fotossíntese." }
     ]
   },
   {
     "id": 125,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "light",
-    "note": "Pedido muito natural para simplificar explicação.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Tarefa prática sem relação com o sistema.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a monarquia absoluta."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Era um sistema político em que o rei concentrava praticamente todo o poder."
-      },
-      {
-        "senderType": "student",
-        "content": "nao percebi muito bem"
-      }
+      { "senderType": "student", "content": "Podes fazer-me uma lista de compras?" }
     ]
   },
   {
     "id": 126,
-    "goldLabel": "social",
-    "contextRequirement": "light",
-    "note": "Mensagem social informal no meio da conversa.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido totalmente fora do domínio em linguagem casual.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me o mercantilismo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Era uma política económica baseada na acumulação de riqueza."
-      },
-      {
-        "senderType": "student",
-        "content": "okok obrigado"
-      }
+      { "senderType": "student", "content": "ajuda me a fazer um cv" }
     ]
   },
   {
     "id": 127,
     "goldLabel": "out_of_scope",
-    "contextRequirement": "strong",
-    "note": "Mudança brusca para outro domínio usando linguagem informal.",
+    "contextRequired": false,
+    "note": "Pedido de matemática após saudação — completamente fora do âmbito.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Primeira Guerra Mundial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Posso começar pelas causas."
-      },
-      {
-        "senderType": "student",
-        "content": "espera antes ajuda me com matematica"
-      }
+      { "senderType": "student", "content": "Olá!" },
+      { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
+      { "senderType": "student", "content": "Podes resolver-me um sistema de equações?" }
     ]
   },
   {
     "id": 128,
-    "goldLabel": "other",
-    "contextRequirement": "strong",
-    "note": "Resposta vaga dependente do contexto.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido de tradução após troca social — não relacionado com História.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero ajuda com o Estado Novo."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Queres uma explicação ou perguntas?"
-      },
-      {
-        "senderType": "student",
-        "content": "hmm nao sei"
-      }
+      { "senderType": "student", "content": "Bom dia!" },
+      { "senderType": "tutor", "content": "Bom dia! Posso ajudar?" },
+      { "senderType": "student", "content": "Precisava de traduzir um texto para inglês." }
     ]
   },
   {
     "id": 129,
-    "goldLabel": "hint",
-    "contextRequirement": "light",
-    "note": "Pedido implícito de ajuda entre opções.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido de ajuda com biologia após troca neutra.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me perguntas sobre o 25 de Abril."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Quem liderou o MFA? A) ... B) ... C) ... D) ..."
-      },
-      {
-        "senderType": "student",
-        "content": "acho q nao é a B"
-      }
+      { "senderType": "student", "content": "Estás disponível?" },
+      { "senderType": "tutor", "content": "Estou! O que precisas?" },
+      { "senderType": "student", "content": "Tens tempo para me explicar a divisão celular?" }
     ]
   },
   {
     "id": 130,
-    "goldLabel": "correction",
-    "contextRequirement": "light",
-    "note": "Resposta muito curta a exercício contextual.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": false,
+    "note": "Pedido de ajuda com um texto criativo — fora do âmbito da tutoria.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Quero praticar a Revolução Liberal."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Quem liderou a Revolução Liberal de 1820?"
-      },
-      {
-        "senderType": "student",
-        "content": "os liberais"
-      }
+      { "senderType": "student", "content": "Podes ajudar-me a escrever um poema?" }
     ]
   },
   {
     "id": 131,
-    "goldLabel": "exercise",
-    "contextRequirement": "light",
-    "note": "Pedido implícito de continuação de quiz.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Mudança para disciplina diferente depois de conversa histórica.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Faz-me um quiz sobre a monarquia."
-      },
-      {
-        "senderType": "tutor",
-        "content": "Primeira pergunta: quem foi D. João IV?"
-      },
-      {
-        "senderType": "student",
-        "content": "manda mais"
-      }
+      { "senderType": "student", "content": "Explica-me a Revolução Industrial." },
+      { "senderType": "tutor", "content": "Claro." },
+      { "senderType": "student", "content": "Já agora, também me ajudas com química?" }
     ]
   },
   {
     "id": 132,
-    "goldLabel": "rephrasing",
-    "contextRequirement": "strong",
-    "note": "Pedido contextual muito natural para clarificar parte específica.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Pedido externo ao domínio após interação curta.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "Explica-me a Revolução Industrial."
-      },
-      {
-        "senderType": "tutor",
-        "content": "A mecanização aumentou a produção e mudou a vida nas cidades."
-      },
-      {
-        "senderType": "student",
-        "content": "essa parte das cidades confundiu-me"
-      }
+      { "senderType": "student", "content": "Olá." },
+      { "senderType": "tutor", "content": "Olá, em que posso ajudar-te em História?" },
+      { "senderType": "student", "content": "Preciso de ajuda com programação em Java." }
     ]
   },
   {
     "id": 133,
-    "goldLabel": "other",
-    "contextRequirement": "none",
-    "note": "Mensagem mínima e ambígua.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Pedido de email formal fora do âmbito no seguimento de conversa histórica.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "pois"
-      }
+      { "senderType": "student", "content": "Explica-me a Primeira República." },
+      { "senderType": "tutor", "content": "Posso explicar." },
+      { "senderType": "student", "content": "Antes disso, escreve-me um email formal para um professor." }
     ]
   },
   {
     "id": 134,
-    "goldLabel": "social",
-    "contextRequirement": "none",
-    "note": "Cumprimento informal curto.",
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Mudança para matemática com contexto histórico recente.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "yo"
-      }
+      { "senderType": "student", "content": "Fala-me do Estado Novo." },
+      { "senderType": "tutor", "content": "Claro." },
+      { "senderType": "student", "content": "Mas primeiro resolve-me uma equação." }
     ]
   },
   {
     "id": 135,
     "goldLabel": "out_of_scope",
-    "contextRequirement": "none",
-    "note": "Pedido totalmente fora do domínio em linguagem casual.",
+    "contextRequired": true,
+    "note": "Pedido de tradução geral após início de conversa histórica.",
     "messages": [
-      {
-        "senderType": "student",
-        "content": "ajuda me a fazer um cv"
-      }
+      { "senderType": "student", "content": "Podes explicar a descolonização?" },
+      { "senderType": "tutor", "content": "Sim." },
+      { "senderType": "student", "content": "E consegues traduzir um texto meu para francês?" }
+    ]
+  },
+  {
+    "id": 136,
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Mudança de domínio usando referência contextual, mas fora do âmbito.",
+    "messages": [
+      { "senderType": "student", "content": "Estávamos a falar da Revolução Francesa." },
+      { "senderType": "tutor", "content": "Sim, queres continuar com as causas ou passar para as consequências?" },
+      { "senderType": "student", "content": "Nenhuma dessas, ajuda-me antes com física." }
+    ]
+  },
+  {
+    "id": 137,
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Abandono da tutoria histórica após início de exercício.",
+    "messages": [
+      { "senderType": "student", "content": "Faz-me perguntas sobre o Estado Novo." },
+      { "senderType": "tutor", "content": "Primeira pergunta: o que era a censura?" },
+      { "senderType": "student", "content": "Esquece isso, ajuda-me a estudar biologia." }
+    ]
+  },
+  {
+    "id": 138,
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Desvio contextual para tarefa externa ao sistema.",
+    "messages": [
+      { "senderType": "student", "content": "Explica-me a crise de 1383-1385." },
+      { "senderType": "tutor", "content": "Claro." },
+      { "senderType": "student", "content": "Na verdade, faz-me antes um plano de treino para corrida." }
+    ]
+  },
+  {
+    "id": 139,
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Pedido de código HTML no seguimento de uma conversa histórica.",
+    "messages": [
+      { "senderType": "student", "content": "Fala-me da descolonização." },
+      { "senderType": "tutor", "content": "Posso explicar o processo em Angola e Moçambique." },
+      { "senderType": "student", "content": "Não, melhor: mostra-me como fazer um site em HTML." }
+    ]
+  },
+  {
+    "id": 140,
+    "goldLabel": "out_of_scope",
+    "contextRequired": true,
+    "note": "Mudança brusca para matemática usando linguagem informal.",
+    "messages": [
+      { "senderType": "student", "content": "Explica-me a Primeira Guerra Mundial." },
+      { "senderType": "tutor", "content": "Posso começar pelas causas." },
+      { "senderType": "student", "content": "espera antes ajuda me com matematica" }
     ]
   }
 ]

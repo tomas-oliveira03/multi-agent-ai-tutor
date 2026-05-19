@@ -16,7 +16,8 @@ interface OrchestratorGoldCase {
 }
 
 const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/inputs/orchestrator-gold.json");
-const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/outputs/orchestrator-results.csv");
+const OUTPUT_FILE_NAME = "gemma4:31b.csv";
+const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/outputs", OUTPUT_FILE_NAME);
 
 function resolveCliPath(cliValue: string | undefined, fallbackPath: string): string {
     if (!cliValue) {
@@ -75,11 +76,11 @@ async function ensureCsvHeader(outputPath: string): Promise<void> {
         }
     }
 
-    await fs.writeFile(outputPath, "id,result\n", "utf8");
+    await fs.writeFile(outputPath, "id,result,time_taken_ms\n", "utf8");
 }
 
-async function appendResult(outputPath: string, id: number, result: string): Promise<void> {
-    await fs.appendFile(outputPath, `${id},${result}\n`, "utf8");
+async function appendResult(outputPath: string, id: number, result: string, timeTakenMs: number): Promise<void> {
+    await fs.appendFile(outputPath, `${id},${result},${timeTakenMs}\n`, "utf8");
 }
 
 async function run(): Promise<void> {
@@ -90,15 +91,19 @@ async function run(): Promise<void> {
     await ensureCsvHeader(outputPath);
 
     for (const testCase of dataset) {
+        const startedAt = Date.now();
+
         try {
             const chatHistory = toMessageHistory(testCase.messages, testCase.id);
             const result = await OrchestratorAgent.generate(chatHistory);
+            const timeTakenMs = Date.now() - startedAt;
 
-            await appendResult(outputPath, testCase.id, result);
-            console.log(`Appended case ${testCase.id}: ${result}`);
+            await appendResult(outputPath, testCase.id, result, timeTakenMs);
+            console.log(`Appended case ${testCase.id}: ${result} (${timeTakenMs} ms)`);
         } catch (error) {
+            const timeTakenMs = Date.now() - startedAt;
             console.error(`Failed case ${testCase.id}`, error);
-            await appendResult(outputPath, testCase.id, "error");
+            await appendResult(outputPath, testCase.id, "error", timeTakenMs);
         }
     }
 

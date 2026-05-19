@@ -1,8 +1,9 @@
 client<llm> OrchestratorAgentLLM {
   provider openai-responses
   options {
-    model "gpt-4o"
-    api_key env.OPENAI_API_KEY
+    base_url "http://afonsinho.di.uminho.pt:11434/v1"
+    api_key "ollama"       
+    model "ministral-3:14b"
     temperature 0
   }
 }

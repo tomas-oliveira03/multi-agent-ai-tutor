@@ -49,7 +49,7 @@ export default class TypeBuilder {
     
     MultipleChoiceCorrectionPayload: ClassViewer<'MultipleChoiceCorrectionPayload', "options" | "correct_option_id">;
     
-    OrchestratorAgentResult: ClassViewer<'OrchestratorAgentResult', "confidence" | "preview_text" | "request_type">;
+    OrchestratorAgentResult: ClassViewer<'OrchestratorAgentResult', "request_type">;
     
     Preferences: ClassViewer<'Preferences', "style" | "detail" | "tone">;
     
@@ -139,7 +139,7 @@ export default class TypeBuilder {
         ]);
         
         this.OrchestratorAgentResult = this.tb.classViewer("OrchestratorAgentResult", [
-          "confidence","preview_text","request_type",
+          "request_type",
         ]);
         
         this.Preferences = this.tb.classViewer("Preferences", [

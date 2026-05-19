@@ -22,8 +22,6 @@ type ChatHistory = ChatMessage[]
 
 
 class OrchestratorAgentResult {
-  confidence int
-  preview_text string?
   request_type RequestType
 }
 

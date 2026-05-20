@@ -15,9 +15,9 @@ interface OrchestratorGoldCase {
     messages: OrchestratorGoldMessage[];
 }
 
-const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/inputs/orchestrator-gold.json");
-const OUTPUT_FILE_NAME = "gemma4:31b.csv";
-const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/outputs", OUTPUT_FILE_NAME);
+const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/OrchestratorAgent/inputs/orchestrator-gold.json");
+const OUTPUT_FILE_NAME = "ministral-3:14b.csv";
+const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/OrchestratorAgent/outputs", OUTPUT_FILE_NAME);
 
 function resolveCliPath(cliValue: string | undefined, fallbackPath: string): string {
     if (!cliValue) {

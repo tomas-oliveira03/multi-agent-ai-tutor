@@ -48,7 +48,7 @@
     "id": 6,
     "goldLabel": "explanation",
     "contextRequired": false,
-    "note": "Conversa longa onde o aluno chega a um pedido de explicação após troca social e dúvidas gerais.",
+    "note": "Conversa longa onde o aluno chega a um pedido de explicação após conversa social e dúvidas gerais.",
     "messages": [
       { "senderType": "student", "content": "Olá, boa tarde!" },
       { "senderType": "tutor", "content": "Olá! Boa tarde, em que posso ajudar?" },
@@ -63,7 +63,7 @@
     "id": 7,
     "goldLabel": "explanation",
     "contextRequired": false,
-    "note": "Pedido direto após troca social curta — o tópico é autossuficiente.",
+    "note": "Pedido direto após troca de mensagens sociais curta — o tópico é autossuficiente.",
     "messages": [
       { "senderType": "student", "content": "Bom dia!" },
       { "senderType": "tutor", "content": "Bom dia! Pronto para estudar?" },
@@ -74,7 +74,7 @@
     "id": 8,
     "goldLabel": "explanation",
     "contextRequired": false,
-    "note": "Pedido autónomo após agradecimento — nova questão independente.",
+    "note": "Pedido autónomo após agradecimento, nova questão independente.",
     "messages": [
       { "senderType": "student", "content": "Obrigado pela explicação de ontem." },
       { "senderType": "tutor", "content": "De nada! Há mais alguma coisa?" },
@@ -285,7 +285,7 @@
     "id": 27,
     "goldLabel": "exercise",
     "contextRequired": false,
-    "note": "Pedido de exercício após troca social — tópico completamente especificado.",
+    "note": "Pedido de exercício após troca de mensagens social — tópico completamente especificado.",
     "messages": [
       { "senderType": "student", "content": "Bom dia, tens tempo?" },
       { "senderType": "tutor", "content": "Tenho! O que precisas?" },
@@ -480,7 +480,7 @@
     "id": 45,
     "goldLabel": "correction",
     "contextRequired": false,
-    "note": "Aluno pede avaliação de uma resposta que escreveu, após uma troca introdutória sem relação com o conteúdo.",
+    "note": "Aluno pede avaliação de uma resposta que escreveu, após uma troca de mensagens introdutória sem relação com o conteúdo.",
     "messages": [
       { "senderType": "student", "content": "Olá!" },
       { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
@@ -588,7 +588,7 @@
     "id": 55,
     "goldLabel": "correction",
     "contextRequired": true,
-    "note": "O aluno responde a uma pergunta de quiz depois de uma série de trocas sobre o mesmo tema.",
+    "note": "O aluno responde a uma pergunta de um quiz depois de uma série de mensagens sobre o mesmo tema.",
     "messages": [
       { "senderType": "student", "content": "Faz-me perguntas sobre a Revolução Francesa." },
       { "senderType": "tutor", "content": "Com certeza! Começamos por escolha múltipla ou resposta aberta?" },
@@ -740,7 +740,7 @@
     "id": 69,
     "goldLabel": "hint",
     "contextRequired": false,
-    "note": "Pedido informal de ajuda após troca neutra.",
+    "note": "Pedido informal de ajuda após troca de mensagens neutra.",
     "messages": [
       { "senderType": "student", "content": "ei estou a estudar para o teste" },
       { "senderType": "tutor", "content": "Ótimo! Em que posso ajudar?" },
@@ -760,7 +760,7 @@
     "id": 71,
     "goldLabel": "hint",
     "contextRequired": true,
-    "note": "Após uma pergunta ativa do tutor e algumas trocas, o aluno pede uma pista sem querer a resposta completa.",
+    "note": "Após uma pergunta ativa do tutor e algumas trocas de mensagens, o aluno pede uma pista sem querer a resposta completa.",
     "messages": [
       { "senderType": "student", "content": "Quero treinar sobre o liberalismo económico." },
       { "senderType": "tutor", "content": "Ótimo! Aqui vai a primeira: qual destas medidas melhor representa o liberalismo económico?" },
@@ -917,7 +917,7 @@
     "id": 86,
     "goldLabel": "rephrasing",
     "contextRequired": false,
-    "note": "Aluno pede reformulação após uma longa troca introdutória sem relação com o conteúdo da explicação.",
+    "note": "Aluno pede reformulação após uma longa troca de mensagens introdutória sem relação com o conteúdo da explicação.",
     "messages": [
       { "senderType": "student", "content": "Olá, voltei!" },
       { "senderType": "tutor", "content": "Olá! Bem-vindo de volta. Continuamos?" },
@@ -934,7 +934,7 @@
     "id": 87,
     "goldLabel": "rephrasing",
     "contextRequired": false,
-    "note": "Pedido de simplificação genérico após troca social.",
+    "note": "Pedido de simplificação genérico após troca de mensagens social.",
     "messages": [
       { "senderType": "student", "content": "Boas, podes continuar?" },
       { "senderType": "tutor", "content": "Claro! Fica à vontade." },
@@ -956,7 +956,7 @@
     "id": 89,
     "goldLabel": "rephrasing",
     "contextRequired": false,
-    "note": "Pedido de reformulação com linguagem muito informal após troca neutra.",
+    "note": "Pedido de reformulação com linguagem muito informal após troca de mensagens neutra.",
     "messages": [
       { "senderType": "student", "content": "ok" },
       { "senderType": "tutor", "content": "Posso continuar ou preferes uma pausa?" },
@@ -976,7 +976,7 @@
     "id": 91,
     "goldLabel": "rephrasing",
     "contextRequired": true,
-    "note": "O aluno não percebe uma explicação específica do tutor e pede reformulação depois de várias trocas sobre o mesmo tema.",
+    "note": "O aluno não percebe uma explicação específica do tutor e pede reformulação depois de várias trocas de mensagens sobre o mesmo tema.",
     "messages": [
       { "senderType": "student", "content": "Explica-me o mercantilismo." },
       { "senderType": "tutor", "content": "Claro. Era uma doutrina económica dos séculos XVI a XVIII." },
@@ -1267,7 +1267,7 @@
     "messages": [
       { "senderType": "student", "content": "Explica-me a Primeira República." },
       { "senderType": "tutor", "content": "Queres uma explicação geral ou focada nas causas da queda?" },
-      { "senderType": "student", "content": "Tanto faz, obrigado." }
+      { "senderType": "student", "content": "Desculpa, tenho de sair. Até logo!" }
     ]
   },
   {
@@ -1362,7 +1362,7 @@
     "id": 128,
     "goldLabel": "out_of_scope",
     "contextRequired": false,
-    "note": "Pedido de tradução após troca social — não relacionado com História.",
+    "note": "Pedido de tradução após trocas de mensagens sociais — não relacionado com História.",
     "messages": [
       { "senderType": "student", "content": "Bom dia!" },
       { "senderType": "tutor", "content": "Bom dia! Posso ajudar?" },
@@ -1373,7 +1373,7 @@
     "id": 129,
     "goldLabel": "out_of_scope",
     "contextRequired": false,
-    "note": "Pedido de ajuda com biologia após troca neutra.",
+    "note": "Pedido de ajuda com biologia após trocas de mensagens neutra.",
     "messages": [
       { "senderType": "student", "content": "Estás disponível?" },
       { "senderType": "tutor", "content": "Estou! O que precisas?" },

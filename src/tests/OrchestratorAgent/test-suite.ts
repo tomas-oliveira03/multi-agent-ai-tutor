@@ -15,7 +15,7 @@ interface OrchestratorGoldCase {
     messages: OrchestratorGoldMessage[];
 }
 
-const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/OrchestratorAgent/inputs/orchestrator-gold.json");
+const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/OrchestratorAgent/inputs/gold-standard.json");
 const OUTPUT_FILE_NAME = "ministral-3:14b.csv";
 const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/OrchestratorAgent/outputs", OUTPUT_FILE_NAME);
 

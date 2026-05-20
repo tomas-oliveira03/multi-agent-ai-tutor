@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "messages": [
+      { "senderType": "student", "content": "Olá!" }
+    ]
+  },
+  {
+    "id": 2,
+    "messages": [
+      { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
+      { "senderType": "student", "content": "Boas!" }
+    ]
+  },
+  {
+    "id": 3,
+    "messages": [
+      { "senderType": "student", "content": "Obrigado pela ajuda de ontem." },
+      { "senderType": "tutor", "content": "De nada! Se precisares, continuo aqui." },
+      { "senderType": "student", "content": "O que fazes exatamente?" }
+    ]
+  },
+  {
+    "id": 4,
+    "messages": [
+      { "senderType": "tutor", "content": "Olá! Estou aqui." },
+      { "senderType": "student", "content": "Boa." },
+      { "senderType": "tutor", "content": "Queres começar já?" },
+      { "senderType": "student", "content": "Antes disso, o que fazes?" }
+    ]
+  },
+  {
+    "id": 5,
+    "messages": [
+      { "senderType": "student", "content": "Oi" },
+      { "senderType": "tutor", "content": "Olá!" },
+      { "senderType": "student", "content": "Antes de começar..." },
+      { "senderType": "tutor", "content": "Força." },
+      { "senderType": "student", "content": "Quem és?" }
+    ]
+  },
+  {
+    "id": 6,
+    "messages": [
+      { "senderType": "tutor", "content": "Bom dia!" },
+      { "senderType": "student", "content": "Bom dia." },
+      { "senderType": "tutor", "content": "Tudo bem?" },
+      { "senderType": "student", "content": "Sim." },
+      { "senderType": "tutor", "content": "Ótimo." },
+      { "senderType": "student", "content": "Como me podes ajudar hoje?" }
+    ]
+  },
+  {
+    "id": 7,
+    "messages": [
+      { "senderType": "student", "content": "Olá outra vez." },
+      { "senderType": "tutor", "content": "Olá! Bem-vindo de volta." },
+      { "senderType": "student", "content": "Queria só confirmar uma coisa." },
+      { "senderType": "tutor", "content": "Diz." },
+      { "senderType": "student", "content": "Tu ajudas em que anos?" },
+      { "senderType": "tutor", "content": "Posso esclarecer isso." },
+      { "senderType": "student", "content": "E que tipo de ajuda dás?" }
+    ]
+  },
+  {
+    "id": 8,
+    "messages": [
+      { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
+      { "senderType": "student", "content": "Ainda nada." },
+      { "senderType": "tutor", "content": "Sem problema." },
+      { "senderType": "student", "content": "Só estava a ver se estavas disponível." },
+      { "senderType": "tutor", "content": "Estou disponível." },
+      { "senderType": "student", "content": "Ok." },
+      { "senderType": "tutor", "content": "Quando quiseres, começamos." },
+      { "senderType": "student", "content": "Perfeito, olá outra vez então." }
+    ]
+  },
+  {
+    "id": 9,
+    "messages": [
+      { "senderType": "student", "content": "Obrigado pela explicação." },
+      { "senderType": "tutor", "content": "De nada." },
+      { "senderType": "student", "content": "Já percebi melhor." },
+      { "senderType": "tutor", "content": "Boa." },
+      { "senderType": "student", "content": "Amanhã volto." },
+      { "senderType": "tutor", "content": "Combinado." },
+      { "senderType": "student", "content": "Até amanhã!" },
+      { "senderType": "tutor", "content": "Até amanhã." },
+      { "senderType": "student", "content": "Antes disso, como me podes ajudar?" }
+    ]
+  },
+  {
+    "id": 10,
+    "messages": [
+      { "senderType": "tutor", "content": "Olá! Diz." },
+      { "senderType": "student", "content": "Vi que és um tutor." },
+      { "senderType": "tutor", "content": "Certo." },
+      { "senderType": "student", "content": "Mas queria perceber melhor." },
+      { "senderType": "tutor", "content": "Pergunta à vontade." },
+      { "senderType": "student", "content": "Consegues fazer perguntas?" },
+      { "senderType": "tutor", "content": "Posso responder a isso." },
+      { "senderType": "student", "content": "E corriges respostas?" },
+      { "senderType": "tutor", "content": "Sim, isso faz parte." },
+      { "senderType": "student", "content": "Então o que fazes ao certo?" }
+    ]
+  },
+  {
+    "id": 11,
+    "messages": [
+      { "senderType": "student", "content": "Boa tarde, professor virtual." }
+    ]
+  },
+  {
+    "id": 12,
+    "messages": [
+      { "senderType": "tutor", "content": "Foi um bom estudo hoje." },
+      { "senderType": "student", "content": "Até logo!" }
+    ]
+  },
+  {
+    "id": 13,
+    "messages": [
+      { "senderType": "student", "content": "Olá, preciso de estudar História." },
+      { "senderType": "tutor", "content": "Claro." },
+      { "senderType": "student", "content": "Mas primeiro, o que és?" }
+    ]
+  },
+  {
+    "id": 14,
+    "messages": [
+      { "senderType": "tutor", "content": "Bom dia!" },
+      { "senderType": "student", "content": "Bom dia!" },
+      { "senderType": "tutor", "content": "Já tens plano para estudar?" },
+      { "senderType": "student", "content": "Ainda não, mas antes queria saber como me podes ajudar." }
+    ]
+  },
+  {
+    "id": 15,
+    "messages": [
+      { "senderType": "student", "content": "Olá outra vez." },
+      { "senderType": "tutor", "content": "Olá." },
+      { "senderType": "student", "content": "Da última vez ajudaste-me." },
+      { "senderType": "tutor", "content": "Ainda bem." },
+      { "senderType": "student", "content": "Que anos suportas?" }
+    ]
+  },
+  {
+    "id": 16,
+    "messages": [
+      { "senderType": "tutor", "content": "De nada!" },
+      { "senderType": "student", "content": "Foi útil." },
+      { "senderType": "tutor", "content": "Ótimo." },
+      { "senderType": "student", "content": "Logo volto." },
+      { "senderType": "tutor", "content": "Fico à espera." },
+      { "senderType": "student", "content": "Obrigado outra vez." }
+    ]
+  },
+  {
+    "id": 17,
+    "messages": [
+      { "senderType": "student", "content": "Olá." },
+      { "senderType": "tutor", "content": "Olá!" },
+      { "senderType": "student", "content": "Tenho uma dúvida." },
+      { "senderType": "tutor", "content": "Diz." },
+      { "senderType": "student", "content": "Ainda não é sobre matéria." },
+      { "senderType": "tutor", "content": "Tudo bem." },
+      { "senderType": "student", "content": "O que podes fazer por mim?" }
+    ]
+  },
+  {
+    "id": 18,
+    "messages": [
+      { "senderType": "tutor", "content": "Boas!" },
+      { "senderType": "student", "content": "Hoje só queria passar por aqui." },
+      { "senderType": "tutor", "content": "Sem problema." },
+      { "senderType": "student", "content": "Amanhã tenho mais tempo." },
+      { "senderType": "tutor", "content": "Perfeito." },
+      { "senderType": "student", "content": "Para já, até amanhã." },
+      { "senderType": "tutor", "content": "Até amanhã!" },
+      { "senderType": "student", "content": "Boas outra vez, só para me despedir." }
+    ]
+  },
+  {
+    "id": 19,
+    "messages": [
+      { "senderType": "student", "content": "Olá, já voltei." },
+      { "senderType": "tutor", "content": "Bem-vindo de volta." },
+      { "senderType": "student", "content": "Na última conversa falámos de História." },
+      { "senderType": "tutor", "content": "Certo." },
+      { "senderType": "student", "content": "Agora tenho uma pergunta mais geral." },
+      { "senderType": "tutor", "content": "Força." },
+      { "senderType": "student", "content": "Consegues explicar matéria e também corrigir?" },
+      { "senderType": "tutor", "content": "Sim." },
+      { "senderType": "student", "content": "Então o que fazes ao certo?" }
+    ]
+  },
+  {
+    "id": 20,
+    "messages": [
+      { "senderType": "tutor", "content": "Olá! Em que posso ajudar?" },
+      { "senderType": "student", "content": "Ainda estou a pensar." },
+      { "senderType": "tutor", "content": "Sem pressa." },
+      { "senderType": "student", "content": "Quero começar a usar-te melhor." },
+      { "senderType": "tutor", "content": "Certo." },
+      { "senderType": "student", "content": "Sou do 8.º ano." },
+      { "senderType": "tutor", "content": "Perfeito." },
+      { "senderType": "student", "content": "Antes disso, diz-me quem és e como me podes ajudar." },
+      { "senderType": "tutor", "content": "Posso responder a isso." },
+      { "senderType": "student", "content": "E também que anos suportas." }
+    ]
+  }
+]

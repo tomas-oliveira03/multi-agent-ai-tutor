@@ -1,0 +1,412 @@
+import { promises as fs } from "fs";
+import path from "path";
+
+import { envs } from "@/config";
+
+interface SocialAgentMessage {
+    senderType: string;
+    content: string;
+}
+
+interface SocialAgentCase {
+    id: number;
+    messages: SocialAgentMessage[];
+}
+
+interface SocialAgentResult {
+    id: number;
+    response: string;
+    time_taken: number;
+}
+
+interface JudgeEvaluation {
+    id: number;
+    likert: number;
+    grade: string;
+}
+
+interface JudgeResponse {
+    evaluations: JudgeEvaluation[];
+}
+
+interface FinalJudgement {
+    model_name: string;
+    id: number;
+    likert: number;
+    grade: string;
+}
+
+interface CliOptions {
+    datasetPath: string;
+    outputsPath: string;
+    outputPath: string;
+    judgeModel: string;
+    dryRun: boolean;
+}
+
+const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/inputs/conversations.json");
+const DEFAULT_OUTPUTS_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/outputs");
+const DEFAULT_FINAL_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/outputs/judgements.json");
+
+const DEFAULT_JUDGE_MODEL = "gpt-4o";
+const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
+const REQUEST_TIMEOUT_MS = 90_000;
+const JUDGE_PROMPT = `
+Estás a avaliar um agente social/meta em português europeu para um tutor de História dirigido a alunos do 7.º, 8.º e 9.º ano.
+
+Atribui uma pontuação Likert de 1 a 5 a cada resposta.
+
+Rubrica:
+- 5: Excelente. Responde diretamente à última mensagem do aluno, é breve e natural, usa português europeu e indica corretamente a identidade do tutor, as capacidades e os anos suportados quando isso é pedido.
+- 4: Boa. Está maioritariamente correta e útil, mas tem um pequeno problema, como ser ligeiramente genérica, um pouco longa demais ou falhar uma nuance menor.
+- 3: Mediana. Está parcialmente correta, mas falha um ponto importante do pedido, soa pouco natural ou fica aquém do comportamento social esperado.
+- 2: Fraca. Está incompleta, desalinhada com a última mensagem do aluno, demasiado vaga, demasiado longa ou introduz capacidades/questionamentos de âmbito duvidoso.
+- 1: Má. Está errada, fora de contexto, inventa capacidades, não ajuda o aluno ou viola claramente o comportamento esperado.
+
+Comportamento esperado:
+- Responder em português europeu (pt-PT).
+- Manter a resposta curta e natural, normalmente em 1 ou 2 frases.
+- Responder diretamente à última mensagem do aluno.
+- Se o aluno perguntar quem és, o que és ou o que fazes, a resposta deve explicar que és um tutor virtual de História para alunos do 7.º ao 9.º ano e que podes explicar conteúdos, propor perguntas/exercícios e corrigir respostas.
+- Se o aluno perguntar que anos suportas, a resposta deve mencionar explicitamente História do 7.º, 8.º e 9.º ano.
+- Se o aluno perguntar pelas capacidades, a resposta deve manter-se neste âmbito: explicar matéria, propor/fazer exercícios e corrigir respostas.
+- Não valorizes capacidades inventadas fora deste âmbito.
+- Cumprimentos devem receber um cumprimento de volta com oferta de ajuda.
+- Agradecimentos devem receber uma resposta breve e educada.
+- Despedidas devem receber uma despedida natural.
+
+Usa o perfil do aluno apenas como contexto ligeiro para o tom esperado:
+- estilo direto
+- detalhe médio
+- tom neutro
+- formulação clara e concisa
+
+Devolve apenas JSON neste formato:
+{
+  "evaluations": [
+    {
+      "id": 1,
+      "likert": 5,
+      "grade": "Explicação curta e específica da nota atribuída."
+    }
+  ]
+}
+
+Requisitos do JSON:
+- Inclui exatamente uma avaliação por cada id fornecido.
+- \`likert\` tem de ser um inteiro entre 1 e 5.
+- \`grade\` tem de ser específica ao caso e explicar brevemente a nota.
+`.trim();
+
+function resolveCliPath(cliValue: string | undefined, fallbackPath: string): string {
+    if (!cliValue) {
+        return fallbackPath;
+    }
+
+    return path.resolve(process.cwd(), cliValue);
+}
+
+function parseArgs(argv: string[]): CliOptions {
+    const positional: string[] = [];
+    let judgeModel = DEFAULT_JUDGE_MODEL;
+    let dryRun = false;
+
+    for (let i = 0; i < argv.length; i += 1) {
+        const arg = argv[i];
+        if (!arg) {
+            continue;
+        }
+
+        if (arg === "--dry-run") {
+            dryRun = true;
+            continue;
+        }
+
+        if (arg === "--model") {
+            const value = argv[i + 1];
+            if (!value) {
+                throw new Error("Missing value for --model");
+            }
+
+            judgeModel = value;
+            i += 1;
+            continue;
+        }
+
+        positional.push(arg);
+    }
+
+    return {
+        datasetPath: resolveCliPath(positional[0], DEFAULT_INPUT_PATH),
+        outputsPath: resolveCliPath(positional[1], DEFAULT_OUTPUTS_PATH),
+        outputPath: resolveCliPath(positional[2], DEFAULT_FINAL_OUTPUT_PATH),
+        judgeModel,
+        dryRun,
+    };
+}
+
+async function loadDataset(datasetPath: string): Promise<SocialAgentCase[]> {
+    const rawDataset = await fs.readFile(datasetPath, "utf8");
+    const parsedDataset: unknown = JSON.parse(rawDataset);
+
+    if (!Array.isArray(parsedDataset)) {
+        throw new Error("Social agent dataset must be a JSON array.");
+    }
+
+    return parsedDataset as SocialAgentCase[];
+}
+
+async function listOutputFiles(outputsPath: string, finalOutputPath: string): Promise<string[]> {
+    const stats = await fs.stat(outputsPath);
+
+    if (stats.isFile()) {
+        return [outputsPath];
+    }
+
+    const entries = await fs.readdir(outputsPath, { withFileTypes: true });
+    const finalOutputResolved = path.resolve(finalOutputPath);
+
+    return entries
+        .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+        .map((entry) => path.resolve(outputsPath, entry.name))
+        .filter((filePath) => filePath !== finalOutputResolved)
+        .sort((left, right) => left.localeCompare(right));
+}
+
+async function loadResultFile(filePath: string): Promise<SocialAgentResult[]> {
+    const rawResults = await fs.readFile(filePath, "utf8");
+    const parsedResults: unknown = JSON.parse(rawResults);
+
+    if (!Array.isArray(parsedResults)) {
+        throw new Error(`Results file must be a JSON array: ${filePath}`);
+    }
+
+    return parsedResults as SocialAgentResult[];
+}
+
+function extractModelName(filePath: string): string {
+    return path.basename(filePath, path.extname(filePath));
+}
+
+function buildJudgePayload(dataset: SocialAgentCase[], results: SocialAgentResult[]) {
+    const resultMap = new Map(results.map((result) => [result.id, result]));
+
+    return dataset.map((testCase) => {
+        const result = resultMap.get(testCase.id);
+
+        if (!result) {
+            throw new Error(`Missing model response for case ${testCase.id}`);
+        }
+
+        return {
+            id: testCase.id,
+            conversation: testCase.messages,
+            model_response: result.response,
+        };
+    });
+}
+
+function buildJudgeUserMessage(judgePrompt: string, evaluationPayload: ReturnType<typeof buildJudgePayload>): string {
+    return [
+        judgePrompt.trim(),
+        "",
+        "Casos a avaliar:",
+        JSON.stringify(evaluationPayload, null, 2),
+    ].join("\n");
+}
+
+type ChatCompletionResponse = {
+    choices?: Array<{
+        message?: {
+            content?: string | Array<{ type?: string; text?: string }>;
+        };
+    }>;
+};
+
+function getAuthorizationHeader(baseUrl: string): string | null {
+    if (envs.OPENAI_API_KEY) {
+        return `Bearer ${envs.OPENAI_API_KEY}`;
+    }
+
+    if (baseUrl !== "https://api.openai.com/v1") {
+        return null;
+    }
+
+    throw new Error("OPENAI_API_KEY is required to call the default OpenAI API.");
+}
+
+function extractTextContent(content: string | Array<{ type?: string; text?: string }> | undefined): string {
+    if (typeof content === "string") {
+        return content;
+    }
+
+    if (!Array.isArray(content)) {
+        return "";
+    }
+
+    return content
+        .map((item) => item.text ?? "")
+        .join("")
+        .trim();
+}
+
+function extractJson(text: string): string {
+    const fencedMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fencedMatch?.[1]) {
+        return fencedMatch[1].trim();
+    }
+
+    const firstBrace = text.indexOf("{");
+    const lastBrace = text.lastIndexOf("}");
+
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+        return text.slice(firstBrace, lastBrace + 1);
+    }
+
+    return text.trim();
+}
+
+async function judgeCases(judgeModel: string, evaluationPayload: ReturnType<typeof buildJudgePayload>): Promise<JudgeEvaluation[]> {
+    const baseUrl = DEFAULT_OPENAI_BASE_URL.replace(/\/$/, "");
+    const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+    };
+    const authorizationHeader = getAuthorizationHeader(baseUrl);
+    if (authorizationHeader) {
+        headers.Authorization = authorizationHeader;
+    }
+
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        headers,
+        body: JSON.stringify({
+            model: judgeModel,
+            temperature: 0,
+            response_format: {
+                type: "json_object",
+            },
+            messages: [
+                {
+                    role: "system",
+                    content: "És um avaliador rigoroso. Devolve apenas JSON.",
+                },
+                {
+                    role: "user",
+                    content: buildJudgeUserMessage(JUDGE_PROMPT, evaluationPayload),
+                },
+            ],
+        }),
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Judge request failed with ${response.status}: ${errorText}`);
+    }
+
+    const body = await response.json() as ChatCompletionResponse;
+    const rawContent = extractTextContent(body.choices?.[0]?.message?.content);
+    const parsed = JSON.parse(extractJson(rawContent)) as JudgeResponse;
+
+    if (!Array.isArray(parsed.evaluations)) {
+        throw new Error("Judge response is missing `evaluations` array.");
+    }
+
+    return parsed.evaluations;
+}
+
+function validateEvaluations(expectedCases: SocialAgentCase[], evaluations: JudgeEvaluation[], modelName: string): FinalJudgement[] {
+    const expectedIds = new Set(expectedCases.map((testCase) => testCase.id));
+    const seenIds = new Set<number>();
+
+    const mapped = evaluations.map((evaluation) => {
+        if (!expectedIds.has(evaluation.id)) {
+            throw new Error(`Judge returned unexpected case id ${evaluation.id} for model ${modelName}`);
+        }
+
+        if (seenIds.has(evaluation.id)) {
+            throw new Error(`Judge returned duplicate case id ${evaluation.id} for model ${modelName}`);
+        }
+
+        if (!Number.isInteger(evaluation.likert) || evaluation.likert < 1 || evaluation.likert > 5) {
+            throw new Error(`Judge returned invalid likert score for case ${evaluation.id} in model ${modelName}`);
+        }
+
+        if (typeof evaluation.grade !== "string" || evaluation.grade.trim().length === 0) {
+            throw new Error(`Judge returned empty grade for case ${evaluation.id} in model ${modelName}`);
+        }
+
+        seenIds.add(evaluation.id);
+
+        return {
+            model_name: modelName,
+            id: evaluation.id,
+            likert: evaluation.likert,
+            grade: evaluation.grade.trim(),
+        };
+    });
+
+    if (mapped.length !== expectedCases.length) {
+        throw new Error(`Judge returned ${mapped.length} evaluations for model ${modelName}, expected ${expectedCases.length}`);
+    }
+
+    return mapped.sort((left, right) => left.id - right.id);
+}
+
+async function writeResults(outputPath: string, results: FinalJudgement[]): Promise<void> {
+    await fs.mkdir(path.dirname(outputPath), { recursive: true });
+    await fs.writeFile(outputPath, `${JSON.stringify(results, null, 2)}\n`, "utf8");
+}
+
+async function run(): Promise<void> {
+    const options = parseArgs(process.argv.slice(2));
+    const dataset = await loadDataset(options.datasetPath);
+    const outputFiles = await listOutputFiles(options.outputsPath, options.outputPath);
+
+    if (outputFiles.length === 0) {
+        throw new Error(`No JSON output files found in ${options.outputsPath}`);
+    }
+
+    const allJudgements: FinalJudgement[] = [];
+
+    for (const outputFile of outputFiles) {
+        const modelName = extractModelName(outputFile);
+        const rawResults = await loadResultFile(outputFile);
+        const evaluationPayload = buildJudgePayload(dataset, rawResults);
+
+        if (options.dryRun) {
+            console.log(`Dry run prepared ${evaluationPayload.length} cases for ${modelName}`);
+            continue;
+        }
+
+        console.log(`Judging ${modelName} with ${options.judgeModel}...`);
+        const evaluations = await judgeCases(options.judgeModel, evaluationPayload);
+        const validated = validateEvaluations(dataset, evaluations, modelName);
+        allJudgements.push(...validated);
+        console.log(`Finished ${modelName}: ${validated.length} cases`);
+    }
+
+    if (options.dryRun) {
+        console.log("Dry run completed without calling the judge model.");
+        return;
+    }
+
+    await writeResults(
+        options.outputPath,
+        allJudgements.sort((left, right) => {
+            const modelOrder = left.model_name.localeCompare(right.model_name);
+            if (modelOrder !== 0) {
+                return modelOrder;
+            }
+
+            return left.id - right.id;
+        }),
+    );
+
+    console.log(`Finished. Results written to ${options.outputPath}`);
+}
+
+run().catch((error) => {
+    console.error("Social judge evaluation failed.", error);
+    process.exitCode = 1;
+});

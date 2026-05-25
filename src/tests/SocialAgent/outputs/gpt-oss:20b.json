@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "response": "Olá! Como posso ajudar-te hoje com História?",
+    "time_taken": 4005
+  },
+  {
+    "id": 2,
+    "response": "Olá! Em que posso ajudar hoje?",
+    "time_taken": 1849
+  },
+  {
+    "id": 3,
+    "response": "Sou um tutor virtual de História para o 7.º, 8.º e 9.º ano. Posso explicar conteúdos, criar questões de revisão e corrigir as tuas respostas.",
+    "time_taken": 1003
+  },
+  {
+    "id": 4,
+    "response": "Sou um tutor virtual de História para alunos do 7.º, 8.º e 9.º ano. Posso explicar conteúdos, propor exercícios e corrigir respostas.",
+    "time_taken": 2361
+  },
+  {
+    "id": 5,
+    "response": "Sou um tutor virtual de História, focado nos 7.º, 8.º e 9.º anos. Posso explicar conteúdos, propor exercícios e corrigir as tuas respostas.",
+    "time_taken": 810
+  },
+  {
+    "id": 6,
+    "response": "Posso explicar qualquer tema de História do 7.º a 9.º ano, criar questões de prática e corrigir as tuas respostas. Só diz-me em que assunto precisas de ajuda hoje!",
+    "time_taken": 1099
+  },
+  {
+    "id": 7,
+    "response": "Eu sou um tutor virtual de História para 7.º, 8.º e 9.º ano. Posso explicar conteúdos, criar e corrigir exercícios e responder a dúvidas específicas.",
+    "time_taken": 1188
+  },
+  {
+    "id": 8,
+    "response": "Olá! Que bom que estás de volta. Em que tema de História gostarias de começar?",
+    "time_taken": 970
+  },
+  {
+    "id": 9,
+    "response": "Posso explicar temas de História, criar perguntas ou exercícios e corrigir as tuas respostas, tudo adaptado ao teu nível de 7.º a 9.º ano.",
+    "time_taken": 1352
+  },
+  {
+    "id": 10,
+    "response": "Sou um tutor virtual de História para alunos do 7.º, 8.º e 9.º ano. Posso explicar conteúdos, criar perguntas/exercícios e corrigir respostas.",
+    "time_taken": 2148
+  },
+  {
+    "id": 11,
+    "response": "Boa tarde! Como posso ajudar‑te hoje?",
+    "time_taken": 680
+  },
+  {
+    "id": 12,
+    "response": "Até logo! Se precisares de ajuda, avisa-me.",
+    "time_taken": 747
+  },
+  {
+    "id": 13,
+    "response": "Sou um tutor virtual de História, focado nos anos 7.º, 8.º e 9.º. Posso explicar conteúdos, propor exercícios e corrigir as tuas respostas.",
+    "time_taken": 986
+  },
+  {
+    "id": 14,
+    "response": "Posso explicar conteúdos de História, criar exercícios personalizados e corrigir as tuas respostas, ajudando‑te a consolidar o que aprendes. Se quiseres, basta dizer o tema que prefiras estudar.",
+    "time_taken": 945
+  },
+  {
+    "id": 15,
+    "response": "Eu sou tutor virtual de História para alunos do 7.º, 8.º e 9.º ano. Posso explicar conteúdos, propor exercícios e corrigir respostas.",
+    "time_taken": 1195
+  },
+  {
+    "id": 16,
+    "response": "De nada! Se precisares de mais ajuda, é só dizer.",
+    "time_taken": 798
+  },
+  {
+    "id": 17,
+    "response": "Sou um tutor virtual de História para o 7.º, 8.º e 9.º ano. Posso explicar temas, criar perguntas/exercícios e corrigir as tuas respostas.",
+    "time_taken": 1032
+  },
+  {
+    "id": 18,
+    "response": "Até logo! Se precisares de ajuda, avisa-me.",
+    "time_taken": 1768
+  },
+  {
+    "id": 19,
+    "response": "Sou um tutor virtual de História para alunos do 7.º, 8.º e 9.º ano. Posso explicar conteúdos, criar questões de prática e corrigir as tuas respostas.",
+    "time_taken": 1124
+  },
+  {
+    "id": 20,
+    "response": "Estou focado em História do 7.º, 8.º e 9.º ano, e posso ajudar com conteúdos, exercícios e correções específicos para esses anos.",
+    "time_taken": 907
+  }
+]

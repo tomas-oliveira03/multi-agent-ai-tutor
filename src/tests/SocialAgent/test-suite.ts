@@ -19,10 +19,12 @@ interface SocialAgentCase {
 interface SocialAgentResult {
     id: number;
     response: string;
+    time_taken: number;
 }
 
 const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/inputs/conversations.json");
-const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/outputs/responses.json");
+const OUTPUT_FILE_NAME = "gpt-4o.json";
+const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/outputs/", OUTPUT_FILE_NAME);
 
 function resolveCliPath(cliValue: string | undefined, fallbackPath: string): string {
     if (!cliValue) {
@@ -82,8 +84,8 @@ function buildDefaultProfile(caseId: number): Profile {
         strengths: ["Mostra vontade de aprender"],
         difficulties: ["Beneficia de instruções claras"],
         preferedStyle: Style.DIRECT,
-        preferedDetail: Detail.SHORT,
-        preferedTone: Tone.ENCOURAGING,
+        preferedDetail: Detail.MEDIUM,
+        preferedTone: Tone.NEUTRAL,
         summary: "Aluno do 3.º ciclo que beneficia de respostas curtas e objetivas.",
     });
 }
@@ -96,22 +98,28 @@ async function run(): Promise<void> {
     const results: SocialAgentResult[] = [];
 
     for (const testCase of dataset) {
+        const startedAt = Date.now();
+
         try {
             const chatHistory = toMessageHistory(testCase.messages, testCase.id);
             const profile = buildDefaultProfile(testCase.id);
             const response = await SocialAgent.generate(profile, chatHistory);
+            const timeTaken = Date.now() - startedAt;
 
             results.push({
                 id: testCase.id,
                 response,
+                time_taken: timeTaken,
             });
 
-            console.log(`Generated response for case ${testCase.id}`);
+            console.log(`Generated response for case ${testCase.id} (${timeTaken} ms)`);
         } catch (error) {
+            const timeTaken = Date.now() - startedAt;
             console.error(`Failed case ${testCase.id}`, error);
             results.push({
                 id: testCase.id,
                 response: "error",
+                time_taken: timeTaken,
             });
         }
     }

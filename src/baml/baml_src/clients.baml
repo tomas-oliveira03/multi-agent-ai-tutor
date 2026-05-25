@@ -88,7 +88,7 @@ client<llm> QuestionSelectorAgentLLM {
 client<llm> SocialAgentLLM {
   provider openai-responses
   options {
-    model "gpt-4.1-nano"
+    model "gpt-4o"
     api_key env.OPENAI_API_KEY
     temperature 0.4
   }

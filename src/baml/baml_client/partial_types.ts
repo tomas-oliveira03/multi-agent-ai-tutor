@@ -20,7 +20,7 @@ $ pnpm add @boundaryml/baml
 
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
-import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MemoryDistillerInput,  MemoryEpisodeSummary,  MemoryItemCandidate,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RecentQuestionPerformance,  RequestType,  RequestedItemsStatus,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
+import type {  BloomLevel,  ChatMessage,  ChatRole,  ExampleAnswerCorrectionPayload,  ExplanationAgentInput,  GradeAgentResult,  GradeLabel,  GradeRequest,  HintAgentInput,  MCOption,  MemoryDistillerInput,  MemoryEpisodeSummary,  MemoryItemCandidate,  MultipleChoiceCorrectionPayload,  OrchestratorAgentResult,  Preferences,  ProfileAgentInput,  QuestionAnalyzerResult,  QuestionData,  QuestionPayload,  QuestionSelectorAgentResult,  QuestionType,  RecentQuestionPerformance,  RequestType,  RequestedItemsStatus,  SocialAgentInput,  StudentProfile,  TrueFalseCorrectionPayload } from "./types"
 import type * as types from "./types"
 
 /******************************************************************************
@@ -60,6 +60,7 @@ export namespace partial_types {
       question?: string | null
       topic?: string | null
       type?: types.QuestionType | null
+      student_profile?: StudentProfile | null
       true_false_payload?: TrueFalseCorrectionPayload | null
       multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
       example_answer_payload?: ExampleAnswerCorrectionPayload | null
@@ -67,6 +68,7 @@ export namespace partial_types {
     }
     export interface HintAgentInput {
       chatHistory: ChatMessage[]
+      student_profile?: StudentProfile | null
       question?: string | null
       topic?: string | null
       type?: types.QuestionType | null
@@ -145,6 +147,10 @@ export namespace partial_types {
       topic?: string | null
       type?: types.QuestionType | null
       grade?: types.GradeLabel | null
+    }
+    export interface SocialAgentInput {
+      chatHistory: ChatMessage[]
+      student_profile?: StudentProfile | null
     }
     export interface StudentProfile {
       global_level?: number | null

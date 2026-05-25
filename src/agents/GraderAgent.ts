@@ -2,6 +2,7 @@ import { Message } from "@/db/entities/Message";
 import { b } from "@/baml/baml_client";
 import { AppDataSource } from "@/db";
 import { convertGraderAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
+import { Profile } from "@/db/entities/Profile";
 import { Question } from "@/db/entities/Question";
 import { QuestionStatus } from "@/helpers/types";
 import { convertGradeAgentFromBaml } from "@/baml/baml_converter/convert-from-baml";
@@ -9,9 +10,9 @@ import { ChatQuestion } from "@/db/entities/ChatQuestion";
 
 class GraderAgent {
 
-    async generate(question: Question, userAnswer: string) {
+    async generate(question: Question, userAnswer: string, profile: Profile) {
         
-        const bamlInput = convertGraderAgentToBaml(question, userAnswer);
+        const bamlInput = convertGraderAgentToBaml(question, userAnswer, profile);
 
         const bamlResponse = await b.GraderAgentRequest(bamlInput);
 
@@ -21,7 +22,7 @@ class GraderAgent {
     }
 
 
-    async handleRequest(chatId: string): Promise<string | null> {
+    async handleRequest(profileId: string, chatId: string): Promise<string | null> {
         const latestChatQuestion = await AppDataSource.getRepository(ChatQuestion).findOne({
             where: {
                 chatId: chatId,
@@ -53,7 +54,16 @@ class GraderAgent {
             throw new Error("Last message not found");
         }
 
-        const answer = await this.generate(latestChatQuestion.question, lastMessage.content);
+        const profile = await AppDataSource.getRepository(Profile).findOne({
+            where: {
+                id: profileId
+            }
+        });
+        if (!profile) {
+            throw new Error("Profile not found");
+        }
+
+        const answer = await this.generate(latestChatQuestion.question, lastMessage.content, profile);
         const gradedAt = new Date();
 
         

@@ -122,6 +122,7 @@ export interface GradeRequest {
   question: string
   topic: string
   type: QuestionType
+  student_profile: StudentProfile
   true_false_payload?: TrueFalseCorrectionPayload | null
   multiple_choice_payload?: MultipleChoiceCorrectionPayload | null
   example_answer_payload?: ExampleAnswerCorrectionPayload | null
@@ -131,6 +132,7 @@ export interface GradeRequest {
 
 export interface HintAgentInput {
   chatHistory: ChatMessage[]
+  student_profile: StudentProfile
   question: string
   topic: string
   type: QuestionType
@@ -235,6 +237,12 @@ export interface RecentQuestionPerformance {
   topic: string
   type: QuestionType
   grade: GradeLabel
+  
+}
+
+export interface SocialAgentInput {
+  chatHistory: ChatMessage[]
+  student_profile: StudentProfile
   
 }
 

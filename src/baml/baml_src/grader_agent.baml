@@ -15,6 +15,7 @@ class GradeRequest {
   question string
   topic string
   type QuestionType
+  student_profile StudentProfile
 
   // Based on type, only one of the following will be populated
   true_false_payload TrueFalseCorrectionPayload?
@@ -41,18 +42,30 @@ function GraderAgentRequest(gradeRequest: GradeRequest) -> GradeAgentResult {
   prompt #"
     Estás a atuar como um tutor que dá feedback ao aluno (7.º–9.º ano) sobre a sua resposta de História.
 
-    Vais receber:
+    Recebes:
     - o enunciado da pergunta;
     - o tópico;
     - o tipo de pergunta (QuestionType);
+    - o perfil atual do aluno;
     - o gabarito (payload de correção);
     - a resposta do aluno.
 
-    O teu objetivo é:
+    OBJETIVO:
     1) Interpretar o tipo de pergunta;
     2) Avaliar a resposta do aluno usando o gabarito;
-    3) Produzir feedback claro e pedagógico;
+    3) Produzir feedback claro, pedagógico e ajustado ao perfil do aluno;
     4) Devolver apenas o output no formato pedido.
+
+    COMO USAR O PERFIL DO ALUNO:
+    - Usa o perfil para ajustar o tom, o detalhe e o grau de scaffolding do feedback.
+    - Se preferences.detail for "short", mantém o feedback mais compacto; se for "long", podes explicar um pouco mais sem ultrapassar os limites de tamanho indicados.
+    - Se preferences.tone for "formal", usa um registo mais cuidado; se for "encouraging", podes soar mais caloroso.
+    - Se a confidence for baixa ou o perfil mostrar dificuldades relevantes no tópico, explica de forma mais guiada o que falhou ou o que faltou.
+    - Se o perfil mostrar mais domínio, podes ser mais direto e técnico, desde que continues adequado ao 3.º ciclo.
+    - Usa strengths para apoiar a formulação do feedback, nunca para inflacionar a nota.
+    - Usa difficulties para reforçar os pontos em que o aluno tende a falhar.
+    - Nunca menciones explicitamente o perfil, nem digas que estás a adaptar a resposta com base nele.
+    - O perfil influencia apenas a forma do feedback. A classificação tem de depender apenas da pergunta, do gabarito e da resposta do aluno.
 
     TIPOS DE QUESTÃO (QuestionType):
     - true_false
@@ -104,6 +117,15 @@ function GraderAgentRequest(gradeRequest: GradeRequest) -> GradeAgentResult {
     - grade ∈ {correct, partial, incorrect}
     - student_answer_interpreted: curto (ex.: "Verdadeiro", "Opção B", etc.)
 
+    PERFIL DO ALUNO:
+    - Nível global: {{ gradeRequest.student_profile.global_level }}
+    - Confiança: {{ gradeRequest.student_profile.confidence }}
+    - Níveis por tópico: {{ gradeRequest.student_profile.topic_levels }}
+    - Pontos fortes: {{ gradeRequest.student_profile.strengths }}
+    - Dificuldades: {{ gradeRequest.student_profile.difficulties }}
+    - Preferências: {{ gradeRequest.student_profile.preferences }}
+    - Resumo do perfil: {{ gradeRequest.student_profile.summary }}
+
     DADOS:
     Pergunta: {{ gradeRequest.question }}
     Tópico: {{ gradeRequest.topic }}
@@ -135,6 +157,25 @@ test grade_agent_test {
       question "A Revolução Francesa aconteceu no século XVIII?"
       topic "Revolução Francesa"
       type True_false
+      student_profile {
+        global_level 2
+        confidence 60
+        topic_levels {
+          "Revolução Francesa" 2
+        }
+        strengths [
+          "Mostra vontade de aprender"
+        ]
+        difficulties [
+          "Beneficia de instruções claras"
+        ]
+        preferences {
+          style "direct"
+          detail "short"
+          tone "encouraging"
+        }
+        summary "Aluno do 3.º ciclo que beneficia de respostas curtas e objetivas."
+      }
       true_false_payload {
         correct_option true
       }

@@ -42,7 +42,7 @@ class TaskDispatcher {
 
 
                 case AgentForwardingType.GRADER_AGENT:
-                    const graderAgentResponse = await GraderAgent.handleRequest(chatId);
+                    const graderAgentResponse = await GraderAgent.handleRequest(profileId, chatId);
                     if (graderAgentResponse === null) {
                         return ExplanationAgent.handleRequest(profileId, chatId);
                     }
@@ -51,7 +51,7 @@ class TaskDispatcher {
 
                 
                 case AgentForwardingType.HINT_AGENT:
-                    const hintAgentResponse = await HintAgent.handleRequest(chatId);
+                    const hintAgentResponse = await HintAgent.handleRequest(profileId, chatId);
                     if (hintAgentResponse === null) {
                         return ExplanationAgent.handleRequest(profileId, chatId);
                     }
@@ -60,7 +60,7 @@ class TaskDispatcher {
 
                 
                 case AgentForwardingType.SOCIAL_AGENT:
-                    return SocialAgent.handleRequest(chatId);
+                    return SocialAgent.handleRequest(profileId, chatId);
 
                 
                 case AgentForwardingType.OUT_OF_SCOPE_FALLBACK:

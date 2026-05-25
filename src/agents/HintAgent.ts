@@ -3,21 +3,22 @@ import { convertHintAgentToBaml } from "@/baml/baml_converter/convert-to-baml";
 import { AppDataSource } from "@/db";
 import { ChatQuestion } from "@/db/entities/ChatQuestion";
 import { Message } from "@/db/entities/Message";
+import { Profile } from "@/db/entities/Profile";
 import { Question } from "@/db/entities/Question";
 import { MemoryAgentName, QuestionStatus } from "@/helpers/types";
 import MemoryService from "@/server/services/MemoryService";
 
 class HintAgent {
 
-    async generate(question: Question, chatHistory: Message[]): Promise<string> {
-        const bamlInput = convertHintAgentToBaml(question, chatHistory);
+    async generate(question: Question, chatHistory: Message[], profile: Profile): Promise<string> {
+        const bamlInput = convertHintAgentToBaml(question, chatHistory, profile);
 
         const bamlResponse = await b.HintAgentRequest(bamlInput);
 
         return bamlResponse;
     }
 
-    async handleRequest(chatId: string): Promise<string | null> {
+    async handleRequest(profileId: string, chatId: string): Promise<string | null> {
         const latestChatQuestion = await AppDataSource.getRepository(ChatQuestion).findOne({
             where: {
                 chatId: chatId,
@@ -42,7 +43,16 @@ class HintAgent {
             throw new Error("Chat history not found");
         }
 
-        return this.generate(latestChatQuestion.question, chatHistory);
+        const profile = await AppDataSource.getRepository(Profile).findOne({
+            where: {
+                id: profileId
+            }
+        });
+        if (!profile) {
+            throw new Error("Profile not found");
+        }
+
+        return this.generate(latestChatQuestion.question, chatHistory, profile);
     }
 }
 

@@ -1,6 +1,6 @@
 import { Message } from "@/db/entities/Message";
 import { ChatRole, GradeLabel as GradeLabelBaml, QuestionType as QuestionTypeBaml } from "@/baml/baml_client";
-import type { ChatMessage, ExplanationAgentInput, GradeRequest, HintAgentInput, ProfileAgentInput, QuestionData, QuestionPayload, RecentQuestionPerformance, StudentProfile } from "@/baml/baml_client";
+import type { ChatMessage, ExplanationAgentInput, GradeRequest, HintAgentInput, ProfileAgentInput, QuestionData, QuestionPayload, RecentQuestionPerformance, SocialAgentInput, StudentProfile } from "@/baml/baml_client";
 import { MultipleChoiceAnswer, OpenAnswer, QuestionAnswer, QuestionGradeLabel, QuestionType, SenderType, TrueFalseAnswer } from "@/helpers/types";
 import { Profile } from "@/db/entities/Profile";
 import { Question } from "@/db/entities/Question";
@@ -59,8 +59,11 @@ export function convertPreviewAgentToBaml(chatHistory: Message[]): ChatMessage[]
     return convertChatHistoryToBaml(chatHistory);
 }
 
-export function convertSocialAgentToBaml(chatHistory: Message[]): ChatMessage[] {
-    return convertChatHistoryToBaml(chatHistory);
+export function convertSocialAgentToBaml(chatHistory: Message[], profile: Profile): SocialAgentInput {
+    return {
+        chatHistory: convertChatHistoryToBaml(chatHistory),
+        student_profile: convertProfileToStudentProfile(profile),
+    };
 }
 
 export function convertQuestionSelectorAgentToBaml(chatHistory: Message[], existingQuestionsForTopics: string[]): {
@@ -188,11 +191,12 @@ export function convertQuestionAnalyzerToBaml(question: {
 }
 
 
-export function convertGraderAgentToBaml(question: Question, studentAnswer: string): GradeRequest {
+export function convertGraderAgentToBaml(question: Question, studentAnswer: string, profile: Profile): GradeRequest {
     const payload: GradeRequest = {
         question: question.content,
         topic: question.topic,
         type: convertQuestionTypeToBaml(question.type),
+        student_profile: convertProfileToStudentProfile(profile),
         student_answer: studentAnswer
     }
 
@@ -217,12 +221,13 @@ export function convertGraderAgentToBaml(question: Question, studentAnswer: stri
     return payload;
 }
 
-export function convertHintAgentToBaml(question: Question, chatHistory: Message[]): HintAgentInput {
+export function convertHintAgentToBaml(question: Question, chatHistory: Message[], profile: Profile): HintAgentInput {
     const payload: HintAgentInput = {
         question: question.content,
         topic: question.topic,
         type: convertQuestionTypeToBaml(question.type),
         chatHistory: convertChatHistoryToBaml(chatHistory),
+        student_profile: convertProfileToStudentProfile(profile),
     };
 
     if (question.type === QuestionType.TRUE_FALSE) {

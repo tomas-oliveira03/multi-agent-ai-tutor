@@ -23,7 +23,7 @@ import type { BamlRuntime, BamlCtxManager, Image, Audio, Pdf, Video, FunctionLog
 import { toBamlError, HTTPRequest, ClientRegistry } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
 import type * as types from "./types"
-import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MemoryDistillerInput, MemoryEpisodeSummary, MemoryItemCandidate, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RecentQuestionPerformance, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
+import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MemoryDistillerInput, MemoryEpisodeSummary, MemoryItemCandidate, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RecentQuestionPerformance, RequestType, RequestedItemsStatus, SocialAgentInput, StudentProfile, TrueFalseCorrectionPayload} from "./types"
 import type TypeBuilder from "./type_builder"
 import type * as events from "./events"
 
@@ -373,7 +373,7 @@ env?: Record<string, string | undefined>
       }
       
   async SocialAgentRequest(
-  chatHistory: types.ChatMessage[],
+  input: types.SocialAgentInput,
   __baml_options__?: BamlCallOptions<never>
   ): Promise<HTTPRequest> {
     try {
@@ -392,7 +392,7 @@ env?: Record<string, string | undefined>
       return await this.runtime.buildRequest(
       "SocialAgentRequest",
       {
-      "chatHistory": chatHistory
+      "input": input
       },
       this.ctxManager.cloneContext(),
       __baml_options__?.tb?.__tb(),
@@ -742,7 +742,7 @@ env?: Record<string, string | undefined>
           }
           
       async SocialAgentRequest(
-      chatHistory: types.ChatMessage[],
+      input: types.SocialAgentInput,
       __baml_options__?: BamlCallOptions<never>
       ): Promise<HTTPRequest> {
         try {
@@ -761,7 +761,7 @@ env?: Record<string, string | undefined>
           return await this.runtime.buildRequest(
           "SocialAgentRequest",
           {
-          "chatHistory": chatHistory
+          "input": input
           },
           this.ctxManager.cloneContext(),
           __baml_options__?.tb?.__tb(),

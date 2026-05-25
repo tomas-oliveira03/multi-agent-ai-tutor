@@ -24,7 +24,7 @@ import { toBamlError, BamlStream, BamlAbortError, Collector, ClientRegistry } fr
 import type { Checked, Check, RecursivePartialNull as MovedRecursivePartialNull } from "./types"
 import type { partial_types } from "./partial_types"
 import type * as types from "./types"
-import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MemoryDistillerInput, MemoryEpisodeSummary, MemoryItemCandidate, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RecentQuestionPerformance, RequestType, RequestedItemsStatus, StudentProfile, TrueFalseCorrectionPayload} from "./types"
+import type {BloomLevel, ChatMessage, ChatRole, ExampleAnswerCorrectionPayload, ExplanationAgentInput, GradeAgentResult, GradeLabel, GradeRequest, HintAgentInput, MCOption, MemoryDistillerInput, MemoryEpisodeSummary, MemoryItemCandidate, MultipleChoiceCorrectionPayload, OrchestratorAgentResult, Preferences, ProfileAgentInput, QuestionAnalyzerResult, QuestionData, QuestionPayload, QuestionSelectorAgentResult, QuestionType, RecentQuestionPerformance, RequestType, RequestedItemsStatus, SocialAgentInput, StudentProfile, TrueFalseCorrectionPayload} from "./types"
 import type TypeBuilder from "./type_builder"
 import { AsyncHttpRequest, AsyncHttpStreamRequest } from "./async_request"
 import { LlmResponseParser, LlmStreamParser } from "./parser"
@@ -658,7 +658,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
             }
             
         async SocialAgentRequest(
-        chatHistory: types.ChatMessage[],
+        input: types.SocialAgentInput,
         __baml_options__?: BamlCallOptions<never>
         ): Promise<string> {
           try {
@@ -672,7 +672,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
           // Check if onTick is provided - route through streaming if so
           if (__options__.onTick) {
           const __stream__ = this.stream.SocialAgentRequest(
-          chatHistory,
+          input,
           __baml_options__
           );
 
@@ -696,7 +696,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
             const __raw__ = await this.runtime.callFunction(
             "SocialAgentRequest",
             {
-            "chatHistory": chatHistory
+            "input": input
             },
             this.ctxManager.cloneContext(),
             __options__.tb?.__tb(),
@@ -1468,7 +1468,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
                   }
                   
             SocialAgentRequest(
-            chatHistory: types.ChatMessage[],
+            input: types.SocialAgentInput,
             __baml_options__?: BamlCallOptions<never>
             ): BamlStream<string, string>
               {
@@ -1517,7 +1517,7 @@ export type RecursivePartialNull<T> = MovedRecursivePartialNull<T>
                 const __raw__ = this.runtime.streamFunction(
                 "SocialAgentRequest",
                 {
-                "chatHistory": chatHistory
+                "input": input
                 },
                 undefined,
                 this.ctxManager.cloneContext(),

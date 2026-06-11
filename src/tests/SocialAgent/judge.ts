@@ -30,6 +30,7 @@ interface JudgeResponse {
 }
 
 interface FinalJudgement {
+    judgeModel: string;
     model_name: string;
     id: number;
     likert: number;
@@ -48,7 +49,7 @@ const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/in
 const DEFAULT_OUTPUTS_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/outputs");
 const DEFAULT_FINAL_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/SocialAgent/outputs/judgements.json");
 
-const DEFAULT_JUDGE_MODEL = "gpt-4o";
+const DEFAULT_JUDGE_MODEL = "gpt-5.4";
 const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
 const REQUEST_TIMEOUT_MS = 90_000;
 const JUDGE_PROMPT = `
@@ -137,10 +138,10 @@ function parseArgs(argv: string[]): CliOptions {
     }
 
     return {
+        judgeModel,
         datasetPath: resolveCliPath(positional[0], DEFAULT_INPUT_PATH),
         outputsPath: resolveCliPath(positional[1], DEFAULT_OUTPUTS_PATH),
         outputPath: resolveCliPath(positional[2], DEFAULT_FINAL_OUTPUT_PATH),
-        judgeModel,
         dryRun,
     };
 }
@@ -315,7 +316,12 @@ async function judgeCases(judgeModel: string, evaluationPayload: ReturnType<type
     return parsed.evaluations;
 }
 
-function validateEvaluations(expectedCases: SocialAgentCase[], evaluations: JudgeEvaluation[], modelName: string): FinalJudgement[] {
+function validateEvaluations(
+    expectedCases: SocialAgentCase[],
+    evaluations: JudgeEvaluation[],
+    modelName: string,
+    judgeModel: string,
+): FinalJudgement[] {
     const expectedIds = new Set(expectedCases.map((testCase) => testCase.id));
     const seenIds = new Set<number>();
 
@@ -339,6 +345,7 @@ function validateEvaluations(expectedCases: SocialAgentCase[], evaluations: Judg
         seenIds.add(evaluation.id);
 
         return {
+            judgeModel,
             model_name: modelName,
             id: evaluation.id,
             likert: evaluation.likert,
@@ -381,7 +388,7 @@ async function run(): Promise<void> {
 
         console.log(`Judging ${modelName} with ${options.judgeModel}...`);
         const evaluations = await judgeCases(options.judgeModel, evaluationPayload);
-        const validated = validateEvaluations(dataset, evaluations, modelName);
+        const validated = validateEvaluations(dataset, evaluations, modelName, options.judgeModel);
         allJudgements.push(...validated);
         console.log(`Finished ${modelName}: ${validated.length} cases`);
     }

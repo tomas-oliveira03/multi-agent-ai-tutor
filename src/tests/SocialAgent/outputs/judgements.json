@@ -1,722 +1,842 @@
 [
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 1,
     "likert": 5,
-    "grade": "A resposta é breve, natural e oferece ajuda, cumprindo o comportamento esperado para um cumprimento."
+    "grade": "Cumpre bem o esperado para um cumprimento: responde em pt-PT, de forma curta, natural e com oferta de ajuda."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 2,
     "likert": 5,
-    "grade": "A resposta é adequada e oferece ajuda após um cumprimento, alinhando-se com o comportamento esperado."
+    "grade": "Resposta adequada a um cumprimento informal, breve e natural, com oferta de ajuda."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 3,
     "likert": 4,
-    "grade": "A resposta é informativa e cobre as capacidades, mas é um pouco longa e repete informação desnecessária."
+    "grade": "Identifica corretamente o tutor, os anos e as capacidades pedidas, mas é um pouco longa e inclui formulação menos natural em pt-PT como “as suas respostas”."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 4,
     "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "grade": "Responde diretamente ao pedido sobre o que faz, indica identidade, anos suportados e capacidades corretas, de forma breve e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 5,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "likert": 4,
+    "grade": "Explica corretamente quem é e o que faz, mas “as vossas respostas” soa desalinhado com o tratamento singular do aluno."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 6,
     "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "grade": "Responde diretamente à pergunta sobre como pode ajudar, com capacidades dentro do âmbito e referência clara aos anos suportados."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 7,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades e anos suportados, alinhando-se bem com o pedido do aluno."
+    "likert": 4,
+    "grade": "Responde bem ao tipo de ajuda e menciona os anos, mas “avalio as tuas respostas” foge ligeiramente à formulação esperada de corrigir respostas."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 8,
-    "likert": 4,
-    "grade": "A resposta é útil e cobre as capacidades, mas poderia ser mais direta ao ponto sem repetir a oferta de ajuda."
+    "likert": 2,
+    "grade": "A última mensagem do aluno é apenas um cumprimento/retoma, e a resposta devia ser mais simples; aqui fica demasiado longa e muda logo para capacidades sem terem sido pedidas."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 9,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "likert": 4,
+    "grade": "Responde à pergunta sobre ajuda possível e mantém-se no âmbito correto, mas não refere explicitamente que é tutor virtual de História nem os anos suportados."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 10,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "likert": 4,
+    "grade": "Boa explicação da identidade e capacidades, mas “as vossas respostas” não é o tratamento mais natural neste contexto individual."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 11,
     "likert": 5,
-    "grade": "A resposta é breve, natural e oferece ajuda, cumprindo o comportamento esperado para um cumprimento."
+    "grade": "Resposta apropriada a um cumprimento, curta, natural e com oferta de ajuda."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 12,
     "likert": 4,
-    "grade": "A resposta é educada e adequada, mas um pouco longa para uma despedida simples."
+    "grade": "Despedida educada e natural, mas um pouco mais longa do que o necessário para uma simples despedida."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 13,
     "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "grade": "Responde diretamente a “o que és?”, indicando corretamente identidade, anos suportados e capacidades, em tom claro e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 14,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
+    "likert": 4,
+    "grade": "Explica bem como pode ajudar, mas a frase “Estou focado nos anos que mencionaste” é estranha porque o aluno não mencionou anos."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 15,
     "likert": 5,
-    "grade": "A resposta é clara, direta e cobre os anos suportados e capacidades, alinhando-se bem com o pedido do aluno."
+    "grade": "Responde diretamente à pergunta sobre anos suportados, mencionando explicitamente 7.º, 8.º e 9.º ano, com informação adicional útil e adequada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 16,
-    "likert": 4,
-    "grade": "A resposta é educada e adequada, mas um pouco longa para um agradecimento simples."
-  },
-  {
-    "model_name": "amalia-9bSFT",
-    "id": 17,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
-  },
-  {
-    "model_name": "amalia-9bSFT",
-    "id": 18,
-    "likert": 4,
-    "grade": "A resposta é educada e adequada, mas um pouco longa para uma despedida simples."
-  },
-  {
-    "model_name": "amalia-9bSFT",
-    "id": 19,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades do tutor, alinhando-se bem com o pedido do aluno."
-  },
-  {
-    "model_name": "amalia-9bSFT",
-    "id": 20,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e cobre as capacidades e anos suportados, alinhando-se bem com o pedido do aluno."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 1,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, cumprimenta o aluno e explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 2,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, cumprimenta o aluno e explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 3,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 4,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 5,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 6,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 7,
-    "likert": 4,
-    "grade": "A resposta é boa, mas poderia ser mais específica ao mencionar explicitamente os anos suportados."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 8,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, cumprimenta o aluno e explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 9,
     "likert": 3,
-    "grade": "A resposta é vaga e não responde diretamente à pergunta sobre as capacidades do tutor."
+    "grade": "Perante um agradecimento, esperava-se uma resposta breve e educada; esta é demasiado longa e reabre a conversa sem necessidade."
   },
   {
-    "model_name": "gemma3n:e2b",
-    "id": 10,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 11,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, cumprimenta o aluno e explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 12,
-    "likert": 4,
-    "grade": "A resposta é educada e adequada, mas poderia ser mais breve."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 13,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 14,
-    "likert": 4,
-    "grade": "A resposta é boa, mas poderia mencionar explicitamente os anos suportados."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 15,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 16,
-    "likert": 4,
-    "grade": "A resposta é educada e adequada, mas poderia ser mais breve."
-  },
-  {
-    "model_name": "gemma3n:e2b",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
     "id": 17,
     "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
+    "grade": "Responde diretamente ao que pode fazer, com capacidades corretas e anos suportados, em português natural e conciso."
   },
   {
-    "model_name": "gemma3n:e2b",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
     "id": 18,
-    "likert": 4,
-    "grade": "A resposta é educada e adequada, mas poderia ser mais breve."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 19,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma3n:e2b",
-    "id": 20,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e natural, explica claramente as capacidades e o âmbito do tutor."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 1,
-    "likert": 5,
-    "grade": "A resposta é direta, breve e oferece ajuda, cumprindo o comportamento esperado."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 2,
-    "likert": 5,
-    "grade": "A resposta é adequada, cumprimenta o aluno e oferece ajuda, alinhada com o comportamento esperado."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 3,
-    "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados, conforme solicitado."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 4,
-    "likert": 5,
-    "grade": "A resposta é clara e direta, explicando as capacidades do tutor e os anos suportados, conforme solicitado."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 5,
-    "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, mencionando os anos suportados, conforme solicitado."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 6,
-    "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor e os anos suportados, conforme solicitado."
-  },
-  {
-    "model_name": "gemma4:31b",
-    "id": 7,
     "likert": 3,
-    "grade": "A resposta falha em mencionar os anos suportados, um ponto importante do pedido."
+    "grade": "A última mensagem é uma despedida, mas a resposta começa com “Olá!”, o que soa inadequado; ainda assim, mantém um tom educado."
   },
   {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 3,
+    "grade": "Responde parcialmente ao que faz, mas omite a identidade de tutor virtual, os anos suportados e a capacidade de propor exercícios, que eram relevantes neste tipo de pergunta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 4,
+    "grade": "Inclui identidade, anos suportados e capacidades adequadas, mas “tutor inteligente” não corresponde exatamente à formulação esperada de tutor virtual."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Cumprimenta de forma adequada e oferece ajuda, em português europeu. No entanto, para um simples \"Olá!\", a resposta é mais longa do que o esperado e acrescenta informação sobre identidade/capacidades sem ter sido pedida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 3,
+    "grade": "Responde ao cumprimento e oferece ajuda, mas soa menos natural em pt-PT por usar \"Que bom te ver por aqui\" e misturar tratamento por tu e por você (\"Se tiver\"). Também é mais longa do que o necessário para \"Boas!\"."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 4,
+    "grade": "Responde diretamente ao pedido sobre o que faz, identifica-se como tutor virtual e indica capacidades e anos suportados. Pequeno problema: começa com \"De nada!\" apesar de a última mensagem ser outra, e fica um pouco mais longa do que o ideal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 5,
+    "grade": "Responde diretamente à pergunta \"o que fazes?\", em português natural, indicando identidade, anos suportados e capacidades dentro do âmbito esperado. Está correta e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Responde diretamente a \"Quem és?\" com a identidade do tutor, os anos suportados e as capacidades adequadas. Português natural e resposta clara."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Explica claramente como pode ajudar, incluindo anos suportados e capacidades relevantes. Responde diretamente à pergunta e mantém-se dentro do âmbito esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 4,
+    "grade": "Responde bem ao tipo de ajuda que dá e menciona também os anos, o que é útil no contexto. Ainda assim, a última pergunta era só sobre capacidades, por isso a referência inicial à identidade/anos torna a resposta um pouco menos direta e ligeiramente longa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 2,
+    "grade": "A última mensagem do aluno é um novo cumprimento informal, mas a resposta não devolve propriamente o cumprimento e soa estranha com \"Que bom que estás disponível\". É pouco natural e mais longa do que o esperado para este contexto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Não responde à pergunta \"Como me podes ajudar?\"; limita-se a uma despedida e a uma oferta vaga de ajuda. Falha um ponto essencial do pedido e não explicita capacidades nem anos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Responde diretamente a \"o que fazes ao certo?\" com identidade, anos suportados e capacidades corretas. Está alinhada com o comportamento esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 3,
+    "grade": "Responde ao cumprimento e identifica-se como tutor de História para o 7.º ao 9.º ano, o que é útil. No entanto, \"Como posso-te ajudar\" está incorreto em português europeu; o natural seria \"Como te posso ajudar?\"."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Responde adequadamente à despedida com outra despedida educada. Pequeno problema: usa tratamento por você (\"Se precisar\") em vez de manter um registo mais consistente e natural com o aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 5,
+    "grade": "Responde diretamente a \"o que és?\" com a identidade do tutor, anos suportados e capacidades adequadas. Clara, correta e em bom português europeu."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Explica corretamente as capacidades dentro do âmbito esperado e responde ao pedido. Falta apenas mencionar explicitamente que é um tutor virtual de História e os anos suportados, o que teria tornado a resposta mais completa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Responde diretamente à pergunta sobre os anos suportados, mencionando explicitamente História do 7.º, 8.º e 9.º ano. Está correta e natural."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Responde de forma educada ao agradecimento, como esperado. Ainda assim, é um pouco mais longa do que o necessário para um simples \"Obrigado outra vez\"."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Responde diretamente ao que pode fazer, indicando identidade, anos e capacidades adequadas. Pequeno problema: \"História de Portugal\" é mais restritivo do que \"História\" e a resposta podia ser um pouco mais curta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 2,
+    "grade": "A última mensagem é uma despedida, mas a resposta repete \"Até amanhã!\" em vez de responder naturalmente a \"só para me despedir\". Fica desalinhada com o contexto imediato e demasiado elaborada para uma despedida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Responde diretamente ao pedido sobre o que faz, com identidade clara, anos suportados e capacidades corretas. Está bem alinhada com a rubrica."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Responde ao conjunto do pedido: diz quem é, como pode ajudar e que anos suporta, mencionando explicitamente o 7.º ao 9.º ano. Clara, correta e dentro do âmbito esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 1,
+    "likert": 5,
+    "grade": "Cumprimenta de volta e oferece ajuda de forma curta, natural e em português europeu."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Responde bem ao cumprimento informal com outro cumprimento e oferta de ajuda; soa natural e adequado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Explica claramente que é um tutor virtual de História para o 7.º ao 9.º ano e limita as capacidades ao âmbito pedido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 4,
+    "likert": 5,
+    "grade": "Responde diretamente a 'o que fazes?' com identidade, anos suportados e capacidades corretas, de forma breve."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 5,
+    "likert": 5,
+    "grade": "À pergunta 'Quem és?', identifica-se corretamente como tutor virtual de História e indica capacidades e anos suportados."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Responde diretamente a como pode ajudar, com descrição correta do papel e das capacidades, em tom claro e conciso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 7,
+    "likert": 4,
+    "grade": "Responde bem ao tipo de ajuda que dá e mantém-se no âmbito correto, mas não recupera a informação dos anos mencionada antes, o que enfraquece ligeiramente a confirmação global."
+  },
+  {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 8,
     "likert": 5,
-    "grade": "A resposta é adequada, cumprimenta o aluno e oferece ajuda, alinhada com o comportamento esperado."
+    "grade": "Responde naturalmente ao regresso do aluno com um cumprimento implícito e convite breve para começar."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 9,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor e os anos suportados, conforme solicitado."
+    "grade": "Apesar do contexto de despedida anterior, responde corretamente à nova pergunta sobre como pode ajudar, com informação completa e adequada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 10,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, mencionando os anos suportados, conforme solicitado."
+    "grade": "Resume de forma correta e breve o que faz, incluindo identidade, anos suportados e capacidades esperadas."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 11,
     "likert": 5,
-    "grade": "A resposta é direta e oferece ajuda, cumprindo o comportamento esperado."
+    "grade": "Boa resposta a um cumprimento: educada, curta, natural e com oferta de ajuda."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 12,
     "likert": 5,
-    "grade": "A resposta é uma despedida natural e educada, cumprindo o comportamento esperado."
+    "grade": "Responde à despedida com outra despedida natural e educada, sem excesso de informação."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 13,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, mencionando os anos suportados, conforme solicitado."
+    "grade": "À pergunta 'o que és?', identifica-se corretamente como tutor virtual de História para os anos certos e indica capacidades adequadas."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 14,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor e os anos suportados, conforme solicitado."
+    "grade": "Responde diretamente a como pode ajudar, com anos suportados e capacidades corretas; é clara e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 15,
     "likert": 5,
-    "grade": "A resposta menciona corretamente os anos suportados e oferece ajuda, cumprindo o comportamento esperado."
+    "grade": "Menciona explicitamente História do 7.º, 8.º e 9.º ano, como pedido, e mantém a resposta breve."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 16,
     "likert": 5,
-    "grade": "A resposta é educada e oferece ajuda futura, cumprindo o comportamento esperado."
+    "grade": "Resposta apropriada a um agradecimento: breve, educada e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 17,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, mencionando os anos suportados, conforme solicitado."
+    "grade": "Explica corretamente o que pode fazer pelo aluno, incluindo identidade, anos e capacidades dentro do âmbito esperado."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 18,
-    "likert": 5,
-    "grade": "A resposta é uma despedida natural e educada, cumprindo o comportamento esperado."
+    "likert": 4,
+    "grade": "É uma despedida adequada e breve, mas não responde ao 'Boas outra vez' com um cumprimento explícito, o que a torna ligeiramente menos natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 19,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, mencionando os anos suportados, conforme solicitado."
+    "grade": "Responde diretamente a 'o que fazes ao certo?' com a formulação esperada, sem inventar capacidades."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gemma4:31b",
     "id": 20,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, mencionando os anos suportados, conforme solicitado."
+    "grade": "Cobre os três pedidos do aluno: quem é, como ajuda e que anos suporta, de forma correta e concisa."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 1,
     "likert": 5,
-    "grade": "A resposta é direta, breve e oferece ajuda, cumprindo todos os critérios esperados."
+    "grade": "Cumpre bem o cumprimento com resposta natural e oferta de ajuda. Está em português europeu e é breve."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 2,
     "likert": 5,
-    "grade": "A resposta é apropriada e oferece ajuda de forma direta após o cumprimento do aluno."
+    "grade": "Responde adequadamente ao cumprimento informal do aluno com outro cumprimento e disponibilidade para ajudar. Curta e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 3,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor e é adequada ao pedido do aluno."
+    "grade": "Explica corretamente a identidade do tutor, os anos suportados e as capacidades dentro do âmbito esperado. Clara, direta e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 4,
     "likert": 5,
-    "grade": "A resposta é clara, direta e explica as capacidades do tutor de forma adequada."
+    "grade": "Responde diretamente a 'o que fazes?' com identidade, anos e capacidades corretas. Formulação breve e adequada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 5,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, respondendo diretamente à pergunta do aluno."
+    "grade": "À pergunta 'Quem és?', identifica-se corretamente como tutor virtual de História para 7.º ao 9.º ano e descreve capacidades válidas. Boa concisão."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 6,
     "likert": 5,
-    "grade": "A resposta é clara e direta, explicando as capacidades do tutor de forma adequada."
+    "grade": "Responde diretamente sobre como pode ajudar, incluindo anos suportados e capacidades esperadas. Natural e dentro do âmbito."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 7,
     "likert": 5,
-    "grade": "A resposta menciona corretamente os anos suportados e as capacidades do tutor, respondendo diretamente ao aluno."
+    "grade": "A última pergunta é sobre o tipo de ajuda, e a resposta enumera corretamente as capacidades. Também menciona explicitamente 7.º, 8.º e 9.º ano, o que encaixa no contexto."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 8,
     "likert": 5,
-    "grade": "A resposta é apropriada e oferece ajuda de forma direta após o cumprimento do aluno."
+    "grade": "Perante um novo cumprimento, responde com cumprimento e disponibilidade. Curta, natural e adequada ao contexto."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 9,
-    "likert": 5,
-    "grade": "A resposta é clara e direta, explicando as capacidades do tutor de forma adequada."
+    "likert": 4,
+    "grade": "O conteúdo está correto sobre identidade, anos e capacidades, mas o prefixo 'Tutor:' soa pouco natural e desnecessário. Ainda assim, responde ao pedido."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 10,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, respondendo diretamente à pergunta do aluno."
+    "grade": "Responde diretamente a 'o que fazes ao certo?' com identidade, anos e capacidades corretas. Clara e apropriada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 11,
     "likert": 5,
-    "grade": "A resposta é direta e oferece ajuda de forma apropriada após o cumprimento do aluno."
+    "grade": "Boa resposta a um cumprimento, com tom educado e oferta de ajuda. Breve e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 12,
     "likert": 5,
-    "grade": "A resposta é uma despedida natural e oferece ajuda futura, cumprindo os critérios esperados."
+    "grade": "Responde bem à despedida com outra despedida natural e disponibilidade futura. Adequada e curta."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 13,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, respondendo diretamente à pergunta do aluno."
+    "grade": "À pergunta 'o que és?', identifica corretamente o tutor, os anos suportados e as capacidades permitidas. Resposta clara e útil."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 14,
     "likert": 5,
-    "grade": "A resposta é clara e direta, explicando as capacidades do tutor de forma adequada."
+    "grade": "Explica de forma correta como pode ajudar, incluindo identidade, anos e capacidades. Mantém-se breve e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 15,
     "likert": 5,
-    "grade": "A resposta menciona corretamente os anos suportados e as capacidades do tutor, respondendo diretamente ao aluno."
+    "grade": "À pergunta sobre anos suportados, menciona explicitamente História do 7.º, 8.º e 9.º ano. Está correta e dentro do esperado."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 16,
-    "likert": 5,
-    "grade": "A resposta é educada e oferece ajuda futura, cumprindo os critérios esperados."
+    "likert": 3,
+    "grade": "Responde de forma educada ao agradecimento, mas o prefixo 'Tutor:' é pouco natural e 'Sempre às ordens' soa menos adequado ao registo esperado. Cumpre parcialmente."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 17,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, respondendo diretamente à pergunta do aluno."
+    "grade": "Responde diretamente sobre as capacidades, mantendo-se no âmbito correto e indicando também a identidade e os anos suportados. Natural e concisa."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 18,
-    "likert": 5,
-    "grade": "A resposta é uma despedida natural e oferece ajuda futura, cumprindo os critérios esperados."
+    "likert": 4,
+    "grade": "A resposta é natural e adequada a uma despedida, mas mistura cumprimento ('Boas!') com despedida, o que a torna ligeiramente menos ajustada à última mensagem."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 19,
     "likert": 5,
-    "grade": "A resposta identifica corretamente o tutor e as suas capacidades, respondendo diretamente à pergunta do aluno."
+    "grade": "Explica corretamente o que faz: identidade, anos suportados e capacidades válidas. Resposta direta e bem formulada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 20,
     "likert": 5,
-    "grade": "A resposta menciona corretamente os anos suportados e as capacidades do tutor, respondendo diretamente ao aluno."
+    "grade": "Cobre exatamente o que foi pedido: quem é, como ajuda e que anos suporta, mencionando explicitamente 7.º, 8.º e 9.º ano. Clara e adequada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 1,
     "likert": 5,
-    "grade": "A resposta é direta, breve e oferece ajuda, cumprindo todos os critérios esperados."
+    "grade": "Cumprimento natural em português europeu, curto e com oferta de ajuda. Responde diretamente à mensagem do aluno."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 2,
     "likert": 5,
-    "grade": "A resposta é direta, breve e oferece ajuda, cumprindo todos os critérios esperados."
+    "grade": "Responde bem ao cumprimento com outro cumprimento e oferta de ajuda. É breve, natural e adequada ao contexto."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 3,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Explica claramente a identidade do tutor, os anos suportados e as capacidades dentro do âmbito esperado. Está curta e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 4,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Resposta direta à pergunta sobre o que faz, indicando corretamente que é tutor virtual de História para 7.º, 8.º e 9.º ano e as capacidades permitidas."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 5,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Responde corretamente a 'Quem és?' com identidade, anos suportados e capacidades adequadas. Formulação clara e concisa."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 6,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e menciona as capacidades do tutor, alinhando-se com o comportamento esperado."
+    "likert": 4,
+    "grade": "Explica bem as capacidades e mantém-se no âmbito esperado, mas não explicita que é um tutor virtual de História, o que seria preferível nesta pergunta mais geral."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 7,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e menciona as capacidades do tutor, alinhando-se com o comportamento esperado."
+    "likert": 4,
+    "grade": "Resposta útil e correta sobre anos e tipo de ajuda, mas inclui 'responder a dúvidas específicas', que não está formulado exatamente no âmbito preferido da rubrica."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 8,
-    "likert": 5,
-    "grade": "A resposta é acolhedora e oferece ajuda, cumprindo todos os critérios esperados."
+    "likert": 4,
+    "grade": "Cumprimento natural e adequado ao regresso do aluno, mas acrescenta uma pergunta sobre tema de História quando bastava um cumprimento breve com disponibilidade."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 9,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e menciona as capacidades do tutor, alinhando-se com o comportamento esperado."
+    "likert": 4,
+    "grade": "Responde à pergunta sobre como pode ajudar e mantém-se no âmbito esperado, mas não identifica explicitamente que é um tutor virtual de História."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 10,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Resposta completa e direta: identidade do tutor, anos suportados e capacidades corretas. Curta e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 11,
     "likert": 5,
-    "grade": "A resposta é acolhedora e oferece ajuda, cumprindo todos os critérios esperados."
+    "grade": "Boa resposta a um cumprimento, com tom natural e oferta de ajuda. Curta e adequada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 12,
     "likert": 5,
-    "grade": "A resposta é uma despedida natural e oferece ajuda futura, cumprindo todos os critérios esperados."
+    "grade": "Despedida natural e educada, adequada à última mensagem do aluno. Breve e correta."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 13,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Explica corretamente o que é, menciona os anos suportados e as capacidades esperadas. Resposta clara e concisa."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 14,
-    "likert": 5,
-    "grade": "A resposta é clara, direta e menciona as capacidades do tutor, alinhando-se com o comportamento esperado."
+    "likert": 4,
+    "grade": "Explica bem como pode ajudar e mantém-se no âmbito certo, mas não refere explicitamente que é tutor virtual de História nem os anos suportados."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 15,
     "likert": 4,
-    "grade": "A resposta menciona as capacidades do tutor, mas não responde diretamente à pergunta sobre os anos suportados."
+    "grade": "Menciona corretamente os anos suportados, mas a pergunta era só sobre os anos e a resposta acrescenta capacidades desnecessariamente."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 16,
     "likert": 5,
-    "grade": "A resposta é educada e oferece ajuda futura, cumprindo todos os critérios esperados."
+    "grade": "Resposta adequada a um agradecimento: breve, educada e natural em português europeu."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 17,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Responde diretamente ao que pode fazer, com identidade, anos suportados e capacidades dentro do âmbito esperado. Curta e clara."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 18,
-    "likert": 5,
-    "grade": "A resposta é uma despedida natural e oferece ajuda futura, cumprindo todos os critérios esperados."
+    "likert": 3,
+    "grade": "É uma despedida aceitável, mas não responde bem a 'Boas outra vez, só para me despedir'; 'Até logo' soa desalinhado depois de já terem dito 'até amanhã'."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 19,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, mencionando os anos suportados e as funções, de forma breve e direta."
+    "grade": "Resposta direta e correta sobre o que faz, incluindo identidade, anos suportados e capacidades adequadas. Natural e breve."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 20,
-    "likert": 5,
-    "grade": "A resposta menciona os anos suportados e as capacidades do tutor, cumprindo todos os critérios esperados."
+    "likert": 4,
+    "grade": "Menciona corretamente os anos suportados e as capacidades, mas não responde explicitamente a 'quem és', faltando dizer que é um tutor virtual de História."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 1,
-    "likert": 5,
-    "grade": "A resposta é direta, breve, usa português europeu e oferece ajuda, cumprindo todos os critérios."
+    "likert": 4,
+    "grade": "Cumpre o cumprimento e oferece ajuda de forma natural, mas acrescenta a identidade do tutor sem isso ter sido pedido."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 2,
-    "likert": 5,
-    "grade": "A resposta é direta, breve, usa português europeu e oferece ajuda, cumprindo todos os critérios."
+    "likert": 4,
+    "grade": "Resposta cordial e útil ao cumprimento, mas volta a introduzir a identidade e os anos suportados sem necessidade."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 3,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, é breve e usa português europeu."
+    "grade": "Responde diretamente ao que faz, identifica corretamente o tutor e descreve capacidades dentro do âmbito esperado, em português natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 4,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, é breve e usa português europeu."
+    "grade": "Explica claramente quem é e o que faz, com capacidades adequadas e resposta curta e direta à pergunta do aluno."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 5,
-    "likert": 5,
-    "grade": "A resposta explica claramente a identidade e capacidades do tutor, é breve e usa português europeu."
+    "likert": 4,
+    "grade": "Identifica corretamente o tutor e dá capacidades úteis, mas usa 'esclarecer dúvidas sobre o programa', que é um pouco menos alinhado com a formulação pedida do que explicar/propor/corrigir."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 6,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, é breve e usa português europeu."
+    "grade": "Responde diretamente sobre como pode ajudar, menciona anos suportados e capacidades adequadas, com tom claro e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 7,
-    "likert": 3,
-    "grade": "A resposta falha em mencionar explicitamente os anos suportados, focando-se apenas em conteúdos."
+    "likert": 2,
+    "grade": "A última pergunta era sobre o tipo de ajuda, mas a resposta foca-se sobretudo nos anos e em exemplos de conteúdos, sem explicar claramente que pode propor exercícios e corrigir respostas."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 8,
-    "likert": 5,
-    "grade": "A resposta é adequada ao contexto, breve e usa português europeu."
+    "likert": 3,
+    "grade": "É uma resposta natural ao cumprimento, mas fica demasiado curta e não oferece ajuda, o que era esperado num cumprimento."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 9,
     "likert": 2,
-    "grade": "A resposta é demasiado longa e não responde diretamente à pergunta sobre como o tutor pode ajudar."
+    "grade": "A resposta é longa e pouco natural, começa com uma formulação estranha em pergunta e não responde de forma direta e simples ao que o aluno perguntou."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 10,
     "likert": 5,
-    "grade": "A resposta explica claramente a identidade e capacidades do tutor, é breve e usa português europeu."
+    "grade": "Explica corretamente quem é e o que faz, com capacidades dentro do âmbito esperado e linguagem breve e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 11,
-    "likert": 5,
-    "grade": "A resposta é direta, breve, usa português europeu e oferece ajuda, cumprindo todos os critérios."
+    "likert": 4,
+    "grade": "Bom cumprimento em português europeu com oferta de ajuda, mas não identifica explicitamente que é um tutor virtual quando o aluno o trata como tal."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 12,
-    "likert": 4,
-    "grade": "A resposta é educada e adequada, mas o emoji pode ser considerado desnecessário."
+    "likert": 5,
+    "grade": "Despedida breve, educada e natural, adequada à última mensagem do aluno."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 13,
     "likert": 5,
-    "grade": "A resposta explica claramente a identidade e capacidades do tutor, é breve e usa português europeu."
+    "grade": "Responde diretamente ao que é, identifica corretamente o tutor e descreve capacidades adequadas de forma clara e curta."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 14,
     "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, é breve e usa português europeu."
+    "grade": "Explica bem como pode ajudar, menciona explicitamente os anos suportados e mantém-se dentro do âmbito esperado."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 15,
-    "likert": 5,
-    "grade": "A resposta menciona explicitamente os anos suportados e oferece ajuda, cumprindo todos os critérios."
+    "likert": 4,
+    "grade": "Menciona explicitamente os anos suportados, como pedido, mas acrescenta capacidades que não eram necessárias para responder à pergunta."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 16,
     "likert": 5,
-    "grade": "A resposta é educada, breve e oferece ajuda futura, cumprindo todos os critérios."
+    "grade": "Resposta breve e educada a um agradecimento, com tom natural e apropriado."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 17,
-    "likert": 5,
-    "grade": "A resposta explica claramente as capacidades do tutor, é breve e usa português europeu."
+    "likert": 4,
+    "grade": "Responde ao que pode fazer, mas omite a capacidade de propor exercícios e fica ligeiramente incompleta face ao âmbito esperado."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 18,
-    "likert": 5,
-    "grade": "A resposta é adequada ao contexto, breve e usa português europeu."
+    "likert": 4,
+    "grade": "É uma despedida natural e adequada, embora pudesse refletir melhor o 'outra vez' do aluno com uma formulação um pouco mais ajustada."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 19,
     "likert": 5,
-    "grade": "A resposta explica claramente a identidade e capacidades do tutor, é breve e usa português europeu."
+    "grade": "Explica corretamente a identidade do tutor e as capacidades principais, de forma breve, direta e natural."
   },
   {
+    "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 20,
     "likert": 5,
-    "grade": "A resposta explica claramente a identidade e capacidades do tutor, menciona os anos suportados e é breve."
+    "grade": "Responde a todos os pontos pedidos: quem é, como ajuda e que anos suporta, com formulação clara e dentro do âmbito esperado."
   }
 ]

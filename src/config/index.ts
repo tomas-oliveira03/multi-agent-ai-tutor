@@ -41,6 +41,10 @@ class Envs {
     public readonly LOGDNA_KEY: string = this.getString("LOGDNA_KEY", "");
 
     public readonly OPENAI_API_KEY: string = this.getString("OPENAI_API_KEY", "");
+    public readonly OPENAI_BASE_URL: string = this.getString("OPENAI_BASE_URL", "https://api.openai.com/v1");
+    
+    public readonly ANTHROPIC_API_KEY: string = this.getString("ANTHROPIC_API_KEY", "");
+    public readonly ANTHROPIC_BASE_URL: string = this.getString("ANTHROPIC_BASE_URL", "https://api.anthropic.com");
 
     public readonly QDRANT_URL: string = this.getString("QDRANT_URL", "http://localhost:6333");
     public readonly QDRANT_API_KEY: string = this.getString("QDRANT_API_KEY", "");

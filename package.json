@@ -27,6 +27,7 @@
     "ts": "tsx -r tsconfig-paths/register src/services/inspect/inspect.ts",
     
     "test:orchestrator": "ts-node -r tsconfig-paths/register src/tests/OrchestratorAgent/test-suite.ts",
+    "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",
     "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts"
   },

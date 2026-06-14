@@ -31,6 +31,7 @@
     "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",
     
+    "test:hint:judge": "ts-node -r tsconfig-paths/register src/tests/HintAgent/judge.ts",
     "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts",
     "test:question:judge": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/judge.ts"
   },

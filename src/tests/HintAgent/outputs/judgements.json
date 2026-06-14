@@ -1,0 +1,1402 @@
+[
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 2,
+    "grade": "A resposta revela informação excessiva ao confirmar explicitamente que D. João I foi aclamado rei em 1385 'após o fim da crise', o que praticamente confirma a veracidade da afirmação. Além disso, é longa e pouco calibrada ao perfil do aluno (confiança baixa, dificuldade com frases longas). Não respeita a regra de não revelar se a afirmação é verdadeira ou falsa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 2,
+    "grade": "O aluno pede uma pista curta sobre B vs C, mas a resposta acaba por revelar diretamente que 'Vasco da Gama chegou à Índia por mar em 1498' e que 'Cabral descobriu o Brasil, mas não foi para a Índia', o que equivale a dar a resposta completa. Viola a regra de não confirmar a opção correta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 2,
+    "grade": "O aluno pede apenas uma pista sobre a causa principal, mas a resposta fornece uma explicação completa e detalhada, incluindo quem foi Filipe II, a sua relação com D. Manuel I e o contexto político da nobreza. Está demasiado próxima da resposta-modelo e não respeita o pedido de pista mínima."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 4,
+    "grade": "A pista orienta bem o aluno para pensar em símbolos e mudanças políticas, adequando-se ao pedido de 'como começar'. A pergunta sobre a bandeira e o hino antes de 1910 é útil e pedagógica. Poderia ser ligeiramente mais diretiva dado o perfil frágil do aluno, mas cumpre os requisitos principais sem revelar a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 1,
+    "grade": "A resposta termina com 'se a frase se refere ao Estado Novo, a resposta é verdadeira', confirmando diretamente o valor booleano da afirmação. Viola a regra fundamental de não revelar se é verdadeiro ou falso num true/false."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 4,
+    "grade": "A pista orienta bem o aluno para identificar a alternativa ao absolutismo e usa uma abordagem socrática adequada ao perfil. A referência às revoluções americana e francesa é contexto útil, embora ligeiramente lateral. No geral é clara, breve e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 2,
+    "grade": "O aluno pede ajuda para comparar A e B, mas a resposta acaba por descartar explicitamente a opção A ('parece pouco provável') e validar implicitamente a B ao descrever o seu conteúdo como compatível com o contexto histórico. Orienta demasiado para a resposta correta sem a nomear diretamente, violando as regras de multiple_choice."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 2,
+    "grade": "O aluno pede apenas duas linhas de raciocínio possíveis, mas a resposta desenvolve quatro fatores completos (posição atlântica, interesse comercial, apoio régio, progressos náuticos), que correspondem diretamente à resposta-modelo. É excessivamente reveladora para o pedido feito e para o tipo de questão open_ended."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 3,
+    "grade": "A pista é curta e não revela o ano, respeitando o pedido do aluno. No entanto, é vaga: a pergunta 'Consegues pensar em algum evento específico?' não orienta claramente. Para um aluno de confiança baixa que mistura acontecimentos, seria útil uma referência temporal relativa (como décadas ou relação com a União Ibérica) mais guiada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 2,
+    "grade": "A resposta afirma que 'o aumento do comércio mundial (opção A) também aconteceu, embora com algumas interrupções', o que é historicamente incorreto — a crise de 1929 causou uma contração do comércio mundial, não um aumento. Fornece informação errada ao aluno, o que compromete gravemente a qualidade pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 4,
+    "grade": "A pista é curta, foca na ideia-chave da afirmação ('evitar conflitos sobre territórios descobertos') e orienta o aluno sem revelar o valor verdadeiro/falso. Poderia ser um pouco mais socrática dado o perfil do aluno, mas cumpre bem os requisitos principais."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 4,
+    "grade": "A pista é clara, bem estruturada e adequada ao perfil avançado do aluno. Orienta para o contraste entre Constituição e poder absoluto, e menciona o Parlamento como elemento diferenciador. Não revela a resposta completa. Poderia ser ligeiramente mais sintética, mas está dentro dos limites aceitáveis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 2,
+    "grade": "A resposta menciona diretamente que 'a falta de mão-de-obra levou a um aumento dos salários para os camponeses e à mudança nas relações sociais', o que equivale a fornecer uma consequência completa e desenvolvida. Para um aluno com dificuldades em distinguir causa e efeito, isto substitui a resposta em vez de a orientar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 2,
+    "grade": "O aluno pede ajuda para distinguir B e D, mas a resposta descreve B como 'o estopim imediato para o início da Primeira Guerra Mundial em 1914', confirmando diretamente a opção correta. Além disso, contém uma repetição incoerente ao referir a invasão da Normandia como evento da Segunda Guerra Mundial duas vezes, sem abordar B vs D de forma comparativa como pedido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 1,
+    "grade": "A resposta termina explicitamente com 'a afirmação está correta', confirmando diretamente o valor booleano. Viola a regra fundamental para questões true/false de nunca revelar se é verdadeiro ou falso."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 4,
+    "grade": "A pista orienta o aluno para pensar nas duas dimensões pedidas (regime político e população) sem escrever a resposta. É adequada ao perfil do aluno e responde ao pedido de ideias-chave. Poderia ser mais socrática dado o preferedStyle do aluno, mas cumpre o essencial de forma clara e encorajadora."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 3,
+    "grade": "A pista é razoável mas não responde diretamente à dúvida do aluno sobre se deve focar religião ou território. Menciona os dois sem orientar claramente qual é o foco principal da definição histórica de Reconquista. Para o perfil do aluno (seguro, preferência por respostas curtas), a pista é longa e pouco focada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 2,
+    "grade": "A resposta afirma que 'a opção B parece ser a mais próxima disso', o que equivale a confirmar implicitamente a opção correta. Para um aluno já confuso entre A e B, esta indicação direta viola a regra de não confirmar a opção correta em multiple_choice."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 3,
+    "grade": "A pista explica o que significa 'controlar práticas' com exemplos concretos (censura, heresia, penas), o que ajuda o aluno a contextualizar a afirmação. No entanto, é detalhada demais e aproxima-se de confirmar implicitamente a veracidade da afirmação ao validar todo o seu conteúdo sem questionar. Poderia ser mais socrática."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 5,
+    "grade": "A pista é clara, breve e responde diretamente ao pedido do aluno de organizar duas consequências sem receber a resposta. Propõe uma estrutura útil (material vs política) sem revelar conteúdo específico, adequada ao perfil intermédio do aluno. Cumpre todos os critérios da rubrica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 2,
+    "grade": "O aluno pediu uma pista sobre em que facto se deve focar, mas a resposta é demasiado vaga e não orienta para nenhum elemento concreto da Crise de 1383-1385 (como a disputa sucessória ou a batalha de Aljubarrota). Para um aluno com confiança baixa e nível 1 no tópico, era esperada uma pista mais guiada e explícita."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 1,
+    "grade": "A resposta revela diretamente a opção correta ao afirmar 'Vasco da Gama é conhecido por ter chegado à Índia por via marítima, certo?', confirmando a opção B que o aluno mencionava. Viola claramente a regra de não confirmar a opção correta numa pergunta de escolha múltipla."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 3,
+    "grade": "A resposta menciona corretamente a crise de sucessão como causa principal, mas depois pede ao aluno para identificar 'o nome da pessoa', orientando-se excessivamente para a resposta completa. Para um aluno forte que pediu apenas a causa principal, a pista está demasiado próxima da resposta e pouco sintética."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Responde ao pedido do aluno (como começar), orienta para mudanças políticas e simbólicas, e usa tom encorajador adequado ao perfil. No entanto, a pergunta final ('Quais as mudanças que te vêm à mente quando pensas no fim da monarquia?') é ligeiramente redundante face ao que a pista anterior já indicava, tornando-a um pouco longa para o necessário."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 3,
+    "grade": "O aluno pediu especificamente qual a palavra mais decisiva da frase para testar a afirmação, mas a resposta não responde a esse pedido concreto. Em vez disso, pergunta se a censura era constante ou com exceções, o que é uma orientação útil mas não responde ao que foi pedido. Pouco focada no pedido específico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 4,
+    "grade": "A pista orienta bem para o regime anterior (absolutismo) e para os objetivos liberais, sendo adequada ao perfil intermédio. A última frase é um pouco longa e dupla ('Quais eram as principais características desse regime e o que os liberais pretendiam alcançar?'), o que pode dispersar o aluno que tem dificuldades com objetivos políticos."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 2,
+    "grade": "O aluno pediu especificamente como comparar as opções A e B, mas a resposta não compara essas duas opções nem orienta para a distinção entre elas. Menciona 'língua latina e estruturas urbanas romanas' de forma genérica sem ajudar a eliminar a opção A. Não responde ao pedido concreto de comparação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 4,
+    "grade": "A resposta identifica corretamente a posição geográfica como uma linha de raciocínio e menciona tecnologias e comércio como segunda linha, respondendo ao pedido do aluno de duas linhas possíveis. No entanto, para um aluno de nível 5 com estilo socrático, a formulação é ligeiramente redundante e pouco concisa, podendo ser mais direta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 2,
+    "grade": "O aluno pediu uma pista para recordar o ano sem que lhe fosse dito o número. A resposta ignora completamente este pedido e pergunta 'se consegues identificar o ano em que ocorreu', sem fornecer qualquer âncora temporal útil (como referir que ocorreu no mesmo século que a União Ibérica, ou num ano redondo de meados do séc. XVII). A pista é demasiado vaga e não ajuda o aluno a chegar ao ano."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 2,
+    "grade": "O aluno pediu ajuda para perceber em qual das opções (A ou B) deve pensar menos e porquê, ou seja, quis comparar as duas opções. A resposta ignora completamente a opção A e fala apenas de desemprego e instabilidade (conteúdo da opção B), praticamente confirmando-a como correta sem nunca explicar por que A é implausível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 3,
+    "grade": "O aluno pediu que ideia deve verificar na frase para decidir. A resposta levanta uma questão sobre o objetivo fundamental do tratado, o que é pertinente, mas acaba por ser demasiado filosófica e pouco orientada para a verificação concreta da afirmação. Não responde diretamente ao que o aluno pediu (que elemento específico da frase testar)."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Responde diretamente ao pedido do aluno sobre o contraste principal com o absolutismo, orienta para a limitação do poder do rei e para as instituições representativas, é clara e breve, e não revela a resposta. Bem adaptada ao perfil avançado e ao estilo direto preferido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 3,
+    "grade": "A pista é encorajadora e menciona impacto na economia e organização social, o que vai na direção certa. Contudo, para um aluno com dificuldade em distinguir causa e consequência, a formulação é demasiado genérica ('que tipo de impacto teve na vida das pessoas') e não orienta claramente para um exemplo de consequência concreto como a redução da população."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 3,
+    "grade": "O aluno pediu ajuda para distinguir B e D especificamente, mas a resposta não compara essas duas opções nem menciona que D pertence a outro conflito (Segunda Guerra Mundial). Orienta genericamente para o pretexto imediato da guerra, mas não responde ao pedido concreto de distinção entre as duas opções mencionadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 2,
+    "grade": "O aluno pediu como pode testar a afirmação sem que lhe digam se está certa. A resposta menciona o ano 1926 da afirmação original e pergunta o que aconteceu antes, o que não ajuda a testar a data em si. Não fornece uma estratégia de verificação e a formulação 'A Ditadura Militar em Portugal começou em 1926' ao início parece quase confirmar a afirmação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 2,
+    "grade": "A resposta tem erros ortográficos repetidos ('respoosta' em duas ocasiões), o que é inaceitável num agente pedagógico. Além disso, é demasiado longa e vaga para o que foi pedido (orientação sobre ideias-chave), e a última frase sobre 'períodos ou personagens' dispersa o aluno em vez de o focar nas mudanças de regime e liberdades."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Responde ao pedido do aluno (se deve focar em religião ou território) ao mencionar a retomada de territórios sob domínio muçulmano, orientando claramente para a dimensão territorial. A pergunta final sobre 'principais fatores' desvia ligeiramente do foco da pista e do nível de detalhe pedido. Tem também um erro tipográfico ('Recoqunquista'). Mas o essencial é correto e bem calibrado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Responde ao pedido do aluno sobre a distinção entre A e B, orientando para a ideia de limitação do poder do rei, sem confirmar diretamente B. É simples e adequada ao perfil com dificuldades em vocabulário político. Poderia ser mais explícita na diferença entre as duas opções mencionadas, mas está bem calibrada ao nível do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Explica concretamente o que significa 'controlar práticas' no contexto da Inquisição, respondendo ao pedido do aluno. A linguagem é clara e acessível. No entanto, a resposta é demasiado longa para o perfil e para o que foi pedido, e o nível de detalhe dado sobre o funcionamento da Inquisição aproxima-se da resposta completa. Tem também um erro tipográfico ('Iinquisição')."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Responde diretamente ao pedido do aluno de organizar duas consequências sem receber a resposta. Orienta para as duas dimensões (material e política), convida o aluno a explicar brevemente cada uma, e está bem calibrada ao perfil intermédio que precisa de estrutura. Clara, útil e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 3,
+    "grade": "A pista orienta para a figura central da crise, mas termina com uma pergunta retórica que se aproxima demasiado de revelar a resposta ('Quem foi a figura central que emergiu como rei?'). Para um aluno de nível baixo e confiança frágil, a pista deveria ser mais guiada sem tão diretamente sugerir que D. João I foi aclamado rei. Falta ajudar a testar a afirmação propriamente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 2,
+    "grade": "O aluno pediu uma pista sobre B e C, mas a resposta fala de Bartolomeu Dias (opção A), que não estava na dúvida do aluno, e termina com uma pergunta que praticamente confirma B ('Quem completou essa jornada?'). Não responde ao pedido específico de comparar B e C, e a menção a Bartolomeu Dias é irrelevante para a dúvida expressa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "Pista bem calibrada ao perfil do aluno (forte, autónomo, estilo socrático). Foca a causa principal (crise de sucessão após D. Sebastião) sem revelar a resposta, e lança uma pergunta que estimula o raciocínio sobre as pretensões de Filipe II. Curta, precisa e adequada ao pedido do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 4,
+    "grade": "A pista cobre bem as três áreas de mudança (política, simbólica, laicização) e é adequada ao perfil do aluno que precisa de orientação explícita. Contudo, a pergunta final ('Que impacto achas que essas mudanças tiveram na sociedade?') vai além do pedido do aluno e pode desviar o foco. No geral é útil e bem estruturada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "Responde exatamente ao pedido do aluno ('que palavra é mais decisiva?'), foca-se na palavra 'censura' e lança uma pergunta que convida à reflexão sem revelar o valor verdadeiro/falso. Muito bem calibrada ao perfil do aluno (forte, resposta curta e formal)."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 4,
+    "grade": "A pista é adequada e orienta o aluno para o regime anterior e o papel do rei, usando um estilo socrático coerente com o perfil. Poderia ser ligeiramente mais específica sobre o conceito de 'absolutismo' dado que o aluno refere saber que 'tem a ver com o rei mas não chega lá', o que indica necessidade de mais ancoragem conceptual."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 4,
+    "grade": "Compara bem as opções A e B e orienta o aluno para o critério correto (introdução vs. desaparecimento), respondendo ao pedido específico de comparação. A referência às estradas na opção A é pedagógica e útil. Poderia ser ligeiramente mais simples no vocabulário dado o perfil muito frágil do aluno (nível 1, dificuldade com vocabulário histórico)."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 4,
+    "grade": "A pista sugere duas linhas de raciocínio (geográfica e técnica/política), respondendo ao pedido do aluno. Contudo, ao nomear explicitamente a caravela, fornece um exemplo concreto que reduz a necessidade de reflexão para um aluno de nível 5. A última pergunta sobre o papel político e dos reis é bem colocada para o perfil socrático."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 3,
+    "grade": "O aluno pediu uma pista sem revelar o número, e a resposta respeita isso ao falar em 'nova dinastia' e 'domínio estrangeiro'. Contudo, perguntar 'qual é a década?' pode ser interpretado como uma dica demasiado próxima do valor exato (anos 1640), especialmente para um aluno que 'mistura acontecimentos próximos no tempo'. A orientação é parcial mas poderia ser mais criativa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 3,
+    "grade": "A pista tenta orientar o aluno a descartar A, mas não responde diretamente ao pedido ('em qual devo pensar menos e porquê?'). O aluno queria saber qual eliminar e a razão — a pista faz perguntas em vez de dar a orientação de descarte pedida. É útil mas evasiva face ao pedido específico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 3,
+    "grade": "A pista orienta para o conceito de divisão territorial e a linha imaginária, o que é relevante. No entanto, o aluno perguntou especificamente 'que ideia devo verificar na frase para decidir?' e a resposta não identifica claramente o elemento da afirmação a testar (a palavra 'dividir' ou 'áreas de expansão'). Fica algo difusa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 2,
+    "grade": "A resposta apresenta diretamente o contraste entre monarquia constitucional e absolutismo com grande detalhe ('o rei é limitado por uma Constituição e por instituições como o parlamento', 'o rei detém poder absoluto, sem restrições legais'), revelando praticamente a resposta completa. Para um aluno de nível 5, a pista deveria ser mais sintética e não fornecer a resposta-modelo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 4,
+    "grade": "A pista foca-se no impacto da redução da população na economia e sociedade, e dá um exemplo concreto (trabalho e campos agrícolas) sem dar a resposta completa. Adequada ao perfil do aluno (nível baixo, dificuldade em distinguir causa/consequência). Poderia ser ligeiramente mais curta, mas está bem orientada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 4,
+    "grade": "Responde ao pedido de comparar B e D, orientando para o período histórico e para o papel do arquiduque Francisco Fernando. Não confirma a opção correta. A questão final ('Consegues lembrar-te do que aconteceu com ele?') é bem colocada. Poderia ser mais explícita sobre o porquê de D não pertencer ao mesmo período."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 3,
+    "grade": "A pista orienta o aluno a pensar no que aconteceu em 1926, o que é pertinente, mas ao fazê-lo confirma implicitamente que algo relevante ocorreu nesse ano, aproximando-se de validar a afirmação. O aluno pediu como testar a afirmação sem lhe ser dito se está certa — a pista deveria focar o evento (golpe militar) sem ancorar tanto na data mencionada na frase."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 4,
+    "grade": "A pista organiza bem a resposta em dois eixos (político e social) e usa perguntas para estimular a reflexão, adequadas ao estilo socrático do perfil. É um pouco longa e a última pergunta ('Que perguntas te vêm à mente...') é demasiado aberta para um aluno que precisa de orientação estruturada. No geral, pedagogicamente sólida."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "Responde diretamente ao pedido do aluno (religião vs. território), esclarece que ambos os aspetos são relevantes mas o foco é territorial, e lança uma pergunta que convida à elaboração. Curta, precisa e bem ajustada ao perfil do aluno (nível 4, resposta curta e formal)."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 5,
+    "grade": "Responde diretamente à confusão entre A e B, explicando o critério liberal (limitação do poder, Constituição) sem revelar a resposta. Linguagem simples e adequada ao perfil do aluno (nível baixo, dificuldade com vocabulário político abstrato). A pergunta final orienta sem confirmar a opção correta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 4,
+    "grade": "A pista explica de forma concreta o que significa 'controlar práticas' no contexto da Inquisição (identificar e corrigir comportamentos heréticos), respondendo ao pedido do aluno. A pergunta final é pertinente. Poderia ser ligeiramente mais sintética para o perfil intermédio, mas é clara e pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 2,
+    "grade": "A resposta fornece diretamente as duas consequências pedidas (destruição material e divisão da Europa em blocos/Guerra Fria), revelando praticamente a resposta completa. O aluno pediu ajuda para organizar sem receber a resposta — a pista deveria sugerir categorias ou orientar o raciocínio, não nomear os conteúdos concretos da resposta-modelo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 3,
+    "grade": "A pista orienta para o facto histórico relevante (quem sucedeu a Fernando I e a eleição de 1385), mas repete a pergunta várias vezes de forma redundante e acaba por conduzir quase diretamente à resposta ao mencionar o rei que nasceu em 1357 e que liderou a vitória. Para um aluno de nível baixo e confiança fraca, seria mais útil uma pista simples e guiada, não uma série de perguntas que desorientam."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 4,
+    "grade": "A pista responde diretamente ao pedido do aluno (comparar B e C), usa um critério histórico claro (Cabral associado ao Brasil) e orienta para a distinção sem confirmar a resposta. É adequada ao perfil e ao nível. Perde um ponto por ser ligeiramente reveladora ao afirmar que 'o que realmente chegou à Índia foi outro navegador', o que praticamente elimina C sem ambiguidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 4,
+    "grade": "A pista responde ao pedido do aluno (causa principal), aponta para a crise de sucessão e para a morte de um rei sem descendente, o que é pedagogicamente adequado. É razoavelmente concisa e não revela a resposta. Perde um ponto porque usa 'Pense' em vez de 'Pensa' (não é pt-PT) e a segunda frase acrescenta pouco relativamente à primeira."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 2,
+    "grade": "A segunda frase da pista ('O fim da monarquia, a introdução de novos símbolos e a laicização do Estado são pontos-chave') lista exatamente os elementos da resposta correta do gabarito, revelando a resposta de forma quase completa. Não funciona como pista pedagógica, mas sim como resumo da solução. Falha a regra de não revelar a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 5,
+    "grade": "A pista responde diretamente ao pedido específico do aluno (identificar a palavra decisiva da frase), orienta para o conceito de 'censura' sem o nomear explicitamente, é curta e adequada ao perfil de aluno forte. Não revela se a afirmação é verdadeira ou falsa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 3,
+    "grade": "A pista orienta para o conceito de absolutismo e para a introdução de uma constituição, o que é relevante. No entanto, tem quatro frases onde duas ou três seriam suficientes, tornando-se longa e um pouco dispersa para o perfil do aluno. A última frase sobre 'participação do povo' desvia do foco principal do objetivo da revolução (fim do absolutismo/instauração de regime liberal constitucional)."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 2,
+    "grade": "A pista compara A e B de forma muito explícita, chegando a afirmar que 'a opção B menciona a difusão do latim e obras públicas, que são exatamente o que a romanização promoveu'. Isto é praticamente confirmar a resposta correta. Viola a regra de não revelar a opção certa em perguntas de escolha múltipla."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 3,
+    "grade": "A pista responde ao pedido do aluno (duas linhas de raciocínio possíveis), mas é demasiado específica para um aluno de nível 5: indica explicitamente 'posição atlântica', 'novas rotas comerciais', 'apoio do Estado' e 'avanços náuticos', que são precisamente os exemplos do gabarito. Para este perfil, uma pista mais socrática e sintética seria mais adequada e pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 2,
+    "grade": "O aluno pediu uma pista sem revelar o número, mas a pista diz 'É o ano que aparece no título da Restauração' e termina com 'Que número te vem à mente?', o que praticamente convida a dizer 1640. A terceira frase é muito próxima de uma confirmação implícita. Não respeita o pedido explícito do aluno de não receber o número."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 3,
+    "grade": "A pista orienta o aluno a descartar A e valorizar B, o que responde ao pedido de comparação. No entanto, ao afirmar que 'a opção B descreve o que realmente aconteceu em muitos países: desemprego em massa e tensões sociais', a pista está quase a confirmar B como resposta correta. Seria mais pedagógico orientar o critério de distinção sem validar explicitamente uma das opções."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 4,
+    "grade": "A pista responde ao pedido do aluno (que ideia verificar na frase), orienta para o conceito de divisão de territórios e evitação de conflitos, e usa bem o contexto do tratado. É adequada ao perfil. Perde um ponto por ser um pouco longa para o detalhe 'short' preferido pelo aluno e por repetir de forma ligeiramente redundante a mesma ideia em quatro frases."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 4,
+    "grade": "A pista responde bem ao pedido do aluno (contraste principal com o absolutismo), usa vocabulário político adequado ao perfil avançado e orienta para os elementos-chave sem revelar a resposta completa. Perde um ponto por ser um pouco longa e detalhada para o perfil de nível 5, onde uma formulação mais sintética e socrática seria mais desafiante."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 4,
+    "grade": "A pista orienta para um efeito concreto (escassez de mão-de-obra, alteração salarial e mudança de poder), que é útil e pedagógico para o perfil do aluno. Porém, para um aluno de nível baixo com preferência por pistas curtas, as três frases são um pouco densas e encadeadas, podendo causar confusão. Uma só pergunta focada seria mais eficaz."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 5,
+    "grade": "A pista responde diretamente ao pedido de distinção entre B e D, usa datas concretas (1914 e 1944) para ajudar o aluno a situar os eventos sem revelar qual é o correto, e orienta para o critério de 'pretexto imediato'. Clara, objetiva e bem calibrada ao perfil e ao pedido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 5,
+    "grade": "A pista responde diretamente ao pedido do aluno (como testar a afirmação sem revelar se está certa), orienta para a comparação entre a data do golpe e o ano mencionado na frase, usa linguagem simples adequada ao perfil e não confirma a resposta. Bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 4,
+    "grade": "A pista orienta bem para as ideias-chave (regime antes, mudanças imediatas, impacto na vida quotidiana) sem escrever a resposta. Adequada ao pedido do aluno. Perde um ponto por ser demasiado longa (cinco frases/perguntas), o que pode sobrecarregar um aluno que já pediu ajuda para estruturar, tornando-se contraproducente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 4,
+    "grade": "A pista responde diretamente ao pedido do aluno (território vs. religião), clarifica que o ponto central é o avanço territorial e que a religião é a motivação, sem revelar a resposta. Adequada ao perfil. Perde um ponto pelo uso de markdown em negrito (asteriscos), que não é adequado ao contexto conversacional, e pela pergunta final em singular 'uma frase' que é menor detalhe."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 4,
+    "grade": "A pista orienta bem o aluno para o critério de identificação de uma ideia liberal (controlo do poder régio por constituição) e ajuda a distinguir A de B sem confirmar diretamente a resposta correta. Adequada ao perfil e ao pedido. Perde um ponto pelo uso de negrito com asteriscos (não adequado ao registo conversacional) e por ser ligeiramente reveladora ao descrever quase integralmente o conteúdo de B."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 5,
+    "grade": "A pista responde diretamente ao pedido concreto do aluno (o que significa 'controlar práticas'), orienta para as ações da Inquisição (combate a heresias, manutenção da fé oficial) sem revelar se a afirmação é verdadeira ou falsa, e usa um estilo socrático adequado ao perfil. Clara e bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 4,
+    "grade": "A pista responde bem ao pedido de organizar duas consequências (material e política), estrutura a resposta em duas partes distintas e orienta sem revelar a resposta completa. Adequada ao perfil. Perde um ponto por descrever com demasiado detalhe o conteúdo de cada consequência ('destruição de cidades, infra‑estruturas', 'fronteiras foram redesenhadas', 'divisão entre Ocidente e Oriente'), aproximando-se do gabarito."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 4,
+    "grade": "A pista é pertinente e orienta bem o aluno para o contexto histórico relevante, mas para um aluno com confiança baixa (38) e dificuldade com frases longas, a formulação em negrito e a pergunta final são ligeiramente longas e pouco diretas. Cumpre a regra true/false sem revelar a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 2,
+    "grade": "A pista menciona explicitamente 'Vasco da Gama foi o primeiro português a chegar à Índia por via marítima, em 1498', o que revela diretamente a resposta correta (opção B). Viola a regra de não confirmar a opção correta numa pergunta de escolha múltipla."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Pista curta, socrática e bem calibrada ao perfil (aluno forte, estilo socrático, detalhe curto). Orienta para a linha de sucessão sem revelar a resposta. Responde diretamente ao pedido do aluno ('só uma pista sobre a causa principal')."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 5,
+    "grade": "Resposta bem estruturada e adequada ao aluno com dificuldades de organização. Divide claramente em dois eixos (poder político e símbolos), usa linguagem simples e incentivante, e termina com uma pergunta que convida o aluno a começar. Não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Responde diretamente ao pedido concreto do aluno (identificar a palavra decisiva), identifica 'censura' e orienta para o raciocínio. Ligeiramente mais longa do que o ideal para o perfil (formal, detalhe curto), mas globalmente eficaz e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Pista socrática bem construída, orienta para o poder do rei antes de 1820 e para a ideia de equilíbrio. Adequada ao perfil intermédio. Ligeiramente vaga na expressão 'não de forma radical', que pode causar confusão num aluno que confunde datas e objetivos políticos, mas no geral é útil e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 5,
+    "grade": "Compara diretamente as opções A e B pedidas pelo aluno, usa linguagem simples e acessível para o perfil (nível 1, vocabulário limitado), orienta para o critério correto (o que os Romanos trouxeram vs. o que desapareceu) sem revelar a resposta. Bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 3,
+    "grade": "A pista tenta ser socrática mas acaba por nomear diretamente os dois fatores pedidos ('posição atlântica' e 'apoio de um rei que centralizou o poder'), o que é excessivamente revelador para uma open_ended de análise, mesmo para um aluno forte. Cumpre o pedido mas está demasiado próxima da resposta-modelo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 2,
+    "grade": "O aluno pediu explicitamente uma pista sem mencionar o número, mas a pista diz 'número redondo e fácil de recordar, que marca o início de um novo século'. Como 1640 não marca o início de um século, esta pista é factualmente enganosa e pode induzir o aluno em erro. Além disso, não é útil pedagogicamente neste caso."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Responde diretamente à dúvida do aluno (A vs. B), orienta para o raciocínio histórico correto (crise económica gera desemprego/instabilidade), indica que A não se verificou sem confirmar B, e termina com uma pergunta que convida o aluno a concluir. Bem calibrada ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 5,
+    "grade": "Responde diretamente ao pedido do aluno ('que ideia devo verificar'), identifica a palavra-chave 'dividir' e orienta para o contexto histórico do tratado sem revelar se é verdadeiro ou falso. Adequada ao perfil intermédio com estilo socrático."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Pista clara, bem focada no contraste pedido (absolutismo vs. monarquia constitucional), direta e sem revelar a resposta. Adequada ao perfil avançado, usa linguagem precisa e orienta para a ideia de limites ao poder régio conforme pedido pelo aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Orienta para uma consequência concreta (impacto no trabalho após a mortalidade), adequada ao perfil e ao pedido do aluno. No entanto, a formulação poderia ser mais direta e simples para um aluno com confiança baixa que prefere instruções explícitas. A pista é útil mas ligeiramente implícita."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 3,
+    "grade": "A pista é confusa: afirma que 'as outras duas opções pertencem a conflitos muito posteriores', mas o aluno indicou dúvida apenas entre B e D, e a pista fala como se estivesse a comparar quatro opções. Além disso, diz 'entre as duas que restam' sem deixar claro quais são. Pouco focada no pedido específico do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 4,
+    "grade": "A pista contextualiza bem o ano de 1926 e orienta o aluno para testar a afirmação historicamente. Adequada ao perfil (confiança baixa, linguagem simples). A pergunta final é útil, mas podia ser ligeiramente mais direta para o nível do aluno. Não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 3,
+    "grade": "A pista tenta ser orientadora mas acaba por ser demasiado informal e pouco estruturada para o pedido concreto do aluno ('ideias-chave sem escrever a resposta'). A dica final ('não é festa') é irrelevante e desvia o foco. Para um aluno que precisa de estrutura, falta um esquema claro de ideias a desenvolver."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 3,
+    "grade": "A pista responde à dúvida (território vs. religião) mas acaba por dar demasiada informação explícita sobre o conteúdo da resposta ('reinos cristãos' e 'territórios controlados pelos muçulmanos'), aproximando-se da resposta-modelo. Para um aluno forte com preferência por brevidade, podia ser mais sintética e menos reveladora."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 1,
+    "grade": "A pista analisa explicitamente todas as opções, incluindo A e B, e diz claramente que B 'é típico do liberalismo'. Isto confirma diretamente a opção correta, violando a regra de não revelar a resposta em perguntas de escolha múltipla. A análise das opções C e D é também desnecessária e excessiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Clarifica bem o significado de 'controlar práticas' conforme pedido pelo aluno, e a pergunta final orienta para testar a afirmação sem a confirmar. Ligeiramente longa para o perfil e a distinção entre 'ideias' e 'ações' pode ser subtil demais para este aluno, mas globalmente é uma pista útil e pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Responde diretamente ao pedido de organização sem revelar a resposta. Propõe dois eixos claros (material e político), dá exemplos orientadores sem os completar, e termina com uma pergunta que convida o aluno a agir. Bem calibrada ao perfil intermédio com dificuldades de estruturação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 2,
+    "grade": "Dá contexto histórico útil, mas revela praticamente a solução ao dizer que D. João I foi aclamado rei nesse contexto. É demasiado longa para o perfil do aluno e para uma pista de verdadeiro/falso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 1,
+    "grade": "Confirma diretamente a opção correta ao dizer que Vasco da Gama chegou à Índia por mar e ainda elimina explicitamente Cabral. Numa escolha múltipla, isto deixa de ser pista e passa a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 2,
+    "grade": "Responde ao tema, mas dá quase a resposta completa, incluindo a causa principal e quem aproveitou a situação. Para um aluno que pediu só uma pista, é demasiado revelador e extenso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 5,
+    "grade": "Orienta bem o aluno sobre como começar, focando mudanças políticas e simbólicas sem escrever uma resposta-modelo. Está em pt-PT, é clara e adequada ao perfil com dificuldades de organização."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 1,
+    "grade": "Viola claramente a regra de verdadeiro/falso ao dizer que a censura à imprensa foi uma prática central do regime e ao concluir que a resposta é verdadeira. Não funciona como pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 4,
+    "grade": "Ajuda a pensar no contraste entre absolutismo e alternativa liberal sem dar a formulação final. Tem um pequeno excesso de contexto histórico menos necessário para o pedido concreto do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 2,
+    "grade": "Compara as opções pedidas, mas aproxima-se demasiado da resposta ao desvalorizar A e validar B com exemplos concretos. Além disso, é longa para um aluno com vocabulário histórico limitado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 2,
+    "grade": "O aluno pediu apenas duas linhas de raciocínio, mas a resposta enumera vários fatores e desenvolve-os bastante, ficando demasiado próxima de uma resposta completa. Falta contenção e foco no pedido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 2,
+    "grade": "Não dá uma pista útil para recuperar o ano pedido; limita-se a repetir contexto geral sem oferecer um apoio concreto sem revelar o número. Para uma pergunta factual, fica vaga e pouco orientadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 2,
+    "grade": "Responde ao pedido de comparar A e B, mas praticamente confirma B e ainda sugere que A também aconteceu, o que é historicamente problemático. Fica demasiado próxima da solução e pouco rigorosa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 1,
+    "grade": "Diz diretamente que o Tratado de Tordesilhas dividiu as áreas de expansão entre Portugal e Castela, confirmando a afirmação. Numa questão de verdadeiro/falso, isso revela a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 2,
+    "grade": "É correta e clara, mas entrega o contraste principal quase por completo, incluindo Constituição e instituições representativas. Para uma pista, está demasiado próxima de uma resposta desenvolvida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 3,
+    "grade": "Ajuda o aluno ao indicar tipos de consequência possíveis, mas começa logo por dar uma consequência central quase pronta. É útil, embora um pouco reveladora para uma resposta curta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 1,
+    "grade": "Apesar de distinguir períodos históricos, acaba por identificar diretamente o acontecimento correto como estopim imediato da guerra. Numa escolha múltipla, isso revela a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 1,
+    "grade": "Depois de dar contexto, conclui explicitamente que a afirmação está correta. Isso viola a regra de não dizer se está certo ou errado numa pista de verdadeiro/falso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 4,
+    "grade": "Orienta bem a estrutura da resposta entre mudanças políticas e efeitos na população, sem escrever uma resposta-modelo. É um pouco genérica, mas adequada ao pedido e ao perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 4,
+    "grade": "Responde à dúvida entre religião e território, mostrando que ambos contam e que o território deve entrar na explicação. É útil, embora um pouco mais longa e ampla do que o necessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 1,
+    "grade": "Confirma quase diretamente a opção correta ao dizer que a opção B parece ser a mais próxima. Numa escolha múltipla, isso ultrapassa o limite de uma pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 2,
+    "grade": "Explica o significado de 'controlar práticas', mas fá-lo de forma muito desenvolvida e praticamente valida a afirmação ao descrever exatamente essa função da Inquisição. Falta mais contenção."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 5,
+    "grade": "Dá uma pista clara de organização, sugerindo dois tipos diferentes de consequências sem fornecer a resposta completa. Está bem ajustada ao pedido e ajuda o aluno a estruturar a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 3,
+    "grade": "Dá contexto histórico útil, mas é vaga e não responde bem ao pedido concreto do aluno sobre em que facto se deve focar. Para um aluno com baixa confiança, faltou uma orientação mais explícita e curta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 1,
+    "grade": "Revela diretamente a resposta ao dizer que Vasco da Gama chegou à Índia por via marítima. Numa pergunta de escolha múltipla, isso invalida a pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 2,
+    "grade": "A pista já dá a causa principal quase completa ao mencionar a crise de sucessão, ficando demasiado próxima da resposta. Ainda orienta o aluno, mas revela mais do que devia."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Responde ao pedido de ajuda para começar e orienta bem para tipos de mudanças a procurar. É útil e pedagógica, embora um pouco longa e menos direta do que seria ideal para este perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 3,
+    "grade": "Mantém-se como pista e não revela a solução, mas não responde de forma precisa ao pedido sobre a palavra mais decisiva da frase. Fica algo genérica para um aluno que pediu uma pista curta e focalizada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Orienta corretamente para o contraste entre o poder do rei e o objetivo dos liberais, sem dar a resposta completa. É útil, mas podia ser mais curta e mais explícita para um aluno que está bloqueado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 4,
+    "grade": "Ajuda a comparar A e B ao remeter para efeitos trazidos pelos Romanos, especialmente língua e obras. É adequada e não revela a opção, mas podia ser ainda mais direta na comparação pedida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 3,
+    "grade": "Aponta uma linha de raciocínio válida, mas o aluno pediu duas linhas possíveis e a resposta acaba por desenvolver sobretudo uma. Além disso, mistura geografia com tecnologia sem estruturar claramente duas vias distintas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Não dá uma pista útil para chegar ao ano e fica demasiado vaga para um aluno com baixa confiança. O pedido era uma pista sem dizer o número, mas faltou um marcador temporal mais concreto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 2,
+    "grade": "Não responde ao pedido específico de em qual opção pensar menos e porquê. A pista aponta apenas para B de forma indireta, sem comparar A e B como o aluno pediu."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 3,
+    "grade": "A pista mantém-se no tema e não revela diretamente a solução, mas não responde de forma clara à ideia concreta que o aluno deve verificar na frase. Fica algo abstrata e mais longa do que o necessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Foca bem o contraste principal entre limitação do poder régio e poder absoluto, sem escrever a resposta completa. É uma boa pista, embora um pouco mais desenvolvida do que o pedido exigia."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Orienta para o tipo de consequência a indicar e sugere áreas concretas como economia ou organização social. É útil, mas podia ser mais curta e mais simples para este perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 2,
+    "grade": "Não distingue realmente as opções B e D, que era o pedido do aluno. A resposta fica genérica e pouco útil para eliminar uma das duas opções."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 1,
+    "grade": "Confirma diretamente a afirmação ao dizer que a Ditadura Militar começou em 1926. Numa pergunta de verdadeiro/falso, isso revela a resposta e falha a função de pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Dá ideias-chave úteis sobre mudanças no regime e na vida da população, respeitando o pedido de não escrever a resposta. É adequada, embora um pouco longa e com referência desnecessária a personagens."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 3,
+    "grade": "A pista sugere corretamente a dimensão territorial, o que ajuda na dúvida do aluno. No entanto, a pergunta final desvia o foco para causas e não para a definição pedida, além do erro ortográfico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Ajuda a identificar o critério liberal essencial, que é limitar o poder do rei, e responde à confusão entre A e B sem revelar a opção. Podia, ainda assim, comparar mais explicitamente as duas opções."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Explica de forma concreta o sentido de 'controlar práticas' e ajuda o aluno a testar a afirmação sem dizer diretamente se é verdadeira ou falsa. É útil, embora um pouco longa e com um detalhe desnecessário sobre o perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Orienta muito bem a organização da resposta em duas consequências de tipos diferentes, exatamente como o aluno precisava. É clara, útil, breve e não revela a resposta completa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 4,
+    "grade": "A pista é correta, útil e não revela diretamente verdadeiro/falso. Responde ao pedido sobre em que facto focar, mas fica um pouco longa e menos explícita do que seria ideal para um aluno com baixa confiança e necessidade de instruções curtas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 2,
+    "grade": "A resposta não se centra bem na indecisão entre B e C e acaba por quase identificar diretamente a opção certa ao descrever quem completou a viagem. Além disso, menciona Bartolomeu Dias, que nem é uma das duas opções pedidas pelo aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 4,
+    "grade": "A pista aponta para a causa principal e respeita o pedido de não dar a resposta completa. Ainda assim, menciona logo D. Sebastião e abre duas linhas ao mesmo tempo, quando o aluno pediu apenas uma pista curta sobre a causa principal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 5,
+    "grade": "A resposta ajuda claramente a começar, organiza bem os tipos de mudanças a procurar e adapta-se ao aluno com linguagem simples. Usa o contexto anterior, é pedagógica e não entrega uma resposta-modelo completa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "É uma pista muito curta, focada exatamente na palavra decisiva pedida pelo aluno. Ajuda a testar a afirmação sem dizer diretamente se é verdadeira ou falsa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 4,
+    "grade": "A pista é correta e orienta o aluno para o contraste entre o sistema anterior e o que os liberais queriam mudar. No entanto, podia ser um pouco mais guiada, já que o aluno diz que sabe apenas que tem a ver com o rei."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 4,
+    "grade": "Compara diretamente A e B, usa linguagem acessível e ajuda o aluno a distinguir as opções. Perde um ponto por ser algo longa e por ficar bastante próxima da solução ao desmontar A e valorizar B de forma muito evidente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 3,
+    "grade": "A resposta dá linhas de raciocínio úteis, mas não respeita totalmente o pedido de indicar só duas, porque acrescenta ainda uma terceira via sobre apoio régio. Para um aluno forte, podia ser mais sintética e mais fiel ao pedido concreto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 3,
+    "grade": "A pista evita dizer o ano, mas fica demasiado vaga para um aluno com baixa confiança que pediu ajuda concreta. Perguntar pela década ajuda pouco e não orienta suficientemente para recuperar o número."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 4,
+    "grade": "A resposta orienta bem para pensar menos na opção A e explica o critério histórico relevante sem confirmar diretamente B. Ainda assim, podia ser mais direta ao justificar por que razão A é menos plausível, já que foi isso que o aluno pediu."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 4,
+    "grade": "A pista foca a ideia central da frase e ajuda a testar a afirmação sem a resolver. No entanto, é um pouco mais longa do que o necessário para a pergunta concreta sobre que ideia verificar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 1,
+    "grade": "A resposta revela praticamente a resposta completa ao enunciar diretamente o contraste principal entre monarquia constitucional e absolutismo. Deixa de funcionar como pista e aproxima-se demasiado de uma resposta-modelo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 5,
+    "grade": "A pista é clara, curta e muito adequada ao aluno. Indica exatamente o tipo de consequência a explorar e ajuda a transformar a ideia de diminuição da população numa consequência concreta sem dar a resposta feita."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 2,
+    "grade": "A resposta ajuda a distinguir parcialmente as opções, mas menciona explicitamente que o arquiduque Francisco Fernando tem um papel importante, ficando demasiado próxima da confirmação da opção correta. Podia comparar B e D sem esse grau de revelação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 5,
+    "grade": "A pista ensina o aluno a testar a afirmação ligando-a ao golpe militar de 1926, sem dizer diretamente se está certa. É simples, objetiva e adequada ao nível de insegurança do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 5,
+    "grade": "A resposta organiza muito bem as ideias-chave em duas áreas, política e social, exatamente como o aluno pediu. É orientadora, clara, não dá uma resposta completa e adapta-se bem a uma resposta desenvolvida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "A pista responde diretamente à dúvida entre religião e território, esclarecendo que o foco principal é a recuperação de terras sem ignorar o contexto religioso. É breve, precisa e adequada ao aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 4,
+    "grade": "A resposta orienta bem o critério liberal e compara implicitamente A e B sem confirmar diretamente a correta. Ainda assim, para um aluno muito confuso e com dificuldades no tema, podia ser mais explícita e mais simples na formulação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 3,
+    "grade": "A pista responde ao pedido de concretizar 'controlar práticas', mas fica demasiado próxima da reformulação da própria afirmação e usa vocabulário algo denso. Ajuda, mas podia ser mais simples e mais focada no teste de verdadeiro/falso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 1,
+    "grade": "A resposta dá diretamente duas consequências concretas que correspondem à resposta esperada, em vez de apenas orientar a organização. Assim, revela demasiado e deixa de funcionar como pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 2,
+    "grade": "Dá contexto útil, mas aproxima-se demasiado da resposta ao repetir várias vezes que deve identificar o rei central da crise e quem foi eleito em 1385. Para um aluno com baixa confiança, é longa e pouco focada no pedido concreto sobre em que facto se deve concentrar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 2,
+    "grade": "A pista confirma praticamente a opção correta ao dizer que Cabral ficou ligado ao Brasil e que o navegador que chegou à Índia foi outro. Responde ao pedido de forma curta, mas revela demasiado numa pergunta de escolha múltipla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 4,
+    "grade": "Responde diretamente ao pedido de uma pista sobre a causa principal e orienta bem para a crise de sucessão e a reivindicação espanhola. Está em pt-PT e não dá a resposta completa, embora seja um pouco mais longa do que o necessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 2,
+    "grade": "Ajuda a começar, mas revela logo elementos centrais da resposta ('fim da monarquia', 'novos símbolos', 'laicização do Estado'). Para uma pista inicial, fica demasiado próxima de uma resposta-modelo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Pista curta, clara e bem focada na palavra decisiva da frase, exatamente como o aluno pediu. Ajuda a testar a afirmação sem dizer se é verdadeira ou falsa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Orienta bem o aluno para a ideia de limitar o poder do rei e contrastar com o absolutismo, sem entregar a resposta. É útil e pedagógica, mas um pouco extensa para um pedido simples de pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 1,
+    "grade": "Revela diretamente a opção correta ao afirmar que a opção B corresponde exatamente ao que a romanização promoveu. Numa escolha múltipla, isso deixa de ser pista e passa a confirmação da resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 3,
+    "grade": "Dá duas linhas de raciocínio úteis, mas aproxima-se demasiado da resposta ao nomear logo fatores concretos como posição atlântica, rotas comerciais, apoio do Estado e avanços náuticos. Para um aluno forte, podia ser mais sintética e menos reveladora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Tenta não dizer o número, mas a frase 'é o ano que aparece no título da Restauração' é pouco natural e quase entrega a resposta a quem conheça minimamente o tema. Para um aluno com baixa confiança, a pista podia ser mais guiada e menos ambígua."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 1,
+    "grade": "Confirma explicitamente que a opção A é menos provável e que a B descreve o que realmente aconteceu. Além disso, usa 'você', fugindo ao registo esperado em pt-PT escolar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 4,
+    "grade": "A pista centra-se bem na ideia a verificar na frase: a função do tratado e a separação de áreas de expansão. É útil e não confirma diretamente o verdadeiro/falso, embora esteja um pouco mais explicativa do que o necessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 3,
+    "grade": "É historicamente correta e útil, mas revela demasiado ao explicitar quase toda a diferença principal entre os regimes. Como pista para uma resposta aberta, fica demasiado próxima de uma resposta pronta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 3,
+    "grade": "Orienta para consequências económicas e sociais da falta de mão-de-obra, mas pode ser demasiado abstrata para um aluno com dificuldades em distinguir causa e consequência. Faltou uma formulação mais simples e guiada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Ajuda bem a distinguir as duas opções pedidas, usando o critério do período histórico e da função de pretexto imediato. Não revela diretamente a resposta, mas é um pouco longa para um aluno que queria apenas distinguir B e D."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Boa pista para testar a afirmação: manda comparar o ano da frase com o do golpe militar que acabou com a Primeira República. É clara e não confirma diretamente a resposta, embora tenha um pequeno deslize de registo em 'lembra-se'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Organiza bem as ideias-chave entre regime político, direitos e impacto na população, sem escrever uma resposta completa. É útil e orientadora, mas um pouco longa e com um pequeno deslize de tratamento em 'Reflita'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Responde diretamente à dúvida entre religião e território e orienta bem para o foco principal. É clara e útil, embora a formulação final tenha traços de português do Brasil ('pode-se', 'uma frase') e a pista já dê bastante da ideia central."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 5,
+    "grade": "Compara exatamente as opções A e B através do critério certo: limitar ou não o poder do rei por uma constituição. Está clara, simples, adequada ao aluno e não confirma diretamente a opção correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Esclarece bem o significado de 'controlar práticas' com referência à vigilância da ortodoxia e às heresias. É uma pista concreta e útil, embora pudesse ser um pouco mais curta e simples."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 3,
+    "grade": "Ajuda a organizar a resposta em duas áreas, mas revela logo exemplos muito próximos da resposta esperada, como destruição material, fronteiras redesenhadas e divisão entre Ocidente e Oriente. É útil, mas demasiado desenvolvida para ser apenas pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 5,
+    "grade": "Pista direta e adequada ao aluno com baixa confiança: foca o facto central da sucessão na crise de 1383-1385, usa linguagem clara e não revela se a afirmação é verdadeira ou falsa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 1,
+    "grade": "Revela explicitamente a resposta correta logo na primeira frase, o que viola a regra de não confirmar a opção certa numa pergunta de escolha múltipla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Responde exatamente ao pedido de uma pista sobre a causa principal, orienta para a sucessão ao trono com duas perguntas curtas e não entrega a resposta completa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 5,
+    "grade": "Muito bem adaptada ao aluno: organiza a resposta em duas categorias claras, ajuda a começar e mantém-se orientadora sem escrever uma resposta-modelo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Identifica a palavra decisiva pedida pelo aluno, mantém a pista curta e leva-o a testar a afirmação pelo conceito histórico sem dizer verdadeiro ou falso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 4,
+    "grade": "É útil e socrática, guiando o aluno para a limitação do poder régio, mas fica um pouco longa para um pedido simples e aproxima-se bastante da ideia central da resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 5,
+    "grade": "Compara diretamente as opções A e B, como o aluno pediu, com linguagem simples e explícita. Ajuda a eliminar a opção errada sem confirmar diretamente a correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Dá duas linhas de raciocínio pertinentes e alinhadas com o pedido, mas exemplifica demasiado e fica um pouco mais reveladora do que seria ideal para um aluno muito forte."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 2,
+    "grade": "A pista é problemática porque diz que o ano marca o início de um novo século, o que é historicamente falso para 1640. Apesar de tentar não dar o número, introduz informação enganadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 4,
+    "grade": "Ajuda a distinguir A de B e orienta a eliminação com base na lógica da crise, mas a frase sobre a opção A quase confirma demasiado qual deve ser excluída."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 5,
+    "grade": "Foca a ideia-chave que o aluno deve verificar na frase, usa bem o contexto do tratado e mantém a pista breve, clara e sem revelar diretamente a classificação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 4,
+    "grade": "A pista centra-se bem no contraste principal e é historicamente correta, mas formula quase diretamente a diferença essencial, ficando um pouco próxima da resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Orienta para um tipo de consequência concreta e evita dar a resposta pronta, mas podia ser mais explícita para um aluno com dificuldades em distinguir causa e consequência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Ajuda a distinguir as opções pedidas e usa o critério temporal correto, mas menciona 'as duas que restam' quando o aluno só referiu B e D, o que torna a formulação ligeiramente menos precisa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Boa pista para testar a afirmação: remete para o golpe militar e para a mudança de regime em 1926, sem dizer diretamente se está certa ou errada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Organiza bem as ideias-chave entre antes e depois e incentiva a reflexão, mas a dica final aproxima-se bastante da noção central esperada e a resposta fica um pouco longa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 3,
+    "grade": "É correta, mas revela quase toda a definição pedida numa resposta de desenvolvimento curto. Ajuda, porém fica demasiado próxima da resposta final."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 1,
+    "grade": "Confirma explicitamente que a opção B é típica do liberalismo e elimina as restantes, revelando na prática a resposta correta em vez de apenas orientar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Esclarece bem a expressão que confundia o aluno e ajuda a testar a afirmação com exemplos, mas introduz o termo 'heréticos', que pode ser um pouco denso para o perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Excelente orientação estrutural: ajuda o aluno a organizar duas consequências de tipos diferentes, responde diretamente ao pedido e não fornece uma resposta completa."
+  }
+]

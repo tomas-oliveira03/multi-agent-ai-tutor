@@ -29,7 +29,9 @@
     "test:orchestrator": "ts-node -r tsconfig-paths/register src/tests/OrchestratorAgent/test-suite.ts",
     "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",
-    "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts"
+    
+    "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts",
+    "test:question:judge": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/judge.ts"
   },
   "keywords": [],
   "author": "",

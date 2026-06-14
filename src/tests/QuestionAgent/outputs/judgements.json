@@ -1,0 +1,1682 @@
+[
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 4,
+    "grade": "A afirmação está correta e clara, e termina adequadamente com a instrução de verdadeiro ou falso. Porém, a ordem invertida (instrução antes da afirmação) é ligeiramente menos natural em pt-PT e para um aluno com dificuldades; o formato convencional seria apresentar primeiro a afirmação e depois a instrução. Não revela a resposta e mantém o objetivo pedagógico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 4,
+    "grade": "A reformulação é clara, natural e as opções estão apresentadas corretamente no formato pedido. A mudança de 'chegou à Índia por via marítima' para 'descobriu a rota marítima' é ligeiramente menos precisa historicamente, mas não compromete o objetivo. Adequada ao perfil intermédio."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 1,
+    "grade": "A resposta mistura dois tipos de pergunta de forma incoerente: pede uma resposta escrita ('explica de forma clara e concisa') e termina com 'Verdadeiro ou Falso', o que é contraditório e confuso. Além disso, pede 'razões políticas e económicas' orientando demasiado a resposta e alargando o foco além do original. Não serve como enunciado utilizável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 1,
+    "grade": "A resposta fornece pistas diretas sobre a resposta correta ao mencionar explicitamente 'os símbolos nacionais' e 'o papel da Igreja Católica', o que coincide exatamente com a resposta modelo. Termina ainda com 'Verdadeiro ou Falso', o que é completamente inadequado para uma pergunta open_ended. Falha graves de tipo e de não revelar pistas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 2,
+    "grade": "A afirmação acrescenta informação explicativa ('o governo exercia controlo... restringindo a liberdade de expressão e informação') que orienta excessivamente e dá pistas claras sobre a resposta correta, retirando a necessidade de reflexão ao aluno. Para um aluno forte este scaffolding é ainda mais inadequado. O formato true_false está respeitado, mas o conteúdo compromete a avaliação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 5,
+    "grade": "Pergunta bem reformulada, natural em pt-PT, que mantém o foco no objetivo político da Revolução Liberal de 1820. A instrução 'explicando de forma concisa' é adequada para uma short_answer e ajuda o aluno intermédio sem revelar a resposta. Respeita o tipo e o perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 1,
+    "grade": "A resposta omite a opção C ('Fim da agricultura'), apresentando apenas três das quatro opções, o que viola as regras do tipo multiple_choice. Termina ainda com 'Verdadeiro ou Falso', o que é completamente incorreto para este tipo de pergunta. Falhas graves de formato e de completude das opções."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 5,
+    "grade": "Reformulação excelente para o perfil do aluno: direta, sem scaffolding excessivo, adequada ao nível avançado e ao estilo socratic/formal. Mantém exatamente o objetivo pedagógico (dois fatores, expansão marítima, século XV) e respeita o tipo open_ended sem dar pistas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 4,
+    "grade": "A pergunta é clara, simples e bem adaptada ao perfil de aluno com confiança baixa. A instrução 'Responde com o número do ano' é útil e explícita. Perde um ponto por não mencionar 'Portugal' de forma que ancora o acontecimento com clareza para um aluno que mistura eventos — 'recuperou a sua independência' é ligeiramente menos preciso do que nomear a 'Restauração da Independência'."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 4,
+    "grade": "A reformulação está correta, as opções estão todas presentes e bem ordenadas. A formulação é clara e adequada ao perfil intermédio. Perde um ponto por não seguir exatamente o formato 'A) ... B) ...' com quebras de linha, apresentando as opções em linha corrida, o que dificulta ligeiramente a leitura."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 3,
+    "grade": "A afirmação está correta e o formato true_false é respeitado. No entanto, acrescenta informação explicativa ('servindo como um acordo diplomático para evitar conflitos territoriais') que não estava no original e que orienta o aluno em excesso, podendo funcionar como pista. Para um aluno com dúvidas sobre objetivos diplomáticos, isto é especialmente problemático."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 1,
+    "grade": "A resposta combina indevidamente dois tipos de pergunta: começa com um enunciado open_ended válido e termina com uma afirmação no formato true_false que revela parcialmente a resposta correta ('limitou significativamente o poder do rei, estabelecendo um sistema parlamentar baseado na separação de poderes'). Completamente inutilizável como enunciado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 3,
+    "grade": "A reformulação é funcional e mantém o objetivo pedagógico. No entanto, para um aluno com dificuldade em distinguir causa e consequência e que precisa de formulações muito claras, a pergunta poderia ser mais explícita (por exemplo, pedindo 'em 1 a 2 frases' ou reforçando 'uma única consequência'). Falta também a instrução explícita de resposta curta exigida pelo tipo short_answer."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 1,
+    "grade": "A resposta mistura os tipos de pergunta: apresenta opções de múltipla escolha (A a D) e termina com 'Verdadeiro ou Falso', o que é contraditório e torna o enunciado inutilizável. As opções também não estão formatadas com quebras de linha adequadas. Falha grave de tipo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 4,
+    "grade": "A reformulação é clara, curta e adequada ao perfil do aluno. A afirmação está correta e o formato true_false é respeitado. Perde um ponto por apresentar a afirmação sob a forma de pergunta direta ('começou em 1926?'), o que é ligeiramente menos adequado para o formato true_false, que pede uma afirmação declarativa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 2,
+    "grade": "A resposta dá pistas muito diretas sobre a resposta correta ao afirmar explicitamente que o 25 de Abril 'pôs fim a décadas de ditadura, permitindo o regresso à democracia e abrindo caminho para mudanças significativas', revelando o conteúdo central que o aluno deveria desenvolver. O enunciado compromete seriamente a avaliação ao substituir parte da resposta esperada pela própria pergunta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 5,
+    "grade": "Reformulação excelente: direta, clara, em pt-PT natural, adequada ao perfil seguro e sintético do aluno. Mantém o objetivo pedagógico (definição de Reconquista Cristã) e respeita o tipo short_answer sem excesso de orientação nem pistas. A adição de 'durante a Idade Média' é um bom contexto sem ser pista."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 1,
+    "grade": "A resposta omite completamente as opções A, B, C e D, violando a regra fundamental do tipo multiple_choice que exige apresentar todas as opções. Pede ao aluno que 'indique o número correspondente' quando as opções são identificadas por letras. Inutilizável como enunciado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 3,
+    "grade": "O formato true_false é respeitado e a afirmação é clara. No entanto, a reformulação acrescenta detalhe explicativo ('vistas como desviantes em relação às crenças religiosas estabelecidas pela Igreja Católica') que não estava no original e que pode funcionar como orientação excessiva. Para o perfil intermédio, uma afirmação mais direta seria mais adequada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 3,
+    "grade": "A reformulação é funcional e mantém o objetivo pedagógico, mas é demasiado idêntica ao original sem qualquer adaptação ao perfil do aluno, que precisa de formulações claras e estruturadas para respostas mais desenvolvidas. Não há scaffolding nem instrução sobre o desenvolvimento esperado, o que seria importante para este aluno de nível intermédio com dificuldades em manter o foco."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 5,
+    "grade": "Reformulação clara, curta e direta, adequada ao perfil de baixa confiança. A afirmação é apresentada de forma simples e termina corretamente com 'Verdadeiro ou Falso.' Não revela a resposta nem dá pistas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 1,
+    "grade": "A resposta gerada revela explicitamente a resposta correta ('A resposta correta é B.'), o que invalida completamente o enunciado como instrumento de avaliação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 3,
+    "grade": "A introdução 'Em 1580, Portugal ficou sob o domínio dos Filipes devido a uma combinação de fatores políticos, económicos e sociais' orienta demasiado a resposta e antecipa parte do que se pede. Para um aluno forte, o enunciado devia ser mais direto e menos guiado. O pedido de resposta curta em 1-2 frases é adequado ao tipo, mas a formulação inicial prejudica a qualidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 3,
+    "grade": "A reformulação preserva o foco temático e é clara, mas para um aluno com dificuldades em organizar respostas longas (open_ended), faltam orientações mais explícitas sobre o que desenvolver. O enunciado fica genérico e pouco estruturado para o perfil indicado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Reformulação correta, clara e bem adaptada a um aluno forte. A afirmação está bem formulada e termina corretamente com 'Verdadeiro ou Falso?'. A adição de 'era uma prática comum' é ligeiramente mais orientadora do que o necessário para este perfil, mas não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 2,
+    "grade": "A frase está mal construída e é confusa: 'procurou, principalmente, alcançar qual era o objetivo político mais importante' combina duas estruturas sintáticas incompatíveis, tornando o enunciado difícil de interpretar. Para um aluno que já confunde datas e objetivos políticos, esta formulação não é adequada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 1,
+    "grade": "O enunciado revela claramente a resposta correta antes de apresentar as opções ('teve como consequência principal a difusão do latim e das obras públicas'), o que inviabiliza completamente a sua utilização como pergunta de avaliação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 4,
+    "grade": "A reformulação está bem escrita e adequada ao perfil de aluno muito forte. A pergunta é clara e pede análise. O tom informal 'Poderias explicar' é ligeiramente menos formal do que o esperado para o perfil indicado, e 'grande aventura' é uma expressão pouco rigorosa para o contexto histórico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 3,
+    "grade": "A pergunta é compreensível e adequada ao perfil, mas o acrescento 'Tenta responder a esta pergunta de forma clara e concisa' é redundante e introduz ruído desnecessário. O cabeçalho 'Resposta curta:' parece um campo interno e não deve integrar o enunciado para o aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 2,
+    "grade": "As opções são apresentadas duas vezes seguidas, o que constitui um erro de formato grave que torna o enunciado confuso e não utilizável de forma adequada como instrumento de avaliação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 5,
+    "grade": "Reformulação limpa, direta e bem adequada ao perfil intermédio. A afirmação está clara, sem pistas da resposta, e termina corretamente com 'Verdadeiro ou Falso.' Mantém o objetivo pedagógico original."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 3,
+    "grade": "A reformulação preserva o objetivo pedagógico, mas orienta demasiado ao mencionar explicitamente 'a separação de poderes, os direitos dos cidadãos e o papel do rei', o que reduz a exigência analítica para um aluno avançado. Para o perfil indicado, o enunciado devia ser mais direto e menos estruturado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 3,
+    "grade": "O conteúdo é adequado e respeita o tipo short_answer, pedindo 1-2 frases. No entanto, o uso de negrito com asteriscos é inadequado para um enunciado escolar e não deve constar. A formulação é razoável mas tem este problema de formato."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 1,
+    "grade": "O enunciado mistura dois tipos de pergunta incompatíveis: apresenta-se como escolha múltipla mas termina com 'Verdadeiro ou Falso', o que cria uma contradição grave. As opções ficam sem instrução clara de seleção. Viola claramente as regras do tipo multiple_choice."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Reformulação clara, curta e direta, bem adaptada ao perfil de baixa confiança e atenção a afirmações curtas. A afirmação é simples e termina corretamente com 'Verdadeiro ou Falso.' Não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 2,
+    "grade": "O enunciado é excessivamente longo e contém duas perguntas distintas, o que confunde um aluno que já tem dificuldades a estruturar respostas. A instrução 'como se estivesses a apresentar um discurso' é inadequada ao contexto histórico escolar e afasta-se do objetivo pedagógico original."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 2,
+    "grade": "O enunciado contém um erro ortográfico grave e repetido ('Recoquinta' em vez de 'Reconquista'), o que compromete a credibilidade e utilidade do enunciado. Além disso, a introdução explicativa antes da pergunta dá pistas sobre a resposta esperada, o que é inadequado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 1,
+    "grade": "O enunciado usa um registo completamente inapropriado para alunos do ensino básico ('o senhor/senhora está a analisar'), as opções são repetidas duas vezes e a formulação inicial é confusa. Falha em múltiplas dimensões: perfil, formato e adequação pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 3,
+    "grade": "A reformulação é aceitável e respeita o tipo true_false, terminando com 'Verdadeiro ou Falso.' No entanto, contém um erro tipográfico ('Iinquisição') que prejudica a qualidade do enunciado. O conteúdo e o foco estão preservados."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 4,
+    "grade": "A reformulação está bem escrita, mantém o objetivo pedagógico e orienta adequadamente um aluno que precisa de estrutura para respostas longas. A contextualização inicial é útil sem revelar a resposta. Perde um ponto por ser ligeiramente extensa e por 'moldaram a Europa no pós-guerra' poder ser visto como uma pista temática sobre o tipo de consequências esperadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 1,
+    "likert": 4,
+    "grade": "A reformulação está clara, em pt-PT, respeita o formato true_false e adapta-se ao perfil com frases curtas. O \"Vamos a isto!\" é encorajador e adequado ao tom. Perde um ponto porque a expressão \"Analisa a seguinte frase\" acrescenta uma instrução analítica que pode confundir um aluno com dificuldades com frases longas; para este perfil, bastaria apresentar a afirmação diretamente antes do 'Verdadeiro ou Falso'."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Reformulação limpa, direta e em pt-PT correto. Mantém o objetivo pedagógico, apresenta as opções no formato correto, não dá pistas e adapta-se bem ao perfil direto e sem texto extra. Sem problemas assinaláveis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Adequada ao perfil de aluno forte e autónomo: formulação formal, direta e sem scaffolding excessivo. Pede explicitamente uma ou duas frases, respeitando o tipo short_answer. Preserva o objetivo histórico sem revelar a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 4,
+    "likert": 3,
+    "grade": "A intenção é correta e o tom encorajador é adequado ao perfil. No entanto, \"Força, vais conseguir!\" logo no início é algo excessivo e pode soar forçado. A instrução de apoio no final — \"tenta descrever alterações que tenham ocorrido em diferentes áreas\" — aproxima-se de uma pista à estrutura da resposta esperada, o que compromete parcialmente a neutralidade. Para um aluno com domínio frágil, algum scaffolding é válido, mas esta formulação excede o limite ao sugerir explicitamente a dimensão de análise."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Reformulação excelente para o perfil de aluno seguro e competente: sem scaffolding, sem introdução desnecessária, apresenta diretamente a afirmação e termina com 'Verdadeiro ou Falso'. Perfeita adequação ao tipo e ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Boa reformulação, adequada ao perfil intermédio com alguma orientação. A formulação socrática é coerente com o preferedStyle. Perde um ponto porque a estrutura com \"Para compreendermos melhor as mudanças ocorridas na época\" é uma introdução contextual ligeiramente desnecessária e menos natural em pt-PT escolar; a pergunta poderia ser mais direta sem perder adequação ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 7,
+    "likert": 4,
+    "grade": "Boa adaptação ao perfil de nível 1 com linguagem simples e tom encorajador. As opções estão corretamente formatadas. Perde um ponto porque \"Tenta identificar\" e \"Força, tu consegues!\" estão intercalados no enunciado de forma um pouco fragmentada, tornando a frase principal menos fluida; o encorajamento a meio do enunciado pode distrair em vez de ajudar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 8,
+    "likert": 5,
+    "grade": "Excelente para o perfil de aluno muito forte: formulação formal, socrática e sem orientação excessiva. Pede explicitamente dois fatores e um parágrafo desenvolvido, respeitando o tipo open_ended. Sem pistas sobre a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 9,
+    "likert": 4,
+    "grade": "A reformulação é clara, curta e adequada ao perfil de aluno com confiança baixa. Pede uma resposta curta de forma explícita. Perde um ponto porque a pergunta está formulada de forma interrogativa direta com \"Consegues indicar...\", o que é aceitável mas ligeiramente menos natural do que uma formulação imperativa para um enunciado escolar; além disso, para um aluno que mistura acontecimentos no tempo, poderia ser útil focar ainda mais o pedido numa única ideia concreta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Formulação limpa, direta e em pt-PT natural. Respeita o tipo multiple_choice com as opções no formato correto, mantém o objetivo pedagógico sem pistas e é bem calibrada para o perfil intermédio sem excesso de simplificação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 11,
+    "likert": 5,
+    "grade": "Clara, objetiva e em pt-PT correto. Apresenta a afirmação de forma neutra e termina corretamente com 'Verdadeiro ou Falso'. Adequada ao perfil intermédio sem scaffolding excessivo. Sem problemas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Excelente para o perfil avançado: sem scaffolding desnecessário, formulação formal e direta, pede um parágrafo desenvolvido e mantém o foco na distinção analítica entre os dois regimes. Sem pistas sobre a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Tom encorajador adequado ao perfil e formulação curta e clara. Pede explicitamente uma ou duas frases. A palavra \"resultado\" usada em alternativa a \"consequência\" é uma boa simplificação para o nível do aluno. Perde um ponto porque a formulação interrogativa \"Consegues dizer-me...\" é menos natural em contexto de enunciado escolar escrito do que uma formulação imperativa, podendo parecer informal para um item de avaliação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Reformulação muito boa: direta, clara, em pt-PT correto, com as opções no formato adequado. Mantém o objetivo de identificar o pretexto imediato sem dar pistas. Bem calibrada para o perfil intermédio que confunde alianças e países."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Tom encorajador adequado ao perfil de aluno inseguro, com uma afirmação curta e clara antes do 'Verdadeiro ou Falso'. Sem scaffolding excessivo, sem pistas. Bem adaptada ao tipo e ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Boa reformulação com tom encorajador e orientação estruturante adequada ao perfil. A instrução final — \"tenta pensar no que mudou na vida das pessoas e na organização do país\" — é um scaffolding útil para um aluno que precisa de ajuda a estruturar. Perde um ponto porque a dica de organização é suficientemente específica para sugerir as dimensões da resposta esperada (liberdades individuais e organização política), aproximando-se de uma pista indevida."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 17,
+    "likert": 2,
+    "grade": "O conteúdo da pergunta está correto e o tipo short_answer é respeitado. No entanto, a resposta usa \"Explique\" e \"redigindo a sua resposta\" em tratamento de terceira pessoa (registo formal de adulto), o que é inadequado para um aluno do 3.º ciclo e inconsistente com o pt-PT escolar deste nível. Constitui uma falha clara de adaptação ao perfil e de adequação ao contexto pedagógico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 18,
+    "likert": 3,
+    "grade": "A adaptação ao perfil de aluno com dificuldades de vocabulário político é razoável, e as opções estão bem formatadas. Contudo, a separação entre o enunciado introdutório e as opções — com dois blocos de texto distintos — torna o item menos fluido do que o esperado. Além disso, \"Lê com atenção as seguintes frases\" antes das opções é uma instrução redundante que cria ruído. O encorajamento \"Tu consegues encontrar a resposta certa!\" é excessivo e pode ser percebido como condescendente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Reformulação clara, natural e em pt-PT correto. A afirmação foi ligeiramente simplificada de forma adequada ao perfil sem perder o sentido histórico. Termina corretamente com 'Verdadeiro ou Falso'. Bem calibrada para o perfil intermédio."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma4:31b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Reformulação clara e adequada ao tipo open_ended, pedindo explicitamente dois pontos num parágrafo. Em pt-PT correto e sem pistas. Perde um ponto porque \"assegurando que descreves cada ponto de forma detalhada e organizada\" é uma instrução de meta-escrita que, apesar de útil para o perfil, torna a frase final um pouco pesada e menos natural como enunciado escolar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 5,
+    "grade": "A afirmação está formulada de forma clara e direta, adequada ao perfil de confiança baixa e dificuldades com frases longas. Termina corretamente com 'Verdadeiro ou Falso?' e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 4,
+    "grade": "A reformulação está correta, clara e bem adaptada ao perfil. As opções estão bem apresentadas. A mudança de 'Assinala' para pergunta aberta é ligeiramente menos direta para um aluno que prefere ir direto ao assunto, mas funciona bem."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 4,
+    "grade": "Pergunta clara, bem formulada em pt-PT e adequada ao perfil de aluno forte. O pedido de resposta breve está explícito. Perde um ponto por 'Responde de forma breve' ser uma instrução um pouco genérica para um tipo short_answer — poderia explicitar '1 a 2 frases' para maior precisão."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 2,
+    "grade": "A reformulação orienta demasiado ao indicar explicitamente 'áreas política, social e económica', o que constitui uma pista indevida sobre o conteúdo da resposta esperada. Além disso, a frase de encorajamento final ('Estou aqui para te apoiar') é uma instrução artificial que não deve integrar o enunciado. O tom de scaffolding excessivo compromete a avaliação da competência."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "Afirmação limpa, direta e sem excesso de orientação, adequada ao perfil de aluno forte. Termina com 'Verdadeiro ou Falso.' conforme a regra. Não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 4,
+    "grade": "A pergunta está bem formulada e pede explicitamente 1 a 2 frases. Adequada ao perfil intermédio. Perde um ponto por ser ligeiramente menos guiada do que o esperado para um aluno que confunde objetivos políticos — o estilo socratic do perfil sugeria uma formulação com ligeiro enquadramento."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 5,
+    "grade": "A frase introdutória contextualiza bem a pergunta sem revelar a resposta, adequando-se ao perfil de bases frágeis e vocabulário limitado. As opções estão bem apresentadas e a linguagem é simples e clara."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 4,
+    "grade": "Pergunta bem construída, sem excesso de guia, adequada ao perfil de aluno muito forte. O pedido de parágrafo está explícito. Perde um ponto por não explorar o estilo socrático preferido pelo aluno, que poderia tornar a formulação ligeiramente mais estimulante intelectualmente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 5,
+    "grade": "Pergunta direta, clara e focada numa única ideia central, bem adaptada ao aluno que mistura acontecimentos. O pedido de resposta breve está presente e a formulação não dá pistas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 5,
+    "grade": "Reformulação clara e natural, adequada ao perfil intermédio sem simplificação excessiva. Opções bem apresentadas e sem pistas indevidas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 5,
+    "grade": "A afirmação está reformulada de forma natural e clara, mantém o sentido histórico original e termina corretamente com 'Verdadeiro ou Falso?'. Adequada ao perfil intermédio com dúvidas sobre objetivos diplomáticos."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 5,
+    "grade": "Pergunta bem formulada, com tom formal e sem scaffolding excessivo, adequada ao perfil de aluno avançado. O pedido de parágrafo está explícito e o foco analítico é preservado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 4,
+    "grade": "A pergunta está clara e bem adaptada ao perfil, pedindo resposta breve. Contudo, a mudança de 'Explica' para 'Qual foi' reduz ligeiramente a exigência de compreensão (bloomLevel 'understand'), aproximando-se mais de uma pergunta de memória, o que não corresponde inteiramente ao objetivo pedagógico original."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 5,
+    "grade": "Reformulação direta e bem organizada, adequada ao perfil. Opções apresentadas corretamente. Não dá pistas e mantém o foco no pretexto imediato da guerra."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 5,
+    "grade": "Afirmação clara e direta, com linguagem simples adequada ao aluno que confunde regimes políticos. Termina corretamente com 'Verdadeiro ou Falso?' e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 3,
+    "grade": "A reformulação é razoável e encoraja a resposta desenvolvida, mas a instrução 'Tenta abordar as mudanças políticas e sociais' constitui uma pista sobre o conteúdo esperado, comprometendo a avaliação autónoma. Para um aluno que precisa de orientação estrutural sem pistas, bastaria indicar que deve desenvolver a resposta num parágrafo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "Pergunta direta, concisa e bem formulada em pt-PT, adequada ao perfil de aluno seguro com preferência por enunciados breves. O pedido de resposta breve está presente e o objetivo histórico é mantido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 4,
+    "grade": "Pergunta clara e bem apresentada, com opções legíveis, adequada ao perfil. Perde um ponto por não incluir qualquer enquadramento ou frase introdutória que apoiasse o aluno com dificuldades em vocabulário político abstrato, como seria esperado num perfil com 'preferedDetail: long' e bases frágeis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "A afirmação está reformulada de forma natural e clara, sem complexidade desnecessária, adequada ao perfil. Termina corretamente com 'Verdadeiro ou Falso?' e não revela a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 5,
+    "grade": "Reformulação clara e estruturada, com pedido explícito de parágrafo e de explicação de cada consequência, bem adaptada ao aluno que precisa de foco em respostas longas. Não dá pistas e mantém o objetivo analítico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 4,
+    "grade": "A afirmação está bem formulada e termina corretamente com 'Verdadeiro ou Falso.', respeitando o tipo true_false. No entanto, o título honorífico 'D.' foi omitido ('João I' em vez de 'D. João I'), o que constitui uma pequena imprecisão histórica. A formulação é clara e adequada ao perfil de baixa confiança, embora não acrescente scaffolding explícito que seria esperado para este aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Reformulação correta e natural em pt-PT, com as opções apresentadas uma única vez no formato adequado. O objetivo pedagógico é mantido, não há pistas da resposta, e a pergunta é direta e clara, adequada ao perfil intermédio que prefere ir ao essencial sem excesso de texto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Pergunta clara, direta e bem calibrada para um aluno forte e autónomo. Respeita o tipo short_answer com a indicação explícita de '1–2 frases', mantém o objetivo histórico sem dar pistas, e a formulação concisa é adequada ao perfil de nível alto e preferência por enunciados breves."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 2,
+    "grade": "A resposta sobrecarrega o enunciado com instruções excessivas ('pelo menos três transformações', 'organiza as ideias em tópicos'), ultrapassando claramente o pedido original e alterando a competência avaliada. Para um aluno com dificuldade em organizar respostas longas, este enunciado é contraproducente. Além disso, a instrução 'Organiza as ideias em tópicos ou frases claras para facilitar a escrita' é uma meta-instrução desnecessária que não integra a pergunta de forma natural."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 3,
+    "grade": "A afirmação está correta e o 'Verdadeiro ou Falso.' está presente, mas a construção 'A frase a seguir é verdadeira ou falsa: [afirmação]. Verdadeiro ou Falso.' é redundante e pouco natural em pt-PT. Para um aluno seguro e com domínio forte do tema, a formulação deveria ser mais limpa e direta, sem a introdução desnecessária."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Reformulação clara e bem adaptada ao perfil intermédio, mantendo o objetivo histórico. A segunda frase ('Pense em que mudança política a revolução pretendia alcançar.') orienta sem revelar a resposta, adequando-se ao perfil. Pequena perda: o uso de 'Explique' (com maiúscula isolada no imperativo) e a mistura de registo europeu com 'Explique' em vez da forma mais natural 'Explica' para este nível escolar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 3,
+    "grade": "As opções estão apresentadas corretamente e o conteúdo histórico é preservado. No entanto, a instrução duplicada ('Leia atentamente cada alternativa e escolha a opção que melhor descreve essa consequência' e depois 'Escolha a opção correta.') é redundante e pouco natural. O uso de 'Leia' e 'Escolha' (imperativo formal) pode ser menos adequado ao perfil de aluno do 7.º ano. Para um aluno de nível 1, o enunciado poderia ser mais direto e simples."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 4,
+    "grade": "O conteúdo histórico e o tipo open_ended são respeitados. A formulação interrogativa com 'Poderá indicar' é ligeiramente menos natural e firme do que o esperado para um enunciado pedagógico; seria mais adequado um imperativo direto. O pedido de parágrafo está correto. Adequado ao perfil avançado, mas o tom interrogativo perde alguma assertividade esperada num enunciado formal."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 4,
+    "grade": "Reformulação clara e direta, adequada ao perfil de baixa confiança. A referência ao 'fim da União Ibérica' contextualiza sem revelar a resposta e ajuda um aluno que mistura acontecimentos próximos. Pequena questão: 'Responda' em vez de 'Responde' quebra ligeiramente a coerência do registo em pt-PT para este nível; além disso, 'uma frase curta' é suficiente mas o tipo pede explicitamente uma resposta curta de 1 a 2 frases."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 4,
+    "grade": "Reformulação funcional, clara e bem estruturada para o perfil intermédio. As opções estão corretas e o objetivo histórico é preservado. Perde um ponto por 'Selecciona' com grafia desatualizada (acordo ortográfico atual: 'Seleciona'), o que constitui uma pequena imprecisão linguística em pt-PT contemporâneo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 5,
+    "grade": "Afirmação clara e natural, terminando com 'Verdadeiro ou Falso?' em conformidade com o tipo. O conteúdo histórico é mantido com precisão, sem pistas da resposta. A formulação simples e direta é bem calibrada para o perfil intermédio com dúvidas sobre objetivos diplomáticos."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 4,
+    "grade": "O objetivo pedagógico e o tipo open_ended são respeitados, com pedido explícito de parágrafo desenvolvido. No entanto, 'aspectos' e 'em um' são formas não conformes com o português europeu (pt-PT usa 'aspetos' e 'num'). Para um aluno avançado e formal, estas imprecisões ortográficas e de registo são notáveis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 2,
+    "grade": "O enunciado contém 'Boa! Tente responder.' no final, o que é um comentário de encorajamento fora do enunciado e viola a regra de não fazer comentários. Além disso, 'Cite' e 'em uma frase' são expressões de português do Brasil, não de pt-PT. Para um aluno com dificuldades, este ruído e o registo errado prejudicam a qualidade do enunciado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Reformulação natural, clara e bem adaptada ao perfil intermédio. As opções estão corretamente apresentadas, o objetivo histórico é preservado, não há pistas da resposta e a formulação é direta e sem ruído desnecessário. Adequado ao aluno que responde melhor a perguntas organizadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Afirmação clara, direta e natural em pt-PT, terminando com 'Verdadeiro ou Falso?' Adequada ao perfil de aluno com insegurança no tema, que mantém a atenção em afirmações curtas. O objetivo histórico é mantido sem pistas e a formulação é simples e objetiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 3,
+    "grade": "O objetivo histórico e o tipo open_ended são preservados, mas o enunciado é excessivamente longo e orientador para um aluno que precisa de estrutura sem que lhe seja dada em excesso. A instrução 'Considere, por exemplo, as transformações políticas, sociais e culturais' aproxima-se de pistas sobre a resposta. 'Boa sorte!' no final é uma adição desnecessária e informal. O uso de 'em um pequeno parágrafo' é registo brasileiro."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Reformulação clara, concisa e adequada ao perfil de aluno seguro que prefere enunciados breves. O tipo short_answer é respeitado com a indicação de '1‑2 frases'. Pequena perda: 'Explique' em vez de 'Explica' é menos natural para o registo escolar em pt-PT neste nível, mas é uma questão menor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Reformulação adequada, com as opções bem apresentadas e o objetivo histórico preservado. A pergunta é clara e o incentivo implícito em 'Escolhe a opção que consideras correta.' é natural e não revela a resposta. Ligeira perda: a frase introdutória poderia ser mais simples para um aluno com dificuldades em vocabulário político abstrato, mas no geral está bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Afirmação clara e natural, com reformulação ligeiramente mais direta do que o original ('tinha como objetivo controlar' em vez de 'procurava controlar'), sem perda de sentido histórico. Termina corretamente com 'Verdadeiro ou Falso.' Bem calibrada para o perfil intermédio sem excesso de complexidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 3,
+    "grade": "O conteúdo histórico e o tipo open_ended são respeitados, mas a reformulação é genérica e não aproveita o perfil do aluno, que beneficia de formulação estruturada e orientadora para respostas longas. Não há scaffolding que ajude a organizar as duas consequências pedidas. Além disso, 'em um pequeno parágrafo' é registo brasileiro (pt-PT: 'num pequeno parágrafo')."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 3,
+    "grade": "A reformulação acrescenta contexto ('disputa pelo trono entre Portugal e Castela') que não estava na pergunta original e que pode orientar indevidamente a resposta. Para um aluno de confiança baixa que precisa de frases curtas, a afirmação ficou mais longa e complexa do que o necessário. O formato 'Verdadeiro ou Falso?' está correto, mas a estrutura com negrito e quebra de linha é desnecessária e foge ao estilo simples recomendado pelo perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Reformulação clara, direta e bem adaptada ao perfil intermédio. A adição de 'pela primeira vez' preserva e até reforça o rigor histórico. As opções estão apresentadas corretamente por ordem e em formato adequado. Não revela a resposta nem dá pistas indevidas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 4,
+    "grade": "Pergunta bem formulada, natural e adequada a um aluno forte. Mantém o foco histórico e a competência avaliada. A expressão 'de forma concisa' alinha-se com o tipo short_answer. Perde um ponto por não explorar o estilo socrático indicado no perfil, mas é uma reformulação sólida e funcional."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 2,
+    "grade": "A reformulação é excessivamente guiada: impõe 'três alterações' e 'um exemplo concreto para cada uma', o que vai além do pedido original e altera a competência avaliada. O enunciado inclui instruções entre parênteses e comentários motivacionais ('Vamos lá!') que não devem constar. A estrutura torna-se confusa para um aluno que já tem dificuldade a organizar ideias, contradizendo o objetivo de simplificar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Reformulação excelente: a afirmação é clara, direta e sem pistas indevidas. O formato 'Verdadeiro ou Falso?' está correto. Adequada ao perfil de aluno seguro que prefere enunciados objetivos e sem excesso de orientação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 4,
+    "grade": "A reformulação é pertinente e adequada ao perfil intermédio com estilo socrático. O pedido de explicar 'o que mudaria no governo' acrescenta uma dimensão útil que ajuda o aluno a focar-se. Perde um ponto porque a formulação ligeiramente composta pode confundir um aluno que mistura datas e objetivos políticos, e o tipo short_answer ficaria mais claro com uma indicação explícita de brevidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 2,
+    "grade": "As opções foram reordenadas em relação ao original (A/B/C/D ficaram com conteúdos diferentes), o que viola a regra de apresentar as opções exatamente por ordem. Além disso, a opção D na reformulação corresponde à resposta correta (B no original) e está formulada de forma mais desenvolvida e positiva, funcionando como pista clara para o aluno. Isto constitui uma falha grave no tipo multiple_choice."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Boa reformulação para um aluno muito forte com estilo socrático. A expressão 'como um historiador' enquadra bem a tarefa analítica. Perde um ponto porque 'na tua opinião' pode sugerir subjetividade excessiva numa pergunta histórica de análise, e o enunciado fica ligeiramente mais longo do que o perfil 'short detail' recomenda."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 4,
+    "grade": "Reformulação clara, simples e adequada ao perfil de aluno com confiança baixa. A referência explícita ao 'período da União Ibérica' contextualiza bem sem dar a resposta. Perde um ponto porque 'Responde com uma data' é uma instrução entre parênteses integrada na frase, o que é aceitável, mas para este perfil seria mais natural integrar o pedido de forma ainda mais direta na própria formulação da pergunta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Excelente reformulação. As opções estão ligeiramente reformuladas de forma natural sem alterar o sentido, a pergunta é direta e clara, adequada ao perfil intermédio. Não há pistas indevidas e o formato multiple_choice está correto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 3,
+    "grade": "A afirmação reformulada acrescenta 'ou por descobrir' ao original, o que altera subtilmente o conteúdo histórico da pergunta. A expressão 'Estás de acordo ou não com esta afirmação?' é uma formulação pouco natural para um enunciado de verdadeiro/falso em pt-PT escolar. O formato termina com 'Verdadeiro ou Falso.' sem ponto de interrogação, o que é aceitável, mas a pergunta intermédia introduz ruído desnecessário."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Reformulação clara, bem calibrada para um aluno avançado. Pede explicitamente 'pelo menos dois aspetos', o que orienta sem simplificar. Mantém o foco histórico e a competência analítica. Tom formal e direto, adequado ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 5,
+    "grade": "Reformulação concisa e muito bem adaptada ao perfil. 'Com uma frase curta' delimita claramente a extensão esperada, ajudando um aluno que tem dificuldades em distinguir causa e consequência. Não dá pistas e mantém o objetivo pedagógico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Reformulação clara e bem ajustada ao perfil intermédio. 'Desencadeou diretamente' é mais preciso historicamente do que 'pretexto imediato', preservando o sentido sem simplificar. As opções estão corretas e por ordem. Não há pistas indevidas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Reformulação adequada ao perfil, com linguagem simples e objetiva. O uso de negrito em 'verdadeira' e 'falsa' pode ser útil para um aluno com dificuldades de atenção, mas é uma escolha discutível no formato de enunciado escolar. No geral é funcional e bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 2,
+    "grade": "O enunciado é excessivamente longo e inclui três sub-perguntas orientadoras que funcionam como pistas estruturais fortes ('Como estava Portugal antes?', 'Que mudanças concretas aconteceram?'), guiando demasiado a resposta e alterando a competência avaliada. A frase introdutória 'Para te ajudar a refletir, aqui está uma questão...' é um comentário meta que não deve constar de um enunciado. Viola a regra de não incluir instruções em parênteses ou comentários externos à pergunta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Reformulação direta e adequada ao perfil. A indicação 'de forma simples e direta' pode ser ligeiramente redundante para um aluno forte, mas é inócua. O negrito em 'Reconquista Cristã' ajuda a focar. Perde um ponto porque 'de forma simples' vai ligeiramente contra o perfil formal e exigente do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 3,
+    "grade": "As opções estão reformuladas com frases mais longas e explicativas, o que pode ajudar o aluno com dificuldades em vocabulário abstrato. No entanto, a opção B ficou notavelmente mais detalhada e positiva do que as restantes, o que a destaca visualmente e funciona como pista indevida. A apresentação das opções com linhas em branco entre elas também não é o formato padrão esperado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 1,
+    "grade": "A reformulação acrescenta um parágrafo explicativo extenso sobre o funcionamento da Inquisição e uma pergunta retórica intermédia ('o que achas que acontecia a quem não seguia as regras?') que orienta fortemente a resposta e vai muito além do que é pedido. Isto transforma o enunciado numa explicação com pistas, violando claramente as regras do tipo true_false e o princípio de não dar pistas indevidas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 2,
+    "grade": "A reformulação é demasiado extensa e scaffoldada para o nível pedido: sugere três áreas temáticas entre as quais escolher e decompõe a resposta em duas sub-perguntas numeradas, o que vai além de orientar e passa a estruturar a resposta pelo aluno. Viola a regra de não incluir instruções em parênteses (usa negritos e listas internas). Para um aluno intermédio que precisa de foco, este excesso de estrutura cria ruído em vez de clareza."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico e o formato de verdadeiro/falso, com linguagem clara. Tem apenas uma pequena imperfeição de naturalidade, porque a ordem mais habitual seria apresentar primeiro a afirmação e terminar com 'Verdadeiro ou Falso.'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 5,
+    "grade": "Reformula de forma clara e natural, mantém o objetivo da pergunta e apresenta as opções exatamente uma vez, por ordem e no formato correto. Está bem ajustada a um aluno que prefere ir direto ao essencial."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 1,
+    "grade": "Falha gravemente o tipo de pergunta: era de resposta curta e termina com 'Verdadeiro ou Falso.'. Além disso, altera o foco ao introduzir razões económicas e a anexação a Espanha, criando ruído e desvio face à intenção original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 2,
+    "grade": "A formulação é relativamente clara e até oferece alguma orientação útil ao perfil do aluno, mas viola claramente o tipo de pergunta ao terminar com 'Verdadeiro ou Falso.'. Também dá pistas excessivas ao sugerir áreas concretas da resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 2,
+    "grade": "Respeita o formato de verdadeiro/falso, mas reformula a afirmação de modo a dar uma pista muito forte para a resposta correta, explicando já o sentido de 'censura à imprensa'. Isso reduz o valor avaliativo do enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 4,
+    "grade": "Mantém bem o objetivo histórico e pede uma explicação concisa, adequada a resposta curta. Falta apenas explicitar de forma mais direta que a resposta deve ser curta, por exemplo em 1 a 2 frases."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 1,
+    "grade": "Está muito incompleta e incorreta para escolha múltipla: omite a opção C, apresenta só três opções, usa 'ou' de forma confusa e ainda termina com 'Verdadeiro ou Falso.'. Não serve como bom enunciado utilizável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 3,
+    "grade": "Preserva o conteúdo histórico e é clara, mas não pede explicitamente uma resposta mais desenvolvida, como seria esperado num item open_ended. Fica demasiado próxima da pergunta original e pouco ajustada ao perfil forte do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 4,
+    "grade": "É clara, direta e bem delimitada para um aluno com baixa confiança. O único ponto menos conseguido é não pedir explicitamente uma resposta curta, embora a instrução 'Responde com o número do ano' ajude bastante."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 5,
+    "grade": "Mantém com precisão o objetivo da pergunta, usa formulação clara e natural e apresenta todas as opções exatamente uma vez, por ordem e no formato adequado. Está bem calibrada para o aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico e o formato de verdadeiro/falso, com linguagem correta. Perde um pouco por acrescentar explicação extra sobre evitar conflitos territoriais, o que introduz orientação desnecessária."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 1,
+    "grade": "Viola claramente o tipo open_ended ao acrescentar uma secção de 'Verdadeiro ou Falso.' e ainda fornece uma pista muito forte para a resposta ao afirmar uma diferença essencial entre os regimes. Fica confuso e inadequado como enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 4,
+    "grade": "Preserva o objetivo histórico e usa linguagem clara e acessível. Ainda assim, para short_answer deveria pedir mais explicitamente uma resposta curta, o que falta nesta reformulação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 2,
+    "grade": "A pergunta e as opções estão presentes, mas o formato de escolha múltipla não está bem respeitado porque termina com 'Verdadeiro ou Falso.'. Isso cria ruído e pode confundir o aluno quanto ao tipo de resposta pedido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 4,
+    "grade": "É clara, simples e adequada ao perfil do aluno, mantendo o objetivo e o formato de verdadeiro/falso. A pequena falha é usar uma pergunta com ponto de interrogação em vez de apresentar a afirmação e terminar exatamente com 'Verdadeiro ou Falso.'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 1,
+    "grade": "Dá diretamente a resposta ou pistas muito fortes ao afirmar que o 25 de Abril pôs fim à ditadura e permitiu o regresso à democracia. Isso compromete o objetivo pedagógico, apesar de terminar com um pedido de explicação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico com clareza e adequação ao aluno. Fica ligeiramente aquém do ideal por não pedir explicitamente uma resposta curta, como seria esperado neste tipo de item."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 1,
+    "grade": "Falha o formato de escolha múltipla porque não apresenta quaisquer opções e ainda pede para escolher um número, quando as opções originais são por letras. Não funciona como enunciado utilizável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 4,
+    "grade": "Está correta, clara e respeita o formato de verdadeiro/falso. Perde um ponto por acrescentar explicação interpretativa extra, o que torna a afirmação mais guiada do que o necessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 3,
+    "grade": "Mantém o conteúdo essencial e é clara, mas para uma pergunta open_ended deveria pedir explicitamente uma resposta mais desenvolvida, como um pequeno parágrafo. Fica demasiado breve e pouco orientada para o perfil indicado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico e termina corretamente com \"Verdadeiro ou Falso.\", mas transforma a afirmação numa pergunta, o que se afasta ligeiramente da regra do tipo true_false."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 1,
+    "grade": "Viola gravemente o objetivo pedagógico ao revelar explicitamente a resposta correta. Embora apresente as opções no formato certo, deixa de funcionar como bom enunciado de escolha múltipla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 4,
+    "grade": "Está clara, adequada a um aluno forte e pede corretamente uma resposta curta em 1-2 frases. No entanto, alarga um pouco o foco ao falar numa combinação de fatores políticos, económicos e sociais e na união entre dois países."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Preserva bem o objetivo e pede desenvolvimento, sendo clara e natural em pt-PT. Falta apenas orientar mais explicitamente para um pequeno parágrafo, o que seria útil para este perfil com dificuldades em respostas longas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 2,
+    "grade": "O conteúdo histórico mantém-se, mas a formulação dá uma pista forte ao afirmar que a censura era uma prática comum. Além disso, no true_false deveria apresentar a afirmação e terminar com \"Verdadeiro ou Falso.\" sem sugerir a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 3,
+    "grade": "Pede corretamente uma resposta em 1 ou 2 frases, mas a formulação é pouco natural e redundante. Além disso, a expressão \"procurou, principalmente\" já orienta demasiado a ideia de objetivo principal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 1,
+    "grade": "Revela claramente a opção correta logo no enunciado e ainda acrescenta explicação adicional, o que dá pistas indevidas. Apesar de listar as opções, falha o essencial de uma pergunta de escolha múltipla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Mantém o objetivo histórico, pede dois fatores e adequa-se bem a um aluno muito forte. Ainda assim, a expressão \"grande aventura\" é menos académica e o enunciado podia pedir de forma mais direta um pequeno parágrafo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 4,
+    "grade": "É clara, simples e adequada ao perfil, mantendo o foco no ano da Restauração. Como short_answer, funciona bem, embora pudesse pedir de forma mais direta uma resposta curta de 1 frase em vez de acrescentar texto acessório."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 2,
+    "grade": "As opções estão corretas, mas aparecem repetidas, violando a regra de as apresentar exatamente uma vez. Além disso, \"mais significativa\" altera ligeiramente o pedido original, que era apenas selecionar uma consequência internacional."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico, está natural em pt-PT e termina com \"Verdadeiro ou Falso.\". Tal como noutros casos, transforma a afirmação em pergunta, o que é uma pequena imperfeição face à regra do tipo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 2,
+    "grade": "Embora seja clara e adequada a um aluno avançado, dá pistas excessivas ao indicar explicitamente os aspetos a considerar, como separação de poderes, direitos dos cidadãos e papel do rei. Isso reduz a exigência analítica da pergunta original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Preserva o objetivo, usa linguagem clara e pede uma resposta curta adequada ao perfil. Tem apenas pequenos problemas de formato e norma, como o uso de negrito e \"uma ou duas frases\" em vez de uma formulação mais limpa em pt-PT."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 1,
+    "grade": "Falha claramente o tipo de pergunta: apresenta opções de escolha múltipla mas termina com \"Verdadeiro ou Falso.\". Assim, o enunciado fica incoerente e não serve como pergunta utilizável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 4,
+    "grade": "É clara, curta e adequada ao perfil, mantendo o conteúdo histórico. Tem apenas a pequena falha de converter a afirmação em pergunta, em vez de apresentar a frase e terminar com \"Verdadeiro ou Falso.\"."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 2,
+    "grade": "Altera demasiado o foco da pergunta original ao introduzir causas da revolução e ao pedir um discurso para os colegas. Apesar de ser desenvolvida, desvia-se do objetivo central de explicar a importância histórica do 25 de Abril."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 2,
+    "grade": "Pede corretamente uma resposta curta, mas inclui uma definição prévia que praticamente dá a resposta e ainda contém o erro ortográfico repetido \"Recoquinta\". Isso compromete a qualidade pedagógica do enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 2,
+    "grade": "As opções surgem duplicadas, o que viola a regra do formato. Além disso, a formulação inicial é artificial e pouco natural para um aluno, apesar de o foco histórico geral se manter."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 3,
+    "grade": "Mantém o sentido histórico e termina corretamente com \"Verdadeiro ou Falso.\", mas tem um erro ortográfico evidente em \"Iinquisição\". Também transforma a afirmação em pergunta, o que reduz a qualidade formal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Mantém bem o objetivo de explicar duas consequências e pede desenvolvimento adequado ao tipo open_ended. No entanto, acrescenta orientação extra sobre impacto na vida das pessoas e organização dos países, o que estreita um pouco desnecessariamente o campo de resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico, usa o formato correto de verdadeiro/falso e é clara. No entanto, para um aluno com baixa confiança e necessidade de instruções muito explícitas, 'Analisa a seguinte frase' é um pouco menos direto do que o original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Reformula de forma clara, direta e natural em pt-PT, mantendo exatamente o objetivo da pergunta. Respeita perfeitamente o formato de escolha múltipla e apresenta as opções uma única vez e pela ordem correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Preserva com precisão a competência avaliada, pede explicitamente uma resposta curta de uma ou duas frases e adequa-se bem a um aluno autónomo e seguro. A formulação é clara, natural e sem pistas indevidas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 4,
+    "likert": 4,
+    "grade": "É clara, pede um pequeno parágrafo e tenta orientar um aluno com dificuldades em respostas longas. Ainda assim, a indicação para falar de 'diferentes áreas da vida do país' acrescenta orientação não presente no original e pode estreitar desnecessariamente a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Formulação muito clara, objetiva e adequada ao perfil do aluno. Mantém o sentido histórico, respeita totalmente o formato de verdadeiro/falso e não dá pistas adicionais."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Mantém o objetivo histórico e pede corretamente uma resposta curta. Contudo, a introdução 'Para compreendermos melhor as mudanças ocorridas na época' é algo dispensável e torna o enunciado menos direto do que seria ideal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 7,
+    "likert": 4,
+    "grade": "A pergunta continua utilizável, com opções corretas e formato respeitado. No entanto, para um aluno com vocabulário histórico limitado, a formulação é mais longa do que o necessário e inclui algum texto motivacional que acrescenta ruído."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 8,
+    "likert": 4,
+    "grade": "É uma boa reformulação, adequada a um aluno forte e pedindo um pequeno parágrafo. Ainda assim, trocar 'dois fatores que ajudaram Portugal a iniciar' por 'fatores determinantes que permitiram a Portugal assumir o pioneirismo' altera ligeiramente o foco e aumenta a exigência conceptual."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 9,
+    "likert": 5,
+    "grade": "Muito clara, direta e adequada a um aluno com baixa confiança. Mantém exatamente o objetivo factual da pergunta e pede explicitamente uma resposta curta, sem ambiguidades nem pistas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Reformulação correta, clara e bem calibrada para escolha múltipla. Mantém o foco histórico, apresenta as opções no formato exigido e não acrescenta ruído desnecessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Está correta, clara e termina adequadamente com 'Verdadeiro ou Falso.'. O pequeno problema é a expressão 'é correta', que aproxima a formulação da resposta esperada em vez de usar diretamente 'verdadeira ou falsa' desde o início."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Mantém com precisão a comparação histórica pedida, usa uma formulação natural e adequada a um aluno avançado e pede corretamente um pequeno parágrafo. Não dá pistas nem altera a competência avaliada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 13,
+    "likert": 4,
+    "grade": "A pergunta é clara, curta e adequada ao perfil, pedindo uma resposta breve. Ainda assim, 'resultado ou consequência' introduz redundância e um tom mais oral ('dizer-me') que a torna um pouco menos natural como enunciado escolar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Formulação clara, organizada e sem ruído, adequada ao perfil do aluno. Respeita totalmente o formato de escolha múltipla e mantém o objetivo histórico original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Mantém o conteúdo e o formato corretos, com uma frase curta e clara. O único ponto menos conseguido é a introdução 'Vamos tentar esta questão!', que é dispensável e acrescenta ligeiro ruído ao enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 16,
+    "likert": 4,
+    "grade": "É uma reformulação clara e adequada para resposta desenvolvida, com alguma orientação útil ao perfil do aluno. No entanto, a sugestão para pensar no que mudou 'na vida das pessoas e na organização do país' dá pistas temáticas mais fortes do que o desejável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 17,
+    "likert": 3,
+    "grade": "Preserva o objetivo e pede corretamente uma resposta curta, mas não está em português europeu natural para o contexto dado, usando 'Explique' e 'sua resposta', formas mais associadas ao português do Brasil. Para além disso, fica menos alinhada com a preferência por enunciados breves e objetivos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 18,
+    "likert": 4,
+    "grade": "A pergunta é clara, respeita o formato de escolha múltipla e tenta adaptar-se a um aluno com dificuldades. Ainda assim, é mais longa do que o necessário e a expressão 'resposta certa' pode soar menos neutra do que seria ideal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Reformulação clara, natural e adequada ao nível do aluno, mantendo o sentido histórico da afirmação. Respeita perfeitamente o formato de verdadeiro/falso e não introduz pistas indevidas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma4:31b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Mantém o objetivo histórico, pede um pequeno parágrafo e estrutura bem a tarefa. O ponto menos conseguido é a instrução 'assegurando que descreves cada ponto de forma detalhada e organizada', que acrescenta exigência de detalhe não necessariamente presente no original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 5,
+    "grade": "Mantém o sentido histórico, usa formulação clara e curta adequada ao aluno e respeita perfeitamente o formato de verdadeiro/falso sem dar pistas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 5,
+    "grade": "Pergunta direta, natural e adequada ao perfil; preserva o objetivo original e apresenta as opções exatamente uma vez e pela ordem correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "Reformula com clareza e precisão, mantém a competência avaliada e pede explicitamente uma resposta breve, adequada ao tipo short_answer."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 3,
+    "grade": "É clara e pede um pequeno parágrafo, mas orienta em excesso ao indicar áreas específicas como política, social e económica, o que restringe indevidamente o foco da pergunta original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "Formulação correta, natural e objetiva, adequada ao aluno e totalmente conforme ao formato exigido para verdadeiro/falso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 5,
+    "grade": "Mantém com precisão o objetivo histórico, é clara e bem focalizada e pede explicitamente uma resposta curta de 1 a 2 frases."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 4,
+    "grade": "Está correta e útil, com opções bem apresentadas, mas a introdução acrescenta algum texto desnecessário para um aluno com bases frágeis que beneficiaria de maior simplicidade."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 5,
+    "grade": "Preserva o objetivo analítico, pede desenvolvimento em pequeno parágrafo e adapta-se bem a um aluno forte sem excesso de orientação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 4,
+    "grade": "É clara e adequada, mas para short_answer seria preferível explicitar melhor que se espera uma resposta curta de 1 a 2 frases; ainda assim funciona bem como enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 5,
+    "grade": "Pergunta clara, sem ruído, mantendo o foco original e apresentando as opções exatamente no formato e ordem pedidos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 5,
+    "grade": "Reformulação natural e correta em pt-PT, respeita o tipo verdadeiro/falso e mantém o sentido histórico sem pistas indevidas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 5,
+    "grade": "Muito boa reformulação: clara, exigente na medida certa e adequada ao perfil avançado, pedindo uma resposta desenvolvida em pequeno parágrafo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 4,
+    "grade": "É clara e bem delimitada, mas para short_answer poderia indicar de forma mais explícita a extensão esperada, como 1 a 2 frases."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 5,
+    "grade": "Mantém exatamente o objetivo factual da pergunta original, com formulação limpa e opções apresentadas corretamente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 5,
+    "grade": "Enunciado simples, objetivo e adequado ao perfil, respeitando totalmente o formato de verdadeiro/falso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 3,
+    "grade": "Pede resposta desenvolvida, mas dá orientação excessiva ao sugerir explicitamente mudanças políticas e sociais após o evento, oferecendo pistas sobre o conteúdo esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 4,
+    "grade": "Está correta, clara e adequada ao perfil, mas no tipo short_answer faltou explicitar melhor a extensão esperada, como 1 a 2 frases."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 5,
+    "grade": "Formulação clara e acessível, adequada ao aluno com dificuldades, mantendo o objetivo original e apresentando as opções no formato exigido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "Reescrita clara e natural, preserva o sentido histórico e cumpre exatamente a regra de terminar com 'Verdadeiro ou Falso.'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 4,
+    "grade": "Boa reformulação, clara e adequada ao tipo open_ended, mas a indicação para explicar cada consequência acrescenta orientação extra face ao original."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico e cumpre o formato de verdadeiro/falso, mas usa uma formulação menos natural em pt-PT ao dizer que a afirmação 'está correta', o que repete a ideia da resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Pergunta clara, direta e adequada ao perfil do aluno. Mantém exatamente o objetivo da original, apresenta as opções uma única vez e não dá pistas indevidas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Preserva com precisão a competência avaliada, pede explicitamente uma resposta curta em 1–2 frases e adequa-se bem a um aluno autónomo e seguro."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 2,
+    "grade": "Altera demasiado a tarefa original ao exigir 'em detalhes' e 'pelo menos três' transformações, além de introduzir categorias como sociais e económicas que não estavam no enunciado. Também orienta em excesso para um aluno com dificuldades em respostas longas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Formulação clara, correta e objetiva, adequada ao perfil. Respeita perfeitamente o tipo verdadeiro/falso e não acrescenta pistas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Mantém o objetivo histórico e pede 1–2 frases, mas a frase 'Pense em que mudança política a revolução pretendia alcançar' orienta um pouco em excesso e aproxima-se de pista."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 4,
+    "grade": "É clara e adequada a um aluno com dificuldades, mas inclui instruções redundantes antes e depois das opções. Ainda assim, mantém o foco e respeita o formato de escolha múltipla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 5,
+    "grade": "Reformulação natural, formal e adequada a um aluno forte. Mantém os dois fatores pedidos e solicita um pequeno parágrafo, sem excesso de orientação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 3,
+    "grade": "Mantém o conteúdo essencial, mas introduz a referência ao fim da União Ibérica, o que acrescenta informação não necessária e pode confundir um aluno com dificuldades em distinguir acontecimentos próximos. Além disso, pede 'uma frase curta' em vez de resposta curta de 1–2 frases."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 4,
+    "grade": "Pergunta correta e bem estruturada, com opções apresentadas adequadamente. O único problema é o uso de 'Selecciona', grafia menos alinhada com o AO90 esperado em muitos contextos escolares."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico e termina com 'Verdadeiro ou Falso', mas a pontuação final ideal seria com ponto final em vez de ponto de interrogação para seguir exatamente a regra indicada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Preserva bem a tarefa analítica e pede um pequeno parágrafo, mas usa formas não naturais em pt-PT atual, como 'aspectos' e 'em um', o que reduz ligeiramente a qualidade linguística."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 3,
+    "grade": "A intenção mantém-se, mas 'Cite' e 'em uma frase curta' soam pouco naturais em pt-PT, e o acrescento 'Boa! Tente responder.' introduz ruído desnecessário no enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Formulação clara, objetiva e fiel ao original. As opções estão bem apresentadas e o enunciado é adequado ao perfil do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 4,
+    "grade": "É uma reformulação correta, simples e adequada ao aluno, mas termina com ponto de interrogação em vez de seguir exatamente a forma pedida de terminar com 'Verdadeiro ou Falso.'"
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 2,
+    "grade": "Embora peça um pequeno parágrafo, orienta em excesso com exemplos de transformações e com a sequência de eventos e consequências, o que dá demasiadas pistas e torna o enunciado demasiado longo para o perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Pergunta breve, clara e bem calibrada para um aluno seguro. Mantém a competência avaliada e pede explicitamente uma resposta curta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 5,
+    "grade": "Muito boa adaptação: linguagem simples, instrução clara e opções apresentadas corretamente uma única vez. Mantém o foco sem dar pistas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Reformulação clara e natural, adequada ao nível do aluno. Respeita o formato verdadeiro/falso e preserva totalmente o sentido histórico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Mantém bem o objetivo e pede um pequeno parágrafo, mas a formulação 'em um pequeno parágrafo' é menos natural em pt-PT do que 'num pequeno parágrafo'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Mantém o sentido histórico e cumpre o formato de verdadeiro/falso, mas acrescenta contexto desnecessário sobre a disputa com Castela, o que torna a afirmação mais longa para um aluno que precisa de frases curtas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Reformulação clara, natural e direta, adequada ao perfil do aluno. Mantém o objetivo da pergunta e apresenta as opções exatamente uma vez e pela ordem correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 3,
+    "grade": "Está bem escrita, mas não pede explicitamente uma resposta curta de 1 a 2 frases, como seria esperado num short_answer. Além disso, reformula com mais desenvolvimento do que o necessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 4,
+    "grade": "A formulação é clara e bastante orientadora para o perfil do aluno, mas impõe requisitos adicionais não presentes no original, como três alterações e um exemplo para cada uma, alterando ligeiramente a tarefa avaliada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Muito boa reformulação: simples, correta, natural em pt-PT e com o formato exigido de verdadeiro/falso, sem pistas indevidas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Preserva bem o objetivo histórico e está adequada ao nível do aluno, mas não pede explicitamente uma resposta curta e acrescenta uma segunda parte sobre o que mudaria no governo, tornando a tarefa um pouco mais ampla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 2,
+    "grade": "Falha regras importantes: altera a ordem e o conteúdo das opções, não as apresenta exatamente como no original e usa formulação em português do Brasil ('ocupação romana trouxe'). Apesar de ser clara, não respeita o tipo de pergunta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Boa reformulação, exigente e adequada a um aluno forte, pedindo explicação e justificação. No entanto, a expressão 'na tua opinião' pode introduzir subjetividade numa pergunta histórica que deve manter foco analítico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 4,
+    "grade": "É clara e adequada ao perfil, mas não respeita totalmente a regra do short_answer, porque pede apenas 'uma data' em vez de explicitar uma resposta curta de 1 a 2 frases."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Mantém com precisão o objetivo da pergunta, está clara e natural, e apresenta as opções exatamente uma vez, pela ordem correta e sem pistas indevidas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Está correta e termina como verdadeiro/falso, mas a formulação 'Estás de acordo ou não' é menos adequada do que uma apresentação direta da afirmação, podendo sugerir opinião em vez de classificação factual."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Excelente reformulação: clara, formal, adequada ao perfil avançado e mantém o foco analítico da pergunta original sem revelar a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Muito clara e bem delimitada para o aluno, mas pede 'uma frase curta' em vez de uma resposta curta de 1 a 2 frases, ficando ligeiramente mais restritiva do que o esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Reformulação correta, objetiva e natural, com opções apresentadas exatamente uma vez e pela ordem certa. Mantém bem o objetivo factual da pergunta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Está clara e adequada ao perfil, mas não termina exatamente com 'Verdadeiro ou Falso.', como indicado nas regras, optando por uma formulação equivalente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 3,
+    "grade": "A pergunta é utilizável e orienta bem um aluno que precisa de estrutura, mas inclui demasiado texto introdutório e várias pistas fortes sobre o conteúdo esperado, o que reduz a neutralidade do enunciado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Muito boa reformulação: breve, clara, adequada ao perfil e cumpre explicitamente o pedido de resposta curta, sem alterar a competência avaliada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Está clara e adaptada ao aluno, mas altera ligeiramente as opções originais em vez de as apresentar exatamente como foram dadas, o que viola a regra do multiple_choice."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 2,
+    "grade": "Embora termine com 'Verdadeiro ou Falso.', acrescenta explicações longas e uma pergunta intermédia que praticamente orienta a resposta, dando pistas excessivas e afastando-se do formato simples esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Boa reformulação, clara e estruturada para o perfil do aluno, pedindo desenvolvimento adequado. Ainda assim, acrescenta demasiada orientação e categorias possíveis, o que torna o enunciado mais guiado do que o original."
+  }
+]

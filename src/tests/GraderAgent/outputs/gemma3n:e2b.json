@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta! A crise de 1383-1385 foi um período de grande instabilidade em Portugal, e D. João I ascendeu ao trono neste contexto, tornando-se rei em 1385. Para estar correto, é importante lembrar que a crise de 1383-1385 foi um momento crucial para a consolidação do poder real em Portugal.",
+    "time_taken": 3581
+  },
+  {
+    "id": 2,
+    "grade": "correct",
+    "student_answer_interpreted": "Vasco da Gama",
+    "rationale": "A tua resposta está correta! Vasco da Gama foi o navegador português que chegou à Índia por via marítima. Repara que a opção B corresponde à resposta correta. Para estar correto, é importante identificar o navegador responsável por essa importante viagem.",
+    "time_taken": 4058
+  },
+  {
+    "id": 3,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta demonstra compreensão da crise de sucessão que levou à União Ibérica. A tua explicação é concisa e relevante para o gabarito. Para estar correto, podes detalhar um pouco mais a crise de sucessão e como Filipe II a usou em benefício próprio.",
+    "time_taken": 3429
+  },
+  {
+    "id": 4,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3553
+  },
+  {
+    "id": 5,
+    "grade": "correct",
+    "student_answer_interpreted": "Falso",
+    "rationale": "A tua resposta está correta. A frase afirma que existia censura à imprensa no Estado Novo, o que é verdade. Reparar que a opção correta é 'Verdadeiro'. Para estar correto, é importante identificar e compreender as políticas de censura implementadas durante o Estado Novo.",
+    "time_taken": 3282
+  },
+  {
+    "id": 6,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3780
+  },
+  {
+    "id": 7,
+    "grade": "incorrect",
+    "student_answer_interpreted": "A",
+    "rationale": "A tua resposta está incorreta. A romanização na Península Ibérica teve como consequência a difusão do latim e a construção de obras públicas, como mencionas na opção B. A opção A, 'Desaparecimento total das estradas', é falsa. Para estar correto, lembra-te que a romanização trouxe muitos benefícios para a região, incluindo a cultura e a economia.",
+    "time_taken": 4144
+  },
+  {
+    "id": 8,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3982
+  },
+  {
+    "id": 9,
+    "grade": "correct",
+    "student_answer_interpreted": "1640",
+    "rationale": "A tua resposta está correta! A Restauração da Independência de Portugal ocorreu em 1640. Parabéns! Para estar correto, lembra-te que a pergunta foca numa ideia central e que a data é importante para identificar o evento.  A tua resposta é clara e direta, o que é uma grande força tua.  Continua a procurar a data mais relevante para responder às perguntas.",
+    "time_taken": 3538
+  },
+  {
+    "id": 10,
+    "grade": "correct",
+    "student_answer_interpreted": "Desemprego e instabilidade social em vários países",
+    "rationale": "A tua resposta está correta! A crise de 1929 teve um impacto global significativo, e o desemprego e a instabilidade social foram consequências importantes em muitos países. Repara que a opção B no gabarito também indica essa consequência. Para estar correto, podes ter mencionado que o desemprego e a instabilidade social foram consequências em vários países, como os Estados Unidos, Europa e Japão.",
+    "time_taken": 4268
+  },
+  {
+    "id": 11,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. O Tratado de Tordesilhas teve como objetivo principal dividir as áreas de expansão entre Portugal e Castela, buscando um equilíbrio de poder. Repararás que a afirmação corresponde ao que se diz no tratado. Para estar correto, podes ter em atenção que o tratado visava evitar uma guerra entre os dois reinos.",
+    "time_taken": 3528
+  },
+  {
+    "id": 12,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3889
+  },
+  {
+    "id": 13,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3541
+  },
+  {
+    "id": 14,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 4292
+  },
+  {
+    "id": 15,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta! A Ditadura Militar em Portugal começou em 1926, como indica o gabarito. Repara que a tua afirmação é precisa e demonstra que compreendes o início desse período histórico. Para estar correto, é importante lembrar-te que a Ditadura Militar foi um regime político que marcou a história de Portugal no século XX.",
+    "time_taken": 3497
+  },
+  {
+    "id": 16,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3567
+  },
+  {
+    "id": 17,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta identifica corretamente o processo de reconquista dos territórios muçulmanos pelos reinos cristãos.  A tua explicação é concisa e aborda o ponto central da questão. Para estar correto, podes adicionar que esta reconquista ocorreu em várias fases e envolveu batalhas importantes.",
+    "time_taken": 3240
+  },
+  {
+    "id": 18,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta! A defesa da Constituição e a limitação do poder real são princípios fundamentais do liberalismo no século XIX. O liberalismo defendia a separação de poderes e a garantia de direitos individuais. Repara que a opção A descreve um regime absolutista, o que é o oposto do liberalismo. A opção C e D também não são características do liberalismo. Para estar correto, é importante compreender que o liberalismo valorizava a liberdade e a igualdade perante a lei.",
+    "time_taken": 4334
+  },
+  {
+    "id": 19,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua respoesta é correta. A Inquisição, de facto, tinha como objetivo principal controlar e punir práticas religiosas consideradas contrárias à Igreja Católica. A tua resposta demonstra que te lembras de uma função importante da Inquisição. Para estar correto, podes ter mencionado que a Inquisição procurava controlar práticas consideradas contrárias à religião oficial, como a heresia e a bruxaria.",
+    "time_taken": 3519
+  },
+  {
+    "id": 20,
+    "grade": "error",
+    "student_answer_interpreted": "error",
+    "rationale": "error",
+    "time_taken": 3776
+  }
+]

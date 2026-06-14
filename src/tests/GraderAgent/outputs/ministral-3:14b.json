@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta! D. João I tornou-se, de facto, rei de Portugal durante a **Crise de 1383-1385**, após a morte de D. Fernando (1383) e a sua eleição como mestre da Ordem de Avis. Este período foi marcado pela disputa entre Portugal e Castela, e a sua coroação consolidou a independência do reino.\n\n  Para ficares ainda mais seguro, lembra-te de que esta crise começou com a morte de D. Fernando e terminou com a vitória portuguesa na **Batalha de Aljubarrota (1385)**. Foi um momento-chave para a história de Portugal!",
+    "time_taken": 5357
+  },
+  {
+    "id": 2,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta! Vasco da Gama foi o navegador português que, em 1498, chegou à Índia por via marítima, abrindo o caminho para o comércio direto entre Portugal e o Oriente. Bartolomeu Dias (opção A) chegou ao Cabo da Boa Esperança, mas não chegou à Índia. Pedro Álvares Cabral (opção C) descobriu o Brasil, e o Infante D. Henrique (opção D) foi o grande impulsionador das expedições, mas não chegou à Índia.",
+    "time_taken": 1275
+  },
+  {
+    "id": 3,
+    "grade": "correct",
+    "student_answer_interpreted": "Crise de sucessão + Filipe II aproveitou a situação",
+    "rationale": "A tua resposta está correta. Explicaste bem que a União Ibérica começou devido a uma **crise de sucessão** ao trono português e que **Filipe II de Espanha** (um dos Filipes) aproveitou essa situação para assumir o controle. Para ficar ainda mais claro, podias ter mencionado que o rei português D. Sebastião morreu na batalha de Alcácer Quibir (1578) e que o seu sucessor, o cardeal D. Henrique, faleceu sem herdeiros diretos, criando o vazio de poder que Filipe II explorou. No entanto, o essencial está presente: a crise e a ação de Filipe II.",
+    "time_taken": 1496
+  },
+  {
+    "id": 4,
+    "grade": "partial",
+    "student_answer_interpreted": "Mencionou o fim da monarquia e a mudança da bandeira, mas não abordou outros aspetos relevantes como a laicização do Estado ou a adoção de um novo hino.",
+    "rationale": "A tua resposta está quase certa, mas ainda não está completa. Referiste duas mudanças importantes — o fim da monarquia e a alteração da bandeira —, o que é ótimo! No entanto, para responderes de forma mais abrangente, devias também mencionar outras transformações simbólicas e políticas, como a adoção de um novo hino nacional ou a separação entre Igreja e Estado (laicização).\n\n  Por exemplo, podias ter escrito: *'Após 1910, Portugal deixou de ser uma monarquia e adotou uma república. Além disso, a bandeira e o hino mudaram, e o Estado passou a ser mais laico, ou seja, menos influenciado pela Igreja.'*\n\n  Próxima vez, tenta incluir mais detalhes para que a resposta fique mais completa. Conseguiste identificar bem as mudanças mais óbvias, agora falta alargar um pouco mais!",
+    "time_taken": 2052
+  },
+  {
+    "id": 5,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Falso",
+    "rationale": "A tua resposta está incorreta. Durante o Estado Novo (1933–1974), existia efetivamente censura à imprensa, controlada pelo regime para limitar a liberdade de expressão e garantir a propagação da ideologia oficial. Para estar correto, bastava responder *Verdadeiro*.\n\n  A censura era uma ferramenta central do regime, que proibia conteúdos considerados críticos ao governo ou à sua política. Um exemplo conhecido é a proibição de jornais ou revistas que não alinhassem com a linha do Estado Novo.",
+    "time_taken": 1228
+  },
+  {
+    "id": 6,
+    "grade": "correct",
+    "student_answer_interpreted": "Queriam acabar com o absolutismo e criar uma Constituição.",
+    "rationale": "A tua resposta está correta! Repara que o principal objetivo da Revolução Liberal de 1820 era, de facto, **acabar com o poder absoluto do rei** e **implantar um sistema político baseado numa Constituição**, que limitasse esse poder e garantisse direitos aos cidadãos.\n\nPara estar completo, podias ter mencionado explicitamente que isso se traduzia na **instalação de um regime liberal** (como pediam os revolucionários), mas já captaste as duas ideias-chave: o fim do absolutismo e a criação de uma Constituição.\n\nExemplo de resposta ainda mais precisa:\n*'Os revolucionários de 1820 queriam substituir o absolutismo por um regime liberal, com uma Constituição que definisse as leis e limitasse o poder do rei.'*\nMas parabéns por teres acertado no essencial!",
+    "time_taken": 1781
+  },
+  {
+    "id": 7,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Opção A",
+    "rationale": "A tua resposta não está correta. A romanização trouxe muitas mudanças positivas à Península Ibérica, e a opção que escolheste, *desaparecimento total das estradas*, está completamente errada. Os romanos construíram estradas para ligar as cidades e facilitar o comércio e o exército.\n\nPara estar correta, a resposta tinha de referir que a romanização trouxe a **difusão do latim** (a língua que originou o português) e a construção de **obras públicas**, como estradas, pontes e aquedutos. Essa é a opção B, que é a única que faz sentido.\n\nRepara que as outras opções também não são verdadeiras: a agricultura não acabou (opção C) e as cidades não foram abandonadas (opção D), pelo contrário, muitas foram fundadas ou melhoradas pelos romanos.",
+    "time_taken": 1734
+  },
+  {
+    "id": 8,
+    "grade": "partial",
+    "student_answer_interpreted": "Dois fatores: posição atlântica e progressos náuticos (falta o interesse comercial ou outro fator relevante).",
+    "rationale": "A tua resposta está quase completa, mas para estar correta deveria incluir **dois fatores claros e distintos** que justifiquem a expansão. Mencionaste a posição atlântica e os progressos náuticos, o que é bom, mas faltou referir outro fator importante, como o **apoio régio** (por exemplo, o Infante D. Henrique) ou o **interesse comercial** (procura de rotas alternativas para especiarias).\n\n  Para ficar perfeito, podias ter escrito algo como: *'Portugal tinha uma posição geográfica favorável no Atlântico, o que facilitava a navegação, e o apoio régio, especialmente do Infante D. Henrique, que promoveu a escola de Sagres e incentivou as viagens.'*\n\n  Repara que o gabarito aceita vários fatores válidos, mas é preciso que sejam **dois e bem explicados**. Continua assim!",
+    "time_taken": 1998
+  },
+  {
+    "id": 9,
+    "grade": "correct",
+    "student_answer_interpreted": "1640",
+    "rationale": "A tua resposta está correta! A Restauração da Independência de Portugal aconteceu mesmo em **1640**, quando D. João IV foi aclamado rei e pôs fim ao domínio espanhol iniciado em 1580. Repara que, para responderes a perguntas como esta, basta recordares a data-chave do evento. Assim, ficaste bem!\n\n  Para te ajudar a fixar: a Restauração foi o início do **período da Dinastia de Bragança** e marcou o fim da União Ibérica. Se precisares de mais exemplos ou explicações, diz-me!",
+    "time_taken": 1368
+  },
+  {
+    "id": 10,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta! A crise de 1929 teve como consequência internacional o **desemprego e a instabilidade social em vários países**, pois os seus efeitos não se limitaram aos Estados Unidos, mas espalharam-se pelo mundo, agravando a pobreza e o descontentamento.\n\n  A opção A está errada porque a crise **reduziu drasticamente** o comércio mundial. A C é falsa: a crise **fortaleceu** alguns regimes autoritários (como o fascismo na Itália ou o nazismo na Alemanha). A D também não é verdadeira, pois as bolsas de valores **continuaram a existir**, embora com menos atividade.\n\n  Parabéns por escolheres a resposta que melhor explica o impacto global da crise!",
+    "time_taken": 1576
+  },
+  {
+    "id": 11,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta! O Tratado de Tordesilhas (1494) foi, de facto, um acordo entre Portugal e Castela para dividir as áreas de exploração e conquista no mundo, evitando conflitos entre as duas coroas. Foi um passo importante para organizar a expansão marítima europeia.\n\n  Para ficares ainda mais seguro, lembra-te: este tratado traçou uma linha imaginária no Atlântico, atribuindo terras a leste a Portugal e a oeste à Castela.",
+    "time_taken": 1244
+  },
+  {
+    "id": 12,
+    "grade": "correct",
+    "student_answer_interpreted": "A monarquia constitucional distinguia-se do absolutismo por limitar o poder do rei através de uma Constituição e da existência de um Parlamento, enquanto no absolutismo o rei detinha todo o poder sem restrições.",
+    "rationale": "A tua resposta está correta e aborda os dois aspetos essenciais que distinguem a monarquia constitucional do absolutismo: a **limitação do poder real** (através da Constituição) e a **criação de instituições representativas** (como o Parlamento). Repara que, no absolutismo, o rei tinha autoridade absoluta, sem qualquer controlo legal ou político.\n\n  Para ficar ainda mais claro, podias referir explicitamente que, na monarquia constitucional, o poder do rei era partilhado com outras instituições (como o Parlamento), enquanto no absolutismo o monarca governava sozinho, sem qualquer divisão de poderes. No entanto, a tua resposta já captou a ideia central de forma precisa e completa.",
+    "time_taken": 1839
+  },
+  {
+    "id": 13,
+    "grade": "partial",
+    "student_answer_interpreted": "A Peste Negra causou muitas mortes na Europa medieval.",
+    "rationale": "A tua resposta está quase certa, mas falta explicar **como** essa morte em massa afetou a vida das pessoas. A Peste Negra não só matou muita gente, como também mudou a economia (menos trabalhadores, por exemplo) e a sociedade (menos pessoas para cultivar a terra ou trabalhar nas cidades).\n\n  Para estar completa, podias dizer algo como: *'A morte de muita gente fez com que faltassem trabalhadores, o que mudou a forma como as pessoas viviam e trabalhavam.'*\n\n  **Versão mais desenvolvida**: *Uma consequência foi a redução da população, o que afetou a economia e a organização social.*",
+    "time_taken": 1461
+  },
+  {
+    "id": 14,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Opções B e D",
+    "rationale": "A tua resposta não está correta. Escolheste duas opções, mas só uma é válida. O pretexto imediato para o início da Primeira Guerra Mundial foi o **assassinato do arquiduque Francisco Fernando** (opção B), que ocorreu em 1914 e desencadeou a crise que levou à guerra.\n\n  A opção D (Invasão da Normandia) está relacionada com a **Segunda Guerra Mundial**, e a opção A (Ataque a Pearl Harbor) também faz parte desse conflito. A opção C (Queda do Muro de Berlim) é um evento da **Guerra Fria**.\n\n  Para responderes corretamente, deves escolher apenas **uma opção** e certificar-te de que o acontecimento está ligado à Primeira Guerra Mundial. A resposta certa é a **B**.",
+    "time_taken": 1729
+  },
+  {
+    "id": 15,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta! A Ditadura Militar em Portugal começou efetivamente em **1926**, após o golpe militar que derrubou a Primeira República. Repara que este regime durou até 1933, quando foi substituído pelo Estado Novo.\n\n  Para ficares ainda mais seguro, lembra-te de que a Ditadura Militar foi um período de instabilidade política, com vários governos provisórios e sem uma constituição estável. Foi um regime transitório, mas muito importante para entender a transição para o Estado Novo.",
+    "time_taken": 1274
+  },
+  {
+    "id": 16,
+    "grade": "correct",
+    "student_answer_interpreted": "O 25 de Abril foi um momento importante porque acabou com a ditadura e trouxe democracia e mais liberdade.",
+    "rationale": "A tua resposta está **correta**! Ficaste muito perto do que é esperado, pois identificaste as três ideias-chave: o fim da ditadura, a chegada da democracia e o aumento das liberdades. Isso é ótimo!\n\nRepara que, para ficar ainda mais completa, podias ter explicado *como* isso aconteceu (por exemplo, através do golpe militar liderado pelo MFA) ou *porque* foi tão marcante (por exemplo, porque Portugal passou de um regime autoritário para um sistema livre). Mas não é obrigatório: o que escreveste já é uma resposta sólida e clara!\n\nPara te inspirar, uma versão um pouco mais desenvolvida poderia ser:\n*'O 25 de Abril foi importante porque acabou com o regime ditatorial do Estado Novo, permitiu a implantação de um sistema democrático e garantiu mais liberdades políticas e sociais para os portugueses.'*\n\nParabéns por conseguires resumir tão bem o que mudou em Portugal naquele dia!",
+    "time_taken": 2071
+  },
+  {
+    "id": 17,
+    "grade": "partial",
+    "student_answer_interpreted": "Conquista dos territórios muçulmanos pelos reinos cristãos",
+    "rationale": "A tua resposta está quase completa, mas falta referir que este processo foi um movimento de **reconquista** (e não apenas conquista) dos territórios que estavam sob domínio muçulmano desde o século VIII.\n\nPara estar correta, a resposta deveria incluir que a Reconquista foi o **processo gradual** de recuperação dos territórios peninsulares pelos reinos cristãos, após a invasão muçulmana.\n\nExemplo de resposta completa: *'Foi o processo de conquista dos territórios muçulmanos pelos reinos cristãos da Península Ibérica.'*\n",
+    "time_taken": 1399
+  },
+  {
+    "id": 18,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "Parabéns! A tua escolha está perfeitamente correta. O liberalismo do século XIX defendia, acima de tudo, **Constituição e limitação do poder do rei**, para garantir direitos e equilíbrio político. As outras opções são o contrário do que o liberalismo propunha: o poder absoluto (A), o fim das eleições (C) ou a proibição de direitos (D) eram características do **absolutismo** ou do **autoritarismo**, não do liberalismo.\n\n  Para ficares ainda mais seguro, lembra-te: o liberalismo surgiu como uma resposta às monarquias absolutas, querendo **dividir o poder** e proteger as liberdades individuais. A opção B resume isso bem!",
+    "time_taken": 1550
+  },
+  {
+    "id": 19,
+    "grade": "partial",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está quase certa, mas não foi totalmente clara. A afirmação é **verdadeira**: a Inquisição tinha como objetivo principal combater e controlar práticas que considerava heréticas ou contrárias à doutrina católica oficial. No entanto, ao responderes apenas com *“Acho que sim”*, não deixaste claro que estavas a confirmar a afirmação como verdadeira. Para estar correto, podias ter escrito *“Verdadeiro”* ou *“Sim, a afirmação está correta”*.\n\n  Para te ajudar: a Inquisição era uma instituição da Igreja Católica que atuava para garantir a ortodoxia religiosa, punindo quem se desviasse das crenças aceites. Por isso, a afirmação está bem fundamentada.",
+    "time_taken": 1610
+  },
+  {
+    "id": 20,
+    "grade": "partial",
+    "student_answer_interpreted": "A resposta menciona duas consequências da Segunda Guerra Mundial para a Europa: destruição material e divisão em blocos.",
+    "rationale": "A tua resposta está quase completa, mas falta um pouco mais de detalhe para ser considerada perfeita. Repara que, além da destruição e da divisão em blocos, podias também referir como a guerra alterou as fronteiras europeias ou como contribuiu para o início da Guerra Fria.\n\nPara estar correta, a resposta deveria incluir duas consequências claras e bem explicadas. Por exemplo:\n*'A Segunda Guerra Mundial deixou a Europa devastada, com cidades destruídas e milhões de mortos. Além disso, o continente ficou dividido em dois blocos políticos e económicos: um liderado pelos Estados Unidos (capitalista) e outro pela União Soviética (comunista).'*\n\nMantém o bom trabalho! Quando responderes, tenta sempre desenvolver um pouco mais as ideias para que fiquem mais completas.",
+    "time_taken": 1762
+  }
+]

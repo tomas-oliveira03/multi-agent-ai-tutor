@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. D. João I realmente se tornou rei de Portugal durante a crise de 1383-1385. Esta crise foi um período de instabilidade política que terminou com a ascensão de D. João I ao trono, marcando o início da dinastia de Avis. Continua assim, estás no bom caminho!",
+    "time_taken": 2295
+  },
+  {
+    "id": 2,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta. Vasco da Gama foi o navegador português que chegou à Índia por via marítima. Identificaste corretamente o facto histórico principal.",
+    "time_taken": 1828
+  },
+  {
+    "id": 3,
+    "grade": "correct",
+    "student_answer_interpreted": "Porque houve uma crise de sucessão e Filipe II aproveitou essa situação.",
+    "rationale": "A tua resposta está correta. Identificaste a crise de sucessão ao trono português e mencionaste que Filipe II de Espanha aproveitou essa situação, o que são as ideias essenciais para explicar o domínio dos Filipes sobre Portugal em 1580.",
+    "time_taken": 1868
+  },
+  {
+    "id": 4,
+    "grade": "partial",
+    "student_answer_interpreted": "Acabou a monarquia e a bandeira mudou.",
+    "rationale": "A tua resposta está parcialmente correta. Identificaste duas mudanças importantes: o fim da monarquia e a mudança da bandeira. No entanto, faltaram outras alterações significativas, como a introdução de um novo hino e as medidas de laicização do Estado. Para uma resposta completa, deverias mencionar também estas mudanças políticas e simbólicas que ocorreram após a implantação da República em 1910. Continua a esforçar-te, estás no bom caminho!",
+    "time_taken": 3201
+  },
+  {
+    "id": 5,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Falso",
+    "rationale": "A tua resposta está incorreta. No Estado Novo, existia de facto censura à imprensa. Era uma forma de controlar a informação e limitar a liberdade de expressão. Para estar correto, deverias ter indicado que a afirmação era verdadeira.",
+    "time_taken": 1676
+  },
+  {
+    "id": 6,
+    "grade": "correct",
+    "student_answer_interpreted": "Queriam acabar com o absolutismo e criar uma Constituição.",
+    "rationale": "A tua resposta está correta. Identificaste bem que o principal objetivo da Revolução Liberal de 1820 era acabar com o absolutismo e criar uma Constituição. Esta mudança visava instaurar um regime liberal em Portugal. Bom trabalho a captar a ideia central!",
+    "time_taken": 4918
+  },
+  {
+    "id": 7,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Opção A",
+    "rationale": "A tua resposta está incorreta. Escolheste a opção A, que fala do desaparecimento total das estradas, mas isso não foi uma consequência da romanização. A consequência correta é a difusão do latim e de obras públicas, que está na opção B. A romanização trouxe a construção de estradas e a disseminação da língua latina, que foram fundamentais para a integração da Península Ibérica no Império Romano.",
+    "time_taken": 2010
+  },
+  {
+    "id": 8,
+    "grade": "correct",
+    "student_answer_interpreted": "Portugal tinha boa posição atlântica, interesse comercial e progressos náuticos.",
+    "rationale": "A tua resposta está correta. Identificaste a posição atlântica de Portugal, o interesse comercial e os progressos náuticos como fatores que ajudaram na expansão marítima. Estes são elementos essenciais que contribuíram para o sucesso das explorações portuguesas no século XV. Continuas a demonstrar uma boa compreensão do tema.",
+    "time_taken": 2133
+  },
+  {
+    "id": 9,
+    "grade": "correct",
+    "student_answer_interpreted": "1640",
+    "rationale": "A tua resposta está correta! A Restauração da Independência de Portugal ocorreu em 1640. Parabéns por te lembrares do ano certo!",
+    "time_taken": 1191
+  },
+  {
+    "id": 10,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta. Identificaste corretamente que uma consequência internacional da crise económica de 1929 foi o desemprego e a instabilidade social em vários países. Esta crise teve um impacto profundo nas economias e sociedades de todo o mundo, levando a um aumento significativo do desemprego e a tensões sociais.",
+    "time_taken": 3395
+  },
+  {
+    "id": 11,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. O Tratado de Tordesilhas foi realmente um acordo entre Portugal e Castela para dividir as áreas de expansão no Novo Mundo. Este tratado ajudou a evitar conflitos entre as duas nações durante a Era das Descobertas.",
+    "time_taken": 2955
+  },
+  {
+    "id": 12,
+    "grade": "correct",
+    "student_answer_interpreted": "Na monarquia constitucional o rei deixava de mandar sozinho e havia Constituição e Parlamento.",
+    "rationale": "A tua resposta está correta. Identificaste que na monarquia constitucional o rei não governava sozinho, mencionando a existência de uma Constituição e de um Parlamento. Estes são aspetos essenciais que distinguem a monarquia constitucional do absolutismo, onde o rei tinha poder absoluto. Boa análise dos conceitos políticos envolvidos.",
+    "time_taken": 1903
+  },
+  {
+    "id": 13,
+    "grade": "partial",
+    "student_answer_interpreted": "Morreu muita gente.",
+    "rationale": "A tua resposta está parcialmente correta. Identificaste que a Peste Negra causou a morte de muitas pessoas, o que é verdade. No entanto, faltou explicar como essa redução populacional afetou a economia e a organização social da Europa medieval. Para estar completa, a resposta deveria mencionar que a diminuição da população teve impactos significativos na economia e na estrutura social.",
+    "time_taken": 2291
+  },
+  {
+    "id": 14,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Opção B e D",
+    "rationale": "A tua resposta está incorreta porque escolheste duas opções. O acontecimento que serviu de pretexto imediato para o início da Primeira Guerra Mundial foi o assassinato do arquiduque Francisco Fernando, que corresponde à opção B. Para estar correto, deverias ter escolhido apenas a opção B.",
+    "time_taken": 3143
+  },
+  {
+    "id": 15,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. A Ditadura Militar em Portugal realmente começou em 1926. Continua a prestar atenção a estas datas importantes, pois são fundamentais para entender a história política do país.",
+    "time_taken": 1274
+  },
+  {
+    "id": 16,
+    "grade": "correct",
+    "student_answer_interpreted": "Foi importante porque acabou com a ditadura e trouxe democracia e mais liberdade.",
+    "rationale": "A tua resposta está correta! Identificaste bem que o 25 de Abril de 1974 foi crucial por ter acabado com a ditadura e por ter trazido democracia e mais liberdade a Portugal. Estas são as ideias principais que mostram a importância deste evento na história do país. Continua assim, a explicar de forma clara e direta!",
+    "time_taken": 1707
+  },
+  {
+    "id": 17,
+    "grade": "correct",
+    "student_answer_interpreted": "Foi a conquista dos territórios muçulmanos pelos reinos cristãos.",
+    "rationale": "A tua resposta está correta. Identificaste bem que a Reconquista Cristã foi a conquista dos territórios muçulmanos pelos reinos cristãos. A única diferença é que não mencionaste especificamente a Península Ibérica, mas a ideia principal está presente.",
+    "time_taken": 3039
+  },
+  {
+    "id": 18,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta! Escolheste a opção B, que defende a Constituição e a limitação do poder régio, uma ideia central do liberalismo no século XIX. O liberalismo promovia a criação de constituições para garantir direitos e limitar o poder dos monarcas. Continua assim, estás no bom caminho!",
+    "time_taken": 1824
+  },
+  {
+    "id": 19,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. A Inquisição realmente procurava controlar práticas consideradas contrárias à religião oficial. Este era um dos seus principais objetivos, garantindo que as crenças e práticas religiosas estivessem alinhadas com a doutrina da Igreja. Continua a confiar na tua intuição nestes temas!",
+    "time_taken": 1836
+  },
+  {
+    "id": 20,
+    "grade": "partial",
+    "student_answer_interpreted": "Houve muita destruição e a Europa ficou dividida em blocos.",
+    "rationale": "A tua resposta está parcialmente correta. Identificaste bem a destruição como uma consequência e mencionaste a divisão da Europa em blocos. No entanto, faltou referires a alteração das fronteiras ou o impacto humano, que também são consequências importantes. Para uma resposta completa, poderias ter incluído como as fronteiras mudaram ou o impacto humano da guerra.",
+    "time_taken": 1904
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. João I tornou‑se rei em 1385, logo a afirmação é verdadeira. Parabéns por captar o ponto chave da crise de 1383‑1385. A resposta correta é: \"Verdadeiro\".",
+    "time_taken": 6234
+  },
+  {
+    "id": 2,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta. Escolhaste a opção B, que corresponde a Vasco da Gama, o navegador que chegou à Índia por via marítima. Parabéns pela precisão.",
+    "time_taken": 1083
+  },
+  {
+    "id": 3,
+    "grade": "correct",
+    "student_answer_interpreted": "Porque houve uma crise de sucessão e Filipe II aproveitou essa situação.",
+    "rationale": "A tua resposta está correta. Repara que identificaste a crise de sucessão e a ação de Filipe II, que são os pontos essenciais. Assim explicas de forma concisa porque Portugal ficou sob o domínio dos Filipes em 1580.",
+    "time_taken": 1788
+  },
+  {
+    "id": 4,
+    "grade": "partial",
+    "student_answer_interpreted": "Acabou a monarquia e a bandeira mudou.",
+    "rationale": "A tua resposta está parcialmente correta. Tu mencionaste duas mudanças importantes: o fim da monarquia e a alteração da bandeira, que são pontos essenciais. No entanto, faltou referir o novo hino e as medidas de laicização do Estado, que também foram mudanças significativas. Para estar completo, lembra‑se de incluir esses elementos na tua resposta.",
+    "time_taken": 2330
+  },
+  {
+    "id": 5,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Falso",
+    "rationale": "A tua resposta está incorreta. A frase é verdadeira porque o Estado Novo impôs censura à imprensa. Faltou reconhecer que a censura era uma prática oficial. A resposta correta seria 'Verdadeiro'.",
+    "time_taken": 1345
+  },
+  {
+    "id": 6,
+    "grade": "correct",
+    "student_answer_interpreted": "Acabar com o absolutismo e criar uma Constituição",
+    "rationale": "A tua resposta está correta. Tu identificaste que o objetivo era terminar com o absolutismo e estabelecer uma Constituição, que são os pontos centrais do gabarito. Não há omissões relevantes nem erros de interpretação. Parabéns pela clareza e precisão.",
+    "time_taken": 1299
+  },
+  {
+    "id": 7,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Opção A",
+    "rationale": "A tua resposta está incorreta. A opção correta é a B, que indica a difusão do latim e de obras públicas. A opção A fala de desaparecimento total das estradas, o que não aconteceu na romanização. Para responder corretamente, lembra que a romanização trouxe estradas, latim e infraestruturas.",
+    "time_taken": 1455
+  },
+  {
+    "id": 8,
+    "grade": "correct",
+    "student_answer_interpreted": "Portugal tinha boa posição atlântica, interesse comercial e progressos náuticos.",
+    "rationale": "A tua resposta indica três fatores que ajudaram a expansão marítima: a posição atlântica, o interesse comercial e os progressos náuticos. Como a pergunta pedia apenas dois, a tua resposta já cumpre o requisito. O que faltou foi mencionar o apoio régio, mas isso não era obrigatório. Assim, a resposta está correta.",
+    "time_taken": 2544
+  },
+  {
+    "id": 9,
+    "grade": "correct",
+    "student_answer_interpreted": "1640",
+    "rationale": "A tua resposta está correta! Indicaste o ano 1640, que é exatamente quando a Restauração da Independência aconteceu. Não precisas de mais detalhes para responder a esta pergunta. Parabéns pela precisão!",
+    "time_taken": 1205
+  },
+  {
+    "id": 10,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta. Escolhaste a opção B, que corresponde à consequência internacional da crise de 1929. A opção correta era B. Assim, a resposta está correta.",
+    "time_taken": 1350
+  },
+  {
+    "id": 11,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. O Tratado de Tordesilhas, assinado em 1494, estabeleceu uma linha imaginária que dividiu as áreas de expansão entre Portugal e Castela. Assim, a afirmação é verdadeira. Boa observação!",
+    "time_taken": 1180
+  },
+  {
+    "id": 12,
+    "grade": "correct",
+    "student_answer_interpreted": "Correct",
+    "rationale": "A tua resposta está correta. Explicaste que o rei não tinha mais poder absoluto e que existia uma constituição e um parlamento, que são os pontos essenciais. Assim, cumpre o que pede a pergunta. Boa resposta.",
+    "time_taken": 1668
+  },
+  {
+    "id": 13,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Morreu muita gente",
+    "rationale": "A tua resposta indica que muitas pessoas morreram, mas não explica como isso afetou a sociedade ou a economia. Para estar correto, deves mencionar a redução da população e o impacto que teve na economia ou na organização social. Por exemplo: \"A Peste Negra reduziu a população, o que provocou escassez de trabalhadores, aumento de salários e mudanças na estrutura social.\"",
+    "time_taken": 1303
+  },
+  {
+    "id": 14,
+    "grade": "incorrect",
+    "student_answer_interpreted": "Opção B e D",
+    "rationale": "A tua resposta indica que escolheste as opções B e D. Para questões de múltipla escolha, só se aceita uma única opção; ao indicar duas, a resposta é considerada incorrecta. O pretexto imediato para o início da Primeira Guerra Mundial foi o assassinato do arquiduque Francisco Fernando (opção B).",
+    "time_taken": 1338
+  },
+  {
+    "id": 15,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta está correta. A Ditadura Militar em Portugal começou em 1926, com a Revolução de 28 de Maio. Assim, a afirmação que te foi apresentada é verdadeira.",
+    "time_taken": 1253
+  },
+  {
+    "id": 16,
+    "grade": "correct",
+    "student_answer_interpreted": "Acabou com a ditadura e trouxe democracia e mais liberdade",
+    "rationale": "A tua resposta está correta. Explicaste bem que o 25 de Abril acabou com a ditadura e trouxe democracia e mais liberdade. Faltou apenas mencionar que abriu caminho a novas liberdades políticas e sociais, mas a ideia principal está presente. Assim, a resposta está correta.",
+    "time_taken": 1884
+  },
+  {
+    "id": 17,
+    "grade": "partial",
+    "student_answer_interpreted": "Conquista dos territórios muçulmanos pelos reinos cristãos",
+    "rationale": "A tua resposta descreve corretamente a conquista dos territórios muçulmanos pelos reinos cristãos, que é a ideia central da Reconquista Cristã. Contudo, não mencionaste que se trata de um processo e que ocorre na Península Ibérica, elementos essenciais para a definição completa. Para estar correto, a resposta deveria incluir: \"Foi o processo de conquista dos territórios muçulmanos pelos reinos cristãos da Península Ibérica.\"",
+    "time_taken": 3679
+  },
+  {
+    "id": 18,
+    "grade": "correct",
+    "student_answer_interpreted": "Opção B",
+    "rationale": "A tua resposta está correta! Escolhaste a opção B, que corresponde à defesa da Constituição e limitação do poder régio, que é a ideia central do liberalismo do século XIX. As outras opções descrevem ideias contrárias ao liberalismo, como poder absoluto do rei (A), fim de eleições (C) e proibição de direitos individuais (D). Parabéns por identificar a opção correta!",
+    "time_taken": 1928
+  },
+  {
+    "id": 19,
+    "grade": "correct",
+    "student_answer_interpreted": "Verdadeiro",
+    "rationale": "A tua resposta indica que consideras a afirmação verdadeira, o que está correto. A Inquisição, de facto, tinha como objetivo controlar e punir práticas que fossem vistas como contrárias à doutrina oficial da Igreja. Assim, a tua interpretação está alinhada com o que se espera. Boa resposta!",
+    "time_taken": 1166
+  },
+  {
+    "id": 20,
+    "grade": "correct",
+    "student_answer_interpreted": "Destruição e divisão em blocos",
+    "rationale": "A tua resposta está correta. Tu identificaste duas consequências principais: a destruição generalizada e a divisão da Europa em blocos. Ambas são exatamente as ideias-chave que o gabarito destaca. Continua a usar frases claras e completas nas próximas respostas.",
+    "time_taken": 1556
+  }
+]

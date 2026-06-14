@@ -1,0 +1,632 @@
+[
+  {
+    "id": 1,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 38,
+      "topicLevels": {
+        "Crise de 1383-1385": 1,
+        "Expansão Marítima Portuguesa": 2
+      },
+      "strengths": ["Mostra atenção quando a tarefa é bem delimitada"],
+      "difficulties": ["Fica confuso com frases longas", "Precisa de instruções explícitas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com confiança baixa que responde melhor a enunciados curtos, claros e guiados."
+    },
+    "question": {
+      "id": "grader-eval-1",
+      "topic": "Crise de 1383-1385",
+      "type": "true_false",
+      "difficultyLevel": 2,
+      "bloomLevel": "understand",
+      "content": "Diz se a afirmação está correta: D. João I tornou-se rei de Portugal no contexto da crise de 1383-1385.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Verdadeiro"
+  },
+  {
+    "id": 2,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 61,
+      "topicLevels": {
+        "Expansão Marítima Portuguesa": 3,
+        "Descobrimento do Caminho Marítimo para a Índia": 2
+      },
+      "strengths": ["Consegue identificar factos históricos principais"],
+      "difficulties": ["Perde-se quando há opções parecidas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que prefere ir direto ao que é pedido e responder sem muito texto extra."
+    },
+    "question": {
+      "id": "grader-eval-2",
+      "topic": "Descobrimento do Caminho Marítimo para a Índia",
+      "type": "multiple_choice",
+      "difficultyLevel": 2,
+      "bloomLevel": "remember",
+      "content": "Assinala o navegador português que chegou à Índia por via marítima.",
+      "answer": {
+        "options": [
+          { "id": "A", "text": "Bartolomeu Dias" },
+          { "id": "B", "text": "Vasco da Gama" },
+          { "id": "C", "text": "Pedro Álvares Cabral" },
+          { "id": "D", "text": "Infante D. Henrique" }
+        ],
+        "correctOptionId": "B"
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Opção B"
+  },
+  {
+    "id": 3,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 84,
+      "topicLevels": {
+        "União Ibérica": 4,
+        "Restauração da Independência": 4
+      },
+      "strengths": ["Relaciona causas e consequências com facilidade"],
+      "difficulties": ["Por vezes responde depressa demais"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "short",
+      "preferedTone": "formal",
+      "summary": "Aluno forte, autónomo e com boa segurança, que aceita formulações mais diretas e exigentes."
+    },
+    "question": {
+      "id": "grader-eval-3",
+      "topic": "União Ibérica",
+      "type": "short_answer",
+      "difficultyLevel": 3,
+      "bloomLevel": "understand",
+      "content": "Explica por que motivo Portugal ficou sob o domínio dos Filipes em 1580.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Portugal ficou sob o domínio dos Filipes após uma crise de sucessão ao trono português, aproveitada por Filipe II de Espanha."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Porque houve uma crise de sucessão e Filipe II aproveitou essa situação."
+  },
+  {
+    "id": 4,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 42,
+      "topicLevels": {
+        "Implantação da República": 1,
+        "Monarquia Constitucional": 2
+      },
+      "strengths": ["Esforça-se quando percebe o objetivo"],
+      "difficulties": ["Tem dificuldade em organizar ideias em respostas longas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com domínio frágil do tema e necessidade de formulações simples que indiquem claramente o que deve desenvolver."
+    },
+    "question": {
+      "id": "grader-eval-4",
+      "topic": "Implantação da República",
+      "type": "open_ended",
+      "difficultyLevel": 3,
+      "bloomLevel": "analyze",
+      "content": "Refere mudanças importantes ocorridas em Portugal após a implantação da República em 1910.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Após 1910 houve mudanças políticas e simbólicas, como o fim da monarquia, nova bandeira, novo hino e medidas de laicização do Estado."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Acabou a monarquia e a bandeira mudou."
+  },
+  {
+    "id": 5,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 88,
+      "topicLevels": {
+        "Estado Novo": 5,
+        "Ditadura Militar": 4
+      },
+      "strengths": ["Lê com atenção", "Interpreta vocabulário histórico com segurança"],
+      "difficulties": ["Pode ignorar nuances se a pergunta for demasiado óbvia"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "formal",
+      "summary": "Aluno seguro e competente, beneficiando de perguntas objetivas sem excesso de orientação."
+    },
+    "question": {
+      "id": "grader-eval-5",
+      "topic": "Estado Novo",
+      "type": "true_false",
+      "difficultyLevel": 3,
+      "bloomLevel": "understand",
+      "content": "Indica se a frase seguinte é verdadeira ou falsa: No Estado Novo existia censura à imprensa.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Falso"
+  },
+  {
+    "id": 6,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 57,
+      "topicLevels": {
+        "Revolução Liberal de 1820": 2,
+        "Monarquia Constitucional": 3
+      },
+      "strengths": ["Consegue responder se a tarefa estiver bem focalizada"],
+      "difficulties": ["Confunde datas e objetivos políticos"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que precisa de alguma orientação na formulação, mas consegue responder com autonomia."
+    },
+    "question": {
+      "id": "grader-eval-6",
+      "topic": "Revolução Liberal de 1820",
+      "type": "short_answer",
+      "difficultyLevel": 3,
+      "bloomLevel": "understand",
+      "content": "Explica qual era o principal objetivo político da Revolução Liberal de 1820.",
+      "answer": {
+        "exampleOfCorrectAnswer": "O principal objetivo era pôr fim ao absolutismo e instaurar um regime liberal com Constituição."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Queriam acabar com o absolutismo e criar uma Constituição."
+  },
+  {
+    "id": 7,
+    "profile": {
+      "globalLevel": 1,
+      "confidence": 33,
+      "topicLevels": {
+        "Romanização da Península Ibérica": 1,
+        "Reconquista Cristã": 2
+      },
+      "strengths": ["Reconhece nomes e conceitos quando aparecem de forma clara"],
+      "difficulties": ["Tem vocabulário histórico limitado"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com bases frágeis que beneficia de linguagem simples e de instruções muito explícitas."
+    },
+    "question": {
+      "id": "grader-eval-7",
+      "topic": "Romanização da Península Ibérica",
+      "type": "multiple_choice",
+      "difficultyLevel": 1,
+      "bloomLevel": "remember",
+      "content": "Escolhe a consequência da romanização na Península Ibérica.",
+      "answer": {
+        "options": [
+          { "id": "A", "text": "Desaparecimento total das estradas" },
+          { "id": "B", "text": "Difusão do latim e de obras públicas" },
+          { "id": "C", "text": "Fim da agricultura" },
+          { "id": "D", "text": "Abandono das cidades" }
+        ],
+        "correctOptionId": "B"
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "A"
+  },
+  {
+    "id": 8,
+    "profile": {
+      "globalLevel": 5,
+      "confidence": 91,
+      "topicLevels": {
+        "Expansão Marítima Portuguesa": 5,
+        "Império Português": 4
+      },
+      "strengths": ["Constrói respostas completas e articuladas"],
+      "difficulties": ["Nenhuma dificuldade relevante neste tema"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno muito forte, com capacidade para responder a perguntas exigentes e pouco guiadas."
+    },
+    "question": {
+      "id": "grader-eval-8",
+      "topic": "Expansão Marítima Portuguesa",
+      "type": "open_ended",
+      "difficultyLevel": 4,
+      "bloomLevel": "analyze",
+      "content": "Explica dois fatores que ajudaram Portugal a iniciar a expansão marítima no século XV.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Portugal iniciou a expansão marítima graças à sua posição atlântica, ao interesse comercial, ao apoio régio e aos progressos náuticos."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Portugal tinha boa posição atlântica, interesse comercial e progressos náuticos."
+  },
+  {
+    "id": 9,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 40,
+      "topicLevels": {
+        "Restauração da Independência": 1,
+        "União Ibérica": 2
+      },
+      "strengths": ["Lembra-se melhor quando a pergunta foca uma ideia central"],
+      "difficulties": ["Mistura acontecimentos próximos no tempo"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com confiança baixa que precisa de perguntas claras e sem ambiguidades para conseguir responder."
+    },
+    "question": {
+      "id": "grader-eval-9",
+      "topic": "Restauração da Independência",
+      "type": "short_answer",
+      "difficultyLevel": 2,
+      "bloomLevel": "remember",
+      "content": "Indica em que ano ocorreu a Restauração da Independência de Portugal.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A Restauração da Independência ocorreu em 1640."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "1640"
+  },
+  {
+    "id": 10,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 66,
+      "topicLevels": {
+        "Crise de 1929": 3,
+        "Estado Novo": 3
+      },
+      "strengths": ["Consegue comparar efeitos económicos e sociais"],
+      "difficulties": ["Às vezes responde com base em palavras-chave"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno estável, que beneficia de um enunciado claro mas sem excesso de simplificação."
+    },
+    "question": {
+      "id": "grader-eval-10",
+      "topic": "Crise de 1929",
+      "type": "multiple_choice",
+      "difficultyLevel": 3,
+      "bloomLevel": "understand",
+      "content": "Seleciona uma consequência internacional da crise económica de 1929.",
+      "answer": {
+        "options": [
+          { "id": "A", "text": "Aumento do comércio mundial sem interrupções" },
+          { "id": "B", "text": "Desemprego e instabilidade social em vários países" },
+          { "id": "C", "text": "Fim imediato de todos os regimes autoritários" },
+          { "id": "D", "text": "Desaparecimento das bolsas de valores" }
+        ],
+        "correctOptionId": "B"
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Desemprego e instabilidade social em vários países"
+  },
+  {
+    "id": 11,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 58,
+      "topicLevels": {
+        "Tratado de Tordesilhas": 2,
+        "Expansão Marítima Portuguesa": 3
+      },
+      "strengths": ["Identifica nomes de tratados e figuras históricas"],
+      "difficulties": ["Tem dúvidas sobre objetivos diplomáticos"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que prefere perguntas objetivas, mas com formulação cuidada."
+    },
+    "question": {
+      "id": "grader-eval-11",
+      "topic": "Tratado de Tordesilhas",
+      "type": "true_false",
+      "difficultyLevel": 2,
+      "bloomLevel": "understand",
+      "content": "Classifica a afirmação: O Tratado de Tordesilhas serviu para dividir áreas de expansão entre Portugal e Castela.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "V"
+  },
+  {
+    "id": 12,
+    "profile": {
+      "globalLevel": 5,
+      "confidence": 87,
+      "topicLevels": {
+        "Monarquia Constitucional": 4,
+        "Liberalismo": 5
+      },
+      "strengths": ["Argumenta com precisão", "Distingue conceitos políticos"],
+      "difficulties": ["Nenhuma dificuldade importante neste domínio"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno avançado, com capacidade para respostas desenvolvidas e análise cuidada."
+    },
+    "question": {
+      "id": "grader-eval-12",
+      "topic": "Monarquia Constitucional",
+      "type": "open_ended",
+      "difficultyLevel": 4,
+      "bloomLevel": "analyze",
+      "content": "Explica em que aspetos a monarquia constitucional se distinguia do absolutismo em Portugal.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A monarquia constitucional limitava o poder do rei por uma Constituição e por instituições representativas, ao contrário do absolutismo."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Na monarquia constitucional o rei deixava de mandar sozinho e havia Constituição e Parlamento."
+  },
+  {
+    "id": 13,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 36,
+      "topicLevels": {
+        "Peste Negra": 1,
+        "Sociedade Medieval": 2
+      },
+      "strengths": ["Consegue recordar ideias simples quando a pergunta é concreta"],
+      "difficulties": ["Tem dificuldade em distinguir causa e consequência"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "encouraging",
+      "summary": "Aluno que precisa de formulações muito claras e de um pedido de resposta curta e bem delimitada."
+    },
+    "question": {
+      "id": "grader-eval-13",
+      "topic": "Peste Negra",
+      "type": "short_answer",
+      "difficultyLevel": 2,
+      "bloomLevel": "understand",
+      "content": "Explica uma consequência da Peste Negra na Europa medieval.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Uma consequência foi a redução da população, o que afetou a economia e a organização social."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Morreu muita gente."
+  },
+  {
+    "id": 14,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 63,
+      "topicLevels": {
+        "Primeira Guerra Mundial": 3,
+        "Implantação da República": 2
+      },
+      "strengths": ["Interpreta perguntas factuais com segurança"],
+      "difficulties": ["Pode confundir alianças e países"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno com desempenho razoável, que responde melhor a perguntas organizadas e sem ruído."
+    },
+    "question": {
+      "id": "grader-eval-14",
+      "topic": "Primeira Guerra Mundial",
+      "type": "multiple_choice",
+      "difficultyLevel": 3,
+      "bloomLevel": "remember",
+      "content": "Escolhe o acontecimento que serviu de pretexto imediato para o início da Primeira Guerra Mundial.",
+      "answer": {
+        "options": [
+          { "id": "A", "text": "Ataque a Pearl Harbor" },
+          { "id": "B", "text": "Assassinato do arquiduque Francisco Fernando" },
+          { "id": "C", "text": "Queda do Muro de Berlim" },
+          { "id": "D", "text": "Invasão da Normandia" }
+        ],
+        "correctOptionId": "B"
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "B e D"
+  },
+  {
+    "id": 15,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 44,
+      "topicLevels": {
+        "Ditadura Militar": 1,
+        "Estado Novo": 2
+      },
+      "strengths": ["Mantém a atenção em afirmações curtas"],
+      "difficulties": ["Confunde diferentes regimes políticos do século XX"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno que ainda mostra insegurança neste tema e beneficia de linguagem simples e objetiva."
+    },
+    "question": {
+      "id": "grader-eval-15",
+      "topic": "Ditadura Militar",
+      "type": "true_false",
+      "difficultyLevel": 2,
+      "bloomLevel": "remember",
+      "content": "Diz se está certo ou errado: A Ditadura Militar em Portugal começou em 1926.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "V"
+  },
+  {
+    "id": 16,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 52,
+      "topicLevels": {
+        "25 de Abril de 1974": 2,
+        "Estado Novo": 3
+      },
+      "strengths": ["Mostra interesse quando a pergunta o convida a explicar"],
+      "difficulties": ["Precisa de ajuda para estruturar respostas mais longas"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno motivado, mas que precisa de um enunciado que oriente a resposta desenvolvida sem lhe dar pistas."
+    },
+    "question": {
+      "id": "grader-eval-16",
+      "topic": "25 de Abril de 1974",
+      "type": "open_ended",
+      "difficultyLevel": 3,
+      "bloomLevel": "analyze",
+      "content": "Explica por que razão o 25 de Abril de 1974 foi um momento importante na história de Portugal.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Foi importante porque derrubou a ditadura, permitiu a democratização e abriu caminho a novas liberdades políticas e sociais."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Foi importante porque acabou com a ditadura e trouxe democracia e mais liberdade."
+  },
+  {
+    "id": 17,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 79,
+      "topicLevels": {
+        "Reconquista Cristã": 4,
+        "Formação de Portugal": 4
+      },
+      "strengths": ["Relaciona bem acontecimentos medievais"],
+      "difficulties": ["Pode ser demasiado sintético"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "formal",
+      "summary": "Aluno seguro, com preferência por enunciados breves e objetivos."
+    },
+    "question": {
+      "id": "grader-eval-17",
+      "topic": "Reconquista Cristã",
+      "type": "short_answer",
+      "difficultyLevel": 3,
+      "bloomLevel": "understand",
+      "content": "Explica o que se entende por Reconquista Cristã na Península Ibérica.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Foi o processo de conquista dos territórios muçulmanos pelos reinos cristãos da Península Ibérica."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Foi a conquista dos territórios muçulmanos pelos reinos cristãos."
+  },
+  {
+    "id": 18,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 41,
+      "topicLevels": {
+        "Liberalismo": 1,
+        "Revolução Liberal de 1820": 2
+      },
+      "strengths": ["Consegue escolher melhor quando as opções são bem apresentadas"],
+      "difficulties": ["Tem dificuldade com vocabulário político abstrato"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com dificuldades neste tópico, a precisar de linguagem simples e de instruções muito legíveis."
+    },
+    "question": {
+      "id": "grader-eval-18",
+      "topic": "Liberalismo",
+      "type": "multiple_choice",
+      "difficultyLevel": 2,
+      "bloomLevel": "understand",
+      "content": "Seleciona a ideia que está mais de acordo com o liberalismo no século XIX.",
+      "answer": {
+        "options": [
+          { "id": "A", "text": "Poder absoluto do rei sem Constituição" },
+          { "id": "B", "text": "Defesa de Constituição e limitação do poder régio" },
+          { "id": "C", "text": "Fim das eleições e do parlamento" },
+          { "id": "D", "text": "Proibição de direitos individuais" }
+        ],
+        "correctOptionId": "B"
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "B"
+  },
+  {
+    "id": 19,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 59,
+      "topicLevels": {
+        "Inquisição": 3,
+        "Sociedade Moderna": 2
+      },
+      "strengths": ["Lembra-se de instituições e funções"],
+      "difficulties": ["Por vezes interpreta mal expressões muito densas"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno com compreensão razoável que responde melhor quando o enunciado evita excesso de complexidade."
+    },
+    "question": {
+      "id": "grader-eval-19",
+      "topic": "Inquisição",
+      "type": "true_false",
+      "difficultyLevel": 3,
+      "bloomLevel": "understand",
+      "content": "Indica se a afirmação seguinte é verdadeira ou falsa: A Inquisição procurava controlar práticas consideradas contrárias à religião oficial.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Acho que sim"
+  },
+  {
+    "id": 20,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 54,
+      "topicLevels": {
+        "Segunda Guerra Mundial": 2,
+        "Crise de 1929": 3
+      },
+      "strengths": ["Mostra capacidade para relacionar acontecimentos"],
+      "difficulties": ["Precisa de ajuda para manter o foco numa resposta longa"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "neutral",
+      "summary": "Aluno de nível intermédio que beneficia de uma formulação clara e estruturada para respostas mais desenvolvidas."
+    },
+    "question": {
+      "id": "grader-eval-20",
+      "topic": "Segunda Guerra Mundial",
+      "type": "open_ended",
+      "difficultyLevel": 4,
+      "bloomLevel": "analyze",
+      "content": "Explica duas consequências da Segunda Guerra Mundial para a Europa.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A guerra deixou destruição material e humana, alterou fronteiras e contribuiu para a divisão da Europa em blocos."
+      },
+      "source": "grader-evaluation-dataset"
+    },
+    "studentAnswer": "Houve muita destruição e a Europa ficou dividida em blocos."
+  }
+]

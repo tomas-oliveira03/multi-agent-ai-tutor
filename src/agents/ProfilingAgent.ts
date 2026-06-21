@@ -49,9 +49,9 @@ class ProfilingAgent {
         const recentQuestionPerformance = await this.getRecentQuestionPerformance(chatId, chatHistory);
         const updatedProfile = await this.generate(profile, chatHistory, recentQuestionPerformance);
 
-        // if (updatedProfile.confidence < 50){
-        //     return
-        // }
+        if (updatedProfile.confidence < 50){
+            return
+        }
 
         const safeGlobalLevel = this.safetyProfileCheck(profile.globalLevel, updatedProfile.globalLevel);
         const dateNow = new Date();

@@ -1,0 +1,1402 @@
+[
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 2,
+    "grade": "A resposta viola uma regra fundamental do comportamento esperado ao incluir explicitamente a frase 'Com base no que me apresentaste, vou responder à pergunta do aluno' e outras referências ao processo interno do agente, o que nunca deveria aparecer numa resposta ao aluno. Para além disso, é excessivamente longa para um perfil 'medium', com desenvolvimento exaustivo que não respeita o equilíbrio pedido. A divisão em três causas está correta e a estrutura é pedagogicamente válida, mas classificar as 'ideias iluministas' sob 'Causas Políticas' é uma simplificação confusa para um aluno que já tem dificuldade em distinguir causas políticas e sociais. O tom é encorajador, mas o excesso de texto e a violação da instrução de não mencionar o contexto interno penalizam fortemente esta resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 3,
+    "grade": "A resposta é historicamente correta e cobre os fatores económicos, geográficos, políticos e religiosos em linha com o contexto fornecido. No entanto, o perfil pede 'short' e 'neutral', e a resposta é claramente demasiado longa e desenvolvida para esse pedido. Além disso, a dificuldade do aluno — ficar por factos sem explicar a sua importância — não é trabalhada de forma explícita: a explicação enumera fatores mas não reforça adequadamente a relação causal entre eles. A menção a D. João II como figura central das navegações atlânticas é também discutível no contexto do século XV, onde D. Henrique e D. João II têm papéis distintos. A resposta ajuda, mas não está bem calibrada ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 4,
+    "grade": "A resposta segue corretamente o modo socrático numa primeira interação, colocando perguntas orientadoras sem revelar a resposta. As duas perguntas são pertinentes e úteis. A pequena penalização deve-se ao parágrafo introdutório que anuncia explicitamente a intenção de ajudar a distinguir os dois regimes e os descreve como 'regimes autoritários que marcaram a história de Portugal', o que constitui já um desenvolvimento expositivo parcial que não devia aparecer numa primeira resposta socrática. Esse preâmbulo dilui o efeito das perguntas orientadoras e beira a revelação de conteúdo antes de o aluno ter respondido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 4,
+    "grade": "A resposta é clara, bem estruturada, usa linguagem simples e exemplos concretos adequados ao perfil (estradas, língua, nomes de cidades), respeitando as indicações de 'long' e 'encouraging'. A definição de romanização como processo lento está correta e alinha-se bem com as memórias do aluno. A pequena penalização deve-se a um erro factual: afirmar que Lisboa foi 'renomeada pelos romanos para Felicitas Julia' é impreciso — Felicitas Julia foi uma denominação honorífica de Júlio César, e o nome romano corrente era Olisipo; esta confusão pode induzir em erro um aluno com bases muito frágeis. Fora esse ponto, a resposta é pedagogicamente bem conseguida."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 5,
+    "grade": "Resposta bem calibrada ao perfil: rigorosa, sintética e formal, sem excesso de detalhe desnecessário. Usa corretamente o contraste com o absolutismo, que o aluno já disse ter compreendido, como ponto de partida para explicar a monarquia constitucional. A referência à Constituição como conjunto de regras e às instituições representativas como mecanismo de partilha de poder é historicamente precisa e conceptualmente densa de forma adequada ao nível 5. O tom é sóbrio e académico, como pedido. Não há repetições nem informação supérflua."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 5,
+    "grade": "A resposta distingue claramente causa imediata e causas profundas em dois blocos bem marcados, exatamente como o aluno beneficia. É historicamente correta, segue o contexto, tem detalhe médio adequado ao nível 3, e usa formatação que facilita a leitura. Responde diretamente à dúvida do aluno sem mencionar contexto interno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 2,
+    "grade": "O perfil é socrático e não havia ainda perguntas orientadoras do tutor sobre esta dúvida específica — o historial anterior abordava a União Ibérica em geral. A resposta deveria conter apenas 1-2 perguntas orientadoras, mas em vez disso desenvolve uma explicação expositiva quase completa com analogia e contexto, violando a regra socrática. Além disso, a pergunta final no fim não substitui a abordagem socrática inicial obrigatória."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 4,
+    "grade": "Historicamente correta e bem estruturada, com tom formal adequado ao perfil. No entanto, para um aluno de nível 4 com detalhe médio, a resposta é demasiado longa e expositiva, incluindo parágrafos sobre religião e cultura que excedem o que o contexto suporta e o que o 'medium' pede. A última frase sobre 'fim da Idade Média' é um acrescento que vai além do contexto fornecido, ainda que não seja errado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 4,
+    "grade": "Resposta correta, encorajante e bem estruturada em áreas (política, direitos, descolonização), alinhada com a memória do aluno. O tom é adequado e a explicação progressiva. No entanto, a frase final ('não hesites em perguntar') é formulaica e ligeiramente infantilizante para o perfil, e a conclusão numerada repete o que já foi dito sem acrescentar valor, tornando a resposta mais longa do que necessário mesmo para o detalhe 'long'."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 3,
+    "grade": "A resposta começa bem ao esclarecer que foi um acordo e não uma guerra, respondendo diretamente à confusão do aluno. Contudo, para um perfil com detalhe 'short', nível baixo e dificuldade em reter muita informação, a resposta é demasiado longa: inclui detalhes sobre a localização da linha divisória, exemplos de territórios específicos e uma oferta de continuação que não era pedida. O essencial está lá, mas o excesso de detalhe vai contra o perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 2,
+    "grade": "O histórico já mostra uma troca socrática anterior (tutor perguntou, aluno respondeu corretamente), pelo que seria adequada uma explicação direta. Em vez disso, a resposta ignora o progresso do aluno e retoma perguntas orientadoras redundantes, além de repetir a dificuldade inicial como se o aluno não tivesse respondido. Falha na leitura do histórico e desperdiça o momento pedagógico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, bem estruturada e ajustada ao nível iniciante, com linguagem acessível e foco nas consequências, conforme o perfil. O tom é encorajador e o detalhe adequado. Perde um ponto por ser ligeiramente longa para um aluno com dificuldades de acompanhamento, e a frase final de resumo repete o essencial do corpo sem acrescentar valor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 3,
+    "grade": "O estilo socrático está presente e há perguntas orientadoras, o que é correto dado que o histórico mostra apenas uma resposta vaga do aluno sem resposta prévia do tutor. Contudo, as perguntas são pouco focadas e não aproveitam a intuição correta do aluno ('mudar a forma de governar') para orientar com mais precisão. Podia ser mais útil pedagogicamente com perguntas mais direcionadas ao conceito de absolutismo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 2,
+    "grade": "A resposta contém um erro factual grave: menciona o Acordo de Bretton Woods (1944) no contexto da crise de 1929, o que é anacrónico e historicamente incorreto. Além disso, a resposta é excessivamente longa para o detalhe 'medium' solicitado. O encadeamento causal é razoável, mas o erro factual compromete seriamente a qualidade pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 4,
+    "grade": "A resposta aborda bem a confusão do aluno entre batalha e processo, usa linguagem acessível e estrutura progressiva adequada ao nível. A analogia do crescimento gradual é útil. Perde um ponto por mencionar os Templários sem contextualização suficiente para este nível, e a referência a 1492 e aos Reis Católicos, embora correta para a Reconquista ibérica geral, pode desviar ligeiramente do foco na formação de Portugal implícito no perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 3,
+    "grade": "A resposta é historicamente correta e bem organizada, mas excede largamente o detalhe esperado para 'medium'. Para um aluno de nível 5 que pede especificamente a ideia de rutura e não a mera mudança de regime, a resposta devia focar-se na dimensão conceptual e simbólica da rutura (política, simbólica, entre Estado e Igreja), não listar aspetos como a divisão administrativa, o sistema educativo ou notas filosóficas sobre o conceito de rutura. O tom formal é adequado, mas a extensão e a dispersão tópica desservem o perfil e a pergunta específica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 4,
+    "grade": "A explicação é clara, usa bem a metáfora da pirâmide e cobre os três grupos (senhores, vassalos, camponeses), respeitando o perfil do aluno e o tom encorajador. A ligação 'quem manda, quem protege, quem trabalha' é bem calibrada para as dificuldades do aluno. O pequeno problema é que a resposta não evidencia suficientemente as relações de dependência entre senhores e vassalos (o ponto de confusão declarado do aluno), e inclui um convite final desnecessário que não acrescenta valor pedagógico direto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 3,
+    "grade": "O estilo socrático é corretamente aplicado (sem explicação direta, com pergunta orientadora), mas a execução é fraca: a resposta começa com uma introdução expositiva desnecessária antes de colocar a pergunta, o que dilui o caráter socrático. Além disso, a pergunta orientadora revela implicitamente a resposta ('a Inquisição não era apenas um tribunal religioso?'), violando o princípio de não revelar a resposta. Formalmente aceitável, mas com falhas relevantes na aplicação da técnica socrática."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 4,
+    "grade": "A resposta usa bem o contraste paralelo, adequado ao perfil do aluno e ao estilo 'direct/short'. A analogia do rei 'dono de tudo' é simples e eficaz. No entanto, para um perfil 'short', a resposta é ligeiramente longa, com alguma repetição entre os dois parágrafos. O segundo parágrafo reitera o que o primeiro já explicou sem acrescentar muito, o que contraria a preferência por concisão."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 4,
+    "grade": "A resposta apresenta bem a cadeia causal (desgaste militar, financeiro, político → descontentamento → golpe) e é adequada ao perfil 'long/encouraging'. O ponto de partida no problema colonial e a progressão para as consequências internas estão bem estruturados. A nota baixa em relação ao 5 deve-se a alguma imprecisão pontual ('enviar para a guerra' em vez de 'enviar tropas') e a uma ligeira superficialidade na explicação do Movimento dos Capitães, que merecia mais desenvolvimento dado o perfil e o detalhe pedido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, bem estruturada e usa categorias claras (social, financeira, iluminismo), o que vai ao encontro do perfil do aluno e da memória de que ele aprende melhor com causas separadas por categorias. O tom é encorajador e adequado. No entanto, o detalhe é ligeiramente excessivo para o nível 2, com alguns saltos conceptuais (ex: 'separação de poderes' sem explicação), e a frase final sobre as causas não existirem isoladamente introduz uma complexidade desnecessária para este perfil. A pergunta de acompanhamento no final é positiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 2,
+    "grade": "O perfil pede resposta curta, direta e neutra, mas a resposta é longa, repetitiva e com estrutura expositiva excessiva para o detalhe 'short'. O aluno tem dificuldade em ficar por factos sem os contextualizar, e a resposta reforça exatamente esse padrão em vez de modelar uma explicação focada na importância de cada razão. A conclusão repete o que já foi dito sem acrescentar valor. Historicamente está correta, mas a calibração ao perfil falha claramente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 2,
+    "grade": "O perfil é 'socratic' e o histórico apenas mostra o aluno a dizer que confunde os dois regimes, sem qualquer pergunta orientadora prévia do tutor. A resposta deveria conter apenas 1 a 2 perguntas orientadoras, mas em vez disso fornece uma explicação expositiva completa. As duas perguntas surgem apenas no final, como apêndice, e uma delas ('O que é que já sabes...') deveria ter sido a abertura socrática. Viola claramente a regra do estilo socrático na primeira resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 3,
+    "grade": "A resposta é acessível e usa linguagem simples, adequada ao nível 1. O exemplo da língua portuguesa como herança latina é pertinente e vai ao encontro dos episódios anteriores. No entanto, a metáfora dos romanos como 'grande família que se espalhava pelo mundo' é vaga e imprecisa historicamente. A resposta não menciona explicitamente exemplos concretos como estradas, pontes ou leis, que eram exatamente os que ressoaram com o aluno anteriormente. Para detalhe 'long', falta desenvolvimento estruturado. Cumpre parcialmente o esperado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 4,
+    "grade": "A resposta é correta, bem estruturada e adequada ao nível 5 e tom formal. Parte do contraste com o absolutismo, que o aluno já compreende, e explica bem o papel da Constituição e do parlamento. O exemplo da legislação via parlamento é útil. O parágrafo final sobre monarquias constitucionais 'nem sempre bem-sucedidas' introduz um desvio de foco que não responde à pergunta e não é pedido — é matéria desnecessária que dilui a clareza da resposta para um aluno que quer explicações sintéticas e rigorosas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 3,
+    "grade": "A resposta distingue corretamente causa imediata e causas profundas e usa a estrutura em dois blocos, adequada ao perfil. Porém, o tom e o detalhe excedem o que o perfil 'medium/neutral' exige, com listas extensas e linguagem levemente excessiva para nível 3. A pergunta final é desnecessária no estilo direto. Há também um desvio de tom ('Olá! Percebi que estás curioso') pouco neutro. Resposta funcional mas desproporcionada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 2,
+    "grade": "O histórico já mostra que o tutor fez uma pergunta orientadora e o aluno respondeu, pelo que seria adequada uma explicação direta e curta. Contudo, a resposta dá uma explicação expositiva longa, desrespeita o 'short' do perfil, e termina com uma nova pergunta socrática que contradiz o estilo 'socratic' já explorado e o tom 'encouraging'. O conteúdo está razoável mas a adaptação ao perfil falha visivelmente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Resposta historicamente correta, bem estruturada e com tom formal adequado ao perfil de nível 4. Aborda bem as dimensões demográfica, económica e social. O detalhe está ligeiramente acima do 'medium' esperado, com pormenores (ex: 'peste camponesa' como designação) que podem não ser totalmente precisos no contexto escolar. No geral, bem calibrada ao aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 4,
+    "grade": "Resposta correta, progressiva e adequada ao aluno intermédio. Cobre as três dimensões (política, direitos, descolonização) como recomendado. O tom é encorajador sem infantilizar. A referência a Salazar é útil mas pouco precisa (omite Caetano no poder em 1974). O detalhe 'long' é respeitado. Pequeno excesso no início ('Olá! É uma excelente pergunta') e a pergunta final é desnecessária no estilo direto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 1,
+    "grade": "A resposta chama ao tratado 'Tratado de Toledão' em vez de 'Tratado de Tordesilhas', o que é um erro factual grave. Além disso, inventa que o tratado foi assinado devido a disputas já existentes como se fosse posterior aos conflitos, e afirma incorretamente que o tratado 'gerou ainda mais disputas no futuro' de forma vaga e imprecisa. Estes erros tornam a resposta inutilizável para um aluno do 3.º ciclo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 2,
+    "grade": "O perfil é socrático e o histórico já mostra uma pergunta orientadora prévia ('Pensa em quem saiu mais forte no fim da guerra') com resposta do aluno ('Os Estados Unidos e a União Soviética?'). Neste ponto seria adequada uma explicação direta. A resposta dá essa explicação, o que é correto. No entanto, é excessivamente longa, repetitiva e pouco densa conceptualmente para um aluno de nível 5 com preferência por tom formal e detalhe médio. Inclui imprecisões (e.g. 'postura de isolamento' dos EUA é historicamente incorreta para o pós-guerra) e termina com uma pergunta final confusa e pouco útil. Não aproveita a resposta do aluno como ponto de partida estruturado, perdendo a oportunidade pedagógica indicada pelos episódios relevantes."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 4,
+    "grade": "A resposta está bem calibrada para um aluno iniciante com estilo direto, tom encorajador e detalhe médio. Usa linguagem simples, explica as consequências da viagem (ligação marítima, rotas comerciais, expansão portuguesa) em linha com o contexto fornecido, e apoia-se na narrativa como o perfil recomenda. Perde um ponto por conter algumas redundâncias no final e por a analogia dos 'dois continentes separados por um grande oceano' ser geograficamente imprecisa (a Europa e a Índia estão no mesmo continente eurasiático), o que pode confundir um aluno com dificuldades conceptuais."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 2,
+    "grade": "O perfil é socrático e o histórico mostra apenas uma mensagem do aluno sem pergunta orientadora prévia do tutor. A resposta deveria conter apenas 1 a 2 perguntas orientadoras, sem explicação direta. Em vez disso, desenvolve uma explicação completa com lista de objetivos, violando claramente a regra socrática de primeira interação. Embora o conteúdo histórico seja razoável, a abordagem pedagógica está errada para o perfil e fase da conversa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, estruturada em encadeamento causal (mercados financeiros, comércio, crédito, banca) e bem ajustada a um aluno analítico de nível 4 com tom formal e detalhe médio. Está alinhada com o contexto fornecido. Perde um ponto por ser ligeiramente repetitiva na conclusão e por não explorar os efeitos internacionais com a precisão e densidade conceptual que o perfil permitiria, nomeadamente a dificuldade identificada de simplificar demasiado esses efeitos, que aqui não é corrigida de forma explícita."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 3,
+    "grade": "A resposta aborda corretamente a Reconquista como processo longo e não como batalha isolada, respondendo à dificuldade identificada no perfil. No entanto, contém dois erros ortográficos relevantes ('Recoqunquista' repetido), o que é inaceitável num agente pedagógico. Além disso, a analogia do tabuleiro de xadrez é razoável mas a explicação não desenvolve suficientemente o 'onde' e o 'quem' que o perfil indica como ponto forte do aluno, e o detalhe prometido (preferência 'long') não é cumprido de forma estruturada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 3,
+    "grade": "A resposta é factualmente correta e aborda os eixos principais da rutura (chefe de Estado, símbolos, relação Igreja-Estado), mas falha em responder à exigência específica do aluno: perceber a *ideia* de rutura, não apenas enumerar mudanças. Para um aluno de nível 5 com preferência formal e médio detalhe, era esperada uma resposta mais analítica e conceptual — explorando a distinção entre mudança e rutura estrutural, legitimidade política, soberania popular vs. dinástica — e não uma lista descritiva. O tom é demasiado expositivo e elementar para o perfil. Além disso, usa 'ruptura' com ortografia pré-acordo, o que é um desvio ao pt-PT atual."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 3,
+    "grade": "A explicação é simpática e usa linguagem acessível, mas perde foco na dificuldade central do aluno: confundir grupos sociais e relações de dependência. A memória indica que o aluno beneficia de explicações com 'quem manda, quem protege e quem trabalha', mas a resposta mistura vassalos com camponeses sem distinguir claramente os diferentes grupos sociais (rei, nobres, clero, servos). O exemplo dado é impreciso: trata vassalos como se fossem camponeses, o que pode reforçar a confusão. Estrutura razoável, tom adequado, mas calibração ao perfil e precisão histórica ficam aquém do esperado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 2,
+    "grade": "O perfil exige estilo socrático e o histórico não mostra perguntas orientadoras prévias, pelo que a resposta deveria conter apenas 1 a 2 perguntas curtas sem explicação direta. Em vez disso, a resposta é uma exposição completa e desenvolvida, violando claramente a regra socrática. A pergunta orientadora aparece apenas no final, como apêndice a uma resposta já completa. Além disso, a resposta começa com 'Tutora:', o que é inadequado. O conteúdo tem algum mérito, mas o comportamento esperado foi ignorado de forma flagrante."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 4,
+    "grade": "A resposta compara os dois conceitos em paralelo, o que é adequado ao perfil (aprende por contraste, compreende melhor oposições simples). A distinção entre absolutismo e liberalismo está correta e alinhada com o contexto. No entanto, para 'short' e 'neutral', a resposta é longa demais e tem um tom ligeiramente encorajador ('Olá!', 'Essa é uma pergunta muito interessante') que não corresponde ao tom neutro pedido. O parágrafo final sobre o liberalismo como reação ao absolutismo é útil, mas ultrapassa o detalhe esperado para o perfil. Com ajustes de extensão e tom, seria uma resposta sólida."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 3,
+    "grade": "A resposta segue uma lógica causal razoável e é encorajadora, o que é adequado ao perfil. Contudo, para um aluno com dificuldade em ligar causas militares a mudanças políticas e que beneficia de cadeia causal explícita, a explicação é demasiado genérica: fala em 'desgaste' sem detalhar o papel específico dos militares (Movimento das Forças Armadas), a fadiga das campanhas em Angola, Moçambique e Guiné, ou a ligação direta entre oficiais descontentes e o golpe. Os episódios e memórias indicavam que o aluno responde bem quando o impacto económico é ligado ao desgaste do regime, mas isso é feito de forma superficial. A estrutura existe, mas falta densidade causal para o detalhe 'long' pedido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 5,
+    "grade": "A resposta começa pela ideia principal (combinação de fatores), separa claramente as causas em categorias distintas com títulos a negrito, usa linguagem acessível e adequada ao nível 2, distingue causas sociais, económicas e intelectuais — o que vai ao encontro da dificuldade do aluno em confundir causas políticas e sociais — e termina com tom encorajador. Segue o perfil e o contexto com grande fidelidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 3,
+    "grade": "A resposta é correta e cobre os fatores principais alinhados com o contexto. No entanto, o perfil pede 'short' e a resposta é claramente longa, com desenvolvimento que ultrapassa o necessário para um aluno intermédio de detalhe curto. O tom neutro está bem conseguido, mas o excesso de extensão vai contra a preferência declarada do aluno e a rubrica do comportamento esperado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "Resposta socrática exemplar: o histórico não mostra pergunta orientadora prévia do tutor sobre esta dúvida específica, pelo que a resposta consiste apenas em duas perguntas curtas e bem orientadas, que não revelam a resposta e incentivam o aluno a ativar o que já sabe sobre cada regime. Tom formal adequado ao perfil. Totalmente conforme às regras socráticas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 4,
+    "grade": "A resposta é clara, usa exemplos concretos (estradas, pontes, aquedutos, língua), explica o processo como algo gradual — o que se alinha com as memórias do aluno — e usa linguagem simples adequada ao nível 1. O tom encorajador está bem calibrado. Perde um ponto porque a estrutura poderia ser mais progressiva e explícita (ex.: definir 'romanização' logo na primeira frase de forma muito direta) e o comprimento, apesar de 'long', poderia estar ainda mais ancorado em exemplos visuais concretos referidos nos episódios."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, rigorosa e bem estruturada, adequada ao nível 5 e ao tom formal. O contraste com o absolutismo é útil dado o histórico. No entanto, o terceiro parágrafo sobre as origens iluministas da monarquia constitucional ultrapassa o necessário para responder à pergunta e excede o detalhe 'medium' pedido, aproximando-se de 'long'. Para um aluno que 'pode pedir mais detalhe do que o necessário', a resposta deveria ser mais sintética."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, bem estruturada em dois blocos distintos (causa imediata e causas profundas), o que responde diretamente à dificuldade do aluno. A divisão em subtópicos numerados é pedagógica e adequada ao nível. No entanto, para um perfil de nível 3 com detalhe 'medium', a resposta é ligeiramente extensa e poderia ser mais concisa sem perder clareza. A conclusão final repete o que já foi dito, tornando-se redundante."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 2,
+    "grade": "O perfil é socrático, mas o histórico já mostra uma interação prévia em que o tutor respondeu ao aluno e este fez nova pergunta. Não há evidência de que o tutor já tenha feito perguntas orientadoras sobre esta dúvida concreta, pelo que a abordagem socrática ainda se justifica. Contudo, as duas perguntas feitas são longas e duplas (duas perguntas numa só frase), o que dificulta o foco. Além disso, o tom encorajador esperado está ausente. A resposta não é inválida, mas falha na aplicação correta das regras socráticas e no tom."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 4,
+    "grade": "A resposta é historicamente sólida, bem articulada e adequada ao nível 4 do aluno. Aborda corretamente a quebra populacional, a escassez de mão de obra, as mudanças económicas, a alteração nas relações sociais e o impacto cultural. O tom formal está respeitado. A menção à Renascença como consequência é válida, mas representa um salto conceptual que não está no chunk fornecido e pode ser excessivo para 'medium'. No geral, boa resposta com detalhe ligeiramente acima do necessário."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 4,
+    "grade": "A resposta é correta, bem estruturada por áreas (política, descolonização, direitos sociais) e respeita o detalhe 'long' pedido. Está bem calibrada ao perfil do aluno e responde à sua dúvida concreta. O tom encorajador aparece, mas de forma um pouco formulaica no final ('estou aqui para ajudar'). A referência ao PREC ou às dificuldades do período de transição está ausente, mas não é exigida pelo chunk. Pequena nota: mencionar 'Revolução dos Cravos' sem explicar brevemente a expressão pode ser um salto para este nível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 5,
+    "grade": "Resposta excelente para o perfil do aluno. Começa por esclarecer diretamente a confusão entre guerra e acordo, que era a dúvida explícita do aluno. É curta, clara e usa uma analogia acessível (linha imaginária no mapa) para explicar a divisão territorial. Está alinhada com o chunk, não inventa factos e respeita o detalhe 'short' e o tom neutro. Bem calibrada ao nível 2 e à dificuldade conhecida do aluno com tratados vs. acontecimentos militares."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 5,
+    "grade": "Resposta socrática exemplar: o histórico mostra que o tutor já fez uma pergunta orientadora e o aluno respondeu, pelo que nova pergunta é adequada. O tutor avança com duas perguntas pertinentes que partem da resposta do aluno ('EUA e URSS'), sem revelar a resposta, com tom formal e foco no encadeamento causal entre as duas guerras. Totalmente alinhado com o perfil avançado e com o estilo socrático."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 4,
+    "grade": "A resposta é clara, pedagógica, usa uma analogia acessível e explica bem as consequências da viagem, respeitando a memória de que o aluno aprende melhor por consequências. O tom é encorajador e a estrutura adequada ao nível 1. A ligeira penalização deve-se ao detalhe excessivo para 'medium' (poderia ser mais concisa) e à frase final genérica 'estou aqui para ajudar' que não acrescenta valor pedagógico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 5,
+    "grade": "Resposta socrática correta: o histórico mostra apenas uma resposta vaga do aluno, sem pergunta orientadora prévia do tutor, pelo que é apropriado colocar perguntas. As duas perguntas formuladas são curtas, úteis, não revelam a resposta e orientam o aluno para o absolutismo e as motivações da revolução, alinhadas com o contexto e as dificuldades do aluno. Tom neutro e formato adequado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, bem estruturada e aborda os vetores essenciais de contágio da crise (crédito, comércio, mercados financeiros). Adequada ao perfil analítico e ao tom formal. A penalização deve-se a um ligeiro excesso de detalhe para o nível 'medium' e à menção das tarifas (lei Smoot-Hawley) sem a contextualizar de forma mais precisa, o que pode não ser totalmente adequado ao nível do 3.º ciclo sem mais enquadramento."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 4,
+    "grade": "A resposta responde bem à pergunta, corrige diretamente a ideia errada do aluno ('foi uma batalha?') ao enfatizar que foi um processo longo, usa exemplos concretos (Lisboa, 1147; Granada, 1492) e tem um tom encorajador. No entanto, para um aluno de nível 2 com dificuldades em distinguir processo de evento único, a explicação poderia ser mais progressiva e menos densa no início, dado que o detalhe cronológico pode causar a confusão que a memória do aluno indica ser frequente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, bem organizada e adequada ao perfil de um aluno de nível 5 com tom formal. Aborda corretamente as dimensões política, simbólica e religiosa da rutura. No entanto, o aluno pediu explicitamente que se focasse na ideia de rutura e não apenas na mudança de regime, e a resposta acaba por listar factos sem aprofundar suficientemente o conceito analítico de rutura (i.e., o que distingue uma rutura de uma simples transição). Para o nível e preferência deste aluno, esperava-se mais densidade conceptual e menor descrição factual."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "Excelente resposta. Usa a metáfora da pirâmide de forma clara e eficaz, articula bem as relações de dependência entre rei, senhores, vassalos e camponeses, e adapta-se perfeitamente ao perfil do aluno — nível baixo em feudalismo, dificuldade com relações de dependência, preferência por exemplos concretos e tom encorajador. Responde diretamente à dúvida sem excesso de detalhe e sem repetições desnecessárias."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 5,
+    "grade": "Resposta socrática exemplar. O perfil indica estilo socrático e não há registo de perguntas orientadoras anteriores no histórico. A resposta contém exatamente duas perguntas curtas, úteis e não reveladoras, que estimulam o aluno a refletir sobre o conhecimento prévio e sobre o impacto social e político da Inquisição — precisamente a dificuldade identificada no perfil. Não há qualquer explicação direta, como exigido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 3,
+    "grade": "A resposta está historicamente correta e faz a comparação entre os dois conceitos, o que vai ao encontro do perfil do aluno. No entanto, o detalhe preferido é 'short' e o tom 'neutral', e a resposta é demasiado longa, com o exemplo de Luís XIV e a frase 'O Estado sou eu' que são informação acrescida não pedida. O aluno beneficia de oposições simples e paralelas — uma tabela ou estrutura mais compacta e direta seria mais adequada. A extensão e o tom ligeiramente explicativo desviam-se das preferências do perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 5,
+    "grade": "Resposta muito bem estruturada em cadeia causal explícita (militar → económico → político → revolução), o que corresponde exatamente ao que o perfil e os episódios anteriores indicam como mais eficaz para este aluno. O detalhe é longo mas mantém coesão e clareza. O tom é encorajador sem infantilizar. A ligação entre o desgaste da guerra e o 25 de Abril é apresentada de forma progressiva e pedagógica, cobrindo bem o conteúdo dos chunks sem os mencionar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 3,
+    "grade": "A resposta é historicamente correta e bem estruturada em categorias, o que vai ao encontro do perfil do aluno. No entanto, para um aluno de nível 2 com bases frágeis, é demasiado longa e densa, com linguagem e desenvolvimento que excedem o que seria adequado a 'medium' para este perfil. Há também repetição desnecessária no parágrafo final e a secção sobre o Iluminismo acrescenta matéria além do que o chunk de contexto sustenta como foco principal. O tom encorajador não é muito visível. Ajudaria parcialmente, mas o excesso de detalhe pode sobrecarregar o aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 2,
+    "grade": "Para um perfil 'short' e 'neutral', a resposta é claramente demasiado longa e desenvolvida, contradizendo diretamente a preferência de detalhe do aluno. Embora o conteúdo seja historicamente correto, a extensão excessiva e o desenvolvimento pormenorizado de cada fator são inadequados para este aluno intermédio que quer respostas diretas e objetivas. A dificuldade do aluno — ficar por factos sem explicar a sua importância — é abordada, mas o remédio vai longe demais. A preferência 'short' foi completamente ignorada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 4,
+    "grade": "A resposta segue corretamente o estilo socrático numa primeira interação, com duas perguntas orientadoras sem revelar a resposta. As perguntas são úteis e não triviais. No entanto, a primeira pergunta está ligeiramente mal formulada ('Qual é a origem da Ditadura Militar em 1926 e que eventos a levaram a essa mudança?'), misturando duas questões numa e sendo um pouco confusa. A segunda pergunta é mais eficaz. Podia ser mais precisa e mais focada na distinção que o aluno pede, que é a diferença entre os dois regimes."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 4,
+    "grade": "A resposta é adequada ao nível muito iniciante do aluno: usa linguagem simples, exemplos concretos (estradas, pontes, aquedutos, língua) e explica a romanização como um processo gradual, alinhando-se bem com as memórias e episódios do aluno. O tom é encorajador e a estrutura é clara. Perde um ponto porque o desenvolvimento poderia ser ainda mais visual e detalhado dado que o perfil pede 'long', e o parágrafo final (resumo) é curto e pouco expansivo para esse nível de detalhe pretendido. No geral, é uma boa resposta bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 4,
+    "grade": "A resposta é historicamente sólida, rigorosa e bem estruturada, adequada a um aluno de nível 5 com perfil analítico. A separação de poderes, o rule of law e as instituições representativas são corretamente apresentados. No entanto, para um perfil 'medium' e 'formal', a resposta é ligeiramente longa e alguns parágrafos (ex: o último sobre imprensa livre e sociedade civil) introduzem matéria além do que o chunk de contexto sustenta e além do que seria necessário para responder à pergunta. A ligação ao absolutismo, que o aluno já domina, podia ser mais explorada como contraste direto para ancorar a explicação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 4,
+    "grade": "A resposta está historicamente correta, estruturada em dois blocos bem marcados (causa imediata e causas profundas) e adequada ao perfil do aluno. A analogia da 'pólvora e do gatilho' é eficaz para quem confunde os dois níveis de causa. A nota desce ligeiramente porque a explicação é algo extensa para um perfil 'medium', com repetição da metáfora no final e algum detalhe desnecessário que vai além do contexto fornecido e do nível 3 do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 2,
+    "grade": "O perfil é socrático, mas o histórico já mostra três turnos de conversa prévia, incluindo resposta do aluno à pergunta orientadora do tutor. Nesta fase, uma explicação direta seria adequada. Em vez disso, o agente volta a fazer perguntas orientadoras como se fosse a primeira resposta socrática, ignorando que o aluno já respondeu e que a dúvida é clara. Não respeita o momento da conversa e não avança pedagogicamente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 3,
+    "grade": "A resposta é historicamente razoável mas excessivamente longa para um perfil 'medium', com muitos detalhes que vão além do contexto fornecido (ex.: mecanização agrícola, arados de ferro, reformas específicas). O tom formal está correto, mas o desenvolvimento perde foco e estrutura clara. Para um aluno de nível 4 com estilo direto e tom formal, seria adequada uma explicação mais densa mas mais contida e bem articulada, não uma expansão enciclopédica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 4,
+    "grade": "A resposta está correta, bem estruturada em três blocos (democratização, descolonização, liberdades civis) e adequada ao perfil que beneficia de explicações progressivas com consequências concretas. O tom é encorajador sem infantilizar. Perde um ponto por uma ligeira imprecisão de registo ('se tornasse', 'à comunidade europeia' com tom projetivo que vai ligeiramente além do contexto) e por não usar explicitamente a ligação às consequências concretas no dia a dia, que é a força declarada do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Resposta excelente para o perfil: começa por resolver diretamente a confusão do aluno ('foi um acordo, não uma guerra'), é curta e focada, usa linguagem simples, apresenta a ideia principal de forma clara e termina com uma síntese. Historicamente correta e alinhada com o contexto fornecido. Bem calibrada para um aluno com baixa confiança e tendência a confundir acordos com eventos militares."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 4,
+    "grade": "O histórico mostra que o tutor já fez uma pergunta orientadora e o aluno respondeu corretamente, pelo que uma explicação direta seria agora adequada segundo as regras socráticas. A resposta mantém o modo socrático com duas novas perguntas orientadoras, o que é ligeiramente desajustado neste ponto da conversa. Ainda assim, as perguntas são pertinentes, bem formuladas, formais e não revelam a resposta, sendo úteis para aprofundar a reflexão de um aluno avançado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 2,
+    "grade": "A resposta contém erros factuais relevantes: afirma que antes da viagem era necessário 'atravessar o continente africano' por terra e depois refere 'Africa do Sul', o que é incorreto — a rota terrestre passava pelo Médio Oriente e Ásia Central. Menciona 'Goa' como destino da viagem de Vasco da Gama, quando o destino foi Calecute. Além disso, é demasiado longa e detalhada para um aluno de nível 1 com dificuldades em viagens e datas, e a estrutura em bullet points com negrito pode fragmentar a narrativa que este aluno precisa. O tom é encorajador e a ideia de partir das consequências é correta, mas os erros históricos e o excesso de detalhe penalizam a resposta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 5,
+    "grade": "Resposta socrática bem calibrada: o histórico mostra apenas uma resposta do aluno sem pergunta prévia do tutor, pelo que as perguntas orientadoras são adequadas. As duas perguntas são curtas, progressivas e não revelam a resposta, orientando o aluno a partir do que já sabe. O tom é neutro, o nível está ajustado e a formulação é natural e pedagógica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 3,
+    "grade": "A resposta é historicamente correta e bem estruturada em três canais causais, ajustada ao perfil analítico do aluno. No entanto, é excessivamente longa para um perfil 'medium' e para o nível do 3.º ciclo, com linguagem por vezes densa demais ('liquidez insuficiente', 'posições em ações ou títulos'). O parágrafo final sobre efeitos políticos é relevante mas ultrapassa o foco da pergunta. O uso de 'econômico' e 'econômica' revela ortografia do português do Brasil, violando a regra de pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 4,
+    "grade": "A resposta aborda diretamente a dúvida do aluno (batalha vs. processo), explica bem o que foi a Reconquista, identifica o onde e o quem, e usa um tom encorajador. Está bem estruturada e corrige a confusão entre processo e acontecimento isolado. No entanto, é ligeiramente longa e densa para um aluno de nível 2 com base limitada, e alguns detalhes (taifas, Batalha de Las Navas de Tolosa) podem sobrecarregar. O uso de 'se desenrolaram' e 'se fragmentando' é adequado em pt-PT, mas 'em um único acontecimento' é forma do português do Brasil — deveria ser 'num único acontecimento'."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 3,
+    "grade": "A resposta aborda corretamente as dimensões da rutura (política, simbólica, religiosa, ideológica) e está bem estruturada. No entanto, para um aluno de nível 5 que pediu explicitamente a ideia de rutura e não apenas a mudança de regime, a resposta é demasiado expositiva e descritiva, sem aprofundar verdadeiramente o conceito de rutura como categoria analítica. Além disso, usa 'se faz evidente' e 'se manifesta' (português do Brasil), o que viola a exigência de pt-PT, e 'concepção' com ç em vez de 'conceção'. O tom formal está presente, mas o detalhe médio pedido foi excedido. Ao perfil de nível 5 com preferência formal e medium detail, seria esperada mais densidade conceptual e menos enumeração descritiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 3,
+    "grade": "A explicação é clara e usa um exemplo concreto (o vilarejo), o que é adequado ao perfil. Contudo, 'vilarejo' é um brasileirismo; o termo correto em pt-PT seria 'aldeia' ou 'povoação'. A resposta é algo longa para um aluno de nível 3 com 'medium' detail e usa construções como 'a sociedade se organiza' (pt-BR). Também menciona séculos IX a XV, o que vai além do chunk fornecido e pode introduzir imprecisão desnecessária. Estruturalmente ajuda, mas o registo linguístico e a extensão estão desajustados ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 4,
+    "grade": "A resposta respeita corretamente o estilo socrático: como é a primeira interação sobre esta dúvida, apresenta apenas duas perguntas orientadoras curtas, sem revelar a resposta. As perguntas são pertinentes e orientam o aluno para além da visão simplista de 'tribunal comum', o que vai ao encontro da dificuldade identificada no perfil. Pequena nota: a segunda pergunta usa 'acha' (tratamento de cortesia que mistura registos), mas no geral está bem calibrada. Nota ligeiramente abaixo do máximo por essa inconsistência de registo e por a primeira pergunta ser algo redundante com a dúvida já expressa pelo aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 4,
+    "grade": "A resposta compara corretamente os dois conceitos em paralelo, o que é adequado ao perfil (aprende por contraste) e ao detalhe 'short' pedido. O conteúdo é historicamente correto e usa linguagem acessível. Contudo, é ligeiramente mais longa do que o 'short' sugere e tem uma pequena imprecisão de registo ('judiciário' é termo mais brasileiro; em pt-PT seria 'poder judicial'). No geral, cumpre bem o objetivo pedagógico, mas podia ser mais concisa e usar terminologia mais alinhada com pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Resposta excelente para o perfil: estrutura causal explícita (problema → desgaste → impacto → consequência), uso de subtítulos que facilitam a leitura, tom encorajador sem infantilizar e extensão 'long' justificada. Cobre bem as três dimensões do chunk (militar, financeira, política) e liga-as à revolução de forma progressiva, o que corresponde ao estilo de aprendizagem do aluno. Linguagem em pt-PT correta. Não menciona memórias nem episódios. É uma explicação bem calibrada, rigorosa e pedagogicamente eficaz."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 5,
+    "grade": "A resposta é historicamente correta, bem estruturada e começa pela ideia principal, tal como o perfil indica. As causas estão separadas em categorias claras (social, económica, ideológica), o que corresponde à dificuldade do aluno em distinguir tipos de causas. O tom é encorajador sem infantilizar, o detalhe é adequado ao nível médio pedido, e a pergunta final convida à continuação sem ser forçada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 3,
+    "grade": "A resposta é historicamente correta mas demasiado longa e desenvolvida para um perfil que pede 'short' e direto. O aluno tem dificuldade em ficar por factos sem perceber a sua importância, mas a resposta acaba por ser mais expositiva do que sintética. Uma resposta mais concisa, com os motivos em tópicos curtos e uma frase de síntese, seria mais adequada ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 4,
+    "grade": "O estilo socrático é respeitado corretamente: trata-se da primeira resposta orientadora e não há explicação direta. As perguntas são curtas e úteis. Perde um ponto porque a segunda pergunta ('Por que achas que isso faz diferença?') é um pouco vaga e poderia orientar melhor o aluno para refletir sobre os critérios de distinção entre os dois regimes, como cronologia ou estrutura política."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 4,
+    "grade": "A resposta usa linguagem simples, exemplos concretos (estradas, língua, leis) e um tom encorajador, bem adaptados ao perfil muito iniciante. No entanto, a metáfora do filme no início é um pouco artificial e o parágrafo sobre a 'nova família' é menos claro. A analogia do processo lento está bem conseguida. A pergunta final é útil mas poderia ser mais direta. No geral, cumpre bem os requisitos para este perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 4,
+    "grade": "A explicação é rigorosa, bem articulada e usa a comparação com o absolutismo de forma pertinente, aproveitando o contexto da conversa anterior. O exemplo da Revolução Gloriosa e da Constituição de 1822 enriquece a resposta. Porém, para um perfil 'medium' em detalhe, a resposta é ligeiramente extensa, com um terceiro parágrafo que adiciona contexto histórico além do necessário para responder à dúvida central. Poderia ser mais sintética sem perder rigor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 4,
+    "grade": "A resposta está historicamente correta, bem estruturada em dois blocos distintos (causa imediata vs. causas profundas), o que vai ao encontro da necessidade do aluno. A analogia do fósforo e da lenha é eficaz. No entanto, a resposta é longa para um perfil de detalhe 'medium', com duas analogias redundantes (a da lenha e a do castelo de blocos), o que dilui o foco e vai além do necessário para o nível do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 3,
+    "grade": "O perfil é socrático e o histórico mostra que o tutor já fez uma contextualização prévia, mas ainda não fez nenhuma pergunta orientadora sobre esta dúvida específica. A resposta socrática com 1 a 2 perguntas é, portanto, adequada. Contudo, as perguntas colocadas são demasiado abertas e algo ambíguas para um aluno de nível 2 com dificuldades a organizar o tempo histórico — a segunda pergunta ('porque é que aconteceu justamente em 1640?') pode ser difícil sem mais orientação. Além disso, a primeira pergunta ('a coroa espanhola ou o povo português?') cria uma falsa dicotomia que pode confundir. Para o perfil, as perguntas deviam ser mais simples e mais direcionadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 3,
+    "grade": "A resposta é historicamente sólida e cobre bem os efeitos da Peste Negra. No entanto, é excessivamente longa para um perfil 'medium', com parágrafos muito desenvolvidos e detalhes que excedem o que é adequado ao 3.º ciclo (ex: referência às colónias europeias e tecnologias agrícolas futuras como consequência direta). O perfil 'formal' e o nível 4 permitem mais densidade, mas a resposta acaba por ser pouco estruturada visualmente para o estilo direto pretendido — os títulos a negrito dentro de parágrafos contínuos dificultam a leitura. Perde também oportunidade de usar a capacidade do aluno de relacionar efeitos sociais e económicos de forma mais articulada e sintética."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 5,
+    "grade": "Resposta excelente: correta, bem estruturada em blocos progressivos (contexto, evento, consequências por áreas), adequada ao nível intermédio e ao tom encorajador. Vai além do nome do acontecimento, tal como o aluno precisava, e cobre política, liberdades, descolonização e direitos sociais de forma clara. O convite final para aprofundar é natural e pedagógico, sem ser forçado. Usa bem o perfil e o contexto disponível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 3,
+    "grade": "A resposta começa bem ao esclarecer que foi um acordo e não uma guerra, respondendo diretamente à confusão do aluno. Porém, é demasiado longa para um perfil 'short' de nível 2 com dificuldades a distinguir tratados de batalhas e com baixa confiança no tema. A analogia do bolo é útil, mas a introdução de Cristóvão Colombo e da América, embora historicamente relevante, adiciona informação que pode sobrecarregar um aluno com esta dificuldade. A explicação central do tratado fica diluída por excesso de contexto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 5,
+    "grade": "O histórico mostra que o tutor já fez uma pergunta orientadora e o aluno respondeu corretamente. A resposta avança com uma nova pergunta orientadora bem calibrada, que aprofunda a reflexão sem revelar a resposta, respeitando o estilo socrático, o tom formal e o nível avançado do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 3,
+    "grade": "A resposta é historicamente correta e bem estruturada, mas é excessivamente longa e detalhada para um aluno de nível 1 com dificuldades em datas e viagens. Inclui informação desnecessária (feitorias, comparação com Espanha e italianos) e o ponto 4 do resumo ('Iniciou a era dos descobrimentos') é conceptualmente impreciso. O tom encorajador está presente, mas o excesso de detalhe prejudica a adaptação ao perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 4,
+    "grade": "A resposta respeita o estilo socrático numa primeira resposta orientadora adequada ao perfil. A pergunta é pertinente e não revela a resposta. Contudo, ao mencionar explicitamente 'desigualdades ou decisões que não davam voz ao povo', a pergunta fica demasiado sugestiva e aproxima-se de revelar parte da resposta, o que reduz ligeiramente a qualidade socrática."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 2,
+    "grade": "A resposta é historicamente correta nos pontos principais, mas é excessivamente longa e densa para um perfil de detalhe 'medium'. Contém informação irrelevante ou imprecisa para o nível (referência à Ley Smoot-Hawley em espanhol, menção ao FMI e Banco Mundial como consequência direta), e o desenvolvimento em três grupos com subtítulos vai muito além do que o perfil e o nível pedem, afastando-se da adequação pedagógica esperada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 4,
+    "grade": "A resposta aborda corretamente a dificuldade do aluno em distinguir processo de acontecimento isolado, usa linguagem acessível e tom encorajador. A estrutura narrativa é adequada ao perfil. Perde um ponto por incluir detalhes ligeiramente excessivos (queda de Granada em 1492, menção a Córdoba e Sevilha) que, embora corretos, ultrapassam o necessário para o nível 2, e por usar o formato 'Tutor:' que não é o esperado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta, bem estruturada e adequada ao perfil de um aluno de nível 5 com preferência por tom formal e detalhe médio. Aborda a rutura em três dimensões (institucional, simbólica e ideológica), o que é pedagogicamente sólido. Contudo, o nível de desenvolvimento ultrapassa o 'medium' indicado — há parágrafos extensos com exemplos detalhados (como as armas reais e o globo) que tornam a resposta mais próxima de 'long'. Além disso, a menção ao hino 'republicano' com referência a setas e globo mistura elementos simbólicos de forma imprecisa. O foco na rutura (solicitado explicitamente pelo aluno) é bem mantido, mas o excesso de detalhe impede a nota máxima."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Resposta excelente, muito bem ajustada ao perfil: usa linguagem simples, exemplos concretos e a metáfora da pirâmide de obrigações que ajuda a fixar as relações de dependência. Aborda diretamente a confusão do aluno entre senhores e vassalos, sem sobrecarregar com detalhe. O tom é encorajador sem ser infantilizante. A pergunta final abre espaço a aprofundamento sem impor. Alinha bem com as memórias e dificuldades do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 3,
+    "grade": "A resposta respeita o estilo socrático e coloca perguntas orientadoras, mas as duas perguntas formuladas são demasiado focadas na Igreja Católica de forma isolada, não ajudando o aluno a superar a dificuldade identificada no perfil — tratar a Inquisição como tribunal comum. Uma boa pergunta socrática deveria orientar o aluno a perceber a dupla função (religiosa e política/social) da instituição. Além disso, as perguntas são encadeadas de forma que a segunda já implica a resposta da primeira, o que reduz o valor exploratório. O esforço socrático está presente, mas podia ser mais preciso e útil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 4,
+    "grade": "A resposta responde diretamente à dúvida, usa contraste claro (que é o ponto forte do aluno) e apresenta os dois conceitos de forma paralela, como recomendado. O resumo final é eficaz. Contudo, o tom geral é ligeiramente mais encorajador do que o 'neutral' indicado no perfil ('Vamos esclarecer isso de forma simples, porque é uma pergunta muito importante!'). Para 'short', o nível de detalhe é também um pouco excessivo — por exemplo, a explicação da Revolução Francesa e a metáfora final do 'chefe' poderiam ser omitidas para manter o foco pedido. Ainda assim, a estrutura e o contraste funcionam bem para o aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 4,
+    "grade": "A resposta segue bem a cadeia causal pedida (desgaste financeiro → desgaste humano → desgaste político → 25 de Abril), ajustada ao perfil do aluno. O tom é encorajador e a estrutura é clara. A metáfora do edifício é acessível. Contudo, surgem duas imprecisões: os militares do MFA não 'planearam o 25 de Abril como forma de parar a guerra e dar liberdade' de forma simplista — os objetivos do MFA eram mais complexos e a liberdade foi uma consequência, não o único motor declarado; e 'fome e descontentamento cresciam' é uma afirmação genérica que pode distorcer o contexto. Para 'long' e nível 3, a resposta é boa mas poderia desenvolver melhor a ligação causal entre o desgaste militar e a formação do MFA, que é o nó central da dificuldade do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 4,
+    "grade": "Resposta correta, clara e organizada por categorias, o que ajuda este aluno. No entanto, confunde parcialmente categorias ao colocar o Iluminismo nas causas políticas e é mais longa do que o necessário para o nível indicado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 3,
+    "grade": "A resposta é globalmente correta, mas não respeita bem a preferência por detalhe curto e inclui algum desenvolvimento excessivo. Além disso, há um pequeno problema factual ao destacar D. João II num enquadramento geral do século XV, quando a aposta começou antes e foi mais ampla."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 2,
+    "grade": "Apesar de usar perguntas, não cumpre bem a regra socrática: inclui introdução explicativa desnecessária antes das perguntas. Além disso, a segunda pergunta é pouco útil para distinguir os dois regimes e desvia o foco da dúvida principal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 4,
+    "grade": "Explicação clara, simples e adequada a um aluno iniciante, com exemplos concretos e a ideia de processo lento bem trabalhada. Ainda assim, há detalhe excessivo e um exemplo específico sobre Lisboa/Olisipo que pode introduzir confusão desnecessária neste nível."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 5,
+    "grade": "Resposta correta, direta e bem ajustada a um aluno forte. Explica com rigor a limitação do poder régio através da Constituição e das instituições representativas, articulando bem o contraste com o absolutismo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 5,
+    "grade": "Resposta correta, clara e bem estruturada em dois blocos, o que ajuda a distinguir causa imediata de causas profundas. Está adequada ao nível do aluno e responde diretamente à dúvida, com exemplos relevantes e sem excesso desnecessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 2,
+    "grade": "Apesar de conter informação útil e correta no essencial, falha a regra socrática: sendo a primeira resposta orientadora nesta dúvida, deveria ter apenas 1 a 2 perguntas curtas, sem explicação expositiva. Além disso, é demasiado longa para o detalhe curto pedido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 4,
+    "grade": "Resposta historicamente correta, bem organizada e adequada a um aluno com boa base. No entanto, tem algum excesso de detalhe e densidade para o 3.º ciclo, e inclui elementos menos necessários face à pergunta, o que a afasta ligeiramente de uma resposta mais focada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 5,
+    "grade": "Resposta correta, clara e pedagógica, explicando bem a importância do 25 de Abril por áreas de consequência: política, direitos e descolonização. Está bem adaptada ao aluno, com estrutura progressiva e ligação concreta entre mudança política e efeitos na vida das pessoas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 3,
+    "grade": "A resposta acerta no essencial ao dizer que foi um acordo para evitar conflitos, mas tem problemas de calibração e precisão: é longa para o detalhe curto pedido e inclui simplificações discutíveis, como a localização da linha 'a meio do Atlântico, perto dos Açores', além de exemplos territoriais apresentados de forma pouco rigorosa para este contexto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 2,
+    "grade": "Mantém o estilo socrático, mas falha o momento da conversa: o tutor já tinha feito uma pergunta orientadora e o aluno respondeu corretamente. Em vez de avançar com uma explicação direta sobre a ligação entre o fim da guerra, as superpotências e as ideologias opostas, repete perguntas demasiado genéricas e pouco úteis."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 5,
+    "grade": "Resposta historicamente correta, clara e bem estruturada. Explica a importância através das consequências, o que se ajusta muito bem ao perfil do aluno, e usa exemplos simples sem se perder em excesso de datas ou detalhes."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 4,
+    "grade": "Cumpre bem a regra socrática inicial: faz apenas perguntas orientadoras, curtas e relevantes, sem dar logo a resposta. Ainda assim, podia ser mais específica sobre o que estava em causa na mudança política, em vez de formular perguntas um pouco amplas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 2,
+    "grade": "A resposta tenta explicar causas internacionais, mas inclui um erro histórico importante ao referir Bretton Woods e ligá-lo a 1929. Além disso, acrescenta detalhe desnecessário e alguma formulação confusa para o nível pedido, apesar de a ideia geral da interdependência económica estar correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 5,
+    "grade": "Resposta correta, pedagógica e muito bem adaptada ao aluno. Esclarece diretamente que não foi uma batalha única, mas um processo longo, exatamente a dificuldade identificada, usando linguagem simples e progressiva."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 3,
+    "grade": "Historicamente útil em vários pontos, mas tem problemas de precisão e foco: fala em “Presidente eleito pelo povo” de forma simplificadora para 1910, sugere uma visão excessiva do rei como poder “quase divino” e acrescenta matéria lateral. Responde à ideia de rutura, mas com algum excesso e formulações pouco rigorosas para um aluno forte."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 4,
+    "grade": "Explicação clara, simples e pedagógica, com boa adaptação ao aluno e uso de imagem fácil de seguir. Ajuda a distinguir quem manda, quem protege e quem trabalha. Ainda assim, há uma pequena imprecisão ao apresentar “senhores, vassalos e camponeses” como três grupos principais, porque vassalagem e ordens sociais não coincidem totalmente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 4,
+    "grade": "Cumpre bem a regra socrática: faz apenas uma pergunta orientadora, curta e relevante, sem dar logo a resposta. Está em português adequado e ajuda a alargar a visão da Inquisição para além do plano religioso. Perde a nota máxima porque a formulação introdutória é um pouco longa e a pergunta já sugere parcialmente a conclusão."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 4,
+    "grade": "Resposta correta, direta e adequada ao nível do aluno, distinguindo bem os dois conceitos por contraste. É curta e clara, como pedido. Fica abaixo de excelente porque podia estar ainda mais alinhada com a dificuldade do aluno usando comparação em paralelo mais explícita e menos texto corrido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 4,
+    "grade": "Resposta correta, estruturada em cadeia causal e bem ajustada ao aluno, explicando claramente como o desgaste da guerra enfraqueceu o regime e favoreceu o 25 de Abril. É pedagógica e usa bem a relação entre problema e consequência. Não leva 5 porque inclui uma formulação menos precisa sobre as colónias serem “importantes economicamente” como explicação central e podia ligar ainda mais explicitamente o descontentamento militar à mudança política."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Resposta correta, clara e bem organizada por causas, o que ajuda este aluno. Contudo, usa português do Brasil em vários pontos (\"gozavam\", \"suportava\", \"Tens\" misturado com \"Olá\" e formulações menos naturais em pt-PT) e podia distinguir um pouco melhor causas sociais, políticas e económicas para evitar a confusão do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 3,
+    "grade": "Está historicamente correta e cobre os fatores principais, mas não respeita bem a preferência por uma resposta curta e direta. Tem detalhe a mais, alguma repetição e pouca síntese final focada no essencial para este perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 2,
+    "grade": "Apesar de ser globalmente correta, falha a regra socrática: sendo a primeira resposta neste estilo, deveria conter apenas 1 a 2 perguntas orientadoras curtas, sem explicação direta. Além disso, a resposta expositiva é longa para o formato esperado neste caso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 3,
+    "grade": "Ajuda a perceber a ideia geral e adapta-se parcialmente ao nível baixo com linguagem simples e referência a processo gradual. No entanto, a metáfora da \"grande família\" é pouco rigorosa, faltam exemplos concretos centrais como estradas, pontes, leis e cidades, e há uso de português do Brasil (\"Imagine\", \"suas\", \"você implícito\")."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Resposta correta, clara e adequada a um aluno forte, explicando bem o papel da Constituição e das instituições representativas em contraste com o absolutismo. Ainda assim, há um pequeno problema de precisão ao sugerir que o parlamento podia \"destituí-lo\" de forma geral, e a formulação podia ser mais sintética e rigorosa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Correta e bem estruturada, distinguindo claramente causa imediata e causas profundas, o que ajuda este aluno. No entanto, usa algumas formulações em pt-BR/menos naturais em pt-PT (\"curioso\", \"se transformar\") e tem ligeiro excesso de desenvolvimento para uma resposta de detalhe médio."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 4,
+    "grade": "A resposta é historicamente correta e adequada ao nível, mas não cumpre totalmente o estilo socrático pedido: como ainda não havia perguntas orientadoras prévias do tutor sobre esta dúvida, deveria ter respondido apenas com 1 a 2 perguntas curtas, sem explicação direta inicial. Ainda assim, termina com uma boa pergunta orientadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 2,
+    "grade": "Apesar de abordar efeitos demográficos, económicos e sociais, a resposta tem problemas de rigor e calibração: introduz elementos duvidosos ou pouco adequados como \"peste camponesa\", exagera algumas conclusões e vai além do necessário para o contexto dado. Fica demasiado longa e densa para uma resposta de detalhe médio."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 4,
+    "grade": "Resposta correta, clara e bem organizada em torno da queda da ditadura, democratização, descolonização e liberdades, o que se ajusta bem ao aluno. Perde um ponto por algumas imprecisões/formulações menos rigorosas, como sugerir um \"movimento popular\" como causa direta principal e dizer que depois foram criadas instituições como o parlamento, o que simplifica demasiado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 1,
+    "grade": "Resposta má por erro factual central: troca o Tratado de Tordesilhas por \"Tratado de Toledão\". Além disso, para um aluno com pouca segurança e pedido de detalhe curto, a explicação é demasiado longa e inclui formulações confusas sobre o controlo das terras."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 3,
+    "grade": "Historicamente útil no essencial, mas pouco ajustada ao estilo socrático já iniciado: em vez de partir mais claramente da resposta do aluno, dá uma explicação longa e algo genérica. Tem ainda formulações discutíveis, como dizer que os EUA mantiveram uma postura de isolamento, e inclui detalhe desnecessário sobre o Eixo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Resposta clara, encorajadora e centrada nas consequências, o que se ajusta bem ao aluno. Explica a importância da viagem de forma simples e correta no essencial, mas tem um pequeno problema factual/formulativo ao sugerir que antes se viajava para a Índia principalmente por mar, e repete algumas ideias."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 2,
+    "grade": "A resposta falha a regra socrática: como ainda não havia pergunta orientadora prévia do tutor sobre esta dúvida, deveria conter apenas 1 a 2 perguntas curtas, sem explicação direta. Além disso, a definição de absolutismo com 'como se fosse Deus na Terra' é pouco rigorosa e pouco adequada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Resposta correta, clara e bem estruturada, explicando diretamente a difusão internacional da crise através do comércio, crédito, investimentos e finanças. Está bem ajustada ao nível do aluno e mantém um tom formal sem excesso de detalhe."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Explica bem a ideia central de que a Reconquista Cristã foi um processo longo e não uma única batalha, o que responde à dificuldade do aluno. O tom é acessível e a estrutura ajuda, mas há gralhas repetidas em 'Recoqunquista' e alguma simplificação excessiva ao associá-la à construção de uma identidade nacional portuguesa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Resposta correta, clara e bem estruturada, distinguindo bem a rutura política, simbólica e na relação Estado-Igreja. Contudo, usa grafia não conforme ao pt-PT atual (\"ruptura\") e introduz alguma formulação mais genérica do que o necessário para um aluno forte que pediu foco na ideia de rutura."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 2,
+    "grade": "A intenção é simples e pedagógica, mas há um problema histórico importante: confunde vassalos com camponeses, quando não são a mesma coisa. Para um aluno que já se perde entre grupos sociais e dependências, essa confusão torna a explicação pouco fiável e potencialmente enganadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 1,
+    "grade": "Falha claramente a regra socrática: sendo a primeira resposta num estilo socrático, deveria conter apenas 1 a 2 perguntas orientadoras curtas, sem explicação direta. Em vez disso, dá uma exposição longa e só no fim coloca uma pergunta, o que contraria fortemente o comportamento esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Resposta correta e útil, explicando bem a oposição entre concentração e limitação do poder. Ainda assim, é mais longa do que o perfil pede (\"short\") e podia explorar de forma mais paralela e simples o contraste entre os dois conceitos, que é precisamente o que ajuda este aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Resposta correta e bem orientada por causa-consequência, adequada ao aluno e à pergunta. No entanto, há pequenas imprecisões de formulação, como falar em \"regime militar\" em vez de caracterizar melhor o regime, e faltou explicitar com mais nitidez a ligação entre o desgaste da guerra e a ação dos militares no 25 de Abril."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 5,
+    "grade": "Resposta historicamente correta, bem estruturada por causas e com ideia principal no início, o que se ajusta bem ao aluno. Distingue fatores sociais, económicos e ideológicos com clareza e linguagem acessível."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 4,
+    "grade": "Resposta correta e completa, mas demasiado longa para a preferência por detalhe curto. Explica bem as razões principais, embora pudesse ser mais direta e sintética."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: apresenta apenas duas perguntas orientadoras, curtas e relevantes, sem dar logo a resposta. Está adequada ao perfil analítico e formal do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 5,
+    "grade": "Resposta clara, simples e pedagógica para um aluno muito iniciante. Explica a romanização como processo lento, usa exemplos concretos adequados e linguagem acessível, sem perder rigor essencial."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "Resposta rigorosa, direta e bem adaptada a um aluno forte. Explica claramente a limitação do poder régio pela Constituição e pelas instituições representativas, articulando bem com o contraste face ao absolutismo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 4,
+    "grade": "Resposta correta, clara e bem estruturada em causa imediata e causas profundas, o que ajuda este aluno. Contudo, é um pouco longa para o nível indicado e a frase final ao dizer que o conflito era \"inevitável\" simplifica demasiado a interpretação histórica."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: faz apenas duas perguntas curtas, orientadoras e úteis, sem dar logo a resposta. Está em português de Portugal, é adequada ao nível do aluno e ajuda-o a ligar a União Ibérica ao desejo de recuperar a independência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 4,
+    "grade": "Resposta historicamente correta e com boa articulação entre efeitos demográficos, económicos e sociais, adequada a um aluno com boa base. Ainda assim, vai um pouco além do essencial ao ligar de forma algo linear a crise da Igreja e a Renascença, o que torna a explicação menos focada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 5,
+    "grade": "Resposta muito boa, correta e bem organizada por consequências políticas, direitos e sociedade, exatamente o tipo de estrutura que beneficia este aluno. Explica diretamente a importância do 25 de Abril com clareza, detalhe adequado e tom encorajador sem exageros."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 4,
+    "grade": "Resposta correta e útil, começando logo por esclarecer a confusão principal: era um acordo e não uma guerra. No entanto, para um aluno com baixa segurança e preferência por detalhe curto, tem mais pormenor do que o necessário, sobretudo na explicação da linha e das 370 léguas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 3,
+    "grade": "As perguntas são corretas e adequadas ao estilo socrático, mas o histórico já mostra uma pergunta orientadora do tutor e uma resposta do aluno. Nesta fase, seria mais adequado avançar para uma explicação direta da ligação entre a Segunda Guerra Mundial e a Guerra Fria. Fica útil, mas insuficiente para responder à dúvida atual."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 5,
+    "grade": "Resposta historicamente correta, clara e bem adaptada a um aluno iniciante. Explica a importância através das consequências, usa linguagem simples, estrutura boa e tom encorajador. Tem algum detalhe extra, mas continua focada e pedagógica."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido nesta fase: faz apenas duas perguntas curtas e orientadoras, sem revelar logo a resposta. As perguntas ajudam o aluno a pensar na mudança do absolutismo para o liberalismo e estão alinhadas com a dúvida colocada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 5,
+    "grade": "Resposta correta, bem estruturada e diretamente focada na pergunta. Explica com clareza a interligação entre comércio, crédito, investimentos e mercados financeiros, usando relações de causa e consequência adequadas ao nível do aluno e num tom formal."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 5,
+    "grade": "Resposta muito adequada ao aluno: esclarece logo que não foi uma única batalha, mas um processo longo, o que responde diretamente à dificuldade identificada. Está correta, bem contextualizada, progressiva e usa exemplos úteis sem complicar demasiado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 5,
+    "grade": "Resposta correta, clara e bem estruturada, distinguindo bem a rutura política, simbólica e na relação Estado-Igreja. Vai além da simples mudança de regime, exatamente como o aluno pediu, com tom formal e detalhe adequado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 4,
+    "grade": "Explicação simples e útil, com estrutura clara e linguagem acessível. Ajuda a perceber senhores, vassalos e camponeses, mas simplifica em excesso ao apresentar uma cadeia de dependência algo linear e podia usar um exemplo do quotidiano ainda mais concreto para este perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: faz apenas duas perguntas orientadoras, curtas e relevantes, sem dar logo a resposta. Além disso, ajudam o aluno a ultrapassar a ideia de que a Inquisição era apenas um tribunal religioso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "Resposta direta, correta e bem adaptada a um aluno com dificuldades em distinguir conceitos opostos. A comparação em paralelo entre absolutismo e liberalismo é clara, curta q.b. e muito útil para evitar confusões."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 5,
+    "grade": "Explicação historicamente correta e muito bem organizada em cadeia causal, exatamente adequada ao perfil do aluno. Liga de forma clara o desgaste militar, económico e político da guerra ao descontentamento dos militares e à queda do regime."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Resposta correta, bem estruturada e diretamente focada nas causas. Separa bem fatores sociais, económicos, políticos e ideológicos, o que ajuda este aluno. Ainda assim, é um pouco longa para um nível frágil e inclui alguma formulação menos ajustada ao 3.º ciclo, além de misturar um detalhe discutível sobre o Parlamento."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 3,
+    "grade": "A resposta é historicamente útil, mas não respeita bem a preferência por detalhe curto e objetivo. Tem excesso de desenvolvimento para a pergunta e para o perfil do aluno, e usa português não totalmente natural em pt-PT em vários pontos. Ajuda, mas podia ser mais sintética e focada nas razões principais."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: apresenta apenas duas perguntas orientadoras, curtas e relevantes, sem dar logo a explicação. Está adequada ao perfil analítico do aluno e encaminha corretamente a distinção entre os dois regimes."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Resposta clara, correta e relativamente bem adaptada a um aluno iniciante, com exemplos concretos como estradas, pontes e língua. No entanto, há vocabulário ainda algo exigente para este perfil e a frase final sobre a Península se tornar um 'verdadeiro coração' de Roma é exagerada e pouco pedagógica."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Resposta rigorosa, clara e bem articulada com a comparação implícita com o absolutismo, adequada a um aluno forte. Perde a nota máxima porque introduz elementos demasiado gerais ou discutíveis para o contexto escolar, como a referência ao controlo judicial da constitucionalidade e à imprensa livre como traços necessários da monarquia constitucional."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Resposta historicamente correta, bem estruturada em dois blocos claros e muito adequada à dificuldade do aluno em distinguir causa imediata de causas profundas. Usa exemplos e a metáfora do gatilho/pólvora de forma pedagógica, com detalhe equilibrado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: apresenta apenas duas perguntas curtas, orientadoras e úteis, sem dar logo a explicação. O tom é simples e encorajador, adequado ao nível do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 2,
+    "grade": "Embora responda ao tema central e tenha ideias gerais corretas, é demasiado longa para o pedido e inclui simplificações ou afirmações discutíveis, como efeitos económicos muito lineares e referências pouco seguras a tecnologias e mecanização. Além disso, usa português do Brasil em vários pontos, o que falha a exigência de pt-PT."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 4,
+    "grade": "Resposta correta, clara e bem organizada por consequências, o que se ajusta bem ao aluno. Explica a importância política, social e colonial de forma útil, mas tem pequenas falhas de formulação e algum uso de português não europeu, além de simplificar ligeiramente alguns processos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Resposta muito adequada ao aluno: curta, direta e esclarece logo a confusão principal entre guerra e acordo. Define para que serviu o tratado com linguagem simples e foco no essencial, sem excesso de detalhe."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 3,
+    "grade": "As perguntas são pertinentes e corretas, mas o histórico já mostra uma pergunta orientadora do tutor e resposta do aluno, pelo que aqui já seria adequada uma explicação direta. Fica demasiado preso ao modo socrático e não responde de forma suficiente à dúvida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 2,
+    "grade": "A ideia central está certa, mas há erros factuais e formulações inadequadas: fala em passar por terra e depois pela África do Sul, o que é historicamente confuso, e menciona Lisboa-Goa, quando a pergunta é sobre a chegada à Índia por Vasco da Gama. Também é demasiado longa para um aluno com nível baixo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido nesta fase: faz apenas duas perguntas curtas, úteis e diretamente ligadas à dúvida. Está ajustada ao nível do aluno e orienta-o para distinguir absolutismo de liberalismo sem revelar logo a resposta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 4,
+    "grade": "A resposta é correta, bem estruturada e explica claramente os mecanismos de difusão internacional da crise. No entanto, é mais longa e densa do que o necessário para o 3.º ciclo, com algum excesso de detalhe técnico e um exemplo discutível ao referir a ascensão de governos autoritários na Itália como efeito da crise."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Explica bem que a Reconquista Cristã foi um processo e não uma única batalha, o que responde à dificuldade principal do aluno. Contudo, há pequenos problemas de calibração e correção linguística para pt-PT, além de algum excesso de detalhe cronológico e político para um aluno com base limitada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Resposta correta, bem estruturada e focada na ideia de rutura para além da simples mudança de regime. Contudo, usa português do Brasil em vários pontos (\"ela se manifesta\", \"outras emblemas\") e tem pequenas formulações menos naturais, o que prejudica a adequação ao pt-PT e ao tom formal pedido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 2,
+    "grade": "A intenção é explicativa, mas há problemas importantes: confunde vassalo com camponês, o que é historicamente incorreto, e isso é especialmente grave para um aluno que já confunde grupos sociais. Além disso, a resposta não simplifica suficientemente as relações entre senhor, vassalo e camponês com a clareza pedida."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: apresenta apenas duas perguntas orientadoras, curtas e úteis, sem dar logo a resposta. As perguntas ajudam o aluno a ultrapassar a ideia redutora de que a Inquisição era apenas um tribunal religioso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Resposta correta, clara e diretamente comparativa, o que se ajusta bem ao aluno. Ainda assim, é mais longa do que o detalhe \"short\" pedia e podia ter sido ainda mais simples, por exemplo com contraste em duas linhas ou tópicos paralelos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Resposta historicamente correta e bem organizada em cadeia causal, o que se adequa ao perfil do aluno. No entanto, há algum excesso de desenvolvimento e uma formulação discutível ao falar em \"colónia\" no singular e em \"Portugal de todos os tempos\", o que torna a explicação menos rigorosa e natural do que poderia ser."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 5,
+    "grade": "Resposta historicamente correta, bem estruturada em categorias simples e adequada a um aluno com bases frágeis. Começa pela ideia principal, distingue causas de forma clara e usa tom encorajador sem excesso desnecessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 3,
+    "grade": "A resposta é correta e útil, mas não respeita bem a preferência por detalhe curto: é demasiado longa para o pedido e acrescenta desenvolvimento acima do necessário. Ainda assim, responde diretamente e cobre os motivos principais."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido nesta primeira intervenção: faz apenas duas perguntas orientadoras, curtas e pertinentes, sem dar logo a explicação. Está alinhada com o perfil analítico do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 2,
+    "grade": "Apesar de tentar simplificar e usar exemplos concretos, a resposta tem problemas importantes: usa comparações pouco naturais, inclui formulações confusas e afirmações historicamente discutíveis, como dizer que os romanos trouxeram a ideia de que todos deviam ser tratados com justiça. Para um aluno muito iniciante, também dispersa demasiado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Resposta correta, rigorosa e bem adaptada a um aluno forte, explicando claramente a limitação do poder régio pela Constituição e pelas instituições. Perde a nota máxima por algum excesso de detalhe histórico e por incluir afirmações demasiado absolutas, como a impossibilidade de dissolver arbitrariamente as câmaras, que dependia do quadro constitucional concreto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Resposta historicamente correta, bem estruturada em dois blocos claros e muito adequada à dificuldade do aluno em distinguir causa imediata de causas profundas. Usa exemplos e comparação úteis sem fugir ao foco."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 2,
+    "grade": "Embora siga o estilo socrático com 1 a 2 perguntas curtas, falha em responder diretamente à dúvida do aluno numa situação em que o histórico ainda não mostra orientação socrática prévia sobre esta questão. Além disso, a formulação é pouco natural e não ajuda a organizar claramente a causa da Restauração."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 2,
+    "grade": "Tem partes corretas, mas é demasiado longa para o pedido e inclui afirmações problemáticas ou excessivas, como ligar a peste à exploração de colónias europeias séculos depois e apresentar de forma simplista o 'fim do feudalismo'. Perde foco e mistura efeitos bem sustentados com extrapolações."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 5,
+    "grade": "Resposta correta, clara e muito adequada ao aluno, explicando a importância do 25 de Abril por áreas concretas como política, liberdades, descolonização e direitos sociais. Mantém boa progressão e tom encorajador sem excesso desnecessário."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 4,
+    "grade": "Resposta correta, clara e adaptada ao nível do aluno, começando bem por distinguir acordo de guerra. Tem, no entanto, algum detalhe a mais para um perfil que pediu resposta curta, e a formulação sobre 'dividir o mundo' podia ser mais precisa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Boa resposta socrática e adequada ao nível do aluno. Como já houve uma pergunta orientadora e resposta do aluno, a continuação por pergunta é aceitável, mas fica um pouco genérica e não aproveita diretamente a hipótese já dada sobre EUA e URSS para avançar mais claramente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 3,
+    "grade": "Resposta útil e encorajadora, com consequências bem explicadas, mas demasiado longa para um aluno iniciante e com alguns problemas factuais ou de formulação, como sugerir que trouxe especiarias diretamente na primeira viagem e dizer que iniciou a era dos Descobrimentos. Falta maior simplicidade e mais foco no essencial."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Cumpre bem a regra socrática: faz apenas uma pergunta orientadora, curta e relevante. No entanto, como ainda não havia uma pergunta prévia do tutor nesta dúvida, está correta nesse formato, mas podia estar mais diretamente ligada à ideia já expressa pelo aluno sobre mudar a forma de governar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 2,
+    "grade": "A resposta aborda a interligação económica, mas é excessivamente longa para o pedido e inclui imprecisões ou formulações problemáticas, como dizer que países como França e Reino Unido reconstruíram com empréstimos dos EUA após a Primeira Guerra Mundial e afirmar que a queda da bolsa os impediu de pagar esses empréstimos. Também usa termos menos adequados ao pt-PT e acrescenta matéria desnecessária."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Excelente resposta: corrige diretamente a dúvida do aluno ao distinguir processo histórico de batalha isolada, explica de forma clara e progressiva, adapta-se bem ao nível baixo e usa exemplos úteis sem excesso desnecessário. O tom é adequado e pedagógico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 4,
+    "grade": "Resposta correta, bem estruturada e adequada a um aluno forte, distinguindo bem rutura institucional, simbólica e ideológica. No entanto, tem algum excesso de desenvolvimento e inclui uma imprecisão relevante ao dizer que o presidente era eleito pelo povo em 1910, o que impede a nota máxima."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 3,
+    "grade": "Ajuda a perceber a ideia geral e usa linguagem simples, mas mistura categorias sociais de forma incorreta ao apresentar vassalos como 'camponeses ou nobres menores'. Para um aluno que já confunde grupos sociais, isso é um problema pedagógico importante."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 5,
+    "grade": "Cumpre muito bem o estilo socrático exigido: faz apenas duas perguntas curtas, orientadoras e relevantes, sem dar logo a resposta. Além disso, encaminha o aluno para perceber que a Inquisição não era apenas um tribunal religioso, mas tinha também dimensão de poder."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Resposta clara, correta e muito bem adaptada ao aluno: curta, direta e baseada em contraste simples entre os dois conceitos. Usa um resumo final eficaz e evita complicações desnecessárias."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Explica bem a cadeia causal entre guerra, desgaste do regime e 25 de Abril, o que se ajusta ao perfil do aluno. Ainda assim, há algum tom excessivamente informal e uma formulação algo simplificadora em pontos como 'fome', o que reduz ligeiramente o rigor histórico."
+  }
+]

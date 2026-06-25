@@ -31,6 +31,7 @@
     "test:grader": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/test-suite.ts",
     "test:hint": "ts-node -r tsconfig-paths/register src/tests/HintAgent/test-suite.ts",
     "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
+    "test:question-selector": "ts-node -r tsconfig-paths/register src/tests/QuestionSelectorAgent/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",
     
     "test:grader:judge": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/judge.ts",

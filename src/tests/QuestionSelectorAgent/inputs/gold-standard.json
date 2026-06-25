@@ -1,0 +1,455 @@
+[
+  {
+    "id": 1,
+    "description": "Supported topic only",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Primeira Guerra Mundial",
+      "Revolução Industrial",
+      "25 de Abril de 1974",
+      "Descobrimentos Portugueses"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas sobre a Revolução Francesa."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Revolução Francesa"],
+      "typeStatus": "any",
+      "types": null
+    }
+  },
+  {
+    "id": 2,
+    "description": "Supported topic plus true or false",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Primeira Guerra Mundial",
+      "Revolução Industrial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero 3 perguntas de verdadeiro ou falso sobre a Revolução Francesa."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Revolução Francesa"],
+      "typeStatus": "matched",
+      "types": ["true_false"]
+    }
+  },
+  {
+    "id": 3,
+    "description": "Type only multiple choice",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Agora faz de escolha múltipla."
+      }
+    ],
+    "expected": {
+      "topicStatus": "any",
+      "topics": null,
+      "typeStatus": "matched",
+      "types": ["multiple_choice"]
+    }
+  },
+  {
+    "id": 4,
+    "description": "No topic or type specified",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero treinar mais um bocado."
+      }
+    ],
+    "expected": {
+      "topicStatus": "any",
+      "topics": null,
+      "typeStatus": "any",
+      "types": null
+    }
+  },
+  {
+    "id": 5,
+    "description": "Unsupported topic only",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Primeira Guerra Mundial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas sobre o Egito Antigo."
+      }
+    ],
+    "expected": {
+      "topicStatus": "not_supported",
+      "topics": null,
+      "typeStatus": "any",
+      "types": null
+    }
+  },
+  {
+    "id": 6,
+    "description": "Mixed supported and unsupported topics",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Primeira Guerra Mundial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas sobre os romanos e o Egito Antigo."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Império Romano"],
+      "typeStatus": "any",
+      "types": null
+    }
+  },
+  {
+    "id": 7,
+    "description": "Unsupported type only",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas de completar espaços."
+      }
+    ],
+    "expected": {
+      "topicStatus": "any",
+      "topics": null,
+      "typeStatus": "not_supported",
+      "types": null
+    }
+  },
+  {
+    "id": 8,
+    "description": "Alias for topic plus short answer",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Descobrimentos Portugueses"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Dá-me perguntas de resposta curta sobre os romanos."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Império Romano"],
+      "typeStatus": "matched",
+      "types": ["short_answer"]
+    }
+  },
+  {
+    "id": 9,
+    "description": "Context-dependent topic reference with open-ended type",
+    "existingQuestionsForTopics": [
+      "Primeira Guerra Mundial",
+      "Segunda Guerra Mundial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Tenho estado a estudar a Primeira Guerra Mundial."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Certo, sobretudo as causas e o sistema de alianças."
+      },
+      {
+        "senderType": "student",
+        "content": "Faz-me duas perguntas sobre isso, de resposta aberta."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Primeira Guerra Mundial"],
+      "typeStatus": "matched",
+      "types": ["open_ended"]
+    }
+  },
+  {
+    "id": 10,
+    "description": "Carry forward previous type and close topic variation",
+    "existingQuestionsForTopics": [
+      "Revolução Industrial",
+      "25 de Abril de 1974",
+      "Revolução Francesa"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero perguntas de escolha múltipla sobre a Revolução Industrial."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso preparar isso."
+      },
+      {
+        "senderType": "student",
+        "content": "Agora faz mais destas sobre o 25 de Abril."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["25 de Abril de 1974"],
+      "typeStatus": "matched",
+      "types": ["multiple_choice"]
+    }
+  },
+  {
+    "id": 11,
+    "description": "Any topic with supported type",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Descobrimentos Portugueses"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero verdadeiro ou falso sobre qualquer tema."
+      }
+    ],
+    "expected": {
+      "topicStatus": "any",
+      "topics": null,
+      "typeStatus": "matched",
+      "types": ["true_false"]
+    }
+  },
+  {
+    "id": 12,
+    "description": "Ambiguous revolution topic with no clear best match",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Revolução Industrial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas sobre a revolução."
+      }
+    ],
+    "expected": {
+      "topicStatus": "not_supported",
+      "topics": null,
+      "typeStatus": "any",
+      "types": null
+    }
+  },
+  {
+    "id": 13,
+    "description": "Supported and unsupported type mix on supported topic",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas de resposta curta ou de completar espaços sobre a Revolução Francesa."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Revolução Francesa"],
+      "typeStatus": "matched",
+      "types": ["short_answer"]
+    }
+  },
+  {
+    "id": 14,
+    "description": "Multiple supported topics and multiple supported types",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano",
+      "Primeira Guerra Mundial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero perguntas de verdadeiro ou falso e de escolha múltipla sobre a Revolução Francesa e o Império Romano."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Revolução Francesa", "Império Romano"],
+      "typeStatus": "matched",
+      "types": ["true_false", "multiple_choice"]
+    }
+  },
+  {
+    "id": 15,
+    "description": "History-based topic recovery only",
+    "existingQuestionsForTopics": [
+      "Romanização da Península Ibérica",
+      "Reconquista Cristã"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Explica-me a romanização da Península Ibérica."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Claro, foi um processo de influência romana sobre os povos da Península."
+      },
+      {
+        "senderType": "student",
+        "content": "Agora faz-me perguntas sobre isso."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Romanização da Península Ibérica"],
+      "typeStatus": "any",
+      "types": null
+    }
+  },
+  {
+    "id": 16,
+    "description": "Supported and unsupported type mix with open-ended",
+    "existingQuestionsForTopics": [
+      "Descobrimentos Portugueses",
+      "Revolução Francesa"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero perguntas de desenvolvimento ou de associação sobre os Descobrimentos Portugueses."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Descobrimentos Portugueses"],
+      "typeStatus": "matched",
+      "types": ["open_ended"]
+    }
+  },
+  {
+    "id": 17,
+    "description": "Previous content mention should not force topic if last request omits it",
+    "existingQuestionsForTopics": [
+      "Iluminismo",
+      "Revolução Francesa"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Ainda não percebo bem o Iluminismo."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso explicar melhor essa matéria."
+      },
+      {
+        "senderType": "student",
+        "content": "Faz-me perguntas de resposta curta."
+      }
+    ],
+    "expected": {
+      "topicStatus": "any",
+      "topics": null,
+      "typeStatus": "matched",
+      "types": ["short_answer"]
+    }
+  },
+  {
+    "id": 18,
+    "description": "A/B/C/D alias plus unsupported extra type",
+    "existingQuestionsForTopics": [
+      "Primeira Guerra Mundial",
+      "Império Romano"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero perguntas com opções A/B/C/D ou de completar espaços sobre a Primeira Guerra Mundial."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Primeira Guerra Mundial"],
+      "typeStatus": "matched",
+      "types": ["multiple_choice"]
+    }
+  },
+  {
+    "id": 19,
+    "description": "Any topic with short-answer constraint",
+    "existingQuestionsForTopics": [
+      "Primeira Guerra Mundial",
+      "Descobrimentos Portugueses",
+      "Revolução Industrial"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Surpreende-me com um tema, mas faz perguntas em 1 ou 2 frases."
+      }
+    ],
+    "expected": {
+      "topicStatus": "any",
+      "topics": null,
+      "typeStatus": "matched",
+      "types": ["short_answer"]
+    }
+  },
+  {
+    "id": 20,
+    "description": "Carry forward both topic and type from previous request",
+    "existingQuestionsForTopics": [
+      "Revolução Francesa",
+      "Império Romano"
+    ],
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero perguntas de verdadeiro ou falso sobre a Revolução Francesa."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso fazer isso."
+      },
+      {
+        "senderType": "student",
+        "content": "Boa, agora quero mais destas."
+      }
+    ],
+    "expected": {
+      "topicStatus": "matched",
+      "topics": ["Revolução Francesa"],
+      "typeStatus": "matched",
+      "types": ["true_false"]
+    }
+  }
+]

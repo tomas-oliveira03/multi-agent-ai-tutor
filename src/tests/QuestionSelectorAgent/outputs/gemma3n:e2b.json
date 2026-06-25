@@ -1,0 +1,199 @@
+[
+  {
+    "id": 1,
+    "topicStatus": "matched",
+    "topics": [
+      "Revolução Francesa"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 5745
+  },
+  {
+    "id": 2,
+    "topicStatus": "matched",
+    "topics": [
+      "Revolução Francesa"
+    ],
+    "typeStatus": "matched",
+    "types": [
+      "true_false"
+    ],
+    "time_taken": 4628
+  },
+  {
+    "id": 3,
+    "topicStatus": "any",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3227
+  },
+  {
+    "id": 4,
+    "topicStatus": "any",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3140
+  },
+  {
+    "id": 5,
+    "topicStatus": "not_supported",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3095
+  },
+  {
+    "id": 6,
+    "topicStatus": "matched",
+    "topics": [
+      "Império Romano",
+      "Egipto Antigo"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3201
+  },
+  {
+    "id": 7,
+    "topicStatus": "not_supported",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3023
+  },
+  {
+    "id": 8,
+    "topicStatus": "matched",
+    "topics": [
+      "Império Romano"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3122
+  },
+  {
+    "id": 9,
+    "topicStatus": "matched",
+    "topics": [
+      "Primeira Guerra Mundial"
+    ],
+    "typeStatus": "matched",
+    "types": [
+      "open_ended"
+    ],
+    "time_taken": 3251
+  },
+  {
+    "id": 10,
+    "topicStatus": "matched",
+    "topics": [
+      "25 de Abril de 1974"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3345
+  },
+  {
+    "id": 11,
+    "topicStatus": "any",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3097
+  },
+  {
+    "id": 12,
+    "topicStatus": "any",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 4277
+  },
+  {
+    "id": 13,
+    "topicStatus": "matched",
+    "topics": [
+      "Revolução Francesa"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3183
+  },
+  {
+    "id": 14,
+    "topicStatus": "matched",
+    "topics": [
+      "Revolução Francesa",
+      "Império Romano"
+    ],
+    "typeStatus": "matched",
+    "types": [
+      "true_false",
+      "multiple_choice"
+    ],
+    "time_taken": 3318
+  },
+  {
+    "id": 15,
+    "topicStatus": "matched",
+    "topics": [
+      "Romanização da Península Ibérica"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3109
+  },
+  {
+    "id": 16,
+    "topicStatus": "matched",
+    "topics": [
+      "Descobrimentoos Portugueses"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3079
+  },
+  {
+    "id": 17,
+    "topicStatus": "matched",
+    "topics": [
+      "Iluminismo"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3192
+  },
+  {
+    "id": 18,
+    "topicStatus": "matched",
+    "topics": [
+      "Primeira Guerra Mundial"
+    ],
+    "typeStatus": "matched",
+    "types": [
+      "multiple_choice"
+    ],
+    "time_taken": 3184
+  },
+  {
+    "id": 19,
+    "topicStatus": "any",
+    "topics": null,
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3129
+  },
+  {
+    "id": 20,
+    "topicStatus": "matched",
+    "topics": [
+      "Revolução Francesa"
+    ],
+    "typeStatus": "any",
+    "types": null,
+    "time_taken": 3250
+  }
+]

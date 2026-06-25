@@ -1,0 +1,612 @@
+[
+  {
+    "id": 1,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 41,
+      "topicLevels": {
+        "Revolução Francesa": 2,
+        "Iluminismo": 1
+      },
+      "strengths": ["Percebe melhor quando a explicação começa pela ideia principal"],
+      "difficulties": ["Confunde causas políticas e sociais"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com bases frágeis neste tema, que precisa de explicações claras e bem estruturadas."
+    },
+    "question": "Pode explicar-me as principais causas da Revolução Francesa?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Estou a estudar a Revolução Francesa."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso ajudar-te a perceber melhor esse tema."
+      }
+    ],
+    "contextChunks": [
+      "A Revolução Francesa teve várias causas: desigualdade social entre clero, nobreza e terceiro estado, crise financeira da monarquia e influência das ideias iluministas."
+    ],
+    "relevantMemories": [
+      "O aluno entende melhor quando as causas são separadas por categorias simples."
+    ],
+    "relevantEpisodes": [
+      "Numa conversa anterior, o aluno mostrou dúvidas ao distinguir causas económicas de causas políticas."
+    ]
+  },
+  {
+    "id": 2,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 67,
+      "topicLevels": {
+        "Expansão Marítima Portuguesa": 3,
+        "Navegações": 3
+      },
+      "strengths": ["Retém bem sequências cronológicas"],
+      "difficulties": ["Às vezes fica por factos sem explicar a sua importância"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que prefere respostas diretas e objetivas."
+    },
+    "question": "Porque é que Portugal apostou tanto na expansão marítima no século XV?",
+    "messages": [],
+    "contextChunks": [
+      "Portugal apostou na expansão marítima por razões económicas, geográficas, políticas e religiosas, além dos progressos náuticos."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 3,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 82,
+      "topicLevels": {
+        "Estado Novo": 4,
+        "Ditadura Militar": 3
+      },
+      "strengths": ["Relaciona medidas políticas com os seus efeitos"],
+      "difficulties": ["Pode assumir que dois regimes são exatamente iguais"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno seguro, que lida bem com perguntas analíticas e aceita formulações exigentes."
+    },
+    "question": "Qual é a diferença entre a Ditadura Militar e o Estado Novo?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Confundo estes dois regimes."
+      }
+    ],
+    "contextChunks": [
+      "A Ditadura Militar começou em 1926 e preparou o caminho para o Estado Novo, que se consolidou com Salazar e uma estrutura política mais duradoura e organizada."
+    ],
+    "relevantMemories": [
+      "O aluno responde bem quando se comparam dois conceitos lado a lado."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 4,
+    "profile": {
+      "globalLevel": 1,
+      "confidence": 29,
+      "topicLevels": {
+        "Romanização da Península Ibérica": 1,
+        "Península Ibérica": 1
+      },
+      "strengths": ["Percebe melhor com exemplos concretos"],
+      "difficulties": ["Tem vocabulário histórico muito limitado"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno muito iniciante, que precisa de linguagem simples e exemplos visuais ou concretos."
+    },
+    "question": "O que foi a romanização da Península Ibérica?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Não percebo esta parte do manual."
+      }
+    ],
+    "contextChunks": [
+      "A romanização foi o processo pelo qual os povos da Península Ibérica passaram a adotar língua, leis, costumes, obras públicas e formas de organização romanas."
+    ],
+    "relevantMemories": [
+      "O aluno aprende melhor quando os conceitos novos são explicados como processos lentos e não como acontecimentos únicos."
+    ],
+    "relevantEpisodes": [
+      "Num estudo anterior, o aluno reagiu bem a exemplos sobre estradas, pontes e língua."
+    ]
+  },
+  {
+    "id": 5,
+    "profile": {
+      "globalLevel": 5,
+      "confidence": 90,
+      "topicLevels": {
+        "Monarquia Constitucional": 5,
+        "Liberalismo": 5
+      },
+      "strengths": ["Interpreta conceitos políticos com rigor"],
+      "difficulties": ["Pode pedir mais detalhe do que o necessário"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno muito forte e analítico, capaz de lidar com explicações rigorosas e sintéticas."
+    },
+    "question": "Porque é que a monarquia constitucional limitava o poder do rei?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Já percebi o que é o absolutismo, mas não estou a ver bem o outro modelo."
+      }
+    ],
+    "contextChunks": [
+      "Na monarquia constitucional, o poder do rei era limitado por uma Constituição e por instituições representativas, ao contrário do absolutismo."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 6,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 58,
+      "topicLevels": {
+        "Primeira Guerra Mundial": 2,
+        "Alianças europeias": 3
+      },
+      "strengths": ["Consegue seguir explicações cronológicas"],
+      "difficulties": ["Confunde causa imediata com causas de longo prazo"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que precisa de distinguir bem níveis diferentes de causa histórica."
+    },
+    "question": "Qual foi a diferença entre a causa imediata e as causas profundas da Primeira Guerra Mundial?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Sei que houve um assassinato, mas acho que não foi só isso."
+      }
+    ],
+    "contextChunks": [
+      "A causa imediata da Primeira Guerra Mundial foi o assassinato do arquiduque Francisco Fernando, enquanto as causas profundas incluíam rivalidades entre potências, nacionalismos, corrida armamentista e alianças."
+    ],
+    "relevantMemories": [
+      "O aluno beneficia quando as explicações se dividem em dois blocos bem marcados."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 7,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 47,
+      "topicLevels": {
+        "União Ibérica": 2,
+        "Restauração da Independência": 2
+      },
+      "strengths": ["Percebe melhor comparações simples entre antes e depois"],
+      "difficulties": ["Mistura datas e dinastias"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "short",
+      "preferedTone": "encouraging",
+      "summary": "Aluno que precisa de ajuda para organizar o tempo histórico e as mudanças de regime."
+    },
+    "question": "Porque é que Portugal recuperou a independência em 1640?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Antes falou-me da União Ibérica."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Sim, foi o período em que Portugal e Espanha tiveram o mesmo rei."
+      },
+      {
+        "senderType": "student",
+        "content": "Então porque acabou isso?"
+      }
+    ],
+    "contextChunks": [
+      "A Restauração de 1640 resultou do descontentamento com o domínio filipino, da defesa dos interesses portugueses e do enfraquecimento da monarquia espanhola."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 8,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 76,
+      "topicLevels": {
+        "Peste Negra": 4,
+        "Sociedade Medieval": 3
+      },
+      "strengths": ["Relaciona efeitos sociais e económicos"],
+      "difficulties": ["Às vezes responde depressa sem contextualizar"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno com boa base, que já consegue lidar com explicações causais mais articuladas."
+    },
+    "question": "Como é que a Peste Negra mudou a sociedade medieval?",
+    "messages": [],
+    "contextChunks": [
+      "A Peste Negra provocou grande quebra populacional, escassez de mão de obra, mudanças económicas e alterações nas relações sociais."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 9,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 62,
+      "topicLevels": {
+        "25 de Abril de 1974": 3,
+        "Democracia": 3
+      },
+      "strengths": ["Entende bem mudanças políticas quando ligadas a consequências concretas"],
+      "difficulties": ["Por vezes fica apenas pelo nome do acontecimento"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno intermédio que beneficia de explicações com estrutura progressiva."
+    },
+    "question": "Porque é que o 25 de Abril de 1974 foi tão importante para Portugal?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Sei que acabou uma ditadura, mas queria perceber melhor a importância disso."
+      }
+    ],
+    "contextChunks": [
+      "O 25 de Abril derrubou o Estado Novo, abriu caminho à democratização, à descolonização e ao alargamento das liberdades cívicas."
+    ],
+    "relevantMemories": [
+      "O aluno aprende melhor quando se explicam as consequências por áreas: política, direitos e sociedade."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 10,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 35,
+      "topicLevels": {
+        "Tratado de Tordesilhas": 1,
+        "Expansão Marítima Portuguesa": 2
+      },
+      "strengths": ["Quando a explicação é curta, consegue fixar a ideia principal"],
+      "difficulties": ["Confunde tratados com batalhas ou descobertas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno com fraca segurança no tema, que precisa de definições claras e sem excesso de detalhe."
+    },
+    "question": "Para que serviu o Tratado de Tordesilhas?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Isto era uma guerra ou um acordo?"
+      }
+    ],
+    "contextChunks": [
+      "O Tratado de Tordesilhas foi um acordo entre Portugal e Castela para dividir áreas de expansão e evitar conflitos sobre territórios descobertos."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": [
+      "O aluno já mostrou confusão entre acontecimentos militares e acordos diplomáticos."
+    ]
+  },
+  {
+    "id": 11,
+    "profile": {
+      "globalLevel": 5,
+      "confidence": 88,
+      "topicLevels": {
+        "Segunda Guerra Mundial": 4,
+        "Guerra Fria": 5
+      },
+      "strengths": ["Consegue articular relações entre acontecimentos sucessivos"],
+      "difficulties": ["Pode pedir mais precisão conceptual"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno avançado e reflexivo, que lida bem com explicações que ligam diferentes períodos."
+    },
+    "question": "Como é que a Segunda Guerra Mundial ajudou a criar a Guerra Fria?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Percebo as duas guerras, mas não a ligação entre elas."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Pensa em quem saiu mais forte no fim da guerra."
+      },
+      {
+        "senderType": "student",
+        "content": "Os Estados Unidos e a União Soviética?"
+      }
+    ],
+    "contextChunks": [
+      "Após a Segunda Guerra Mundial, os Estados Unidos e a União Soviética afirmaram-se como superpotências com ideologias opostas, o que contribuiu para a Guerra Fria."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": [
+      "Numa interação anterior, o aluno respondeu bem quando a explicação foi construída a partir da sua própria hipótese."
+    ]
+  },
+  {
+    "id": 12,
+    "profile": {
+      "globalLevel": 1,
+      "confidence": 31,
+      "topicLevels": {
+        "Descobrimentos": 2,
+        "Vasco da Gama": 1
+      },
+      "strengths": ["Recorda nomes conhecidos quando são explicados com contexto"],
+      "difficulties": ["Perde-se em viagens e datas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno iniciante que precisa de narrativa simples e bem guiada."
+    },
+    "question": "Porque é que a viagem de Vasco da Gama à Índia foi importante?",
+    "messages": [],
+    "contextChunks": [
+      "A viagem de Vasco da Gama permitiu a ligação marítima entre a Europa e a Índia, abriu novas rotas comerciais e reforçou a expansão portuguesa."
+    ],
+    "relevantMemories": [
+      "O aluno entende melhor quando a importância de um acontecimento é explicada através das suas consequências."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 13,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 64,
+      "topicLevels": {
+        "Revolução Liberal de 1820": 3,
+        "Constituição": 2
+      },
+      "strengths": ["Consegue seguir encadeamentos políticos simples"],
+      "difficulties": ["Confunde objetivos da revolução com acontecimentos posteriores"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que beneficia de perguntas orientadoras antes da explicação final."
+    },
+    "question": "O que é que a Revolução Liberal de 1820 pretendia mudar em Portugal?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Tenho ideia de que queriam mudar a forma de governar."
+      }
+    ],
+    "contextChunks": [
+      "A Revolução Liberal de 1820 pretendia pôr fim ao absolutismo e instaurar um regime liberal com Constituição e representação política."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 14,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 80,
+      "topicLevels": {
+        "Crise de 1929": 4,
+        "Economia": 4
+      },
+      "strengths": ["Percebe relações entre economia e política"],
+      "difficulties": ["Pode simplificar demasiado os efeitos internacionais"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno analítico, que já consegue lidar com explicações de encadeamento causal."
+    },
+    "question": "Porque é que a crise de 1929 teve efeitos em tantos países e não apenas nos Estados Unidos?",
+    "messages": [],
+    "contextChunks": [
+      "A crise de 1929 espalhou-se internacionalmente porque as economias estavam ligadas por comércio, crédito, investimentos e mercados financeiros."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 15,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 45,
+      "topicLevels": {
+        "Reconquista Cristã": 2,
+        "Formação de Portugal": 2
+      },
+      "strengths": ["Entende melhor quando se explica onde e quem"],
+      "difficulties": ["Mistura processo longo com momento único"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com base limitada, que precisa de definições progressivas e contextualizadas."
+    },
+    "question": "O que foi a Reconquista Cristã?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Isto foi uma batalha?"
+      }
+    ],
+    "contextChunks": [
+      "A Reconquista Cristã foi um processo longo de conquista de territórios muçulmanos pelos reinos cristãos da Península Ibérica."
+    ],
+    "relevantMemories": [
+      "O aluno precisa de ajuda para perceber a diferença entre processo histórico e acontecimento isolado."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 16,
+    "profile": {
+      "globalLevel": 5,
+      "confidence": 92,
+      "topicLevels": {
+        "Implantação da República": 5,
+        "Monarquia Constitucional": 4
+      },
+      "strengths": ["Compara regimes e mudanças institucionais com precisão"],
+      "difficulties": ["Nenhuma dificuldade relevante neste domínio"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno muito sólido, que prefere respostas rigorosas e bem organizadas."
+    },
+    "question": "Em que sentido a implantação da República representou uma rutura com a monarquia?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Quero perceber a ideia de rutura e não apenas a mudança de regime."
+      }
+    ],
+    "contextChunks": [
+      "A implantação da República representou uma rutura política e simbólica com a monarquia, alterando o chefe de Estado, os símbolos nacionais e a relação entre Estado e Igreja."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 17,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 55,
+      "topicLevels": {
+        "Feudalismo": 2,
+        "Sociedade Medieval": 3
+      },
+      "strengths": ["Percebe melhor exemplos do quotidiano"],
+      "difficulties": ["Confunde grupos sociais e relações de dependência"],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno intermédio que precisa de exemplos simples para consolidar conceitos abstratos."
+    },
+    "question": "Pode explicar-me o que era o feudalismo de uma forma simples?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "O manual fala em senhores e vassalos e eu perco-me."
+      }
+    ],
+    "contextChunks": [
+      "O feudalismo era um sistema de organização política, social e económica baseado em relações de dependência entre senhores e vassalos, ligado à posse da terra."
+    ],
+    "relevantMemories": [
+      "O aluno beneficia de explicações com exemplos de quem manda, quem protege e quem trabalha."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 18,
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 78,
+      "topicLevels": {
+        "Inquisição": 3,
+        "Sociedade Moderna": 4
+      },
+      "strengths": ["Lê bem instituições dentro do seu contexto político"],
+      "difficulties": ["Às vezes trata instituições religiosas como se fossem apenas tribunais comuns"],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "formal",
+      "summary": "Aluno capaz, mas que precisa de afinar o enquadramento histórico de certas instituições."
+    },
+    "question": "Qual era a função da Inquisição na época moderna?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Era só um tribunal religioso?"
+      }
+    ],
+    "contextChunks": [
+      "A Inquisição procurava vigiar e punir práticas consideradas contrárias à religião oficial, tendo também impacto social e político."
+    ],
+    "relevantMemories": [],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 19,
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 43,
+      "topicLevels": {
+        "Liberalismo": 2,
+        "Absolutismo": 2
+      },
+      "strengths": ["Consegue fixar melhor oposições simples"],
+      "difficulties": ["Troca ideias liberais por ideias absolutistas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno com dificuldades em distinguir conceitos políticos opostos, mas que aprende bem por contraste."
+    },
+    "question": "Qual é a diferença entre liberalismo e absolutismo?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Os dois falam do rei e eu baralho-me."
+      }
+    ],
+    "contextChunks": [
+      "O absolutismo concentra o poder no rei; o liberalismo defende limites ao poder régio, Constituição e direitos individuais."
+    ],
+    "relevantMemories": [
+      "O aluno compreende melhor quando duas ideias são comparadas em paralelo."
+    ],
+    "relevantEpisodes": []
+  },
+  {
+    "id": 20,
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 60,
+      "topicLevels": {
+        "Guerra Colonial": 2,
+        "25 de Abril de 1974": 3
+      },
+      "strengths": ["Segue bem ligações entre contexto interno e externo"],
+      "difficulties": ["Precisa de ajuda para ligar causas militares a mudanças políticas"],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "encouraging",
+      "summary": "Aluno intermédio que beneficia de explicações em cadeia causal bem explícita."
+    },
+    "question": "Como é que a Guerra Colonial contribuiu para o 25 de Abril?",
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Sei que a guerra estava ligada ao regime, mas não percebo bem como."
+      }
+    ],
+    "contextChunks": [
+      "A Guerra Colonial desgastou militarmente, financeiramente e politicamente o regime, contribuindo para o descontentamento que levou ao 25 de Abril."
+    ],
+    "relevantMemories": [
+      "O aluno entende melhor quando se mostra primeiro o problema e depois a consequência política."
+    ],
+    "relevantEpisodes": [
+      "Numa explicação anterior, o aluno percebeu bem quando o impacto económico foi ligado ao desgaste do regime."
+    ]
+  }
+]

@@ -54,10 +54,14 @@ const MessageResponseSchema = z.object({
     createdAt: z.string().openapi({ example: '2024-01-01T00:00:00.000Z' }),
 });
 
-const MessageCreatedResponseSchema = z.object({
-    id: z.string().uuid(),
-    content: z.string(),
-    createdAt: z.string().openapi({ example: '2024-01-01T00:00:00.000Z' }),
+const MessageQueuedResponseSchema = z.object({
+    jobId: z.string(),
+    status: z.literal('queued'),
+    studentMessage: z.object({
+        id: z.string().uuid(),
+        content: z.string(),
+        createdAt: z.string().openapi({ example: '2024-01-01T00:00:00.000Z' }),
+    }),
 });
 
 const ChatWithMessagesResponseSchema = ChatResponseSchema.extend({
@@ -624,7 +628,7 @@ registry.registerPath({
     method: 'post',
     path: '/chat/message',
     tags: ['Chat'],
-    summary: 'Create message and get tutor response',
+    summary: 'Queue a student message for async tutor processing',
     request: {
         body: {
             content: {
@@ -635,11 +639,11 @@ registry.registerPath({
         },
     },
     responses: {
-        200: {
-            description: 'Tutor response message created',
+        202: {
+            description: 'Student message stored and tutor response queued',
             content: {
                 'application/json': {
-                    schema: MessageCreatedResponseSchema,
+                    schema: MessageQueuedResponseSchema,
                 },
             },
         },

@@ -4,6 +4,7 @@ import { TASK_QUEUE_NAME } from "./queue";
 import { logger } from "@/lib/logger";
 import { envs } from "@/config";
 import Redis from "ioredis";
+import { chatMessage, sendChatMessage } from "./chat-message";
 import { memoryConsolidation, sendMemoryConsolidation } from "./memory";
 import { profiling, sendProfiling } from "./profiling";
 
@@ -13,7 +14,7 @@ export const createTaskWorker = async () => {
 	logger.info('Creating task worker');
 
 	const tasks: TaskWork[] = [
-		// Add your background jobs here
+		chatMessage,
 		memoryConsolidation,
 		profiling,
 	]
@@ -41,3 +42,4 @@ export const createTaskWorker = async () => {
 }
 export { sendMemoryConsolidation } from "./memory"
 export { sendProfiling } from "./profiling"
+export { sendChatMessage } from "./chat-message"

@@ -7,10 +7,7 @@ import { CreateChatSchema } from "../schemas/chat";
 import { CreateMessageSchema } from "../schemas/message";
 import { Message } from "@/db/entities/Message";
 import { SenderType } from "@/helpers/types";
-import TaskDispatcher from "../services/TaskDispatcher";
-import { updateChatPreview } from "../services/chatPreview";
-import { logger } from "@/lib/logger";
-import { sendMemoryConsolidation } from "@/queues/tasks";
+import { sendChatMessage } from "@/queues/tasks";
 
 const router = express.Router();
 
@@ -126,20 +123,6 @@ router.post("/message", async (req: Request, res: Response) => {
             return res.status(404).json({ message: "Chat not found" });
         }
 
-        await AppDataSource.transaction(async (tx) => {
-            await tx.getRepository(Message).insert({
-                chatId: validatedData.chatId,
-                senderType: SenderType.STUDENT,
-                content: validatedData.content
-            });
-
-            await tx.getRepository(Chat).update(validatedData.chatId, {
-                messageCount: () => "messageCount + 1",
-                updatedAt: new Date()
-            });
-        });
-
-
         const user = await AppDataSource.getRepository(User).findOne({
             where: {
                 id: chat.userId
@@ -152,13 +135,15 @@ router.post("/message", async (req: Request, res: Response) => {
             return res.status(404).json({ message: "User not found" });
         }
 
-        const response = await TaskDispatcher.dispatchOrchestratorTask(validatedData.chatId, user.profile.id);
+        if (!user.profile) {
+            return res.status(404).json({ message: "User profile not found" });
+        }
 
-        const newMessage = await AppDataSource.transaction(async (tx) => {
+        const studentMessage = await AppDataSource.transaction(async (tx) => {
             const insertedMessage = await tx.getRepository(Message).insert({
                 chatId: validatedData.chatId,
-                senderType: SenderType.TUTOR,
-                content: response
+                senderType: SenderType.STUDENT,
+                content: validatedData.content
             });
 
             await tx.getRepository(Chat).update(validatedData.chatId, {
@@ -166,28 +151,44 @@ router.post("/message", async (req: Request, res: Response) => {
                 updatedAt: new Date()
             });
 
-            return insertedMessage;
+            return tx.getRepository(Message).findOneByOrFail({
+                id: insertedMessage.identifiers[0]!.id,
+            });
         });
 
-        TaskDispatcher.checkProfilingTaskTrigger(validatedData.chatId, user.profile.id);
-        await sendMemoryConsolidation({
-            chatId: validatedData.chatId,
-            userId: chat.userId,
-        });
+        try {
+            const job = await sendChatMessage({
+                chatId: validatedData.chatId,
+                userId: chat.userId,
+                profileId: user.profile.id,
+                studentMessageId: studentMessage.id,
+                shouldRefreshPreview: chat.messageCount === 0,
+            });
 
-        const newMesageId = newMessage.identifiers[0]!.id;
-
-        // Refresh the placeholder preview only for the chat's first exchange.
-        const shouldRefreshPreview = chat.messageCount === 0;
-        if (shouldRefreshPreview) {
-            updateChatPreview(chat.userId, validatedData.chatId);
+            return res.status(202).json({
+                jobId: job.id,
+                status: "queued",
+                studentMessage: {
+                    id: studentMessage.id,
+                    content: studentMessage.content,
+                    createdAt: studentMessage.createdAt,
+                },
+            });
         }
+        catch (error) {
+            await AppDataSource.transaction(async (tx) => {
+                await tx.getRepository(Message).delete({
+                    id: studentMessage.id,
+                });
 
-        return res.status(201).json({ 
-            id: newMesageId,
-            content: response,
-            createdAt: new Date()
-        });
+                await tx.getRepository(Chat).update(validatedData.chatId, {
+                    messageCount: () => "messageCount - 1",
+                    updatedAt: new Date(),
+                });
+            });
+
+            throw error;
+        }
     }
     catch (error) {
         if (error instanceof z.ZodError) {

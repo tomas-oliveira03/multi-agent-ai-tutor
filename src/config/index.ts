@@ -34,6 +34,10 @@ class Envs {
         "FRONTEND_URL",
         "http://localhost:5173",
     );
+    public readonly BACKEND_BASE_URL: string = this.getString(
+        "BACKEND_BASE_URL",
+        `http://localhost:${this.PORT}`,
+    );
     public readonly NODE_ENV: string = this.getString(
         "NODE_ENV",
         EnvName.LOCAL,
@@ -50,6 +54,10 @@ class Envs {
     public readonly QDRANT_API_KEY: string = this.getString("QDRANT_API_KEY", "");
     
     public readonly JWT_SECRET: string = this.getString("JWT_SECRET", "changeme_jwt_secret");
+    public readonly INTERNAL_WEBHOOK_SECRET: string = this.getString(
+        "INTERNAL_WEBHOOK_SECRET",
+        "changeme_internal_webhook_secret",
+    );
     public readonly OMMIT_BAML_LOGS: boolean = this.getBool("OMMIT_BAML_LOGS", false);
     
     private constructor() {

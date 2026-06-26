@@ -43,11 +43,15 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
         ...state,
         chats: state.chats.map((chat) =>
           chat.id === action.payload.chatId
-            ? {
-                ...chat,
-                messages: [...chat.messages, action.payload.message],
-                updatedAt: action.payload.message.timestamp,
-              }
+            ? chat.messages.some(
+                (message) => message.id === action.payload.message.id
+              )
+              ? chat
+              : {
+                  ...chat,
+                  messages: [...chat.messages, action.payload.message],
+                  updatedAt: action.payload.message.timestamp,
+                }
             : chat
         ),
       };
@@ -61,11 +65,18 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
         ),
       };
     case "SET_CHAT_MESSAGES":
+      const latestMessageTimestamp =
+        action.payload.messages[action.payload.messages.length - 1]?.timestamp;
+
       return {
         ...state,
         chats: state.chats.map((chat) =>
           chat.id === action.payload.chatId
-            ? { ...chat, messages: action.payload.messages }
+            ? {
+                ...chat,
+                messages: action.payload.messages,
+                updatedAt: latestMessageTimestamp ?? chat.updatedAt,
+              }
             : chat
         ),
       };

@@ -35,12 +35,25 @@ import type {
   ChatAction,
   ApiChatResponse,
   ApiChatSummary,
+  ApiQueueMessageResponse,
+  PendingQueuedMessage,
   WebSocketMessage,
 } from "../types/chat";
 import { ConnectionStatus, WebSocketEvent } from "../types/chat";
 
 const API_BASE_URL = "http://localhost:3001";
 const WS_RECONNECT_DELAY_MS = 1500;
+
+function queuedStudentMessageToMessage(
+  studentMessage: ApiQueueMessageResponse["studentMessage"]
+): Message {
+  return {
+    id: studentMessage.id,
+    senderType: "student",
+    content: studentMessage.content,
+    timestamp: Date.parse(studentMessage.createdAt) || Date.now(),
+  };
+}
 
 function parseWebSocketMessage(payload: string): WebSocketMessage | null {
   let parsed: unknown;
@@ -80,6 +93,48 @@ function parseWebSocketMessage(payload: string): WebSocketMessage | null {
     const previewText = (data as Record<string, unknown>).previewText;
 
     if (typeof chatId === "string" && typeof previewText === "string") {
+      return parsed as WebSocketMessage;
+    }
+
+    return null;
+  }
+
+  if (message.event === WebSocketEvent.CHAT_MESSAGE_COMPLETED) {
+    const data = message.data;
+    if (!data || typeof data !== "object") return null;
+
+    const chatId = (data as Record<string, unknown>).chatId;
+    const studentMessageId = (data as Record<string, unknown>).studentMessageId;
+    const tutorMessageId = (data as Record<string, unknown>).tutorMessageId;
+    const content = (data as Record<string, unknown>).content;
+    const createdAt = (data as Record<string, unknown>).createdAt;
+
+    if (
+      typeof chatId === "string" &&
+      typeof studentMessageId === "string" &&
+      typeof tutorMessageId === "string" &&
+      typeof content === "string" &&
+      typeof createdAt === "string"
+    ) {
+      return parsed as WebSocketMessage;
+    }
+
+    return null;
+  }
+
+  if (message.event === WebSocketEvent.CHAT_MESSAGE_FAILED) {
+    const data = message.data;
+    if (!data || typeof data !== "object") return null;
+
+    const chatId = (data as Record<string, unknown>).chatId;
+    const studentMessageId = (data as Record<string, unknown>).studentMessageId;
+    const error = (data as Record<string, unknown>).error;
+
+    if (
+      typeof chatId === "string" &&
+      typeof studentMessageId === "string" &&
+      typeof error === "string"
+    ) {
       return parsed as WebSocketMessage;
     }
 
@@ -541,6 +596,8 @@ function ChatPage({
   dispatch,
   isLoading,
   setIsLoading,
+  pendingQueuedMessages,
+  queueMessageForChat,
   isSidebarHidden,
   onToggleSidebar,
   buildHeaders,
@@ -550,6 +607,8 @@ function ChatPage({
   dispatch: React.Dispatch<ChatAction>;
   isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  pendingQueuedMessages: Record<string, PendingQueuedMessage>;
+  queueMessageForChat: (chatId: string, content: string) => Promise<void>;
   isSidebarHidden: boolean;
   onToggleSidebar: () => void;
   buildHeaders: (includeJsonContentType?: boolean) => HeadersInit;
@@ -558,6 +617,14 @@ function ChatPage({
   const { chatId } = useParams<{ chatId: string }>();
   const chat = state.chats.find((c) => c.id === chatId) || null;
   const requestedChatIdsRef = useRef<Set<string>>(new Set());
+  const chatQueuedMessages = Object.fromEntries(
+    Object.values(pendingQueuedMessages)
+      .filter((queuedMessage) => queuedMessage.chatId === chatId)
+      .map((queuedMessage) => [queuedMessage.studentMessageId, queuedMessage])
+  );
+  const hasPendingReply = Object.values(chatQueuedMessages).some(
+    (queuedMessage) => queuedMessage.status === "queued"
+  );
 
   useEffect(() => {
     if (!chatId) return;
@@ -598,61 +665,11 @@ function ChatPage({
 
   const handleSendMessage = useCallback(
     async (content: string) => {
-      if (!chatId || !chat) return;
-
-      const userMessage: Message = {
-        id: generateId(),
-        senderType: "student",
-        content,
-        timestamp: Date.now(),
-      };
-
-      dispatch({
-        type: "ADD_MESSAGE",
-        payload: { chatId, message: userMessage },
-      });
+      if (!chatId || !chat || isLoading) return;
 
       setIsLoading(true);
       try {
-        const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
-          method: "POST",
-          headers: buildHeaders(true),
-          body: JSON.stringify({
-            chatId: chatId,
-            content: content,
-          }),
-        });
-
-        if (res.status === 401) {
-          onUnauthorized();
-          return;
-        }
-
-        if (res.status !== 201) {
-          throw new Error(`Failed to send message: ${res.status}`);
-        }
-
-        // After sending, fetch the updated messages to get the tutor's response
-        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${chatId}`, {
-          headers: buildHeaders(),
-        });
-
-        if (chatRes.status === 401) {
-          onUnauthorized();
-          return;
-        }
-        
-        if (!chatRes.ok) {
-          throw new Error(`Failed to fetch updated messages: ${chatRes.status}`);
-        }
-
-        const chatData: ApiChatResponse = await chatRes.json();
-        const messages = chatData.messages.map(apiMessageToMessage);
-
-        dispatch({
-          type: "SET_CHAT_MESSAGES",
-          payload: { chatId, messages },
-        });
+        await queueMessageForChat(chatId, content);
       } catch (err) {
         console.error("Failed to send message:", err);
         const errorMessage: Message = {
@@ -669,7 +686,7 @@ function ChatPage({
         setIsLoading(false);
       }
     },
-    [chatId, chat, dispatch, setIsLoading, buildHeaders, onUnauthorized]
+    [chatId, chat, dispatch, isLoading, queueMessageForChat, setIsLoading]
   );
 
   return (
@@ -677,6 +694,8 @@ function ChatPage({
       chat={chat}
       onSendMessage={handleSendMessage}
       isLoading={isLoading}
+      hasPendingReply={hasPendingReply}
+      queuedMessagesById={chatQueuedMessages}
       isSidebarHidden={isSidebarHidden}
       onToggleSidebar={onToggleSidebar}
     />
@@ -688,6 +707,9 @@ export default function Chat() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSidebarHidden, setIsSidebarHidden] = useState(false);
   const [isLoadingChats, setIsLoadingChats] = useState(true);
+  const [pendingQueuedMessages, setPendingQueuedMessages] = useState<
+    Record<string, PendingQueuedMessage>
+  >({});
   const [authToken, setAuthToken] = useState<string | null>(() => getAuthToken());
   const [authUser, setAuthUser] = useState(() => getAuthUser());
   const [wsUrl] = useState<string | null>(() => getAuthWebSocketUrl());
@@ -732,6 +754,51 @@ export default function Chat() {
       return headers;
     },
     [authToken]
+  );
+
+  const queueMessageForChat = useCallback(
+    async (chatId: string, content: string) => {
+      const trimmedContent = content.trim();
+      if (!trimmedContent) return;
+
+      const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
+        method: "POST",
+        headers: buildHeaders(true),
+        body: JSON.stringify({
+          chatId,
+          content: trimmedContent,
+        }),
+      });
+
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+
+      if (res.status !== 202) {
+        throw new Error(`Failed to queue message: ${res.status}`);
+      }
+
+      const data: ApiQueueMessageResponse = await res.json();
+      const studentMessage = queuedStudentMessageToMessage(data.studentMessage);
+
+      dispatch({
+        type: "ADD_MESSAGE",
+        payload: { chatId, message: studentMessage },
+      });
+
+      setPendingQueuedMessages((current) => ({
+        ...current,
+        [data.studentMessage.id]: {
+          studentMessageId: data.studentMessage.id,
+          chatId,
+          content: data.studentMessage.content,
+          createdAt: data.studentMessage.createdAt,
+          status: "queued",
+        },
+      }));
+    },
+    [buildHeaders, handleUnauthorized]
   );
 
   useEffect(() => {
@@ -804,6 +871,51 @@ export default function Chat() {
 
         if (wsMessage.event === WebSocketEvent.CONNECTION_STATUS) {
           setWsConnectionStatus(wsMessage.data.status);
+          return;
+        }
+
+        if (wsMessage.event === WebSocketEvent.CHAT_MESSAGE_COMPLETED) {
+          dispatch({
+            type: "ADD_MESSAGE",
+            payload: {
+              chatId: wsMessage.data.chatId,
+              message: {
+                id: wsMessage.data.tutorMessageId,
+                senderType: "tutor",
+                content: wsMessage.data.content,
+                timestamp: Date.parse(wsMessage.data.createdAt) || Date.now(),
+              },
+            },
+          });
+
+          setPendingQueuedMessages((current) => {
+            if (!(wsMessage.data.studentMessageId in current)) {
+              return current;
+            }
+
+            const next = { ...current };
+            delete next[wsMessage.data.studentMessageId];
+            return next;
+          });
+          return;
+        }
+
+        if (wsMessage.event === WebSocketEvent.CHAT_MESSAGE_FAILED) {
+          setPendingQueuedMessages((current) => {
+            const existing = current[wsMessage.data.studentMessageId];
+            if (!existing) {
+              return current;
+            }
+
+            return {
+              ...current,
+              [wsMessage.data.studentMessageId]: {
+                ...existing,
+                status: "failed",
+                error: wsMessage.data.error,
+              },
+            };
+          });
           return;
         }
 
@@ -960,57 +1072,8 @@ export default function Chat() {
       dispatch({ type: "ADD_CHAT", payload: newChat });
       navigate(`/chats/${newChat.id}`);
 
-      const userMessage: Message = {
-        id: generateId(),
-        senderType: "student",
-        content: trimmed,
-        timestamp: Date.now(),
-      };
-
-      dispatch({
-        type: "ADD_MESSAGE",
-        payload: { chatId: newChat.id, message: userMessage },
-      });
-
       try {
-        const res = await fetch(`${API_BASE_URL}/api/chat/message`, {
-          method: "POST",
-          headers: buildHeaders(true),
-          body: JSON.stringify({
-            chatId: newChat.id,
-            content: trimmed,
-          }),
-        });
-
-        if (res.status === 401) {
-          handleUnauthorized();
-          return;
-        }
-
-        if (res.status !== 201) {
-          throw new Error(`Failed to send message: ${res.status}`);
-        }
-
-        const chatRes = await fetch(`${API_BASE_URL}/api/chat/${newChat.id}`, {
-          headers: buildHeaders(),
-        });
-
-        if (chatRes.status === 401) {
-          handleUnauthorized();
-          return;
-        }
-
-        if (!chatRes.ok) {
-          throw new Error(`Failed to fetch updated messages: ${chatRes.status}`);
-        }
-
-        const chatData: ApiChatResponse = await chatRes.json();
-        const messages = chatData.messages.map(apiMessageToMessage);
-
-        dispatch({
-          type: "SET_CHAT_MESSAGES",
-          payload: { chatId: newChat.id, messages },
-        });
+        await queueMessageForChat(newChat.id, trimmed);
       } catch (err) {
         console.error("Failed to send message:", err);
         const errorMessage: Message = {
@@ -1027,7 +1090,15 @@ export default function Chat() {
         setIsLoading(false);
       }
     },
-    [dispatch, navigate, isLoading, authUser, buildHeaders, handleUnauthorized]
+    [
+      authUser,
+      buildHeaders,
+      dispatch,
+      handleUnauthorized,
+      isLoading,
+      navigate,
+      queueMessageForChat,
+    ]
   );
 
   const handleDeleteChat = useCallback(
@@ -1048,6 +1119,13 @@ export default function Chat() {
         }
 
         dispatch({ type: "DELETE_CHAT", payload: { chatId } });
+        setPendingQueuedMessages((current) =>
+          Object.fromEntries(
+            Object.entries(current).filter(
+              ([, queuedMessage]) => queuedMessage.chatId !== chatId
+            )
+          )
+        );
 
         if (currentChatId === chatId) {
           navigate("/chats");
@@ -1056,7 +1134,14 @@ export default function Chat() {
         console.error("Failed to delete chat:", err);
       }
     },
-    [dispatch, navigate, currentChatId, buildHeaders, handleUnauthorized]
+    [
+      buildHeaders,
+      currentChatId,
+      dispatch,
+      handleUnauthorized,
+      navigate,
+      setPendingQueuedMessages,
+    ]
   );
 
   const handleLogout = useCallback(async () => {
@@ -1168,6 +1253,8 @@ export default function Chat() {
                 dispatch={dispatch}
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
+                pendingQueuedMessages={pendingQueuedMessages}
+                queueMessageForChat={queueMessageForChat}
                 isSidebarHidden={isSidebarHidden}
                 onToggleSidebar={toggleSidebar}
                 buildHeaders={buildHeaders}

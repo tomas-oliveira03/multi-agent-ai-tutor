@@ -1,17 +1,20 @@
 import { useState, useRef, useEffect, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
-import type { Chat, Message } from "../types/chat";
+import type { Chat, Message, PendingQueuedMessage } from "../types/chat";
 
 interface ChatWindowProps {
   chat: Chat | null;
   onSendMessage: (content: string) => void;
   isLoading: boolean;
+  hasPendingReply: boolean;
+  queuedMessagesById: Record<string, PendingQueuedMessage>;
   isSidebarHidden: boolean;
   onToggleSidebar: () => void;
 }
 
 interface MessageBubbleProps {
   message: Message;
+  queuedMessage?: PendingQueuedMessage;
   formatTime: (timestamp: number) => string;
   isLast: boolean;
 }
@@ -20,6 +23,8 @@ export default function ChatWindow({
   chat,
   onSendMessage,
   isLoading,
+  hasPendingReply,
+  queuedMessagesById,
   isSidebarHidden,
   onToggleSidebar,
 }: ChatWindowProps) {
@@ -141,13 +146,14 @@ export default function ChatWindow({
               <MessageBubble
                 key={message.id}
                 message={message}
+                queuedMessage={queuedMessagesById[message.id]}
                 formatTime={formatTime}
                 isLast={index === chat.messages.length - 1}
               />
             ))
           )}
           
-          {isLoading && (
+          {hasPendingReply && (
             <div className="w-full flex gap-4 message-animate">
               <div className="flex-shrink-0 h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300 to-teal-300 text-slate-900 flex items-center justify-center shadow-lg shadow-cyan-500/20">
                 <span className="text-sm font-bold">IA</span>
@@ -197,9 +203,16 @@ export default function ChatWindow({
   );
 }
 
-function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
+function MessageBubble({
+  message,
+  queuedMessage,
+  formatTime,
+  isLast,
+}: MessageBubbleProps) {
   const isUser = message.senderType === "student";
   const bubbleWidth = isUser ? "max-w-[70%]" : "max-w-[78%]";
+  const isQueued = queuedMessage?.status === "queued";
+  const hasFailed = queuedMessage?.status === "failed";
 
   return (
     <div
@@ -211,7 +224,11 @@ function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
         <div
           className={`inline-block rounded-2xl px-4 py-3 text-sm leading-7 whitespace-pre-wrap break-words ${
             isUser
-              ? "bg-cyan-300 text-slate-900 rounded-tr-md shadow-lg shadow-cyan-900/25"
+              ? hasFailed
+                ? "bg-rose-300 text-slate-900 rounded-tr-md shadow-lg shadow-rose-900/20"
+                : isQueued
+                  ? "bg-cyan-300/85 text-slate-900 rounded-tr-md shadow-lg shadow-cyan-900/25"
+                  : "bg-cyan-300 text-slate-900 rounded-tr-md shadow-lg shadow-cyan-900/25"
               : "bg-slate-900/85 border border-white/10 text-slate-100 rounded-tl-md"
           }`}
         >
@@ -220,6 +237,16 @@ function MessageBubble({ message, formatTime, isLast }: MessageBubbleProps) {
         <div className="mt-1 text-[11px] text-slate-500">
           {formatTime(message.timestamp)}
         </div>
+        {isQueued && (
+          <div className="mt-1 text-[11px] text-cyan-300">
+            A aguardar resposta do tutor...
+          </div>
+        )}
+        {hasFailed && (
+          <div className="mt-1 text-[11px] text-rose-300">
+            {queuedMessage?.error || "Falha ao gerar resposta."}
+          </div>
+        )}
       </div>
     </div>
   );

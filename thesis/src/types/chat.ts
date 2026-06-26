@@ -2,6 +2,8 @@ export type UserRole = "student" | "tutor";
 
 export const WebSocketEvent = {
   CONNECTION_STATUS: "connectionStatus",
+  CHAT_MESSAGE_COMPLETED: "chatMessageCompleted",
+  CHAT_MESSAGE_FAILED: "chatMessageFailed",
   CHAT_PREVIEW_TEXT_UPDATED: "chatPreviewTextUpdated",
 } as const;
 
@@ -22,6 +24,26 @@ export type WebSocketMessage =
       data: {
         status: ConnectionStatus;
         message: string;
+      };
+      timestamp: Date | string;
+    }
+  | {
+      event: typeof WebSocketEvent.CHAT_MESSAGE_COMPLETED;
+      data: {
+        chatId: string;
+        studentMessageId: string;
+        tutorMessageId: string;
+        content: string;
+        createdAt: string;
+      };
+      timestamp: Date | string;
+    }
+  | {
+      event: typeof WebSocketEvent.CHAT_MESSAGE_FAILED;
+      data: {
+        chatId: string;
+        studentMessageId: string;
+        error: string;
       };
       timestamp: Date | string;
     }
@@ -76,10 +98,16 @@ export interface ApiMessage {
   createdAt: string;
 }
 
-export interface ApiPostMessageResponse {
+export interface ApiQueuedStudentMessage {
   id: string;
   content: string;
   createdAt: string;
+}
+
+export interface ApiQueueMessageResponse {
+  jobId: string;
+  status: "queued";
+  studentMessage: ApiQueuedStudentMessage;
 }
 
 export interface ApiChatSummary {
@@ -97,4 +125,13 @@ export interface ApiChatResponse {
   createdAt: string;
   updatedAt: string;
   messages: ApiMessage[];
+}
+
+export interface PendingQueuedMessage {
+  studentMessageId: string;
+  chatId: string;
+  content: string;
+  createdAt: string;
+  status: "queued" | "failed" | "completed";
+  error?: string;
 }

@@ -254,34 +254,14 @@ function UtilityPageFrame({
 function PlaceholderPage({
   title,
   description,
-  isSidebarHidden,
-  onToggleSidebar,
 }: {
   title: string;
   description: string;
-  isSidebarHidden: boolean;
-  onToggleSidebar: () => void;
 }) {
   return (
     <UtilityPageFrame
       title={title}
       subtitle="Página utilitária do espaço de trabalho"
-      headerAction={
-        <button
-          onClick={onToggleSidebar}
-          className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
-          aria-label={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
-          title={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
-        >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
-            <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
-          </svg>
-          <span className="hidden sm:inline">
-            {isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
-          </span>
-        </button>
-      }
     >
       <div className="h-full overflow-y-auto">
         <div className="flex min-h-full items-center justify-center w-full px-6 py-8">
@@ -598,8 +578,6 @@ function ChatPage({
   setIsLoading,
   pendingQueuedMessages,
   queueMessageForChat,
-  isSidebarHidden,
-  onToggleSidebar,
   buildHeaders,
   onUnauthorized,
 }: {
@@ -609,8 +587,6 @@ function ChatPage({
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   pendingQueuedMessages: Record<string, PendingQueuedMessage>;
   queueMessageForChat: (chatId: string, content: string) => Promise<void>;
-  isSidebarHidden: boolean;
-  onToggleSidebar: () => void;
   buildHeaders: (includeJsonContentType?: boolean) => HeadersInit;
   onUnauthorized: () => void;
 }) {
@@ -696,8 +672,6 @@ function ChatPage({
       isLoading={isLoading}
       hasPendingReply={hasPendingReply}
       queuedMessagesById={chatQueuedMessages}
-      isSidebarHidden={isSidebarHidden}
-      onToggleSidebar={onToggleSidebar}
     />
   );
 }
@@ -1190,9 +1164,24 @@ export default function Chat() {
           onDeleteChat={handleDeleteChat}
           userName={authUser?.name ?? "Utilizador"}
           onLogout={handleLogout}
+          onToggleSidebar={toggleSidebar}
         />
       )}
-      <main className="flex-1 min-w-0 overflow-hidden flex flex-col bg-[radial-gradient(circle_at_top,rgba(13,24,41,0.68),rgba(5,10,18,0.94))]">
+      <main className="relative flex-1 min-w-0 overflow-hidden flex flex-col bg-[radial-gradient(circle_at_top,rgba(13,24,41,0.68),rgba(5,10,18,0.94))]">
+        {isSidebarHidden && !isStatisticsRoute && (
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className="absolute left-4 top-5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-slate-950/85 text-slate-300 shadow-xl backdrop-blur-xl transition hover:border-cyan-300/35 hover:text-cyan-100"
+            aria-label="Mostrar barra lateral"
+            title="Mostrar barra lateral"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
+              <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
+            </svg>
+          </button>
+        )}
         <Routes>
           <Route
             index
@@ -1232,8 +1221,6 @@ export default function Chat() {
                   <PlaceholderPage
                     title="Estatísticas"
                     description="As estatísticas não estão disponíveis porque não foi encontrado nenhum utilizador autenticado."
-                    isSidebarHidden={isSidebarHidden}
-                    onToggleSidebar={toggleSidebar}
                   />
                 )}
               </UtilityPageFrame>
@@ -1255,8 +1242,6 @@ export default function Chat() {
                 setIsLoading={setIsLoading}
                 pendingQueuedMessages={pendingQueuedMessages}
                 queueMessageForChat={queueMessageForChat}
-                isSidebarHidden={isSidebarHidden}
-                onToggleSidebar={toggleSidebar}
                 buildHeaders={buildHeaders}
                 onUnauthorized={handleUnauthorized}
               />
@@ -1268,8 +1253,6 @@ export default function Chat() {
               <PlaceholderPage
                 title="Página não encontrada"
                 description="Esta secção não existe."
-                isSidebarHidden={isSidebarHidden}
-                onToggleSidebar={toggleSidebar}
               />
             }
           />

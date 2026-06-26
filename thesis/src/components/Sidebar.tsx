@@ -9,6 +9,7 @@ interface SidebarProps {
   onDeleteChat: (chatId: string) => void;
   userName: string;
   onLogout: () => void;
+  onToggleSidebar: () => void;
 }
 
 export default function Sidebar({
@@ -17,6 +18,7 @@ export default function Sidebar({
   onDeleteChat,
   userName,
   onLogout,
+  onToggleSidebar,
 }: SidebarProps) {
   const { chatId } = useParams<{ chatId: string }>();
   const location = useLocation();
@@ -118,6 +120,18 @@ export default function Sidebar({
               <div className="font-display text-lg font-bold brand-text">TutorApp</div>
               <div className="text-xs text-slate-400">Espaço profissional de aprendizagem</div>
             </div>
+            <button
+              type="button"
+              onClick={onToggleSidebar}
+              className="ghost-button ml-auto inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 hover:text-slate-100"
+              aria-label="Ocultar barra lateral"
+              title="Ocultar barra lateral"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
+                <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
+              </svg>
+            </button>
           </div>
 
           <button

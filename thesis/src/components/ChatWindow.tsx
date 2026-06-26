@@ -8,8 +8,6 @@ interface ChatWindowProps {
   isLoading: boolean;
   hasPendingReply: boolean;
   queuedMessagesById: Record<string, PendingQueuedMessage>;
-  isSidebarHidden: boolean;
-  onToggleSidebar: () => void;
 }
 
 interface MessageBubbleProps {
@@ -25,8 +23,6 @@ export default function ChatWindow({
   isLoading,
   hasPendingReply,
   queuedMessagesById,
-  isSidebarHidden,
-  onToggleSidebar,
 }: ChatWindowProps) {
   const [inputValue, setInputValue] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -99,20 +95,6 @@ export default function ChatWindow({
     <div className="flex flex-col h-full items-center">
       <header className="border-b border-white/10 backdrop-blur-xl bg-slate-950/40 flex-shrink-0 w-full">
         <div className="w-full max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
-          <button
-            onClick={onToggleSidebar}
-            className="ghost-button inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm"
-            aria-label={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
-            title={isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <rect x="3" y="4" width="18" height="16" rx="2" strokeWidth="2" />
-              <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2" />
-            </svg>
-            <span className="hidden sm:inline">
-              {isSidebarHidden ? "Mostrar barra lateral" : "Ocultar barra lateral"}
-            </span>
-          </button>
           <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-300/35 to-teal-300/35 border border-cyan-300/35 flex items-center justify-center">
             <svg className="h-5 w-5 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-5 4v-4H5a2 2 0 01-2-2V7a2 2 0 012-2z" />

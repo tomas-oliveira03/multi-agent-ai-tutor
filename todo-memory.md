@@ -2,24 +2,25 @@
 
 ## Summary
 
-The repo already has a solid offline LLM evaluation harness for Orchestrator, QuestionSelector, Question, Grader, Hint, Explanation, and Social, plus judge scripts and result files. That is useful evidence, but it is not yet enough on its own for a strong master's-
+The repo already has a solid offline LLM evaluation harness for Orchestrator, QuestionSelector, Question, Grader, Hint, Explanation, Social, and ProfilingAgent, plus judge scripts and result files. That is useful evidence, but it is not yet enough on its own for a strong master's-
 thesis defense.
 
 The main gaps I found are:
 
-- No ProfilingAgent evaluation suite exists, although it is one of the thesis claims.
+- ProfilingAgent evaluation now exists, but it is still only a small pilot-style dataset and should be expanded if it will support a central thesis claim.
 - There are effectively no software-correctness tests for deterministic backend logic, routes, DB workflows, queue behavior, or contracts.
 - Retrieval and memory subsystems are present in the architecture and thesis protocol, but are not covered by dedicated tests.
-- Most task datasets are only 20 cases; that is fine for pilot runs, but thin for core thesis claims.
+- Most non-orchestrator task datasets are still only 20 cases; that is fine for pilot runs, but thin for core thesis claims.
 
 ## Highest-Priority Additions
 
-### 1. Add missing core thesis evaluations
+### 1. Expand remaining core thesis evaluations
 
-Implement these first because they map directly to your thesis claims:
+Implement these first because they map directly to your thesis claims and current evidence is still thin:
 
-- ProfilingAgent gold-set evaluation
-  - Create src/tests/ProfilingAgent/inputs/\*.json, test-suite.ts, and optional judge.ts.
+- Expand ProfilingAgent gold-set evaluation
+  - The basic harness already exists in src/tests/ProfilingAgent/ with inputs, test-suite.ts, judge.ts, outputs, and analysis artifacts.
+  - Increase the dataset beyond the current 20 cases and tighten the labeling rubric.
   - Dataset should cover: improvement evidence, repeated confusion, contradictory evidence, weak evidence, topic-specific evidence, and no-evidence cases.
   - Score: direction agreement, boundedness, unsupported-topic invention rate, confidence calibration.
   - Hard rule checks: no globalLevel jump > 1, no invented topics, conservative behavior under ambiguity.
@@ -89,7 +90,7 @@ Upgrade the current offline studies so they look thesis-grade rather than protot
 - Increase dataset sizes:
   - Orchestrator: 140 is acceptable; keep and expand only for failure clusters.
   - QuestionSelector, Question, Grader, Hint, Explanation, Social: raise from 20 to at least 50 each for thesis reporting.
-  - Profiling: target 40-60 carefully designed cases.
+  - Profiling: current dataset is 20 cases; target 40-60 carefully designed cases.
 
 - Add explicit baselines for every major claim:
   - rule-based router
@@ -126,8 +127,8 @@ Use these as mandatory scenario categories:
 - Use offline fixed datasets for model comparison and keep temperatures/prompts constant within each experiment.
 - Use LLM-as-a-judge only as secondary evidence; core correctness claims should be tied to human-labeled data.
 - If time is limited, priority order is:
-  1. ProfilingAgent evaluation
+  1. expand ProfilingAgent beyond the current 20-case pilot
   2. deterministic unit tests
   3. route/workflow integration tests
   4. retrieval/memory evaluations
-  5. dataset expansion and confidence intervals
+  5. broader dataset expansion and confidence intervals

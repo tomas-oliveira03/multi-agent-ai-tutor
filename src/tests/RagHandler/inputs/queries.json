@@ -1,0 +1,445 @@
+[
+  {
+    "id": 1,
+    "description": "Motivações da expansão portuguesa em linguagem natural de aluno.",
+    "query": "Porque é que os portugueses se lançaram ao mar no século XV?",
+    "topic": "Expansão portuguesa",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0006"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0009"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0018"
+    ],
+    "notes": "A resposta deve recuperar motivações económicas, religiosas, sociais e políticas."
+  },
+  {
+    "id": 2,
+    "description": "Instrumento de navegação usado para calcular latitudes.",
+    "query": "Para que servia o astrolábio nos Descobrimentos?",
+    "topic": "Navegação",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0004"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0009"
+    ],
+    "notes": "A resposta correta menciona cálculo da latitude pela altura do Sol ou das estrelas."
+  },
+  {
+    "id": 3,
+    "description": "Importância da caravela em formulação curta.",
+    "query": "Porque é que a caravela foi importante para os portugueses navegarem melhor?",
+    "topic": "Navegação",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0009"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0004"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0018"
+    ],
+    "notes": "A resposta deve focar vela triangular, leme central e capacidade de bolinar."
+  },
+  {
+    "id": 4,
+    "description": "Tratado de Tordesilhas e divisão do mundo.",
+    "query": "O que decidiu o Tratado de Tordesilhas?",
+    "topic": "Expansão portuguesa",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0018"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0009"
+    ],
+    "notes": "A resposta correta menciona a divisão do mundo por um meridiano entre Castela e Portugal."
+  },
+  {
+    "id": 5,
+    "description": "Impacto da viagem de Vasco da Gama para a Índia.",
+    "query": "Porque é que a viagem de Vasco da Gama à Índia foi tão importante?",
+    "topic": "Expansão portuguesa",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0018"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0006"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0009"
+    ],
+    "notes": "A resposta deve recuperar comércio direto das especiarias e desenvolvimento das trocas comerciais."
+  },
+  {
+    "id": 6,
+    "description": "Definição do Renascimento.",
+    "query": "O que foi o Renascimento?",
+    "topic": "Renascimento",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0066",
+      "repositorio-digital-gov-8-ano_0067"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0128"
+    ],
+    "notes": "A resposta deve mencionar renovação cultural, inspiração clássica e rutura com o teocentrismo medieval."
+  },
+  {
+    "id": 7,
+    "description": "Conceito de antropocentrismo.",
+    "query": "O que significa antropocentrismo no Renascimento?",
+    "topic": "Renascimento",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0067"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0066"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0128"
+    ],
+    "notes": "A resposta deve dizer que o Homem passa a ser o centro das preocupações e do pensamento."
+  },
+  {
+    "id": 8,
+    "description": "Função principal da Inquisição e seus alvos.",
+    "query": "Para que servia a Inquisição e quem perseguia?",
+    "topic": "Inquisição",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0089"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0086",
+      "repositorio-digital-gov-8-ano_0090"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0066"
+    ],
+    "notes": "A resposta correta recupera repressão do protestantismo, heresias, judaísmo e perseguição a cristãos-novos."
+  },
+  {
+    "id": 9,
+    "description": "Função do Index enquanto controlo cultural.",
+    "query": "O que era o Index e como ajudava a censurar ideias?",
+    "topic": "Inquisição",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0090"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0086"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0089"
+    ],
+    "notes": "A resposta deve recuperar lista de livros proibidos e controlo ideológico."
+  },
+  {
+    "id": 10,
+    "description": "Estrutura social do Antigo Regime.",
+    "query": "Quais eram as ordens privilegiadas no Antigo Regime?",
+    "topic": "Antigo Regime",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0116"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0117"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0119"
+    ],
+    "notes": "A resposta deve identificar clero e nobreza como ordens privilegiadas."
+  },
+  {
+    "id": 11,
+    "description": "Situação do Terceiro Estado.",
+    "query": "Porque é que o Terceiro Estado se queixava tanto?",
+    "topic": "Antigo Regime",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0117"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0116"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0147"
+    ],
+    "notes": "A resposta deve recuperar ausência de privilégios, impostos e atividades produtivas."
+  },
+  {
+    "id": 12,
+    "description": "Definição de absolutismo com linguagem escolar.",
+    "query": "O que era o absolutismo?",
+    "topic": "Antigo Regime",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0119"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0151"
+    ],
+    "notes": "A resposta correta menciona concentração de poderes no rei."
+  },
+  {
+    "id": 13,
+    "description": "Ideais do Iluminismo.",
+    "query": "Que ideias defendia o Iluminismo?",
+    "topic": "Iluminismo",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0128",
+      "repositorio-digital-gov-8-ano_0132"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0066"
+    ],
+    "notes": "A resposta deve recuperar razão, progresso, liberdade, igualdade e tolerância."
+  },
+  {
+    "id": 14,
+    "description": "Condições da Inglaterra para liderar a Revolução Industrial.",
+    "query": "Porque é que a Revolução Industrial começou em Inglaterra?",
+    "topic": "Revolução Industrial",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0136"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0141"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0119"
+    ],
+    "notes": "A resposta deve recuperar matérias-primas, mão-de-obra, mercado, transportes e capitais."
+  },
+  {
+    "id": 15,
+    "description": "Efeitos sociais da industrialização.",
+    "query": "Que mudanças sociais trouxe a industrialização no século XIX?",
+    "topic": "Revolução Industrial",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0166"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0141"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0136"
+    ],
+    "notes": "A resposta correta menciona contrastes sociais, burguesia, proletariado e crescimento urbano."
+  },
+  {
+    "id": 16,
+    "description": "Causas da Revolução Francesa.",
+    "query": "Porque começou a Revolução Francesa?",
+    "topic": "Revolução Francesa",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0147",
+      "repositorio-digital-gov-8-ano_0148",
+      "repositorio-digital-gov-8-ano_0149"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0151"
+    ],
+    "notes": "A resposta deve recuperar desigualdades, crise económica e conflito em torno dos Estados Gerais."
+  },
+  {
+    "id": 17,
+    "description": "Tomada da Bastilha.",
+    "query": "O que aconteceu na tomada da Bastilha e porque ficou tão importante?",
+    "topic": "Revolução Francesa",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0150"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0149"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0151"
+    ],
+    "notes": "A resposta deve mencionar 14 de julho de 1789, assalto à Bastilha e valor simbólico da revolução."
+  },
+  {
+    "id": 18,
+    "description": "Monarquia constitucional e separação de poderes.",
+    "query": "Como é que a monarquia constitucional limitava o poder do rei em França?",
+    "topic": "Revolução Francesa",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0151"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-8-ano_0148"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-8-ano_0119"
+    ],
+    "notes": "A resposta correta menciona Constituição, soberania popular e divisão entre poderes executivo, legislativo e judicial."
+  },
+  {
+    "id": 19,
+    "description": "Causas profundas da Primeira Guerra Mundial.",
+    "query": "Porque entrou a Europa em guerra em 1914?",
+    "topic": "Primeira Guerra Mundial",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0005",
+      "repositorio-digital-gov-9-ano_0006"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0039"
+    ],
+    "notes": "A resposta deve recuperar rivalidades imperialistas, nacionalismos, corrida armamentista e alianças."
+  },
+  {
+    "id": 20,
+    "description": "Causa imediata da Primeira Guerra Mundial.",
+    "query": "Qual foi a causa imediata da Primeira Guerra Mundial?",
+    "topic": "Primeira Guerra Mundial",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0006"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-9-ano_0005"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0039"
+    ],
+    "notes": "A resposta correta deve mencionar o assassínio do arquiduque Francisco Fernando em Sarajevo."
+  },
+  {
+    "id": 21,
+    "description": "Propagação internacional da crise de 1929.",
+    "query": "Como é que a crise de 1929 se espalhou para outros países?",
+    "topic": "Grande Depressão",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0038"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-9-ano_0039"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0005"
+    ],
+    "notes": "A resposta deve recuperar mundialização da crise e quebra do comércio com colónias."
+  },
+  {
+    "id": 22,
+    "description": "Resposta económica à Grande Depressão.",
+    "query": "Que medidas foram usadas para ultrapassar a Grande Depressão?",
+    "topic": "Grande Depressão",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0039"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-9-ano_0038"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0051"
+    ],
+    "notes": "A resposta correta menciona protecionismo e intervenção do Estado, incluindo o New Deal."
+  },
+  {
+    "id": 23,
+    "description": "Origem do Estado Novo e ascensão de Salazar.",
+    "query": "Como é que Salazar chegou ao poder e o que era o Estado Novo?",
+    "topic": "Estado Novo",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0052"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0056"
+    ],
+    "notes": "A resposta deve recuperar a ditadura militar de 1926, nomeação de Salazar em 1928 e natureza autoritária do regime."
+  },
+  {
+    "id": 24,
+    "description": "Controlo da oposição no Estado Novo.",
+    "query": "Como é que o Estado Novo controlava quem se opunha ao regime?",
+    "topic": "Estado Novo",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0057"
+    ],
+    "acceptableChunkIds": [
+      "repositorio-digital-gov-9-ano_0056"
+    ],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0052"
+    ],
+    "notes": "A resposta correta menciona PIDE/PVDE, censura, repressão e Tarrafal."
+  },
+  {
+    "id": 25,
+    "description": "Impacto da guerra colonial na queda do regime.",
+    "query": "Porque é que a guerra colonial ajudou a derrubar o regime em 1974?",
+    "topic": "Marcelismo e queda do regime",
+    "supportable": true,
+    "relevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0139"
+    ],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0057"
+    ],
+    "notes": "A resposta deve recuperar isolamento internacional, descontentamento e crise económica."
+  },
+  {
+    "id": 26,
+    "description": "Consulta fora do corpus com entidade histórica ausente.",
+    "query": "Quem foi Winston Churchill?",
+    "topic": "Consulta não suportada",
+    "supportable": false,
+    "relevantChunkIds": [],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0005",
+      "repositorio-digital-gov-9-ano_0006",
+      "repositorio-digital-gov-9-ano_0083"
+    ],
+    "notes": "O corpus não contém suporte direto para a biografia de Churchill."
+  },
+  {
+    "id": 27,
+    "description": "Consulta fora do corpus com evento militar ausente.",
+    "query": "O que foi a Batalha de Stalinegrado?",
+    "topic": "Consulta não suportada",
+    "supportable": false,
+    "relevantChunkIds": [],
+    "acceptableChunkIds": [],
+    "nearbyIrrelevantChunkIds": [
+      "repositorio-digital-gov-9-ano_0048",
+      "repositorio-digital-gov-9-ano_0049",
+      "repositorio-digital-gov-9-ano_0051"
+    ],
+    "notes": "O corpus tem conteúdo sobre nazismo e Segunda Guerra, mas não suporte direto sobre Stalinegrado."
+  }
+]

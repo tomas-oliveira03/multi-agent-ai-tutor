@@ -19,6 +19,19 @@ export type RagCollectionName =
     | typeof QDRANT_SUBJECT_COLLECTION
     | typeof QDRANT_MEMORY_COLLECTION;
 
+export interface RagQueryOptions {
+    limit?: number;
+    scoreThreshold?: number;
+}
+
+export interface RagQueryResult {
+    chunkId: string;
+    source: string | null;
+    hierarchyLevel: number | null;
+    wordCount: number | null;
+    text: string;
+    score: number;
+}
 
 export class RagHandler {
     private initPromises = new Map<RagCollectionName, Promise<void>>();
@@ -39,6 +52,16 @@ export class RagHandler {
         queryText: string,
         collectionName: RagCollectionName,
     ): Promise<string[]> {
+        const results = await this.queryDetailed(queryText, collectionName);
+
+        return results.map((result) => result.text);
+    }
+
+    public async queryDetailed(
+        queryText: string,
+        collectionName: RagCollectionName,
+        options: RagQueryOptions = {},
+    ): Promise<RagQueryResult[]> {
         const trimmedQuery = queryText.trim();
         if (!trimmedQuery) {
             return [];
@@ -51,25 +74,48 @@ export class RagHandler {
             return [];
         }
 
-        const points = await queryPoints<{ text?: string }>(
+        const limit = options.limit ?? RAG_TOP_K;
+        const scoreThreshold = options.scoreThreshold ?? RAG_MINIMUM_SCORE;
+
+        const points = await queryPoints<{
+            chunk_id?: string;
+            source?: string;
+            hierarchy_level?: number;
+            word_count?: number;
+            text?: string;
+        }>(
             collectionName,
             queryEmbedding,
             {
-                limit: RAG_TOP_K,
-                scoreThreshold: RAG_MINIMUM_SCORE,
+                limit,
+                scoreThreshold,
             },
         );
 
         const finalResults = points
             .slice()
             .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-            .filter((point) => (point.score ?? 0) >= RAG_MINIMUM_SCORE);
+            .filter((point) => (point.score ?? 0) >= scoreThreshold);
 
         console.log(`Found ${finalResults.length} relevant documents for the query.`);
 
         return finalResults
-            .map((point) => point.payload?.text)
-            .filter((t): t is string => Boolean(t));
+            .map((point) => {
+                const text = point.payload?.text;
+                if (!text) {
+                    return null;
+                }
+
+                return {
+                    chunkId: point.payload?.chunk_id ?? String(point.id),
+                    source: point.payload?.source ?? null,
+                    hierarchyLevel: point.payload?.hierarchy_level ?? null,
+                    wordCount: point.payload?.word_count ?? null,
+                    text,
+                    score: point.score ?? 0,
+                };
+            })
+            .filter((result): result is RagQueryResult => Boolean(result));
     }
 
     private async createEmbedding(input: string): Promise<number[] | null> {

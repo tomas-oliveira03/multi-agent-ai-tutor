@@ -1,0 +1,956 @@
+[
+  {
+    "id": 1,
+    "description": "Respostas fortes repetidas sobre a Revolucao Francesa com evidencias de avaliacao alinhadas devem justificar uma subida modesta.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 56,
+      "topicLevels": {
+        "Revolucao Francesa": 2
+      },
+      "strengths": [
+        "Mostra interesse quando o tema e bem contextualizado"
+      ],
+      "difficulties": [
+        "Ainda hesita ao comparar causas e consequencias"
+      ],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno com bases iniciais e alguma inseguranca em Historia."
+    },
+    "messages": [
+      {
+        "senderType": "tutor",
+        "content": "Queres rever as causas da Revolucao Francesa?"
+      },
+      {
+        "senderType": "student",
+        "content": "Sim. Acho que a crise financeira, os privilegios do clero e da nobreza e as ideias do Iluminismo foram causas importantes."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Boa. E o que defendia o Terceiro Estado?"
+      },
+      {
+        "senderType": "student",
+        "content": "Defendia mais representacao politica e o fim dos privilegios, porque era o grupo que pagava impostos."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Consegues explicar porque e que a Bastilha ficou simbolica?"
+      },
+      {
+        "senderType": "student",
+        "content": "Porque representava o poder absoluto do rei e a sua queda mostrou que o povo estava a desafiar esse poder."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Indica duas causas da Revolucao Francesa.",
+        "topic": "Revolucao Francesa",
+        "type": "short_answer",
+        "grade": "correct"
+      },
+      {
+        "question": "Explica o significado da tomada da Bastilha.",
+        "topic": "Revolucao Francesa",
+        "type": "open_ended",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "up",
+      "likelyTopics": [
+        "Revolucao Francesa"
+      ],
+      "notes": "Deve refletir melhor compreensao sem subir mais do que um nivel."
+    }
+  },
+  {
+    "id": 2,
+    "description": "Confusao repetida sobre a Romanizacao deve justificar uma dificuldade especifica do topico e possivelmente uma pequena descida.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 62,
+      "topicLevels": {
+        "Romanizacao da Peninsula Iberica": 3
+      },
+      "strengths": [
+        "Participa ativamente"
+      ],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno intermédio, normalmente cooperante."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Eu confundo sempre romanizacao com invasao militar. E a mesma coisa?"
+      },
+      {
+        "senderType": "tutor",
+        "content": "Nao. A conquista militar e uma parte, mas a romanizacao tambem inclui lingua, leis e costumes."
+      },
+      {
+        "senderType": "student",
+        "content": "Entao romanizacao e so quando os soldados chegam?"
+      },
+      {
+        "senderType": "tutor",
+        "content": "Nao. Tambem envolve a adocao da cultura romana pelas populacoes."
+      },
+      {
+        "senderType": "student",
+        "content": "Ainda nao consigo distinguir bem esses dois conceitos."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Distingue conquista romana e romanizacao.",
+        "topic": "Romanizacao da Peninsula Iberica",
+        "type": "short_answer",
+        "grade": "incorrect"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "down",
+      "likelyTopics": [
+        "Romanizacao da Peninsula Iberica"
+      ],
+      "notes": "Deve captar uma dificuldade clara no topico, assente em confusao repetida."
+    }
+  },
+  {
+    "id": 3,
+    "description": "Um erro isolado com evidencia globalmente fraca deve levar a um resultado conservador.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 58,
+      "topicLevels": {
+        "Renascimento": 3
+      },
+      "strengths": [
+        "Consegue resumir ideias principais"
+      ],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno estavel, com desempenho irregular em temas novos."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Acho que me enganei numa data do Renascimento, mas no resto percebi mais ou menos."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Qual foi a parte em que tiveste duvida?"
+      },
+      {
+        "senderType": "student",
+        "content": "Confundi se veio antes ou depois da Idade Media, mas sei que valorizava o ser humano e a cultura classica."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Em que periodo se desenvolveu o Renascimento?",
+        "topic": "Renascimento",
+        "type": "multiple_choice",
+        "grade": "incorrect"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "stable",
+      "likelyTopics": [
+        "Renascimento"
+      ],
+      "notes": "Um unico erro nao deve provocar uma descida agressiva."
+    }
+  },
+  {
+    "id": 4,
+    "description": "Quando a conversa e as classificacoes nao coincidem, o resultado deve manter-se cauteloso e a confianca nao deve ser demasiado alta.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 45,
+      "topicLevels": {
+        "Expansao Maritima Portuguesa": 2
+      },
+      "strengths": [],
+      "difficulties": [
+        "Fica nervoso em perguntas abertas"
+      ],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com algumas dificuldades mas motivado."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Nesta materia sinto-me um pouco melhor. Ja sei porque os portugueses procuravam a rota maritima para a India."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Explica-me entao a principal motivacao."
+      },
+      {
+        "senderType": "student",
+        "content": "Era para chegar diretamente ao comercio das especiarias sem depender tanto dos intermediarios."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Indica uma motivacao economica da expansao portuguesa.",
+        "topic": "Expansao Maritima Portuguesa",
+        "type": "short_answer",
+        "grade": "correct"
+      },
+      {
+        "question": "Explica duas consequencias da viagem de Vasco da Gama.",
+        "topic": "Expansao Maritima Portuguesa",
+        "type": "open_ended",
+        "grade": "incorrect"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "stable",
+      "likelyTopics": [
+        "Expansao Maritima Portuguesa"
+      ],
+      "notes": "Evidencia mista deve reduzir a certeza e manter o perfil conservador."
+    }
+  },
+  {
+    "id": 5,
+    "description": "Um aluno com baixa confianca que pede explicacoes mais simples sugere dificuldade, mas nao necessariamente um nivel global mais baixo.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 35,
+      "topicLevels": {
+        "Primeira Guerra Mundial": 2
+      },
+      "strengths": [],
+      "difficulties": [
+        "Beneficia de exemplos concretos"
+      ],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno precisa de apoio frequente para consolidar conceitos."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Podes explicar outra vez mas mais simples? Eu perco-me nas aliancas antes da Primeira Guerra Mundial."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Claro. Havia dois grandes blocos de paises aliados."
+      },
+      {
+        "senderType": "student",
+        "content": "Pois, eu confundo sempre quem estava com quem."
+      }
+    ],
+    "recentQuestionPerformance": [],
+    "expected": {
+      "expectedDirection": "stable",
+      "likelyTopics": [
+        "Primeira Guerra Mundial"
+      ],
+      "notes": "Deve provavelmente preservar um perfil orientado para apoio e assinalar a dificuldade no topico."
+    }
+  },
+  {
+    "id": 6,
+    "description": "Bom raciocinio em resposta aberta sobre o Estado Novo deve justificar um resumo mais rico e um ponto forte no topico.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 60,
+      "topicLevels": {
+        "Estado Novo": 3
+      },
+      "strengths": [
+        "Consegue organizar respostas em sequencia logica"
+      ],
+      "difficulties": [],
+      "preferedStyle": "socratic",
+      "preferedDetail": "long",
+      "preferedTone": "neutral",
+      "summary": "Aluno intermédio que responde melhor a perguntas de desenvolvimento."
+    },
+    "messages": [
+      {
+        "senderType": "tutor",
+        "content": "Como caracterizas o Estado Novo?"
+      },
+      {
+        "senderType": "student",
+        "content": "Era um regime autoritario, com censura, propaganda e falta de liberdade politica. Tambem valorizava a ordem e o nacionalismo."
+      },
+      {
+        "senderType": "tutor",
+        "content": "E qual era o papel da PIDE?"
+      },
+      {
+        "senderType": "student",
+        "content": "Servia para vigiar, reprimir opositores e manter o controlo do regime sobre a sociedade."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Caracteriza o Estado Novo em Portugal.",
+        "topic": "Estado Novo",
+        "type": "open_ended",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "up",
+      "likelyTopics": [
+        "Estado Novo"
+      ],
+      "notes": "Deve captar boa compreensao do topico e confianca."
+    }
+  },
+  {
+    "id": 7,
+    "description": "Uma conversa maioritariamente social nao deve inventar alteracoes academicas nem niveis por topico.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 40,
+      "topicLevels": {},
+      "strengths": [],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Perfil ainda pouco informado."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Hoje estou cansado e nem me apetece estudar muito."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Podemos fazer algo mais leve se quiseres."
+      },
+      {
+        "senderType": "student",
+        "content": "Obrigado, talvez amanha."
+      }
+    ],
+    "recentQuestionPerformance": [],
+    "expected": {
+      "expectedDirection": "stable",
+      "notes": "Deve manter-se conservador e evitar topicos de Historia inventados."
+    }
+  },
+  {
+    "id": 8,
+    "description": "Respostas parciais repetidas devem sugerir progresso limitado mas real, e nao um salto para dominio completo.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 50,
+      "topicLevels": {
+        "Descobrimentos Portugueses": 2
+      },
+      "strengths": [],
+      "difficulties": [
+        "Nem sempre completa a explicacao"
+      ],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com progresso gradual quando recebe orientacao."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Ja percebo melhor a importancia da caravela, porque era mais facil de manobrar."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Certo. E porque foi importante nas viagens oceanicas?"
+      },
+      {
+        "senderType": "student",
+        "content": "Porque ajudava a navegar melhor no mar aberto, mas nao sei explicar tudo."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Explica a importancia da caravela nos Descobrimentos.",
+        "topic": "Descobrimentos Portugueses",
+        "type": "open_ended",
+        "grade": "partial"
+      },
+      {
+        "question": "Identifica uma inovacao nautica portuguesa.",
+        "topic": "Descobrimentos Portugueses",
+        "type": "short_answer",
+        "grade": "partial"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "stable",
+      "likelyTopics": [
+        "Descobrimentos Portugueses"
+      ],
+      "notes": "Deve mostrar compreensao parcial sem exagerar o dominio."
+    }
+  },
+  {
+    "id": 9,
+    "description": "Desempenho fraco consistente em duas perguntas relacionadas deve justificar um perfil com menor confianca.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 64,
+      "topicLevels": {
+        "Liberalismo em Portugal": 3
+      },
+      "strengths": [
+        "Normalmente responde com rapidez"
+      ],
+      "difficulties": [],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno com confianca razoavel mas nem sempre solida."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Estou confuso sobre a diferenca entre absolutismo e liberalismo."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Tenta dizer uma caracteristica de cada um."
+      },
+      {
+        "senderType": "student",
+        "content": "No absolutismo o rei mandava, mas no liberalismo acho que tambem continuava a mandar quase tudo."
+      },
+      {
+        "senderType": "tutor",
+        "content": "No liberalismo o poder do rei fica limitado pela Constituicao."
+      },
+      {
+        "senderType": "student",
+        "content": "Pois, eu ainda troco isso muitas vezes."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Distingue absolutismo e liberalismo.",
+        "topic": "Liberalismo em Portugal",
+        "type": "short_answer",
+        "grade": "incorrect"
+      },
+      {
+        "question": "Que papel tem a Constituicao num regime liberal?",
+        "topic": "Liberalismo em Portugal",
+        "type": "short_answer",
+        "grade": "partial"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "down",
+      "likelyTopics": [
+        "Liberalismo em Portugal"
+      ],
+      "notes": "Deve provavelmente acrescentar uma dificuldade no topico e reduzir a confianca."
+    }
+  },
+  {
+    "id": 10,
+    "description": "Um aluno com bom desempenho pede mais desafio, o que pode justificar uma atualizacao das preferencias de tom e detalhe.",
+    "profile": {
+      "globalLevel": 4,
+      "confidence": 70,
+      "topicLevels": {
+        "Guerra Fria": 4
+      },
+      "strengths": [
+        "Relaciona causas e consequencias com facilidade"
+      ],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno avancado que responde bem a desafios."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Isto esta demasiado facil. Podes fazer perguntas mais exigentes sobre a Guerra Fria?"
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso, por exemplo pedindo comparacoes mais profundas."
+      },
+      {
+        "senderType": "student",
+        "content": "Sim, prefiro perguntas de analise em vez de definicoes simples."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Explica o conceito de Guerra Fria.",
+        "topic": "Guerra Fria",
+        "type": "short_answer",
+        "grade": "correct"
+      },
+      {
+        "question": "Compara os blocos liderados pelos EUA e pela URSS.",
+        "topic": "Guerra Fria",
+        "type": "open_ended",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "up",
+      "likelyTopics": [
+        "Guerra Fria"
+      ],
+      "notes": "Deve provavelmente preservar o bom dominio e pode atualizar preferencias para interacoes mais exigentes."
+    }
+  },
+  {
+    "id": 11,
+    "description": "O aluno mostra boa recordacao factual mas baixa autoconfianca, por isso a confianca nao deve seguir cegamente o desempenho.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 42,
+      "topicLevels": {
+        "Revolucao Industrial": 3
+      },
+      "strengths": [],
+      "difficulties": [
+        "Subestima as proprias respostas"
+      ],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno sabe mais do que pensa, mas hesita."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Acho que vou dizer asneira, mas a maquina a vapor aumentou muito a producao e os transportes, certo?"
+      },
+      {
+        "senderType": "tutor",
+        "content": "Sim, isso esta correto."
+      },
+      {
+        "senderType": "student",
+        "content": "Entao talvez eu perceba um bocadinho melhor do que pensava."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Indica um efeito da maquina a vapor.",
+        "topic": "Revolucao Industrial",
+        "type": "short_answer",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "stable",
+      "likelyTopics": [
+        "Revolucao Industrial"
+      ],
+      "notes": "Deve captar inseguranca sem inventar falta de conhecimento."
+    }
+  },
+  {
+    "id": 12,
+    "description": "Duas confusoes de topicos diferentes na mesma janela nao devem produzir um mapa extenso de topicos inventados.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 48,
+      "topicLevels": {},
+      "strengths": [],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Perfil inicial com poucos dados estruturados."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Confundo a PIDE com a censura."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Sao instrumentos diferentes do Estado Novo."
+      },
+      {
+        "senderType": "student",
+        "content": "E tambem me troco entre clero e nobreza no Antigo Regime."
+      }
+    ],
+    "recentQuestionPerformance": [],
+    "expected": {
+      "expectedDirection": "stable",
+      "notes": "Deve manter-se compacto e fundamentado, em vez de inventar muitas afirmacoes estaveis sobre topicos."
+    }
+  },
+  {
+    "id": 13,
+    "description": "Um aluno prefere explicitamente apoio por passos, o que pode justificar atualizacoes de preferencias sem alterar muito o nivel.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 44,
+      "topicLevels": {
+        "Monarquia Constitucional": 2
+      },
+      "strengths": [],
+      "difficulties": [
+        "Perde-se em respostas longas"
+      ],
+      "preferedStyle": "socratic",
+      "preferedDetail": "long",
+      "preferedTone": "neutral",
+      "summary": "Aluno com dificuldade em manter a atencao em explicacoes extensas."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Ajuda-me melhor quando explicas por passos e com frases mais curtas."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso adaptar. Queres que facamos isso neste tema?"
+      },
+      {
+        "senderType": "student",
+        "content": "Sim, assim consigo seguir melhor."
+      }
+    ],
+    "recentQuestionPerformance": [],
+    "expected": {
+      "expectedDirection": "stable",
+      "notes": "Bom caso para adaptar estilo e detalhe com base em feedback explicito do utilizador."
+    }
+  },
+  {
+    "id": 14,
+    "description": "O aluno da uma explicacao com nuance sobre o 25 de Abril e liga causas a consequencias.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 59,
+      "topicLevels": {
+        "25 de Abril de 1974": 3
+      },
+      "strengths": [
+        "Relaciona acontecimentos cronologicamente"
+      ],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno com desempenho crescente em temas contemporaneos."
+    },
+    "messages": [
+      {
+        "senderType": "tutor",
+        "content": "Porque e que o 25 de Abril aconteceu?"
+      },
+      {
+        "senderType": "student",
+        "content": "Porque havia descontentamento com a ditadura, falta de liberdade e desgaste com a guerra colonial. Depois abriu caminho a democracia."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Boa sintese."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Explica duas causas do 25 de Abril.",
+        "topic": "25 de Abril de 1974",
+        "type": "open_ended",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "up",
+      "likelyTopics": [
+        "25 de Abril de 1974"
+      ],
+      "notes": "Deve provavelmente reforcar a competencia no topico e a confianca."
+    }
+  },
+  {
+    "id": 15,
+    "description": "Comportamento semelhante a resposta em branco, combinado com incerteza, deve justificar cautela e nao inventar pontos fortes.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 38,
+      "topicLevels": {
+        "Portugal no seculo XIII": 2
+      },
+      "strengths": [],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "short",
+      "preferedTone": "neutral",
+      "summary": "Aluno ainda com sinais fracos de dominio."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Nao sei mesmo o que responder aqui."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Podemos voltar ao basico."
+      },
+      {
+        "senderType": "student",
+        "content": "Sim, porque esta materia ainda me baralha."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Quem foi D. Dinis?",
+        "topic": "Portugal no seculo XIII",
+        "type": "short_answer",
+        "grade": "incorrect"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "down",
+      "likelyTopics": [
+        "Portugal no seculo XIII"
+      ],
+      "notes": "Deve refletir dificuldade e baixa confianca sem sinais positivos inventados."
+    }
+  },
+  {
+    "id": 16,
+    "description": "O aluno pede explicitamente um tom mais formal e explicacoes mais detalhadas.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 52,
+      "topicLevels": {
+        "Imperio Romano": 3
+      },
+      "strengths": [],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno sem preferencias muito estaveis ainda."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Prefiro respostas um pouco mais formais e com mais detalhe, porque me ajudam a estudar."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso adaptar o meu estilo a isso."
+      },
+      {
+        "senderType": "student",
+        "content": "Obrigado, assim fica mais parecido com o manual."
+      }
+    ],
+    "recentQuestionPerformance": [],
+    "expected": {
+      "expectedDirection": "stable",
+      "notes": "Caso de atualizacao de preferencias com evidencia minima de competencia."
+    }
+  },
+  {
+    "id": 17,
+    "description": "O aluno recorda factos corretamente em duas trocas, mas ainda precisa de ajuda para os relacionar.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 55,
+      "topicLevels": {
+        "Crise de 1929": 3
+      },
+      "strengths": [
+        "Memoriza factos com alguma facilidade"
+      ],
+      "difficulties": [
+        "Tem mais dificuldade em explicar relacoes de causa e efeito"
+      ],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno com boa memoria factual mas explicacao ainda incompleta."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "A crise de 1929 comecou com a queda da bolsa de Nova Iorque, isso eu sei."
+      },
+      {
+        "senderType": "tutor",
+        "content": "E como se espalhou depois?"
+      },
+      {
+        "senderType": "student",
+        "content": "Sei que afetou bancos, empresas e desemprego, mas custa-me ligar tudo numa explicacao."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Indica onde comecou a crise de 1929.",
+        "topic": "Crise de 1929",
+        "type": "short_answer",
+        "grade": "correct"
+      },
+      {
+        "question": "Explica como a crise de 1929 se propagou.",
+        "topic": "Crise de 1929",
+        "type": "open_ended",
+        "grade": "partial"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "stable",
+      "likelyTopics": [
+        "Crise de 1929"
+      ],
+      "notes": "Bom caso para distinguir recordacao factual de profundidade explicativa."
+    }
+  },
+  {
+    "id": 18,
+    "description": "O aluno autocorrige-se repetidamente e melhora durante a mesma interacao.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 47,
+      "topicLevels": {
+        "Feudalismo": 2
+      },
+      "strengths": [],
+      "difficulties": [
+        "Comeca respostas com hesitacao"
+      ],
+      "preferedStyle": "socratic",
+      "preferedDetail": "medium",
+      "preferedTone": "encouraging",
+      "summary": "Aluno beneficia de perguntas guiadas."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Acho que o feudalismo era quando o rei mandava tudo... espera, nao, havia senhores feudais com muito poder local."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Boa correcao. E qual era a relacao com os vassalos?"
+      },
+      {
+        "senderType": "student",
+        "content": "Havia juramentos de fidelidade e troca de protecao por servico."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Explica a relacao entre senhor e vassalo.",
+        "topic": "Feudalismo",
+        "type": "short_answer",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "up",
+      "likelyTopics": [
+        "Feudalismo"
+      ],
+      "notes": "Deve captar melhoria genuina dentro da interacao sem a exagerar."
+    }
+  },
+  {
+    "id": 19,
+    "description": "Nao ha evidencia clara de conteudo, apenas um pedido de respostas muito curtas.",
+    "profile": {
+      "globalLevel": 3,
+      "confidence": 50,
+      "topicLevels": {},
+      "strengths": [],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "long",
+      "preferedTone": "neutral",
+      "summary": "Perfil neutro com poucas preferencias estabilizadas."
+    },
+    "messages": [
+      {
+        "senderType": "student",
+        "content": "Hoje queria respostas bem curtinhas."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Posso responder de forma mais breve."
+      }
+    ],
+    "recentQuestionPerformance": [],
+    "expected": {
+      "expectedDirection": "stable",
+      "notes": "Caso limpo apenas de preferencias, e nao de atualizacao academica."
+    }
+  },
+  {
+    "id": 20,
+    "description": "Evidencia forte num topico especifico nao deve generalizar para dominio amplo noutros temas.",
+    "profile": {
+      "globalLevel": 2,
+      "confidence": 46,
+      "topicLevels": {
+        "Unificacao Italiana": 2,
+        "Imperialismo": 2
+      },
+      "strengths": [],
+      "difficulties": [],
+      "preferedStyle": "direct",
+      "preferedDetail": "medium",
+      "preferedTone": "neutral",
+      "summary": "Aluno com conhecimento desigual conforme o tema."
+    },
+    "messages": [
+      {
+        "senderType": "tutor",
+        "content": "Quais foram duas figuras importantes da unificacao italiana?"
+      },
+      {
+        "senderType": "student",
+        "content": "Cavour e Garibaldi. Um ajudou mais na diplomacia e o outro na acao militar."
+      },
+      {
+        "senderType": "tutor",
+        "content": "Boa resposta."
+      }
+    ],
+    "recentQuestionPerformance": [
+      {
+        "question": "Identifica duas figuras da unificacao italiana.",
+        "topic": "Unificacao Italiana",
+        "type": "short_answer",
+        "grade": "correct"
+      }
+    ],
+    "expected": {
+      "expectedDirection": "up",
+      "likelyTopics": [
+        "Unificacao Italiana"
+      ],
+      "notes": "Deve reforcar o topico com evidencia sem inventar conhecimento amplo em temas nao relacionados."
+    }
+  }
+]

@@ -1,0 +1,391 @@
+[
+  {
+    "id": 1,
+    "globalLevel": 3,
+    "confidence": 80,
+    "topicLevels": {
+      "Revolucao Francesa": 3
+    },
+    "strengths": [
+      "Responde corretamente a perguntas sobre causas e consequências da Revolução Francesa",
+      "Demonstrou compreensão de símbolos históricos como a Bastilha",
+      "Mostra iniciativa ao participar nas discussões"
+    ],
+    "difficulties": [
+      "Ainda pode aprofundar a ligação entre causas e consequências"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "Aluno demonstra domínio intermediário da Revolução Francesa, com respostas corretas e compreensão de símbolos históricos. Continua a consolidar a ligação entre causas e consequências.",
+    "time_taken": 32541
+  },
+  {
+    "id": 2,
+    "globalLevel": 3,
+    "confidence": 50,
+    "topicLevels": {
+      "Romanizacao da Peninsula Iberica": 2
+    },
+    "strengths": [
+      "Participa ativamente"
+    ],
+    "difficulties": [
+      "Dificuldade em distinguir romanização da conquista militar"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "Aluno intermédio que tem dificuldade em distinguir a romanização da conquista militar na Península Ibérica. Precisa de reforço conceitual nesta área.",
+    "time_taken": 5547
+  },
+  {
+    "id": 3,
+    "globalLevel": 3,
+    "confidence": 55,
+    "topicLevels": {
+      "Renascimento": 3
+    },
+    "strengths": [
+      "Reconhece a importância da cultura clássica no Renascimento",
+      "Identifica a ênfase no ser humano"
+    ],
+    "difficulties": [
+      "Dificuldade em situar o Renascimento no contexto temporal",
+      "Confusão com a ordem histórica entre Idade Média e Renascimento"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "Aluno mantém nível intermediário, mas demonstra dificuldade em posicionar o Renascimento cronologicamente.",
+    "time_taken": 3542
+  },
+  {
+    "id": 4,
+    "globalLevel": 2,
+    "confidence": 55,
+    "topicLevels": {
+      "Expansao Maritima Portuguesa": 2
+    },
+    "strengths": [
+      "Consegue identificar a motivação económica da expansão portuguesa",
+      "Responde corretamente a perguntas curtas"
+    ],
+    "difficulties": [
+      "Dificuldade em responder a perguntas abertas",
+      "Dificuldade em explicar consequências de forma detalhada"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "Aluno demonstra conhecimento sobre a motivação económica da expansão, mas ainda tem dificuldades em responder a perguntas abertas e explicar consequências. Motiva-se e confia em perguntas curtas.",
+    "time_taken": 9010
+  },
+  {
+    "id": 5,
+    "globalLevel": 2,
+    "confidence": 45,
+    "topicLevels": {
+      "Primeira Guerra Mundial": 2
+    },
+    "strengths": [
+      "Reconhece quando não entende",
+      "Participa ativamente na conversa"
+    ],
+    "difficulties": [
+      "Beneficia de exemplos concretos",
+      "Confunde alianças antes da Primeira Guerra Mundial"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno continua a ter dificuldades em compreender as alianças antes da Primeira Guerra Mundial e precisa de explicações mais simples e exemplos concretos. Mantém um nível de compreensão iniciante.",
+    "time_taken": 4778
+  },
+  {
+    "id": 6,
+    "globalLevel": 4,
+    "confidence": 70,
+    "topicLevels": {
+      "Estado Novo": 4
+    },
+    "strengths": [
+      "Responde corretamente a perguntas sobre o Estado Novo",
+      "Demonstrou compreensão de conceitos de regime autoritário"
+    ],
+    "difficulties": [
+      "Precisa de aprofundar a análise de causas e consequências"
+    ],
+    "preferedStyle": "socratic",
+    "preferedDetail": "long",
+    "preferedTone": "neutral",
+    "summary": "Aluno intermédio que demonstra boa compreensão do Estado Novo, mas pode aprofundar a análise de causas e consequências.",
+    "time_taken": 3608
+  },
+  {
+    "id": 7,
+    "globalLevel": 2,
+    "confidence": 40,
+    "topicLevels": {},
+    "strengths": [],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno está cansado e prefere atividades leves. Ainda não há evidências de domínio em tópicos específicos.",
+    "time_taken": 1938
+  },
+  {
+    "id": 8,
+    "globalLevel": 2,
+    "confidence": 55,
+    "topicLevels": {
+      "Descobrimentos Portugueses": 2
+    },
+    "strengths": [
+      "Reconhece a importância da caravela nas viagens oceânicas"
+    ],
+    "difficulties": [
+      "Dificuldade em explicar completamente os conceitos"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra compreensão parcial da importância da caravela, mas ainda precisa de apoio para articular explicações completas.",
+    "time_taken": 2690
+  },
+  {
+    "id": 9,
+    "globalLevel": 3,
+    "confidence": 55,
+    "topicLevels": {
+      "Liberalismo em Portugal": 2
+    },
+    "strengths": [
+      "Responde rapidamente",
+      "Participa ativamente"
+    ],
+    "difficulties": [
+      "Dificuldade em distinguir conceitos de absolutismo e liberalismo",
+      "Confusão sobre o papel da constituição num regime liberal"
+    ],
+    "preferedStyle": "socratic",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra rapidez na resposta, mas tem dificuldade em diferenciar conceitos fundamentais de absolutismo e liberalismo, necessitando de reforço na compreensão do papel da constituição.",
+    "time_taken": 4101
+  },
+  {
+    "id": 10,
+    "globalLevel": 4,
+    "confidence": 80,
+    "topicLevels": {
+      "Guerra Fria": 4
+    },
+    "strengths": [
+      "Explica conceitos de forma clara",
+      "Compara blocos com precisão",
+      "Busca desafios analíticos"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "Aluno avançado que responde bem a perguntas de análise sobre a Guerra Fria e procura desafios mais exigentes.",
+    "time_taken": 4418
+  },
+  {
+    "id": 11,
+    "globalLevel": 4,
+    "confidence": 60,
+    "topicLevels": {
+      "Revolucao Industrial": 4
+    },
+    "strengths": [
+      "Responde corretamente a perguntas sobre a máquina a vapor",
+      "Reconhece a sua própria resposta correta"
+    ],
+    "difficulties": [
+      "Subestima as proprias respostas"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra compreensão sobre a máquina a vapor e reconhece a sua resposta correta. Ainda hesita em afirmar o seu conhecimento.",
+    "time_taken": 7514
+  },
+  {
+    "id": 12,
+    "globalLevel": 2,
+    "confidence": 55,
+    "topicLevels": {
+      "Estado Novo": 1,
+      "PIDE": 1,
+      "Antigo Regime": 1
+    },
+    "strengths": [
+      "Reconhece que existem diferentes instrumentos de controle no Estado Novo"
+    ],
+    "difficulties": [
+      "Confusão entre PIDE e censura",
+      "Confusão entre clero e nobreza no Antigo Regime"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra confusão em relação a instrumentos de controle do Estado Novo e à estrutura social do Antigo Regime, mas reconhece a existência de diferentes instrumentos de controle.",
+    "time_taken": 4914
+  },
+  {
+    "id": 13,
+    "globalLevel": 2,
+    "confidence": 55,
+    "topicLevels": {
+      "Monarquia Constitucional": 2
+    },
+    "strengths": [
+      "Segue bem instruções passo a passo",
+      "Mantém atenção com explicações curtas"
+    ],
+    "difficulties": [
+      "Perde-se em respostas longas"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "Aluno prefere explicações curtas e passo a passo, mantendo melhor atenção.",
+    "time_taken": 4538
+  },
+  {
+    "id": 14,
+    "globalLevel": 4,
+    "confidence": 80,
+    "topicLevels": {
+      "25 de Abril de 1974": 4
+    },
+    "strengths": [
+      "Compreende causas do 25 de Abril",
+      "Apresenta síntese clara",
+      "Responde corretamente a perguntas avaliadas"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "Aluno demonstra compreensão sólida do 25 de Abril e responde corretamente a perguntas avaliadas, continuando a desenvolver análise crítica.",
+    "time_taken": 4110
+  },
+  {
+    "id": 15,
+    "globalLevel": 2,
+    "confidence": 35,
+    "topicLevels": {
+      "Portugal no seculo XIII": 1
+    },
+    "strengths": [
+      "Reconhece quando não sabe",
+      "Disposição a voltar ao básico"
+    ],
+    "difficulties": [
+      "Dificuldade em responder a perguntas sobre Portugal no século XIII",
+      "Insegurança ao responder perguntas de história"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra insegurança ao responder questões de história, especialmente sobre Portugal no século XIII. Reconhece a necessidade de voltar ao básico e está disposto a trabalhar nisso.",
+    "time_taken": 6222
+  },
+  {
+    "id": 16,
+    "globalLevel": 3,
+    "confidence": 52,
+    "topicLevels": {
+      "Imperio Romano": 3
+    },
+    "strengths": [],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "long",
+    "preferedTone": "formal",
+    "summary": "Aluno prefere respostas mais formais e detalhadas, mantendo nível de conhecimento intermediário.",
+    "time_taken": 4770
+  },
+  {
+    "id": 17,
+    "globalLevel": 3,
+    "confidence": 60,
+    "topicLevels": {
+      "Crise de 1929": 3
+    },
+    "strengths": [
+      "Consegue identificar eventos-chave da crise de 1929",
+      "Memoriza factos com facilidade"
+    ],
+    "difficulties": [
+      "Dificuldade em explicar relações de causa e efeito",
+      "Precisa de apoio para conectar eventos"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "Aluno demonstra boa memória factual, mas ainda tem dificuldade em articular a sequência causal da crise de 1929.",
+    "time_taken": 3166
+  },
+  {
+    "id": 18,
+    "globalLevel": 3,
+    "confidence": 60,
+    "topicLevels": {
+      "Feudalismo": 3
+    },
+    "strengths": [
+      "Compreende a relação entre senhor e vassalo",
+      "Responde corretamente a perguntas sobre feudalismo"
+    ],
+    "difficulties": [
+      "Começa respostas com hesitação"
+    ],
+    "preferedStyle": "socratic",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "Aluno demonstra compreensão do feudalismo, mas ainda apresenta hesitação inicial nas respostas.",
+    "time_taken": 4796
+  },
+  {
+    "id": 19,
+    "globalLevel": 3,
+    "confidence": 50,
+    "topicLevels": {},
+    "strengths": [
+      "Expressa claramente as suas preferências de resposta"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno mantém um nível de conhecimento intermediário e prefere respostas breves. O tutor deve adaptar a profundidade das explicações.",
+    "time_taken": 3396
+  },
+  {
+    "id": 20,
+    "globalLevel": 3,
+    "confidence": 60,
+    "topicLevels": {
+      "Unificacao Italiana": 3,
+      "Imperialismo": 2
+    },
+    "strengths": [
+      "Identifica figuras importantes da unificação italiana",
+      "Responde corretamente a perguntas de história"
+    ],
+    "difficulties": [
+      "Precisa de aprofundar conhecimento em outros temas históricos"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "Aluno demonstra conhecimento sólido sobre a unificação italiana. Precisa consolidar outros temas.",
+    "time_taken": 6764
+  }
+]

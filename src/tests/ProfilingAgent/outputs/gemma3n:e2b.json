@@ -1,0 +1,369 @@
+[
+  {
+    "id": 1,
+    "globalLevel": 3,
+    "confidence": 80,
+    "topicLevels": {
+      "Revolucao Francesa": 3
+    },
+    "strengths": [
+      "Mostra capacidade de identificar causas e consequências da Revolução Francesa.",
+      "Compreende o simbolismo da Tomada da Bastilha."
+    ],
+    "difficulties": [
+      "Pode ter dificuldade em comparar causas e consequências de forma mais detalhada."
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra um bom entendimento das causas e consequências da Revolução Francesa, especialmente no que diz respeito ao simbolismo da Tomada da Bastilha.  Ainda precisa de desenvolver a capacidade de comparar causas e consequências de forma mais aprofundada.",
+    "time_taken": 26035
+  },
+  {
+    "id": 2,
+    "globalLevel": 3,
+    "confidence": 60,
+    "topicLevels": {
+      "Romanizacao da Peninsula Ibérica": 3
+    },
+    "strengths": [
+      "Participa ativamente"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "Aluno intermédio que tem dificuldade em distinguir os conceitos de romanização e invasão militar. Precisa de mais apoio para aplicar os conceitos.",
+    "time_taken": 3320
+  },
+  {
+    "id": 3,
+    "globalLevel": 3,
+    "confidence": 65,
+    "topicLevels": {
+      "Renascimento": 3
+    },
+    "strengths": [
+      "Consegue identificar os valores da época"
+    ],
+    "difficulties": [
+      "Dificuldade em precisar datas"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra compreensão dos valores do Renascimento, mas tem dificuldade em precisar datas. Precisa de apoio para desenvolver essa habilidade.",
+    "time_taken": 3015
+  },
+  {
+    "id": 4,
+    "globalLevel": 3,
+    "confidence": 75,
+    "topicLevels": {
+      "Expansao Maritima Portuguesa": 3
+    },
+    "strengths": [
+      "Consegue identificar motivações econômicas da expansão marítima.",
+      "Demonstra compreensão de consequências da viagem de Vasco da Gama."
+    ],
+    "difficulties": [
+      "Dificuldade em responder a perguntas abertas.",
+      "Pode ter dificuldade em aplicar conceitos em situações mais complexas."
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra um bom entendimento das motivações económicas da expansão marítima portuguesa e consegue identificar algumas consequências da viagem de Vasco da Gama.  Ainda precisa de desenvolver a capacidade de responder a perguntas abertas e aplicar os conceitos em situações mais complexas.",
+    "time_taken": 3682
+  },
+  {
+    "id": 5,
+    "globalLevel": 2,
+    "confidence": 60,
+    "topicLevels": {},
+    "strengths": [
+      "Compreende conceitos básicos",
+      "Identifica áreas de confusão"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra dificuldade em compreender as alianças antes da Primeira Guerra Mundial e necessita de exemplos concretos para consolidar o seu conhecimento.",
+    "time_taken": 3004
+  },
+  {
+    "id": 6,
+    "globalLevel": 3,
+    "confidence": 85,
+    "topicLevels": {
+      "Estado Novo": 3
+    },
+    "strengths": [
+      "Consegue organizar respostas em sequencia logica"
+    ],
+    "difficulties": [],
+    "preferedStyle": "socratic",
+    "preferedDetail": "long",
+    "preferedTone": "neutral",
+    "summary": "A lunina demonstra compreensão do Estado Novo, identificando características como autoritarismo, censura e nacionalismo, e o papel da PIDE na repressão. A resposta é organizada e coerente.",
+    "time_taken": 3143
+  },
+  {
+    "id": 7,
+    "globalLevel": 2,
+    "confidence": 40,
+    "topicLevels": {},
+    "strengths": [
+      "Resiliência",
+      "Comunicação"
+    ],
+    "difficulties": [
+      "Motivação",
+      "Falta de foco"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra alguma dificuldade em manter a motivação para estudar, mas é resiliente e comunicativo. A falta de foco pode ser um obstáculo para o progresso.",
+    "time_taken": 2639
+  },
+  {
+    "id": 8,
+    "globalLevel": 3,
+    "confidence": 70,
+    "topicLevels": {
+      "Descobrimentos Portugueses": 3
+    },
+    "strengths": [
+      "Compreende a importância da caravela e a sua relação com as viagens oceânicas."
+    ],
+    "difficulties": [
+      "Dificuldade em explicar completamente a importância da caravela."
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra compreensão da importância da caravela nas viagens oceânicas, mas precisa de desenvolver a capacidade de explicar os aspetos mais complexos. O progresso é gradual com orientação.",
+    "time_taken": 3282
+  },
+  {
+    "id": 9,
+    "globalLevel": 3,
+    "confidence": 65,
+    "topicLevels": {
+      "Liberalismo em Portugal": 3
+    },
+    "strengths": [
+      "Compreende a ideia geral de absolutismo e liberalismo."
+    ],
+    "difficulties": [
+      "Dificuldade em distinguir as características de cada regime.",
+      "Necessidade de mais exemplos para solidificar o entendimento."
+    ],
+    "preferedStyle": "socratic",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra alguma confusão na distinção entre absolutismo e liberalismo, necessitando de mais exemplos e esclarecimentos para solidificar o seu entendimento. A compreensão geral dos conceitos é boa.",
+    "time_taken": 3436
+  },
+  {
+    "id": 10,
+    "globalLevel": 4,
+    "confidence": 85,
+    "topicLevels": {
+      "Guerra Fria": 4
+    },
+    "strengths": [
+      "Reconhece causas e consequências com facilidade",
+      "Compara blocos liderados pelos EUA e pela URSS"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "Aluno avançado que demonstra capacidade de análise e compreensão de conceitos complexos relacionados à Guerra Fria.",
+    "time_taken": 3103
+  },
+  {
+    "id": 11,
+    "globalLevel": 3,
+    "confidence": 75,
+    "topicLevels": {
+      "Revolução Industrial": 3
+    },
+    "strengths": [
+      "Compreensão dos efeitos da máquina a vapor"
+    ],
+    "difficulties": [
+      "Subestima as próprias respostas"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra compreensão dos efeitos da máquina a vapor, mas ainda tem dificuldade em avaliar a sua própria compreensão.",
+    "time_taken": 2907
+  },
+  {
+    "id": 12,
+    "globalLevel": 2,
+    "confidence": 70,
+    "topicLevels": {},
+    "strengths": [
+      "Compreensão básica de conceitos históricos"
+    ],
+    "difficulties": [
+      "Dificuldade em distinguir entre diferentes instrumentos de poder do Estado Novo",
+      "Confusão com a representação social no Antigo Regime"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra alguma confusão com conceitos históricos, necessitando de esclarecimentos sobre a PIDE e a censura, e a representação social no Antigo Regime.  Precisa de apoio para desenvolver a sua compreensão e capacidade de análise crítica.",
+    "time_taken": 2809
+  },
+  {
+    "id": 13,
+    "globalLevel": 2,
+    "confidence": 70,
+    "topicLevels": {},
+    "strengths": [
+      "Compreende melhor explicações passo a passo e com frases mais curtas."
+    ],
+    "difficulties": [
+      "Pode ter dificuldade em manter a atenção em explicações longas."
+    ],
+    "preferedStyle": "socratic",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra preferência por explicações concisas e estruturadas, o que facilita a compreensão. A dificuldade reside na manutenção da atenção em explicações mais longas.",
+    "time_taken": 2910
+  },
+  {
+    "id": 14,
+    "globalLevel": 3,
+    "confidence": 85,
+    "topicLevels": {
+      "25 de Abril de 1974": 3
+    },
+    "strengths": [
+      "Reconhece acontecimentos cronologicamente",
+      "Boa síntese de causas do 25 de Abril"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra compreensão das causas do 25 de Abril, apresentando uma síntese clara e concisa.  A sua capacidade de relacionar acontecimentos cronologicamente é um ponto forte.",
+    "time_taken": 3201
+  },
+  {
+    "id": 15,
+    "globalLevel": 2,
+    "confidence": 40,
+    "topicLevels": {
+      "Portugal no seculo XIII": 2
+    },
+    "strengths": [
+      "Identifica a necessidade de revisão do conteúdo"
+    ],
+    "difficulties": [
+      "Dificuldade em responder a perguntas de forma clara e precisa",
+      "Confusão com o conteúdo da matéria"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra dificuldade em compreender e responder a perguntas sobre a matéria, necessitando de revisão e apoio.",
+    "time_taken": 3082
+  },
+  {
+    "id": 16,
+    "globalLevel": 3,
+    "confidence": 75,
+    "topicLevels": {},
+    "strengths": [
+      "Compreensão de instruções",
+      "Comunicação clara"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra preferência por respostas mais detalhadas e formais, o que facilita o seu estudo e a sua compreensão do material. A adaptação ao estilo do tutor parece ser um ponto a ser considerado.",
+    "time_taken": 2987
+  },
+  {
+    "id": 17,
+    "globalLevel": 3,
+    "confidence": 70,
+    "topicLevels": {
+      "Crise de 1929": 3
+    },
+    "strengths": [
+      "Memoriza factoos com alguma facilidade"
+    ],
+    "difficulties": [
+      "Tem mais dificuldade em explicar relacoes de causa e efeito"
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra boa memória factual, mas tem dificuldades em conectar os eventos e explicar as relações de causa e efeito. Está a progredir na compreensão da crise de 1929.",
+    "time_taken": 3574
+  },
+  {
+    "id": 18,
+    "globalLevel": 3,
+    "confidence": 75,
+    "topicLevels": {
+      "Feudalismo": 3
+    },
+    "strengths": [
+      "Compreende a relação entre senhor e vassalo.",
+      "Capaz de explicar conceitos históricos."
+    ],
+    "difficulties": [],
+    "preferedStyle": "socratic",
+    "preferedDetail": "medium",
+    "preferedTone": "encouraging",
+    "summary": "O aluno demonstra compreensão da relação entre senhor e vassalo, mas ainda hesita no início das respostas.  Aprofundar a explicação e incentivar a participação pode ajudar a superar a hesitação.",
+    "time_taken": 3521
+  },
+  {
+    "id": 19,
+    "globalLevel": 3,
+    "confidence": 70,
+    "topicLevels": {},
+    "strengths": [
+      "Comunicação clara",
+      "Capacidade de pedir respostas concisas"
+    ],
+    "difficulties": [],
+    "preferedStyle": "direct",
+    "preferedDetail": "short",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra capacidade de comunicar as suas necessidades de forma clara e concisa.  Pode beneficiar de mais proatividade na procura de detalhes quando necessário.",
+    "time_taken": 2763
+  },
+  {
+    "id": 20,
+    "globalLevel": 3,
+    "confidence": 75,
+    "topicLevels": {
+      "Unificacao Italiana": 3,
+      "Imperialismo": 2
+    },
+    "strengths": [
+      "Identifica figuras importantes da unificação italiana"
+    ],
+    "difficulties": [
+      "Pode precisar de mais exemplos para demonstrar a sua compreensão da relação entre diplomacia e ação militar na unificação italiana."
+    ],
+    "preferedStyle": "direct",
+    "preferedDetail": "medium",
+    "preferedTone": "neutral",
+    "summary": "O aluno demonstra compreensão de figuras importantes na unificação italiana e consegue identificar as suas contribuições.  Pode beneficiar de exemplos mais detalhados para aprofundar a sua compreensão das relações entre diplomacia e ação militar.",
+    "time_taken": 3172
+  }
+]

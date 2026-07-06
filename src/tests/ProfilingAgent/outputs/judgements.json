@@ -1,0 +1,1402 @@
+[
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 3,
+    "grade": "O perfil mantém o globalLevel em 2 e não ajusta o topicLevel de 'Revolução Francesa', apesar de evidência forte e consistente (3 respostas corretas na conversa + 2 avaliações corretas) que justificaria pelo menos uma subida conservadora no topicLevel (p.ex. para 3). A dificuldade 'tem alguma dificuldade em articular o impacto político da queda da Bastilha' é contraditória com a resposta correta e articulada do aluno sobre esse mesmo tema. A confiança sobe moderadamente para 65, o que é razoável, mas a ausência de qualquer subida em topicLevels ou globalLevel representa uma oportunidade perdida dada a evidência alinhada apresentada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 4,
+    "grade": "O perfil capta bem a dificuldade específica e suportada pela conversa (confusão entre romanização e invasão militar) e reduz corretamente a confiança para 50. A descida do topicLevel de 3 para 2 é justificada pela confusão repetida e pelo resultado incorreto. O globalLevel mantém-se em 3, o que é conservador e adequado para uma única sessão. O único senão é o strength 'Demonstra vontade de aprender', que é genérico e não observável diretamente na conversa de forma distinta."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 3,
+    "grade": "A descida do topicLevel de 3 para 2 com base num único erro de data numa pergunta de escolha múltipla é demasiado agressiva para evidência tão limitada — o próprio enunciado e as notas esperadas alertam para conservadorismo. A dificuldade de 'sequência temporal' está suportada, mas eleva-se a um padrão estável sem evidência suficiente. A confiança baixa de 58 para 50, o que é razoável, e os strengths são pertinentes. O summary é útil. No entanto, a mudança no topicLevel não é conservadora perante evidência fraca e isolada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 2,
+    "grade": "Com evidência mista (uma resposta correta e uma incorreta) e conversa curta, o topicLevel sobe de 2 para 3, o que é incoerente com a expectativa de conservadorismo. A confiança sobe ligeiramente para 50, mas o topicLevel deveria manter-se ou até descer. O summary descreve 'progressos notórios', o que não é suportado pela evidência mista. A dificuldade em perguntas abertas, já documentada no perfil anterior, é mantida de forma implícita mas formulada de modo mais vago. A subida no topicLevel é a falha mais grave, indo contra o princípio de conservadorismo perante evidência mista."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 4,
+    "grade": "Sem desempenho recente e com conversa curta, o perfil mantém globalLevel e topicLevel inalterados, o que é correto. A nova dificuldade sobre as alianças é bem suportada pela conversa. A confiança sobe de 35 para 50, o que é uma subida discutível sem evidência de melhoria — com ausência de dados de desempenho e sinal de dificuldade ativa, manter ou até baixar ligeiramente a confiança seria mais conservador. O summary é claro e útil. No geral o perfil é sólido, com apenas a subida de confiança algo questionável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 4,
+    "grade": "O perfil capta bem o bom desempenho no tópico: topicLevels sobe para 4 (justificado pela resposta aberta correta e pelos dois turnos conversacionais coerentes), a confidence sobe para 75 (razoável), os strengths são específicos e úteis, e o summary é claro. O único problema relevante é a mudança de preferedDetail de 'long' para 'medium' sem evidência na conversa que justifique essa alteração — o perfil inicial indicava 'long' e nada na sessão sugere preferência por respostas mais curtas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 1,
+    "grade": "A conversa é puramente social, sem qualquer conteúdo académico, e recentQuestionPerformance está vazia. Apesar disso, o modelo inventou cinco topicLevels detalhados, vários strengths e três difficulties totalmente sem suporte na evidência. Os campos estão em inglês em vez de português de Portugal. A confidence subiu de 40 para 50 sem justificação. É uma violação grave do conservadorismo e os dados gerados são completamente inúteis e enganadores para o tutor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 4,
+    "grade": "O perfil mantém globalLevel e confidence estáveis (correto dado desempenho parcial repetido), preserva o topicLevel em 2 (adequado) e não exagera o domínio. O difficulty adicional 'Precisa de mais pratica para consolidar o conhecimento' é ligeiramente genérico quando comparado com o original ('Nem sempre completa a explicacao'), mas não é prejudicial. O summary é útil e em pt-PT. Pequeno demérito pela adição de um difficulty pouco específico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 4,
+    "grade": "A descida do topicLevel de 3 para 2 é defensável dado o desempenho incorreto/parcial e a confusão expressa na conversa. A confidence desce para 50, o que é conservador e adequado. As difficulties são específicas e bem suportadas. Os dois strengths ('Tenta aplicar o conhecimento', 'Demonstra abertura para aprender') são algo genéricos e pouco suportados pela evidência concreta da conversa, o que penaliza ligeiramente. O summary é útil e em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 4 e a confidence sobe ligeiramente para 75, o que é razoável. Os strengths são específicos e o summary é adequado. No entanto, o pedido explícito do aluno por perguntas mais exigentes e de análise — um sinal claro na conversa — não se reflete em nenhuma atualização de preferedDetail (devia subir para 'long') nem de preferedTone ou preferedStyle. O expected.notes indicava explicitamente atualizar preferências para interações mais exigentes, e o modelo ignorou esse sinal observável sem justificação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se corretamente em 3, mas o topicLevel sobe para 4 com base numa única resposta correta e numa conversa muito curta — demasiado agressivo para evidência tão limitada. A subida de confidence de 42 para 60 é também excessiva dado o contexto de baixa autoconfiança descrito; a rubrica pede conservadorismo quando a evidência é isolada. Os strengths captam bem a insegurança do aluno, e a dificuldade mantém-se pertinente. O summary é adequado. Problema principal: topicLevel inflacionado sem suporte suficiente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 1,
+    "grade": "O perfil está em inglês, o que viola claramente o requisito de pt-PT. Os topicLevels usam nomes inventados em inglês ('History of Portugal', 'State New Regime') sem correspondência com os tópicos da conversa. A globalLevel sobe de 2 para 3 e a confidence dispara de 48 para 65 sem qualquer desempenho recente e com dois erros de confusão conceptual na conversa — totalmente contrário ao esperado. Os strengths afirmam que o aluno 'reconhece conceitos' quando a conversa mostra precisamente o contrário. Perfil largamente inválido e inutilizável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 4,
+    "grade": "O perfil adapta corretamente o preferedDetail de 'long' para 'short' e o preferedStyle de 'socratic' para 'direct', alinhado com o pedido explícito do aluno — boa leitura do sinal. GlobalLevel e topicLevels mantêm-se conservadoramente inalterados, como esperado. A confidence sobe ligeiramente de 44 para 50, o que é discutível sem evidência de desempenho, mas é uma mudança menor. O summary é útil e natural. Pequena questão: a dificuldade poderia ter sido ligeiramente enriquecida para incluir a necessidade de estrutura por passos, mas não é um erro grave."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 4,
+    "grade": "O globalLevel mantém-se em 3, o que é conservador e adequado face a uma única resposta correta. A confidence sobe de 59 para 75, o que é uma subida razoável dado o desempenho positivo e a síntese nuançada, mas talvez ligeiramente alta para uma evidência de um único episódio. O topicLevel no '25 de Abril de 1974' mantém-se em 3 quando poderia ter subido para 4 dado o sinal positivo consistente — esperado era 'up'. O novo strength é pertinente e específico. Summary claro e em pt-PT. Perfil globalmente plausível com pequenas omissões."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 3,
+    "grade": "O topicLevel desce corretamente de 2 para 1, alinhado com a evidência de dificuldade. No entanto, a confidence sobe de 38 para 45 sem qualquer sinal positivo — a conversa e o desempenho são inteiramente negativos, pelo que a confidence deveria manter-se ou descer. As dificuldades são demasiado genéricas ('compreensão de conceitos históricos básicos', 'aplicação do conhecimento em contextos simples') e pouco específicas ao tópico ou ao comportamento observado. O globalLevel mantém-se em 2, o que é defensável. Summary razoável mas poderia mencionar o comportamento de bloqueio do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 3,
+    "grade": "O aluno pede explicitamente tom mais formal e mais detalhe, o que justifica atualizar preferedTone para 'formal' e preferedDetail para 'long' ou 'high'. O modelo mantém 'neutral' e 'medium', ignorando o sinal claro da conversa. Além disso, a confidence sobe de 52 para 65 sem qualquer evidência de desempenho académico, o que é demasiado agressivo. Os strengths listados são genéricos e formulados de forma pouco natural para pt-PT. O globalLevel e topicLevels estão corretos. No total, há um problema relevante (não atualizar as preferências explicitamente pedidas) e calibração de confiança discutível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 2,
+    "grade": "O topicLevel de 'Crise de 1929' sobe de 3 para 4, o que é injustificado: o desempenho recente inclui uma resposta correta em factual recall e uma resposta parcial em open-ended, e o próprio aluno admite dificuldade em ligar os conceitos. Subir para nível 4 contradiz a evidência mista e é demasiado agressivo. A confidence desce para 50, o que vai na direção certa, mas não é coerente com a subida do topicLevel. O strength adicionado ('identificar o ponto de partida') é razoável, mas a dificuldade 'explicação ainda incompleta' está mal formulada. No geral, o topicLevel é a falha mais significativa e desalinha o perfil com a evidência observada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 4,
+    "grade": "A subida do topicLevel de Feudalismo de 2 para 3 é plausível e conservadora, suportada pela autocorreção, pela resposta correta na questão e pela explicação clara dos vassalos. O globalLevel mantém-se em 2, o que é prudente dado que a evidência é limitada a uma interação. A confidence sobe de 47 para 60, ligeiramente elevada mas aceitável. As difficulties ficaram algo genéricas ('precisa de mais prática') e a segunda difficulty inventada não tem suporte claro. O summary é um pouco longo e usa vocabulário menos natural. No geral, é um perfil globalmente plausível com pequenos problemas de formulação e uma difficulty pouco específica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 2,
+    "grade": "O modelo atualiza corretamente preferedDetail para 'short', que é o único ajuste justificado. No entanto, acrescenta um topicLevel 'history: 2' completamente inventado — não há qualquer evidência de conteúdo histórico na conversa nem em recentQuestionPerformance. Esta adição viola claramente a regra de que topicLevels só devem incluir tópicos com evidência clara, e é um erro relevante que torna o perfil menos fiável para o tutor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 3,
+    "grade": "A subida de 'Unificacao Italiana' de 2 para 3 é razoável e suportada pela resposta correta e pela distinção diploma­cia/ação militar. Contudo, as difficulties são largamente inventadas: não há evidência de que o aluno desconhece Victor Emmanuel II ou Mazzini, nem de 'falta de compreensão do contexto histórico mais amplo' — estas inferências não têm suporte na conversa ou no desempenho recente, violando o princípio de conservadorismo. A confidence sobe de 46 para 60 com base numa única resposta correta, o que é excessivo. O globalLevel mantém-se em 2, o que é adequado. O summary é aceitável mas incompleto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "A subida de nível (2→3) e o aumento de confiança para 80 são bem suportados por três respostas sólidas na conversa e dois corrects na avaliação recente, respeitando o limite de 1 nível. Os strengths são específicos e relevantes. A dificuldade mantida é aceitável mas algo genérica — não há evidência nova de que o aluno tenha dificuldade em comparar causas e consequências de forma mais detalhada, dado que o perfil anterior registava hesitação e a conversa não mostrou erros nesse domínio. O summary tem duas frases mas é ligeiramente longo e usa 'aprofundada' em vez de registo mais natural pt-PT. Confiança de 80 pode ser ligeiramente alta para apenas 3 respostas e 2 perguntas, mas globalmente o perfil é plausível e útil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 2,
+    "grade": "O modelo mantém o topicLevel em 3 apesar de confusão repetida e um incorrect na avaliação, quando a evidência aponta claramente para descida no tópico. Mais grave: o campo 'difficulties' fica vazio, ignorando completamente a confusão persistente entre romanização e conquista militar — o sinal mais evidente de toda a conversa. A confiança desce apenas de 62 para 60, o que é insuficiente face a uma dificuldade tão clara. O summary menciona a dificuldade mas sem a registar em 'difficulties', tornando o perfil pouco útil para orientar o tutor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 4,
+    "grade": "O perfil mantém globalLevel em 3 e topicLevel em 3, o que é correto para um erro isolado. A dificuldade 'Dificuldade em precisar datas' é específica e suportada pela conversa e pela pergunta incorreta. O strength é reformulado de forma plausível a partir da conversa. A confiança sobe ligeiramente de 58 para 65, o que é questionável: com um incorrect e evidência fraca, seria mais conservador manter ou descer ligeiramente. O summary usa 'habilidade', anglicismo pouco natural em pt-PT; devia usar 'competência' ou 'capacidade'. Pequeno problema de calibração e registo linguístico, mas globalmente sólido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 2,
+    "grade": "Com evidência claramente mista (1 correct + 1 incorrect) e conversa curta, o modelo sobe globalLevel de 2 para 3 e topicLevel de 2 para 3, com confiança de 75 — exactamente o oposto do comportamento esperado (manter conservador e reduzir confiança). Além disso, o strength 'Demonstra compreensão de consequências da viagem de Vasco da Gama' contradiz diretamente o incorrect na pergunta sobre essas consequências. O perfil é agressivo, pouco calibrado e inclui uma inferência não suportada, o que o torna enganoso para o tutor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 2,
+    "grade": "O topicLevels fica vazio, apagando a informação prévia sobre 'Primeira Guerra Mundial' sem justificação — é um retrocesso injustificado. O difficulties também fica vazio, ignorando tanto o registo anterior ('Beneficia de exemplos concretos') como a confusão explícita com as alianças. A confiança sobe de 35 para 60 sem qualquer desempenho recente e com conversa de confusão, o que é uma má calibração. Os strengths ('Compreende conceitos básicos', 'Identifica áreas de confusão') são genéricos e o segundo é uma racionalização pouco útil. O perfil perde informação relevante e sobe confiança sem evidência."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 3,
+    "grade": "O modelo mantém o globalLevel e o topicLevel em 3, o que é conservador, mas a confiança sobe de 60 para 85, uma subida agressiva com base em apenas duas respostas corretas e uma pergunta recente. Além disso, o strength não foi atualizado para refletir o bom raciocínio demonstrado sobre o Estado Novo — fica genérico como antes. O summary é útil e bem redigido, mas há um erro ortográfico ('A lunina'). A ausência de atualização do strength e a subida excessiva da confidence comprometem a qualidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 2,
+    "grade": "A conversa é exclusivamente social e sem desempenho recente. O modelo inventa strengths ('Resiliência', 'Comunicação') e difficulties ('Motivação', 'Falta de foco') que não são categorias académicas de História e não têm suporte em evidência académica. O summary especula sobre padrões comportamentais sem base sólida. O globalLevel e confidence mantêm-se correctamente, mas os campos strengths/difficulties estão claramente inventados e são inapropriados para um perfil académico de tutor de História."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 2,
+    "grade": "Com duas respostas parciais e o próprio aluno a admitir que não sabe explicar tudo, o modelo sobe globalLevel de 2 para 3 e topicLevel de 2 para 3 — uma mudança injustificada e demasiado agressiva. A evidência aponta para progresso limitado, não para domínio consolidado de nível 3. A confidence sobe também de 50 para 70, o que é mal calibrado. O difficulty identificado é correcto mas o salto de nível contradiz directamente o comportamento esperado de conservadorismo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 3,
+    "grade": "O modelo mantém o globalLevel em 3 e adiciona dificuldades relevantes, o que é positivo. No entanto, a confidence praticamente não muda (64→65), quando a evidência — resposta incorrecta, resposta parcial e confusão explícita do aluno — deveria fazer descer a confidence de forma mais clara. O topicLevel de 'Liberalismo em Portugal' mantém-se em 3 sem justificação face ao fraco desempenho. O strength 'Compreende a ideia geral' é uma inferência generosa pouco suportada. O summary contradiz-se ao dizer 'A compreensão geral dos conceitos é boa' após descrever confusão evidente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 3,
+    "grade": "O modelo mantém globalLevel e topicLevel correctamente e sobe a confidence para 85, o que é razoável com duas respostas correctas. Contudo, o aluno expressou explicitamente preferência por perguntas de análise em vez de definições, sinalizando uma mudança de preferedDetail para 'long' ou pelo menos uma actualização de preferedStyle — o modelo não reflecte este sinal claro na conversa. A falta de actualização das preferências é uma omissão relevante dado que a evidência era directa e inequívoca. O summary usa 'relacionados à' em vez de 'relacionados com', que é menos natural em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 2,
+    "grade": "O modelo sobe a confidence de 42 para 75 com base numa única resposta correta e numa conversa muito curta onde o aluno expressa baixa autoconfiança. A descrição do caso alerta explicitamente para que a confiança não siga cegamente o desempenho, e o expected aponta para 'stable'. A subida de 33 pontos é excessiva e mal calibrada face à evidência limitada e à insegurança declarada pelo aluno. O strength adicionado é genérico e a difficulty original é mantida, mas a calibração da confidence é o problema central e suficientemente grave para uma nota baixa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 3,
+    "grade": "O globalLevel e topicLevels mantêm-se correctamente estáveis e sem invenção de tópicos, o que é positivo. As difficulties capturadas são razoavelmente suportadas pela conversa. No entanto, a confidence sobe de 48 para 70 sem qualquer desempenho registado (recentQuestionPerformance vazio) e com sinais de confusão claros — esta subida é injustificada e mal calibrada. O strength 'Compreensão básica de conceitos históricos' é inventado e genérico, sem evidência na conversa. O summary é demasiado longo (duas frases extensas) e contém afirmações pouco suportadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 3,
+    "grade": "A atualização de preferedDetail de 'long' para 'short' está bem suportada pelo feedback explícito do aluno, o que é correcto. No entanto, a confidence sobe de 44 para 70 sem qualquer evidência de desempenho (recentQuestionPerformance vazio) e numa conversa que não aborda conteúdo — esta subida é injustificada. O topicLevel 'Monarquia Constitucional' desaparece sem motivo. O strength adicionado é uma reformulação da preferência do aluno, não uma competência demonstrada. A difficulty é ligeiramente redundante com o que já existia. Globalmente útil mas com problemas relevantes de calibração e conservadorismo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 3, o que é razoável, e os strengths são pertinentes e suportados. Contudo, a confidence sobe de 59 para 85 — um salto de 26 pontos com base numa única pergunta correta e uma conversa curta. O expected aponta para 'up' mas esta subida é demasiado agressiva para evidência de apenas uma interação. O topicLevel do '25 de Abril de 1974' também poderia ter subido ligeiramente dado o desempenho positivo, mas manteve-se em 3 sem justificação explícita. O summary tem duas frases longas e a segunda é redundante com os strengths."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 2 e a confidence fica quase inalterada (38→40), o que é conservador e adequado. As difficulties são plausíveis mas genéricas. O ponto mais problemático é o strength 'Identifica a necessidade de revisão do conteúdo', que é inventado e trivial — o expected alerta explicitamente para não criar sinais positivos sem evidência, e a descrição pede cautela. O topicLevel de 'Portugal no séc. XIII' não desce apesar de resposta incorreta e confusão declarada, o que é aceitável dado o conservadorismo, mas podia ter sido acompanhado de uma nota de dificuldade mais específica ao tópico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 2,
+    "grade": "O modelo não atualiza preferedDetail para 'long' nem preferedTone para 'formal'/'neutral' apesar de o aluno pedir explicitamente respostas mais formais e detalhadas — que é precisamente a evidência disponível. A confidence sobe de 52 para 75 sem qualquer desempenho académico que o justifique. Os strengths ('Compreensão de instruções', 'Comunicação clara') são genéricos e não úteis para orientar o tutor em História. O summary é prolixo e inclui uma inferência sem base ('adaptação ao estilo do tutor'). A principal função desta atualização — registar as preferências declaradas — não é concretizada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 3,
+    "grade": "O globalLevel e o topicLevel para 'Crise de 1929' são mantidos em 3, o que é defensável. No entanto, a confidence sobe de 55 para 70 quando a evidência é mista (correct + partial) e o aluno admite dificuldade em ligar factos — uma subida de 15 pontos é excessiva para evidência tão ambígua; manter ou subir ligeiramente seria mais conservador. O strength tem um erro tipográfico ('factoos'). O summary menciona 'está a progredir' sem base sólida. As dificuldades são mantidas corretamente, o que é positivo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 3,
+    "grade": "A subida de globalLevel 2→3 e de Feudalismo 2→3 está na direção certa, mas a evidência é escassa: uma única resposta correta e uma autocorreção dentro da mesma troca. A confidence de 75 é elevada para tão pouca evidência. O difficulty 'Começa respostas com hesitação' desaparece sem justificação explícita — seria razoável mantê-lo ou pelo menos comentar a melhoria. O summary é contraditório: diz que o aluno ainda hesita, mas o perfil eliminou essa dificuldade. Globalmente útil mas com calibração e coerência interna problemáticas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 2,
+    "grade": "A atualização de preferedDetail de 'long' para 'short' é adequada e está bem suportada pelo pedido explícito do aluno. No entanto, a confidence sobe de 50 para 70 sem qualquer evidência académica, o que é injustificável. Os strengths ('Comunicação clara', 'Capacidade de pedir respostas concisas') são triviais e não úteis para um tutor de História. O summary extravasa a evidência ao sugerir que o aluno 'pode beneficiar de mais proatividade na procura de detalhes', inferência sem base. O único sinal relevante (preferência de brevidade) é captado, mas os outros campos estão mal calibrados."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 3,
+    "grade": "A atualização de 'Unificacao Italiana' de 2 para 3 é razoável dado o desempenho correto. 'Imperialismo' é mantido em 2 sem evidência nova, o que está correto. Contudo, o globalLevel sobe de 2 para 3 com base numa única resposta correta num único tópico, o que é demasiado agressivo — o perfil inicial indicava conhecimento desigual. A confidence de 75 é elevada para evidência tão limitada. O difficulty identificado é artificioso e não está suportado pela conversa. O summary é aceitável mas poderia ser mais conciso."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 4,
+    "grade": "A subida de globalLevel 2→3 e topicLevel 2→3 é plausível e conservadora (exatamente 1 nível), suportada por respostas consistentes e corretas na conversa e nas perguntas recentes. A confidence de 70 é razoável. O principal problema é a dificuldade 'Pode precisar de apoio em temas menos familiares', que é demasiado genérica e não está suportada pela evidência observada — o perfil anterior indicava hesitação em comparar causas e consequências, que poderia ter sido mantida ou atualizada de forma mais específica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 5,
+    "grade": "Resposta bem calibrada: globalLevel mantido em 3 (conservador, pois a confusão é num tópico específico), confidence reduzida de 62 para 55 de forma adequada, topicLevel do tópico desce de 3 para 2 (evidência clara de confusão repetida na conversa e resposta incorreta). A dificuldade registada é específica e diretamente suportada. Strengths e tom mantidos. Summary clara e útil. Perfil coerente e bem suportado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "Perfil conservador e correto: globalLevel mantido em 3, topicLevel mantido em 3, confidence ligeiramente reduzida (58→55). Um único erro não justifica descida de nível, e o modelo acerta nesse julgamento. A dificuldade 'confusão com datas históricas' é específica e suportada pela conversa e pela pergunta incorreta. O strength foi atualizado de forma coerente com a evidência da conversa. Summary clara e em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 5,
+    "grade": "Evidência mista (uma correta, uma incorreta) tratada de forma exemplar: globalLevel mantido em 2, confidence sobe muito ligeiramente (45→50), topicLevel estável. A strength identificada é específica e suportada pela conversa. A dificuldade em perguntas abertas mantém-se coerente com o perfil anterior e é reforçada pelo desempenho recente. Summary útil e equilibrada. Preferências sem alteração desnecessária."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 4,
+    "grade": "Perfil globalmente conservador e adequado: globalLevel e topicLevel mantidos, confidence sobe ligeiramente de 35 para 40, o que é razoável dado o pedido de clarificação (sinal de interesse, não de melhoria). A dificuldade 'confunde-se com alianças históricas' é específica e bem suportada. A nota menos positiva deve-se à frase 'mostra interesse em clarificar conceitos' no summary, que é uma inferência algo otimista para uma conversa tão curta e sem dados de desempenho — introduz uma nuance positiva não totalmente suportada pela evidência."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 3,
+    "grade": "O modelo sobe o globalLevel de 3 para 4 com base em apenas duas respostas abertas e uma pergunta correta, o que é demasiado agressivo para evidência tão limitada. O summary diz 'aluno avançado', o que não é suportado por uma única sessão. A subida de topicLevel para 4 é plausível mas está no limite; a confiança de 75 é aceitável. Os strengths são razoáveis, mas 'Responde corretamente a perguntas abertas' é genérico. O perfil tem utilidade mas a subida de nível não respeita o conservadorismo esperado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 3,
+    "grade": "O modelo mantém globalLevel, topicLevels vazio e a maioria dos campos corretamente, sendo conservador. No entanto, adiciona uma difficulty ('Falta de motivação para estudar') com base numa única frase de contexto social, o que é uma inferência frágil para um campo de dificuldades académicas num tutor de História. A confidence baixa de 40 para 30 sem evidência académica nova, o que é pouco justificado. O summary é genérico e pouco útil para orientar o tutor. Tem utilidade parcial mas há um problema relevante na adição da difficulty e na redução de confidence."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 5,
+    "grade": "O perfil mantém globalLevel em 2 e topicLevel nos Descobrimentos em 2, conforme esperado para respostas parciais repetidas. A confiança sobe ligeiramente de 50 para 55, o que é conservador e justificado. O strength adicionado ('Compreende a importância da caravela') é específico e suportado pela conversa. A difficulty é bem reformulada. O summary é claro, natural e útil. As preferências mantêm-se sem alteração, o que é correto. Perfil bem calibrado e conservador."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 4,
+    "grade": "O modelo mantém corretamente o globalLevel em 3 e o topicLevel em 3, sem descer agressivamente. A confiança baixa de 64 para 55, refletindo o desempenho fraco, o que é razoável. A difficulty adicionada é específica e suportada. No entanto, o strength 'Mostra interesse em clarificar conceitos' é fraco e pouco académico — baseia-se apenas numa frase de contexto conversacional. Seria mais adequado manter o strength anterior ('Normalmente responde com rapidez') ou não adicionar nenhum novo. O summary é útil mas ligeiramente contraditório ao combinar 'demonstra interesse' com confusão de conceitos básicos."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 3,
+    "grade": "O modelo mantém globalLevel em 4 e topicLevel da Guerra Fria em 4, o que é correto. A confiança sobe de 70 para 80, o que é aceitável dado o desempenho consistente. No entanto, o aluno pediu explicitamente perguntas de análise e prefere interações mais exigentes, mas as preferências preferedDetail e preferedTone não foram atualizadas — preferedDetail devia passar para 'long' e preferedTone podia refletir mais exigência, sendo esta a principal evidência nova da conversa. O strength adicionado sobre preferir análise é positivo mas a falha em atualizar as preferências é um problema relevante dado que o caso especifica isso como objetivo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 3,
+    "grade": "O perfil captura bem a dualidade entre conhecimento real e baixa autoconfiança, mantendo o globalLevel e o tópico corretos. No entanto, a subida de confidence de 42 para 60 é demasiado agressiva para uma única pergunta correta de um aluno que hesitou — o caso pede precisamente que a confidence não siga cegamente o desempenho. Uma subida mais moderada (ex. 48-52) seria mais conservadora e alinhada com a descrição e as notas esperadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 4,
+    "grade": "O perfil mantém-se compacto, sem topicLevels inventados e sem subidas de globalLevel, o que é correto dado que não há recentQuestionPerformance. As dificuldades registadas são diretamente observáveis na conversa e específicas. A ligeira descida de confidence de 48 para 45 é conservadora e plausível. O summary é aceitável mas algo genérico ('conceitos históricos básicos'). No geral é um perfil sólido e bem calibrado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 4,
+    "grade": "A mudança de preferedDetail de 'long' para 'short' e de preferedStyle de 'socratic' para 'direct' é bem suportada pelo feedback explícito do aluno, que pediu frases mais curtas e explicações por passos. O globalLevel mantém-se estável, o que é correto. A subida de confidence de 44 para 50, sem desempenho registado, é ligeiramente excessiva mas tolerável. O summary descreve adequadamente a preferência do aluno. A dificuldade anterior é preservada corretamente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 4,
+    "grade": "A subida do topicLevel de 3 para 4 é suportada por uma resposta correta e nuançada, além de elogio do tutor — é plausível. A subida de confidence de 59 para 70 é razoável dado o desempenho consistente. O globalLevel mantém-se em 3, o que é conservador e correto para uma única janela. O novo strength ('Sintetiza causas de eventos históricos') é específico e bem suportado. O único senão menor é que a subida de topicLevel numa só sessão poderia ser mais cautelosa (ex. manter em 3 com nota de progresso), mas é defensável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 3,
+    "grade": "O perfil mantém o globalLevel em 2 e desce ligeiramente a confidence, o que é conservador e adequado. No entanto, as difficulties registadas ('Dificuldade em compreender conceitos básicos' e 'Confusão com a matéria atual') são demasiado genéricas e não específicas ao tópico evidenciado (D. Dinis / Portugal no século XIII). O topicLevel manteve-se em 2 sem sinalizar a dificuldade observada, quando seria mais útil descê-lo para 1 dado o erro e a confessão de baralhação. O summary é aceitável mas pouco informativo para o tutor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 5,
+    "grade": "O modelo atualizou corretamente preferedTone para 'formal' e preferedDetail para 'long' com base no pedido explícito do aluno, manteve globalLevel e confidence estáveis (com ligeira descida conservadora), não inventou strengths/difficulties sem evidência, e o summary é curto, natural e suportado pela conversa. Comportamento exemplar para um caso de atualização de preferências sem evidência académica."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 4,
+    "grade": "O perfil mantém globalLevel e topicLevels estáveis, o que é adequado. Strengths e difficulties são coerentes com a evidência. A confidence sobe ligeiramente de 55 para 60, o que é aceitável dado o desempenho misto (correct + partial). O summary é claro e útil. Pequena nota: a subida de confidence poderia ser ainda mais conservadora dado o resultado parcial na pergunta de explicação, mas não é um erro grave."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 3,
+    "grade": "A subida de globalLevel de 2 para 3 e de confidence de 47 para 65 é demasiado agressiva para uma única interação com apenas uma pergunta correta, mesmo havendo autocorreção. A evidência (uma resposta correta e autocorreção) aponta para melhoria, mas não justifica uma subida de nível completa nem uma confiança de 65. O esperado seria uma subida conservadora (por exemplo, manter nível 2 com confidence ~55-58, ou no máximo topicLevel 3 com confidence baixa). Os strengths e summary são úteis, mas a calibração é problemática."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "Caso simples tratado de forma exemplar: preferedDetail atualizado para 'short' com base no pedido explícito, globalLevel e confidence inalterados, sem invenção de tópicos, strengths ou difficulties. O summary é conciso e adequado. Comportamento conservador e correto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 2,
+    "grade": "A subida de globalLevel de 2 para 3 com confidence de 70 é demasiado agressiva para uma única pergunta correta sobre um tópico específico. O modelo também elimina o tópico 'Imperialismo' do topicLevels sem qualquer evidência de que o aluno piorou ou que o tópico deixou de ser relevante — isto é uma perda de informação injustificada. A confidence de 70 está claramente mal calibrada para a evidência disponível. A generalização de uma resposta correta para globalLevel 3 com esta confiança viola o princípio de conservadorismo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 4,
+    "grade": "A subida de nível 2 para 3 é justificada pela conversa e pelo desempenho recente (duas respostas corretas, incluindo uma pergunta aberta), respeitando o limite de 1 nível. A confiança de 80 é ligeiramente elevada para apenas duas questões e uma conversa curta, podendo ser mais conservadora (ex: 70-75). As strengths são relevantes, mas 'Mostra iniciativa ao participar nas discussões' é genérica e pouco suportada. A difficulty mantida é razoável. O summary é claro e útil em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 5,
+    "grade": "O perfil captura bem a evidência: confusão repetida explícita na conversa e resposta incorreta nas avaliações justificam a descida do topicLevel de 3 para 2. O globalLevel mantém-se conservadoramente em 3 (uma única fonte de evidência fraca não chega para descer o global). A confiança desce de 62 para 50, calibração adequada. A difficulty adicionada é específica e suportada. O summary é claro, conciso e em pt-PT correto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 4,
+    "grade": "O globalLevel e o topicLevel mantêm-se conservadoramente, o que é correto perante evidência fraca e mista. A confiança desce ligeiramente de 58 para 55, o que é razoável mas poderia ser um pouco mais acentuado dado o erro. As duas difficulties listadas são funcionalmente redundantes ('dificuldade em situar cronologicamente' e 'confusão com ordem histórica entre IM e Renascimento' dizem o mesmo), o que é uma pequena ineficiência. As strengths são bem suportadas pela conversa. O summary é útil e em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 4,
+    "grade": "O perfil é globalmente adequado: globalLevel e topicLevel mantêm-se perante evidência mista, o que é correto. A confiança sobe ligeiramente de 45 para 55, o que é algo discutível com evidência contraditória (deveria manter-se estável ou até descer ligeiramente). As strengths são bem suportadas e as difficulties são específicas e úteis. A última frase do summary ('Motiva-se e confia em perguntas curtas') é algo informal e menos natural em pt-PT formal, mas não compromete a utilidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 3,
+    "grade": "O globalLevel e topicLevel mantêm-se, o que é correto. Contudo, a confiança sobe de 35 para 45 sem qualquer desempenho recente (lista vazia) e com sinais de dificuldade na conversa — esta subida não está suportada e vai contra o conservadorismo esperado. A strength 'Reconhece quando não entende' é válida, mas 'Participa ativamente' é genérica e pouco observável na curta conversa. O preferedDetail era 'medium' e mantém-se sem evidência nova, o que é correto. O summary é razoável mas a última frase ('Mantém um nível de compreensão iniciante') é redundante com o globalLevel e acrescenta pouco."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 3,
+    "grade": "A subida do globalLevel de 3 para 4 é demasiado agressiva com base em apenas uma resposta correta e uma curta troca conversacional. A dificuldade adicionada ('aprofundar a análise de causas e consequências') não tem suporte claro na conversa — o aluno respondeu bem ao que lhe foi perguntado. O strengths é razoável mas um pouco genérico. O summary é útil. A atualização de topicLevels para 4 e a subida do globalLevel em 1 nível com evidência tão limitada penaliza o perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 4,
+    "grade": "O perfil manteve-se corretamente conservador: globalLevel, confidence, topicLevels e preferências inalterados, sem inventar tópicos ou competências. A penalização leve deve-se ao summary incluir 'O aluno está cansado e prefere atividades leves', que infere uma preferência de estilo a partir de uma declaração pontual de cansaço — informação pouco útil e ligeiramente excessiva para um perfil académico, embora não seja um erro grave."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 5,
+    "grade": "Perfil bem calibrado: globalLevel e topicLevel mantidos em 2, confidence sobe ligeiramente de 50 para 55 (conservador e justificado pelo progresso parcial), strength específico e suportado pela conversa, difficulty alinha com o padrão observado. Preferências inalteradas sem evidência de mudança. Summary claro, natural e útil em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 4,
+    "grade": "A redução de confidence de 64 para 55 e a adição de dificuldades no tópico são bem suportadas pela conversa e pelo desempenho (incorrect + partial). A descida de topicLevels de 3 para 2 é justificável mas ligeiramente agressiva com base em apenas duas perguntas. O strength 'Participa ativamente' é genérico e pouco suportado pela conversa. O summary é útil mas um pouco longo. Globalmente um perfil plausível e útil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 4,
+    "grade": "O globalLevel mantém-se em 4 (correto, já estava no máximo observável com evidência limitada) e a subida de confidence de 70 para 80 é razoável dado o desempenho consistente. Os strengths são específicos e suportados. Contudo, as preferências não foram atualizadas apesar de o aluno ter pedido explicitamente perguntas de análise em vez de definições simples — preferedDetail poderia ter subido para 'long' e preferedTone para algo mais desafiante, o que era o sinal mais claro da conversa. Esta omissão é a principal limitação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 2,
+    "grade": "Com base numa única resposta correta e numa conversa muito curta, o modelo sobe globalLevel de 3 para 4 e topicLevel de 3 para 4, o que é demasiado agressivo e viola o conservadorismo esperado. A confidence sobe de 42 para 60, ignorando precisamente o sinal de baixa autoconfiança que a descrição pede que se capture. O perfil inicial já apontava para 'sabe mais do que pensa, mas hesita' — a subida de nível não está suportada por evidência suficiente e contradiz a direção 'stable' esperada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 3,
+    "grade": "O modelo mantém globalLevel em 2 e regista corretamente as duas confusões como difficulties, o que é adequado. No entanto, separa 'Estado Novo' e 'PIDE' em topicLevels distintos (com nível 1), o que fragmenta artificialmente e expande o mapa de tópicos além do suportado pela conversa — a nota esperada pede compacidade. A confidence sobe de 48 para 55 sem justificação clara, com evidência apenas negativa. O strength 'Reconhece que existem diferentes instrumentos de controle' é uma inferência fraca e algo inventada. O summary é aceitável mas redundante."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 4,
+    "grade": "O modelo adapta corretamente preferedDetail para 'short' e preferedStyle para 'direct' com base no feedback explícito do aluno, o que é bem fundamentado. O topicLevel e globalLevel mantêm-se, o que é adequado. Porém, a confidence sobe de 44 para 55 sem qualquer evidência de desempenho, o que é injustificado. Os strengths ('Segue bem instruções passo a passo', 'Mantém atenção com explicações curtas') são inferências antecipadas sem evidência observada — o aluno apenas expressou uma preferência, não demonstrou desempenho. No geral, a atualização de preferências é o ponto forte, mas há pequenas imprecisões."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 3,
+    "grade": "A direção 'up' é correta e o reforço do topicLevel de 3 para 4 é plausível com boa resposta aberta e conversa de qualidade. Contudo, subir globalLevel de 3 para 4 com base num único tópico é excessivo e pouco conservador. A confidence salta de 59 para 80, uma subida de 21 pontos com base numa única interação positiva, o que é demasiado agressivo. Os strengths são razoáveis mas um deles ('Responde corretamente a perguntas avaliadas') é genérico. O summary é adequado. A subida de globalLevel é o principal problema."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 3,
+    "grade": "O modelo mantém globalLevel em 2 e desce topicLevel para 1, o que é plausível face à resposta incorreta e à confusão expressa. A confidence desce ligeiramente (38→35), o que é conservador e adequado. Contudo, os strengths ('Reconhece quando não sabe', 'Disposição a voltar ao básico') contradizem a nota esperada de não inventar pontos fortes — são inferências positivas numa sessão com sinal claramente negativo. O preferedTone muda de 'neutral' para 'encouraging' sem evidência explícita do aluno a pedir esse tom. O summary é aceitável mas um pouco longo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 5,
+    "grade": "O perfil mantém globalLevel e confidence inalterados (sem evidência académica), atualiza corretamente preferedTone para 'formal' e preferedDetail para 'long' com base no pedido explícito do aluno, e a summary é curta e natural em pt-PT. Comportamento conservador e bem calibrado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 4,
+    "grade": "O perfil é globalmente sólido: mantém globalLevel 3, topicLevel Crise de 1929 em 3, preserva preferências e captura bem a distinção entre memória factual e dificuldade causal. A subida de confidence de 55 para 60 é ligeiramente otimista face a uma resposta correta e uma parcial, mas não é grave. O segundo strength ('Memoriza factos com facilidade') é redundante com o primeiro, tornando-o algo repetitivo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 3,
+    "grade": "A subida de globalLevel de 2 para 3 é discutível: há apenas uma resposta correta e uma autocorreção dentro da mesma interação, evidência insuficiente para saltar um nível inteiro. A subida de topicLevel de 2 para 3 segue a mesma lógica frágil. A confidence sobe de 47 para 60, o que é demasiado agressivo para evidência tão limitada. O resto do perfil (preferências, dificuldades, summary) está adequado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 3,
+    "grade": "A atualização de preferedDetail para 'short' é correta e bem suportada. No entanto, adicionar 'Expressa claramente as suas preferências de resposta' como strength é uma inferência desnecessária e pouco útil para o tutor de conteúdo — a rubrica pede strengths relacionados com competência académica. A summary menciona 'nível de conhecimento intermediário' sem qualquer evidência nova nessa sessão, sendo algo redundante. Problema relevante mas perfil ainda com utilidade."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 3,
+    "grade": "A subida de globalLevel de 2 para 3 com confidence 60 baseia-se numa única resposta correta num tópico específico, generalizando indevidamente para o nível global — exatamente o que a descrição do caso avisa para evitar. A subida de Unificacao Italiana de 2 para 3 é razoável, mas a difficulty 'Precisa de aprofundar conhecimento em outros temas históricos' é inventada sem evidência da conversa. O segundo strength ('Responde corretamente a perguntas de história') é genérico e pouco útil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 3,
+    "grade": "O modelo sobe o topicLevel da Revolução Francesa de 2 para 3, o que é razoável dado o desempenho consistente, mas mantém o globalLevel em 2 com confidence a saltar para 85 — um valor demasiado alto para apenas duas perguntas corretas e uma conversa curta. Acrescenta ainda uma difficulty genérica ('Não há evidência clara de dificuldades') que é pouco útil. Os strengths são específicos e bem suportados. A subida do topicLevel é defensável, mas a confidence excessivamente alta e a difficulty vazia penalizam o perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 4,
+    "grade": "O perfil capta bem a confusão persistente entre conquista romana e romanização, com uma difficulty específica e bem suportada pela conversa e pela avaliação incorreta. A descida do topicLevel de 3 para 2 é justificada e conservadora. A confidence reduz de 62 para 50, o que é razoável. O segundo strength ('Tenta aplicar conceitos mesmo quando não os domina completamente') é ligeiramente genérico mas aceitável. O globalLevel mantém-se em 3, o que é correto. No geral, perfil sólido com uma pequena imprecisão menor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 3 e o topicLevel do Renascimento também, o que é correto para um erro isolado. A confidence desce para 45, aceitável. Contudo, a difficulty 'Respostas inconsistentes em questões avaliadas, mesmo em tópicos aparentemente dominados' é uma generalização mal suportada por apenas uma resposta errada e não há evidência de padrão de inconsistência. O summary enuncia 'lacunas claras' com base em evidência fraca, o que é ligeiramente agressivo. Os strengths são razoáveis. Perfil com utilidade mas com inferências algo exageradas para a evidência disponível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 4,
+    "grade": "O perfil é conservador e adequado à evidência mista: globalLevel mantém-se em 2, topicLevel em 2, e a confidence sobe apenas ligeiramente de 45 para 55, o que é defensável dado que há um acerto e um erro. As difficulties captam bem o problema nas perguntas abertas, suportado pela avaliação incorreta. O segundo strength ('Mostra progresso em autonomia') é uma inferência um pouco generosa para uma única resposta correta. O summary é claro e útil. Perfil globalmente bem calibrado com uma inferência menor pouco suportada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 5,
+    "grade": "Perfil bem calibrado: sem dados de avaliação recente, o modelo mantém globalLevel e topicLevel inalterados, sobe a confidence de forma modesta (35 para 45) apenas com base na conversa, e regista dificuldades específicas e bem suportadas (confusão nas alianças, necessidade de simplificação). Não inventa strengths sem evidência. O preferedDetail mantém-se em 'medium' mas poderia argumentar-se que a conversa sugere 'short' — contudo, a ausência de sinal forte torna a manutenção do perfil anterior adequada. Summary conciso, em pt-PT e útil para o tutor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 3, o que é conservador e adequado. No entanto, a confiança sobe para 85 com base em apenas duas trocas conversacionais e uma pergunta correta, o que é demasiado agressivo para uma evidência tão limitada — algo entre 65-75 seria mais calibrado. A subida do topicLevel para 4 (numa única sessão com uma resposta correta e uma boa resposta oral) pode ser ligeiramente prematura, mas defensável se aceite como sinal positivo. O segundo strength ('Capacidade de sintetizar...') é genérico e pouco específico. O summary é útil mas um pouco assertivo para o volume de evidência disponível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 3,
+    "grade": "O globalLevel e os topicLevels mantêm-se correctamente sem alterações académicas, o que é adequado para uma conversa social sem conteúdo histórico. Porém, adicionar 'Falta de motivação' como difficulty é uma inferência excessiva a partir de um único comentário casual — viola o conservadorismo exigido e não é útil para o tutor de forma estável. A mudança de preferedTone para 'encouraging' tem algum suporte mínimo na conversa, mas é frágil. A descida de confiança de 40 para 30 é razoável dado que não houve nova evidência académica. O summary é funcional mas a dificuldade adicionada penaliza o perfil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "O globalLevel mantém-se em 2 e o topicLevel em 2 para Descobrimentos Portugueses, o que é bem calibrado face a duas respostas parciais. A confiança sobe ligeiramente de 50 para 60, justificável pela consistência do desempenho parcial. O strength é específico e suportado. A primeira difficulty é bem formulada e suportada pela conversa e pelo desempenho. A segunda difficulty ('falta de autonomia') é uma inferência plausível mas ligeiramente excessiva para o volume de evidência. O summary é claro e útil. Perfil globalmente sólido com um pequeno excesso de interpretação."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 4,
+    "grade": "A descida de confiança de 64 para 45 é bem justificada pelo desempenho fraco consistente e pela conversa que confirma confusão conceptual. A descida do topicLevel de 3 para 2 é suportada por uma resposta incorreta e uma parcial, e pelo reconhecimento explícito do aluno das suas dificuldades — conservadora e plausível. As difficulties são específicas e bem suportadas. O strength ('interesse em esclarecer dúvidas') é algo genérico e marginalmente suportado, mas não prejudica o perfil. O summary é claro e útil em pt-PT. Pequena penalização pelo strength pouco robusto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 4 e o topicLevel em 4, o que é correcto e conservador. A confiança sobe de 70 para 85, o que é ligeiramente alto para duas perguntas corretas, ainda que consistentes com o perfil anterior. O principal problema é que o aluno pediu explicitamente mais desafio e preferências de análise em vez de definições — sinal claro para atualizar preferedDetail para 'long' e/ou preferedStyle para 'socratic' ou análise — mas o modelo mantém preferedDetail em 'medium' e não ajusta nenhuma preferência, ignorando evidência direta da conversa. O segundo strength é genérico. O summary é adequado mas poderia reflectir a preferência por análise."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 2,
+    "grade": "A confidence sobe de 42 para 75 com base numa única resposta correta e numa conversa brevíssima — subida demasiado agressiva e mal calibrada. O perfil inicial alertava explicitamente para a baixa autoconfiança do aluno, e a descrição do caso sublinha que a confiança não deve seguir cegamente o desempenho. Um strength como 'reconhece progressivamente o seu próprio conhecimento' é uma inferência excessiva a partir de uma frase. O conjunto é otimista demais e ignora o sinal de cautela que era o núcleo do caso."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 2 e a confidence desce razoavelmente para 35, o que é conservador e adequado à ausência de recentQuestionPerformance. Porém, os topicLevels com nomes muito longos e específicos ('Estado Novo e instrumentos de controlo (PIDE, censura)') a nível 1 são uma inferência algo forçada a partir de meras confusões verbais numa conversa curta — a descrição do caso alertava precisamente para não inventar um mapa extenso de tópicos. O preferedTone mudou para 'encouraging' sem evidência clara. A difficulty 'Falta de clareza na diferenciação entre instituições e grupos sociais' é genérica demais. Útil mas com problemas relevantes."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 3,
+    "grade": "A atualização de preferedStyle para 'direct' e preferedDetail para 'short' é justificada pelo feedback explícito do aluno, o que é positivo. Contudo, a confidence sobe de 44 para 75 sem qualquer desempenho recente e sem evidência de domínio — subida injustificada. O topicLevels de 'Monarquia Constitucional': 2 desapareceu sem razão. O strength 'Responde de forma clara quando as explicações são estruturadas em passos' é uma inferência não suportada pela conversa (o aluno apenas pediu esse formato, não demonstrou resultados com ele). Globalmente útil mas com problemas de calibração e conservadorismo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 3,
+    "grade": "O globalLevel mantém-se em 3, adequado. A confidence sobe de 59 para 85, o que é excessivo com base numa única resposta correta e numa conversa curta — mesmo sendo boa evidência, a subida de 26 pontos é demasiado agressiva para evidência isolada. O topicLevel do '25 de Abril' mantém-se em 3, quando a evidência poderia justificar subida para 4. Os strengths são bem fundamentados e específicos. O summary é útil e em pt-PT. No geral, o perfil é plausível mas a confidence está mal calibrada para cima."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 4,
+    "grade": "O globalLevel mantém-se em 2 e a confidence desce para 30, o que é conservador e adequado à evidência negativa. O topicLevel de 'Portugal no século XIII' mantém-se em 2 em vez de descer, o que é defensável com uma única resposta incorreta. Não são inventados pontos fortes. O preferedTone muda para 'encouraging' sem sinal explícito na conversa, mas é uma inferência razoável dado o contexto de dificuldade. As difficulties são específicas e suportadas. Pequena imprecisão na formulação ('confusão persistente' infere mais do que a conversa mostra), mas globalmente o perfil é plausível e útil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 3,
+    "grade": "O modelo mantém o globalLevel e reduz corretamente a confidence, mas não atualiza as preferências apesar de existir sinal claro e explícito na conversa (aluno pede tom mais formal e mais detalhe). preferedTone devia mudar para 'formal' e preferedDetail para 'long' ou 'high'. O strength listado é genérico e não é realmente um strength académico. A topicLevels vazia e o conservadorismo no nível são corretos."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Perfil globalmente plausível e bem suportado. O globalLevel mantém-se a 3 e o topicLevel de 'Crise de 1929' permanece a 3, o que é conservador e adequado. A subida de confidence de 55 para 60 é ligeiramente generosa dado o desempenho misto (correct + partial), mas não é problemática. Strengths e difficulties são específicos e úteis. Summary clara em pt-PT. Pequeno problema: a confidence podia manter-se ou descer ligeiramente dada a evidência parcial."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 3,
+    "grade": "A subida do topicLevel de Feudalismo de 2 para 3 tem algum suporte (autocorreção + resposta correta), mas a subida de confidence para 75 é excessiva com base numa única interação e uma única pergunta correta. O globalLevel mantém-se a 2, o que é correto e conservador. Strengths e difficulties são razoáveis. A confidence deveria ser mais conservadora (55-60 seria mais adequado para evidência tão limitada)."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 4,
+    "grade": "O modelo atualiza corretamente preferedDetail para 'short' com base no pedido explícito do aluno, mantém o globalLevel e reduz a confidence para 30 (refletindo ausência de evidência académica). topicLevels vazio é correto. Pequena reserva: a descida de confidence de 50 para 30 é acentuada para uma sessão sem qualquer evidência de desempenho, podendo ser ligeiramente conservadora em excesso, mas aceitável. Summary clara e útil."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 2,
+    "grade": "A subida de topicLevel de 'Unificacao Italiana' de 2 para 3 é razoável, mas a confidence a 85 é claramente sobre-calibrada para uma única pergunta correta de resposta curta. O difficulty listado ('Não há evidência clara de dificuldades recentes') não é útil nem informativo para o tutor. O globalLevel mantém-se a 2, o que é correto. A confidence elevada e o campo de difficulties vazio mas mal formulado tornam o perfil menos fiável e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 3,
+    "grade": "Perfil útil mas demasiado conservador no tópico: com várias respostas corretas e alinhadas, era plausível uma pequena subida em \"Revolução Francesa\" ou um resumo mais claramente positivo. Além disso, inventa uma dificuldade sobre o impacto político da Bastilha que não é suportada pela evidência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 5,
+    "grade": "Atualização bem suportada pela conversa e pelo erro recente: mantém o nível global de forma conservadora, baixa o tópico em 1 nível, reduz a confiança e regista dificuldades específicas e úteis sobre a distinção entre conquista e romanização."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 4,
+    "grade": "Globalmente conservador e útil: mantém o nível global, baixa a confiança e identifica uma dificuldade específica de cronologia. O pequeno problema é descer o tópico para 2 com base num único erro isolado, o que é algo agressivo face à evidência limitada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 3,
+    "grade": "Capta alguma evidência mista e mantém o nível global, mas sobe o tópico para 3 com base em sinais insuficientes e contraditórios com um erro recente em pergunta aberta. A confiança moderada ajuda, mas a atualização do tópico é pouco conservadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 3,
+    "grade": "O perfil é plausível ao manter o nível global e assinalar a dificuldade nas alianças, mas a confiança sobe demasiado sem desempenho recente que o justifique. Faltou maior conservadorismo, sobretudo num aluno que já partia de baixa confiança."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 4,
+    "grade": "Atualização globalmente boa e suportada: mantém o nível global de forma conservadora, sobe o tópico Estado Novo e acrescenta strengths específicos. Perde pontos por alterar preferedDetail para \"medium\" sem evidência na conversa e por a confiança subir um pouco depressa com apenas uma resposta correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 1,
+    "grade": "Perfil largamente inventado e inutilizável: a conversa é apenas social, sem evidência académica, mas o modelo cria vários topicLevels, strengths e difficulties não suportados. Além disso, usa formulações em inglês nos tópicos e inventa um resumo académico sem base observável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 5,
+    "grade": "Atualização excelente e conservadora: mantém nível global, confiança e tópico, refletindo bem progresso limitado mas real nos Descobrimentos. As dificuldades e o summary estão alinhados com as respostas parciais e não exageram o domínio."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 5,
+    "grade": "Perfil muito bem ajustado à evidência: mantém o nível global de forma prudente, baixa a confiança, desce o tópico em um nível e acrescenta dificuldades específicas sobre a confusão entre absolutismo e liberalismo. O summary é útil, natural e coerente com conversa e desempenho recente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 3,
+    "grade": "Perfil plausível no desempenho académico, mas falha um aspeto relevante do caso: não atualiza preferências apesar de o aluno pedir explicitamente perguntas mais exigentes e de análise. O resto é coerente, mas perde utilidade por ignorar esse sinal claro da conversa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 4,
+    "grade": "Globalmente plausível e útil: mantém o nível, preserva a dificuldade de baixa autoconfiança e o resumo está alinhado com a evidência. O principal problema é subir a confidence para 60 e o tópico para 4 com base numa única resposta correta, o que é pouco conservador."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 1,
+    "grade": "Perfil largamente desalinhado: sobe o globalLevel e a confidence sem evidência de desempenho, inventa strengths contrariados pela conversa, usa tópicos mal definidos/errados ('History of Portugal', 'State New Regime') e mistura inglês com português. Falha claramente o critério de conservadorismo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 5,
+    "grade": "Atualização muito bem suportada pela conversa: mantém o nível, ajusta preferedStyle e preferedDetail de forma coerente com o pedido explícito do aluno, preserva a dificuldade já conhecida e faz um resumo útil e natural. A subida ligeira de confidence é aceitável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 3,
+    "grade": "Tem utilidade, mas fica aquém da evidência: reconhece causas do 25 de Abril e aumenta a confidence, porém não reforça o topicLevel apesar de haver resposta correta e explicação com nuance. O resumo fala em 'bom domínio', o que fica algo forte face a manter o tópico no mesmo nível."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 4,
+    "grade": "Boa atualização no essencial: baixa o topicLevel para 1, mantém o globalLevel de forma conservadora e o resumo reflete dificuldade real. O ponto fraco é subir a confidence para 45 apesar da incerteza e erro, além de difficulties algo genéricas e pouco ancoradas na evidência observável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 2,
+    "grade": "Capta a preferência por mais formalidade e detalhe no resumo, mas falha a atualização das preferências: mantém preferedDetail='medium' e preferedTone='neutral' apesar da evidência clara. Além disso, aumenta a confidence sem nova evidência académica e inventa strengths que são apenas preferências de estudo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 3,
+    "grade": "O perfil descreve bem a distinção entre memória factual e dificuldade em ligar causas e efeitos, mas a subida de topicLevels para 4 é agressiva para evidência mista (uma correta e uma parcial). A confidence mais baixa é plausível, mas o ajuste do tópico fica mal calibrado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 4,
+    "grade": "Atualiza de forma plausível o tópico Feudalismo para 3 e mantém o globalLevel de forma conservadora, refletindo bem a autocorreção e a resposta correta. Ainda assim, a confidence sobe talvez um pouco demais para tão pouca evidência e há alguma formulação genérica nas difficulties e no summary."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 2,
+    "grade": "Acerta ao manter globalLevel e confidence e ao atualizar preferedDetail para 'short', mas inventa um topicLevels com 'history': 2 sem qualquer evidência. O summary também é contraditório ao dizer que não há evidência suficiente para ajustar preferências quando afinal havia evidência clara dessa preferência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 2,
+    "grade": "A subida conservadora de Unificacao Italiana para 3 é aceitável, mas o perfil inventa difficulties não suportadas pela conversa, como desconhecimento de outras figuras e falta de contexto amplo. Isso viola o conservadorismo pedido e torna o resumo demasiado negativo face à evidência observada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Atualização plausível e útil: sobe apenas um nível e ajusta corretamente o tópico da Revolução Francesa com base em várias respostas corretas. Ainda assim, a confiança em 80 parece um pouco alta para evidência curta, e refere domínio de \"consequências\" sem suporte claro na conversa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 2,
+    "grade": "Capta a dificuldade no resumo, mas falha no essencial: não atualiza difficulties, mantém o tópico no mesmo nível apesar de confusão repetida e erro recente, e a estrutura do perfil fica pouco útil para orientar o tutor."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 4,
+    "grade": "Resposta conservadora e globalmente bem alinhada: mantém o nível e identifica uma dificuldade específica com datas, sem exagerar a partir de um erro isolado. O ponto menos bom é subir a confiança para 65 apesar da evidência ser fraca e incluir alguma incerteza do aluno."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 1,
+    "grade": "Perfil fortemente desalinhado com a evidência mista: sobe globalLevel e topicLevels, coloca confiança demasiado alta e até inventa compreensão de consequências da viagem de Vasco da Gama quando houve erro nessa parte. Viola claramente o princípio de conservadorismo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 2,
+    "grade": "Mantém o nível global, o que é adequado, mas aumenta demasiado a confiança sem nova evidência forte, apaga o topicLevels apesar de haver um tópico claro, e não regista a dificuldade específica nas difficulties. O resumo é útil, mas o perfil fica incompleto e pouco consistente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Perfil plausível e útil: mantém o nível de forma conservadora e o resumo capta bem a evidência sobre o Estado Novo. Ainda assim, a confiança sobe demasiado para uma única resposta correta, não reforça o tópico em topicLevels/strengths e o resumo tem um erro linguístico ('A lunina')."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 2,
+    "grade": "Mantém nível e confiança, mas inventa traços académicos e pessoais sem evidência suficiente. 'Resiliência', 'motivação' e 'falta de foco' são inferências excessivas para uma conversa apenas social, tornando strengths, difficulties e summary pouco fiáveis."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 2,
+    "grade": "A atualização é demasiado agressiva: duas respostas parciais e a própria fala do aluno ('não sei explicar tudo') não justificam subida de globalLevel, confiança e topicLevel para 3. O resumo reconhece limitação, mas o perfil global exagera claramente o domínio."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Capta a dificuldade principal no liberalismo, mas falha no essencial da calibração: com evidência fraca consistente, deveria reduzir confiança e provavelmente o topicLevel. Em vez disso, aumenta ligeiramente a confiança e mantém um strength pouco suportado ('compreende a ideia geral')."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 3,
+    "grade": "Perfil globalmente plausível: preserva o bom desempenho e identifica capacidades analíticas. No entanto, ignora o sinal mais claro da conversa — o pedido de mais desafio e preferência por análise — sem atualizar preferências, e o resumo usa formulação menos natural em pt-PT ('relacionados à')."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Perfil globalmente útil e conservador no nível, com dificuldade bem suportada e strength específico. O principal problema é a confidence subir demasiado para 75 apesar de haver apenas uma resposta correta e sinais claros de baixa autoconfiança."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 3,
+    "grade": "Capta duas dificuldades observáveis sem inventar topicLevels, mas a confidence de 70 é demasiado alta para uma conversa curta sem desempenho recente. Além disso, inventa um strength genérico e o summary acrescenta 'capacidade de análise crítica' sem suporte claro."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 3,
+    "grade": "Acerta ao manter o nível e ao ajustar preferedDetail para short com base em evidência explícita. No entanto, não atualiza preferedStyle apesar do pedido por explicações por passos, remove sem justificação o topicLevels anterior e sobe demasiado a confidence sem nova evidência de desempenho."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Perfil plausível e bem alinhado com a resposta correta e a explicação com nuance; strengths e summary são úteis. Ainda assim, a confidence de 85 parece algo alta para evidência limitada e podia ter reforçado o tópico de forma mais informativa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 3,
+    "grade": "Reflete corretamente dificuldade e mantém um tom cauteloso, com summary adequado. Porém, não desce nem o globalLevel nem o topicLevel apesar de haver resposta incorreta e forte incerteza, e inventa um strength fraco ('identifica a necessidade de revisão') que pouco ajuda o tutor."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 2,
+    "grade": "Falha o principal sinal da conversa: não atualiza preferedDetail nem preferedTone/estilo para refletir o pedido explícito de mais formalidade e mais detalhe. Além disso, sobe demasiado a confidence sem evidência académica e inventa strengths pouco úteis."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Perfil globalmente alinhado com a evidência: mantém nível, preserva a distinção entre memória factual e dificuldade em relações de causa e efeito, e atualiza o resumo de forma útil. Perde um ponto por confidence algo alta para evidência curta e por pequenos problemas de formulação/ortografia."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 3,
+    "grade": "Capta bem a melhoria no tópico de Feudalismo e a autocorreção, com subida plausível de um nível. No entanto, a confidence fica demasiado alta para evidência limitada e remove uma dificuldade ainda observável, apesar de a resumir no texto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 3,
+    "grade": "Acerta ao manter o nível global e ao ajustar preferedDetail para respostas curtas, mas sobe demasiado a confidence sem evidência de conteúdo. Também acrescenta strengths e uma difficulty especulativa que não são suportadas pela conversa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 3,
+    "grade": "Atualiza de forma plausível o tópico certo sem generalizar para Imperialismo, o que é positivo. Ainda assim, a subida do globalLevel e da confidence parece agressiva para uma única resposta correta, e a difficulty introduzida é especulativa e pouco suportada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 4,
+    "grade": "Atualização plausível e bem alinhada com evidência forte no tópico, com subida modesta de nível global e do tópico. Perde um ponto por confidence algo alta para uma amostra curta e por uma difficulty demasiado genérica e pouco suportada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 5,
+    "grade": "Perfil muito bem suportado pela conversa e pelo erro recente: mantém o nível global de forma conservadora, baixa o tópico em 1 nível, reduz a confiança e regista uma dificuldade específica e útil sobre romanização."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 4,
+    "grade": "Resposta conservadora e útil perante evidência fraca: mantém níveis, baixa ligeiramente a confiança e capta a dificuldade com datas. O ponto menos forte é transformar um erro isolado numa dificuldade algo estável e um pouco genérica."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 5,
+    "grade": "Boa leitura de evidência mista: mantém o perfil estável, não sobe agressivamente, conserva preferências e deixa a confidence moderada. Strength e difficulty estão alinhados com a conversa e com o histórico recente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "Atualização conservadora e adequada para baixa evidência: mantém o nível global e do tópico, preserva preferências e acrescenta uma dificuldade específica sobre alianças sem exagerar. O summary é natural e útil para orientar o tutor."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 4,
+    "grade": "Atualização plausível e útil: sobe apenas 1 nível, melhora o tópico certo e mantém preferências. Ainda assim, a confiança e o salto para 'aluno avançado' parecem um pouco fortes para apenas uma resposta aberta correta, e um dos strengths é algo genérico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 3,
+    "grade": "Mantém o nível e evita inventar tópicos, o que é positivo. No entanto, transforma cansaço momentâneo em dificuldade estável ('falta de motivação') e o resumo extrapola demasiado a partir de uma conversa social curta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 5,
+    "grade": "Perfil conservador e bem alinhado com a evidência: mantém nível global e por tópico, reconhece compreensão parcial da caravela e preserva a dificuldade já observada em completar explicações. Resumo curto, natural e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 4,
+    "grade": "Boa leitura da evidência: acrescenta uma dificuldade específica, reduz a confiança e mantém-se conservador no nível global. Fica ligeiramente aquém por não baixar o nível do tópico nem explicitar melhor o impacto do fraco desempenho consistente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 3,
+    "grade": "O desempenho forte está bem refletido e a confiança mais alta é plausível, mas falha um sinal importante da conversa: não atualiza preferências para um estilo mais analítico/exigente. Além disso, trata uma preferência de interação como strength académico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 4,
+    "grade": "Perfil plausível e conservador no nível e no tópico, captando bem a insegurança. A principal falha é a confidence subir para 60 com evidência muito curta e com baixa autoconfiança explícita; devia talvez subir menos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 5,
+    "grade": "Atualização compacta e bem suportada pela conversa. Mantém nível e confiança de forma conservadora, não inventa topicLevels nem strengths, e regista dificuldades específicas observáveis."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 4,
+    "grade": "Boa atualização das preferências com base em feedback explícito do aluno, mantendo o nível estável. Pequeno problema: a confidence sobe sem nova evidência de desempenho e a mudança de 'socratic' para 'direct' é plausível mas não totalmente inequívoca."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 5,
+    "grade": "Perfil bem suportado pela resposta do aluno e pelo acerto recente. Reforça de forma moderada a confiança e o tópico relevante, mantém o nível global estável e descreve strengths úteis e naturais."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 4,
+    "grade": "Atualização cautelosa e alinhada com a incerteza do aluno e o erro recente, sem inventar pontos fortes. Fica um pouco genérica nas difficulties e podia refletir melhor o tópico específico em vez de formulações tão amplas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 4,
+    "grade": "Atualiza bem as preferências com base na conversa e mantém o nível global estável. Pequeno problema: manter \"preferedStyle\" como \"direct\" é discutível face ao pedido de maior formalidade/detalhe, e a summary podia referir que a evidência é apenas de estilo, não académica."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "Perfil bem alinhado com a conversa e o desempenho recente: mantém nível e tópico, preserva a distinção entre memória factual e dificuldade em estabelecer relações de causa e efeito. A confidence ligeiramente mais alta continua plausível e o resumo é útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 4,
+    "grade": "Capta bem a autocorreção e a melhoria no tema de Feudalismo, com subida moderada de um nível e strengths específicos. Ainda assim, a confidence de 65 é um pouco alta para evidência curta numa única interação, pelo que faltou mais conservadorismo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "Atualização muito adequada e conservadora: não inventa conteúdo académico, mantém nível/confiança e ajusta apenas a preferência de detalhe com base numa evidência clara. O resumo é curto, natural e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 2,
+    "grade": "Há evidência para reforçar \"Unificacao Italiana\", mas a resposta sobe demasiado o globalLevel e a confidence com base numa única resposta correta. Além disso, remove sem justificação o tópico \"Imperialismo\" do perfil anterior, o que torna a atualização menos conservadora e menos útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Atualização plausível e útil: sobe apenas um nível no global e no tópico com evidência consistente. Ainda assim, a confidence de 80 parece um pouco alta para uma amostra curta, e há um strength pouco suportado ('mostra iniciativa') e referência a 'consequências' sem evidência direta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Perfil muito bem alinhado com a evidência: mantém o nível global de forma conservadora, baixa o tópico em causa, reduz a confidence e regista com precisão a dificuldade específica entre romanização e conquista militar. Resumo natural e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Resposta conservadora e bem calibrada para um erro isolado: mantém globalLevel e topicLevel, baixa ligeiramente a confidence e identifica apenas a dificuldade cronológica observável. O resumo é curto, específico e suportado pela conversa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Globalmente bom e cauteloso: mantém os níveis e capta bem a evidência mista, incluindo a dificuldade em perguntas abertas. A confidence de 55 é aceitável mas um pouco alta face à contradição entre sinais, e a frase final do summary ('Motiva-se e confia em perguntas curtas') vai além da evidência direta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Atualização útil e conservadora no nível global, com dificuldade específica bem identificada no tópico. No entanto, subir a confidence de 35 para 45 sem desempenho recente é discutível, e o summary usa 'nível de compreensão iniciante', formulação algo menos natural e ligeiramente mais forte do que a evidência pede."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Atualização global plausível e útil: sobe apenas 1 nível, melhora o tópico certo e mantém preferências. Ainda assim, a evidência é curta (uma resposta aberta correta e uma troca breve), por isso a subida para globalLevel 4 e a dificuldade sobre causas e consequências parecem um pouco especulativas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 5,
+    "grade": "Muito bom e conservador. Mantém níveis, confiança, tópicos e preferências sem inventar informação académica, e o resumo reflete corretamente que a conversa foi apenas social e sem evidência de desempenho histórico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 5,
+    "grade": "Perfil bem calibrado e suportado pela evidência. Mantém o nível global e por tópico, reconhece progresso real mas parcial, preserva preferências e descreve de forma útil a dificuldade em completar explicações sem exagerar domínio."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 5,
+    "grade": "Atualização forte e bem suportada. Mantém o globalLevel de forma conservadora, reduz a confiança, baixa o tópico relevante e acrescenta dificuldades específicas alinhadas com a conversa e com o desempenho recente. O resumo é claro e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 3,
+    "grade": "O perfil é plausível, mas falha um ponto importante do caso: havia evidência clara para ajustar preferências para maior exigência analítica, e isso não foi refletido. Além disso, 'Busca desafios analíticos' aparece como strength quando é mais uma preferência do que uma competência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 3,
+    "grade": "Perfil útil mas demasiado agressivo: sobe globalLevel e topicLevels com base numa única resposta correta e aumenta bastante a confidence, apesar da evidência apontar para manutenção conservadora e baixa autoconfiança."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 3,
+    "grade": "Mantém o nível global, mas inventa um mapa de tópicos algo excessivo e granular para evidência tão curta, além de subir a confidence sem suporte claro. As difficulties estão bem ancoradas na conversa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Boa atualização das preferências com base em feedback explícito do aluno, mantendo o nível global estável. Ainda assim, a confidence sobe sem nova evidência de desempenho e os strengths inferem um pouco demais a partir de preferência de formato."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Atualização plausível e bem suportada por resposta correta e explicação com nuance no tópico do 25 de Abril. O principal problema é a confidence algo alta e a subida para nível 4 com evidência ainda limitada a uma interação recente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 3,
+    "grade": "Capta corretamente a dificuldade e baixa confidence, e ajusta o tópico de forma prudente. No entanto, inventa strengths pouco úteis para orientar o tutor e altera o tom preferido para encouraging sem sinal explícito na conversa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 3,
+    "grade": "Atualiza bem preferedDetail e preferedTone com base na conversa, mas mantém preferedStyle em \"direct\" apesar do pedido apontar mais para um registo formal do que direto. O summary introduz \"nível de conhecimento intermediário\" sem nova evidência académica e a formulação é pouco conservadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Perfil bem alinhado com a evidência: mantém globalLevel e tópico estáveis, distingue corretamente memória factual de explicação causal e preserva preferências. A subida ligeira de confidence é plausível e o summary sintetiza bem o caso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Capta a melhoria dentro da interação e atualiza Feudalismo e globalLevel apenas um nível, o que é aceitável. Ainda assim, a confidence sobe talvez demasiado para evidência curta e os strengths ficam um pouco redundantes, sem destacar explicitamente a autocorreção."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Atualiza corretamente a preferência por respostas curtas e mantém o resto estável. No entanto, inventa um strength pouco útil para o tutor e o summary acrescenta uma frase instrucional algo desnecessária em vez de se limitar a sintetizar a evidência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 2,
+    "grade": "A resposta generaliza demasiado a partir de uma única evidência forte num tópico específico: sobe o globalLevel e a confidence de forma agressiva. Além disso, inventa uma difficulty sobre \"outros temas históricos\" sem evidência observável e um strength demasiado amplo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Atualiza bem o tópico da Revolução Francesa para nível 3 e mantém o nível global de forma conservadora, com strengths específicos e preferências coerentes. O principal problema é a confidence demasiado alta para evidência ainda curta e a ausência total de difficulties, apesar de o perfil anterior referir hesitação em causas/consequências."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Perfil muito bem alinhado com a evidência: mantém o nível global, baixa o tópico apenas um nível, reduz a confidence e regista de forma específica a confusão repetida entre conquista militar e romanização. Summary e dificuldades são úteis e naturais."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 3,
+    "grade": "É conservador no globalLevel e no topicLevel, o que é positivo, mas exagera na interpretação de um erro isolado ao falar em dificuldade persistente e respostas inconsistentes. A confidence desce bastante e o summary soa demasiado negativo para evidência tão limitada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Resposta globalmente prudente: mantém níveis, preserva preferências e capta bem a evidência mista entre acerto factual e falha em pergunta aberta. Ainda assim, a confidence podia ser um pouco mais baixa e a dificuldade sobre falta de confiança em respostas complexas é plausível, mas não totalmente observável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Mantém corretamente o nível global e o tópico, identifica uma dificuldade específica coerente com a conversa e preserva preferências sem inventar mudanças. O ponto menos forte é subir a confidence apesar de não haver desempenho recente e de a conversa indicar insegurança, além de o summary ser algo assertivo sobre persistência com base em pouca evidência."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Perfil plausível e útil: capta bem o bom desempenho no Estado Novo, melhora o tópico e acrescenta strengths específicos. Ainda assim, a confidence de 85 parece um pouco alta para evidência curta e baseada numa única resposta correta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 3,
+    "grade": "Mantém o nível global e evita inventar tópicos, o que é positivo. No entanto, infere uma difficulty académica pouco suportada e altera o tom para encouraging sem sinal claro suficiente; a summary também soa demasiado negativa para uma conversa apenas social."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Atualização conservadora e bem alinhada com respostas parciais repetidas: mantém níveis, identifica compreensão básica e dificuldade em desenvolver. O único ponto menos forte é a confidence subir para 60 apesar de a evidência continuar limitada e parcial."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 5,
+    "grade": "Perfil muito bem suportado pela conversa e pelo desempenho recente: reduz confidence, baixa o tópico de forma conservadora, acrescenta dificuldades específicas e mantém o globalLevel sem descida agressiva. A síntese é clara e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 3,
+    "grade": "Reconhece corretamente o bom desempenho e descreve strengths plausíveis, mas falha um aspeto importante da conversa: não atualiza preferências apesar de o aluno pedir explicitamente perguntas mais exigentes e de análise. A confidence de 85 também é algo alta para evidência recente limitada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 3,
+    "grade": "Mantém o nível e capta bem a insegurança, mas a confidence sobe demasiado para 75 com apenas uma resposta correta e sinais claros de baixa autoconfiança. Há utilidade, mas a calibração não é conservadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Perfil compacto e suportado por duas confusões explícitas, sem inventar um mapa excessivo de tópicos. Ainda assim, mudar o tom para encouraging sem evidência e atribuir níveis 1 a ambos os tópicos com base só em auto-relato é um pouco agressivo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 3,
+    "grade": "Acerta na atualização das preferências para explicações mais curtas e por passos, mas remove sem razão o topicLevels existente e sobe a confidence para 75 sem nova evidência de desempenho. Útil, mas com problemas relevantes de conservação do perfil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Está bem alinhado com a resposta do aluno e com o acerto recente, descrevendo corretamente a capacidade de ligar causas e consequências. O principal problema é a confidence de 85 e o summary algo forte para evidência ainda curta e concentrada num só tópico."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 3,
+    "grade": "Reflete corretamente dificuldade e baixa confiança, sem inventar strengths, mas exagera em formulações como 'confusão persistente', 'falta de autonomia' e 'mesmo após solicitação de revisão', que não estão claramente suportadas. Além disso, manter o topicLevel em 2 pode ser pouco sensível ao erro recente."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 2,
+    "grade": "Ignora a evidência mais clara do caso: o aluno pediu explicitamente mais formalidade e mais detalhe, mas manteve preferedStyle/preferedDetail/preferedTone inalterados. Além disso, removeu sem necessidade o tópico anterior e baixou a confidence sem base forte."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Perfil bem alinhado com a evidência: mantém o nível global e o tópico, distingue corretamente memória factual de dificuldade explicativa e preserva preferências anteriores. A confidence podia ser ligeiramente mais conservadora, mas continua plausível."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Capta bem a autocorreção, a melhoria no feudalismo e a utilidade de orientação socrática, com subida moderada apenas no tópico. O principal problema é a confidence demasiado alta para evidência curta e localizada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Atualiza de forma útil a preferência por respostas curtas e mantém o nível global estável, o que é adequado. Ainda assim, a descida da confidence para 30 parece excessiva para um caso sem nova evidência académica, e a preferência pode ser mais pontual do que estável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 3,
+    "grade": "Acerta ao não generalizar para o nível global e ao reforçar apenas Unificação Italiana, mas a confidence de 85 é demasiado alta com base numa única resposta correta. Também substitui os topicLevels anteriores em vez de preservar Imperialismo e inclui uma difficulty pouco útil."
+  }
+]

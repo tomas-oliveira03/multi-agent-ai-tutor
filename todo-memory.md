@@ -2,15 +2,15 @@
 
 ## Summary
 
-The repo already has a solid offline LLM evaluation harness for Orchestrator, QuestionSelector, Question, Grader, Hint, Explanation, Social, and ProfilingAgent, plus judge scripts and result files. That is useful evidence, but it is not yet enough on its own for a strong master's-
+The repo already has a solid offline LLM evaluation harness for Orchestrator, QuestionSelector, Question, Grader, Hint, Explanation, Social, ProfilingAgent, and an initial RagHandler retrieval evaluation, plus judge scripts and result files where applicable. That is useful evidence, but it is not yet enough on its own for a strong master's-
 thesis defense.
 
 The main gaps I found are:
 
 - ProfilingAgent evaluation now exists, but it is still only a small pilot-style dataset and should be expanded if it will support a central thesis claim.
 - There are effectively no software-correctness tests for deterministic backend logic, routes, DB workflows, queue behavior, or contracts.
-- Retrieval and memory subsystems are present in the architecture and thesis protocol, but are not covered by dedicated tests.
-- Most non-orchestrator task datasets are still only 20 cases; that is fine for pilot runs, but thin for core thesis claims.
+- RagHandler retrieval evaluation now exists, but it is still a small initial study and currently shows a clear abstention weakness on unsupported queries.
+- Memory retrieval and memory consolidation subsystems are present in the architecture and thesis protocol, but are not covered by dedicated evaluations.
 
 ## Highest-Priority Additions
 
@@ -20,14 +20,17 @@ Implement these first because they map directly to your thesis claims and curren
 
 - Expand ProfilingAgent gold-set evaluation
   - The basic harness already exists in src/tests/ProfilingAgent/ with inputs, test-suite.ts, judge.ts, outputs, and analysis artifacts.
-  - Increase the dataset beyond the current 20 cases and tighten the labeling rubric.
+  - Tighten the labeling rubric.
   - Dataset should cover: improvement evidence, repeated confusion, contradictory evidence, weak evidence, topic-specific evidence, and no-evidence cases.
   - Score: direction agreement, boundedness, unsupported-topic invention rate, confidence calibration.
   - Hard rule checks: no globalLevel jump > 1, no invented topics, conservative behavior under ambiguity.
 
-- Subject retrieval evaluation for RagHandler
-  - Fixed query set with known relevant and irrelevant chunks.
-  - Metrics: Precision@k, Recall@k, MRR, answer support rate.
+- Strengthen the existing subject retrieval evaluation for RagHandler
+  - The basic harness already exists in src/tests/RagHandler/ with a fixed query set, keyword baseline, results.json, and summary.json.
+  - Increase the dataset beyond the current 27 cases, especially for broad causal prompts and unsupported queries.
+  - Current signal is promising: RagHandler beats the keyword baseline on Precision@1, Precision@5, Recall@5, MRR, and support hit rate.
+  - Current weakness to fix next: unsupported_empty_rate is 0, so the retriever still returns chunks for unsupported queries instead of abstaining.
+  - Metrics: Precision@k, Recall@k, MRR, answer support rate, and unsupported-query abstention rate.
   - Baselines: no retrieval, weak lexical/keyword baseline.
 
 - Memory retrieval evaluation for MemoryRetrievalService
@@ -89,8 +92,7 @@ Upgrade the current offline studies so they look thesis-grade rather than protot
 
 - Increase dataset sizes:
   - Orchestrator: 140 is acceptable; keep and expand only for failure clusters.
-  - QuestionSelector, Question, Grader, Hint, Explanation, Social: raise from 20 to at least 50 each for thesis reporting.
-  - Profiling: current dataset is 20 cases; target 40-60 carefully designed cases.
+  - RagHandler retrieval: current dataset is 27 cases; expand especially on unsupported queries and broad explanatory prompts.
 
 - Add explicit baselines for every major claim:
   - rule-based router
@@ -123,12 +125,12 @@ Use these as mandatory scenario categories:
 ## Assumptions and Defaults
 
 - Treat routing, extraction, grading, profiling, retrieval, and workflow correctness as the thesis-critical evidence set.
-- Treat current 20-case datasets as pilot datasets, not final thesis datasets.
 - Use offline fixed datasets for model comparison and keep temperatures/prompts constant within each experiment.
 - Use LLM-as-a-judge only as secondary evidence; core correctness claims should be tied to human-labeled data.
 - If time is limited, priority order is:
-  1. expand ProfilingAgent beyond the current 20-case pilot
+  1. refine ProfilingAgent evaluation quality
   2. deterministic unit tests
   3. route/workflow integration tests
-  4. retrieval/memory evaluations
-  5. broader dataset expansion and confidence intervals
+  4. strengthen RagHandler unsupported-query behavior and expand its retrieval dataset
+  5. memory retrieval/consolidation evaluations
+  6. broader dataset expansion and confidence intervals

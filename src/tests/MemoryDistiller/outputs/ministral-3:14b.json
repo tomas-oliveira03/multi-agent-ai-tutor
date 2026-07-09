@@ -1,0 +1,440 @@
+[
+  {
+    "id": 1,
+    "summary_short": "O aluno confundia a PIDE como um órgão de proteção da liberdade, quando na verdade era uma polícia política de repressão e controlo do regime.",
+    "summary_long": "A dúvida surgiu ao associar erradamente a PIDE à defesa da liberdade de expressão no Estado Novo. O tutor esclareceu que a PIDE atuava como polícia política para vigiar opositores, prender dissidentes e limitar liberdades fundamentais, reforçando o seu papel na manutenção do regime autoritário.",
+    "theme_key": "pide_repressao_estadonovo",
+    "theme_label": "Função da PIDE no Estado Novo",
+    "importance": 90,
+    "confidence": 100,
+    "memory_items": [
+      {
+        "kind": "misconception",
+        "content": "A PIDE não protegia a liberdade de expressão; era uma polícia política que reprimia opositores e limitava liberdades no Estado Novo.",
+        "confidence": 100,
+        "salience": 95
+      },
+      {
+        "kind": "topic_interest",
+        "content": "A função da PIDE como instrumento de controlo do regime é um ponto-chave para entender a repressão no Estado Novo.",
+        "confidence": 85,
+        "salience": 70
+      }
+    ],
+    "time_taken": 2727
+  },
+  {
+    "id": 2,
+    "summary_short": "Revisão das causas sociais, económicas e políticas da Revolução Francesa para teste amanhã.",
+    "summary_long": "O aluno pediu revisão focada nas causas principais (sociais, económicas e políticas) da Revolução Francesa, com objetivo de consolidar conhecimentos antes do teste. O tutor propôs uma abordagem organizada das ideias essenciais para o exame.",
+    "theme_key": "revolucao_francesa_causas",
+    "theme_label": "Causas da Revolução Francesa",
+    "importance": 95,
+    "confidence": 100,
+    "memory_items": [
+      {
+        "kind": "goal",
+        "content": "Revisar causas sociais, económicas e políticas da Revolução Francesa para teste iminente.",
+        "confidence": 100,
+        "salience": 95
+      },
+      {
+        "kind": "difficulty",
+        "content": "Desejo de segurança nos conteúdos essenciais antes do exame, com necessidade de organização clara das ideias.",
+        "confidence": 100,
+        "salience": 85
+      }
+    ],
+    "time_taken": 2340
+  },
+  {
+    "id": 3,
+    "summary_short": "Aluno prefere explicações em tópicos curtos para melhor assimilação e estudo.",
+    "summary_long": "O aluno expressou dificuldade em acompanhar textos ou explicações longas, pedindo que as informações sejam divididas em pontos breves. Isso facilita o seu processo de aprendizagem e revisão autónoma.",
+    "theme_key": "preference_explanation_style",
+    "theme_label": "Preferência de estilo explicativo",
+    "importance": 30,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "preference",
+        "content": "Prefere explicações organizadas em tópicos curtos e diretos para evitar confusão.",
+        "confidence": 100,
+        "salience": 80
+      }
+    ],
+    "time_taken": 1824
+  },
+  {
+    "id": 4,
+    "summary_short": "Aluno mostra interesse especial pelas rotas e navegadores dos Descobrimentos Portugueses, sugerindo aprofundamento futuro.",
+    "summary_long": "O aluno evidenciou paixão pelos temas das **rotas marítimas** e **navegadores** durante os Descobrimentos, pedindo foco nestes aspetos. O tutor reconheceu o interesse e propôs retomar o tópico para prática posterior.",
+    "theme_key": "descobrimentos_portugueses_rotas_navegadores",
+    "theme_label": "Exploração marítima portuguesa",
+    "importance": 80,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "topic_interest",
+        "content": "O aluno tem interesse específico em **rotas e navegadores dos Descobrimentos Portugueses** (ex.: Vasco da Gama, Bartolomeu Dias).",
+        "confidence": 95,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Retomar o tema das **rotas marítimas e navegadores** para prática ou aprofundamento, quando oportuno.",
+        "confidence": 90,
+        "salience": 75
+      }
+    ],
+    "time_taken": 2552
+  },
+  {
+    "id": 5,
+    "summary_short": "Aluno não compreende bem a Batalha de Aljubarrota (1385) na crise de 1383–1385 e quer aprofundar o tema em próxima sessão.",
+    "summary_long": "O aluno expressou dificuldade específica em entender os detalhes da **Batalha de Aljubarrota** no contexto da crise que opôs D. João I a Castela (1383–1385). O tutor marcou retomar o tema na próxima sessão, focando-se nesta lacuna.",
+    "theme_key": "batalha_aljubarrota_crise_1383-1385",
+    "theme_label": "Conflito e vitória portuguesa (Aljubarrota)",
+    "importance": 90,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "O aluno tem dificuldade em compreender a **Batalha de Aljubarrota** e o seu impacto na crise de 1383–1385.",
+        "confidence": 95,
+        "salience": 90
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Retomar a **Batalha de Aljubarrota** e o contexto da crise de 1383–1385 na próxima sessão.",
+        "confidence": 95,
+        "salience": 80
+      }
+    ],
+    "time_taken": 3202
+  },
+  {
+    "id": 6,
+    "summary_short": "error",
+    "summary_long": null,
+    "theme_key": null,
+    "theme_label": null,
+    "importance": "error",
+    "confidence": "error",
+    "memory_items": null,
+    "time_taken": 954,
+    "error": "BamlValidationError: Failed to parse LLM response: Failed to coerce value: ParsingError { scope: [], reason: \"Failed while parsing required fields: missing=0, unparsed=1\", causes: [ParsingError { scope: [], reason: \"Failed to parse field summary_short: summary_short: Expected string, got null\", causes: [ParsingError { scope: [\"summary_short\"], reason: \"Expected string, got null\", causes: [] }] }] }"
+  },
+  {
+    "id": 7,
+    "summary_short": "Aluno confunde a ordem cronológica do 25 de Abril, mesmo conhecendo os factos, e precisa de apoio prático com linha do tempo para organizar sequências temporais.",
+    "summary_long": "O aluno reconhece os acontecimentos associados ao 25 de Abril mas baralha sistematicamente a sua ordem temporal. A dificuldade é recorrente e não está ligada à falta de conhecimento, mas sim à organização cronológica. O tutor propôs usar uma linha do tempo como ferramenta para resolver o problema.",
+    "theme_key": "cronologia_25_april",
+    "theme_label": "Ordem dos factos históricos",
+    "importance": 80,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Dificuldade recorrente em ordenar sequências temporais de acontecimentos históricos, mesmo com conhecimento dos factos.",
+        "confidence": 95,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Utilizar linha do tempo como ferramenta para treinar a organização cronológica de eventos históricos.",
+        "confidence": 90,
+        "salience": 75
+      }
+    ],
+    "time_taken": 1605
+  },
+  {
+    "id": 8,
+    "summary_short": "O aluno compreende que a crise de 1929 gerou descontentamento político devido ao aumento do desemprego e pobreza, facilitando regimes autoritários.",
+    "summary_long": "A conversa focou-se na relação entre a crise económica de 1929 (desemprego e pobreza) e o seu impacto político: o descontentamento social abriu caminho para regimes autoritários. O aluno demonstrou compreensão clara deste vínculo causal, destacando-o como um ponto bem assimilado.",
+    "theme_key": "causa_consequencia_crise_1929",
+    "theme_label": "Impacto político da crise económica",
+    "importance": 85,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "strength",
+        "content": "A relação entre desemprego/pobreza (causa económica) e ascensão de regimes autoritários (consequência política) está clara para o aluno.",
+        "confidence": 95,
+        "salience": 80
+      },
+      {
+        "kind": "topic_interest",
+        "content": "O aluno percebe melhor os mecanismos de ligação entre crises económicas e mudanças políticas no período pós-1929.",
+        "confidence": 90,
+        "salience": 75
+      }
+    ],
+    "time_taken": 2690
+  },
+  {
+    "id": 9,
+    "summary_short": "Aluno expressa dificuldade em compreender um tópico e aceita exemplo mais simples para esclarecimento.",
+    "summary_long": "O aluno não conseguiu assimilar a explicação inicial sobre um tema (não especificado) e, ao ser questionado se prefere outra abordagem, mostra abertura ('talvez') para uma explicação mais simplificada. O tutor propõe adaptar o método de ensino com base na resposta.",
+    "theme_key": "learning_preference_adaptation",
+    "theme_label": "Adaptação pedagógica",
+    "importance": 30,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "O aluno precisa de exemplos mais simples para compreender conceitos históricos.",
+        "confidence": 95,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Verificar se a abordagem simplificada resolveu a dificuldade do aluno no tema em questão.",
+        "confidence": 90,
+        "salience": 75
+      }
+    ],
+    "time_taken": 2341
+  },
+  {
+    "id": 10,
+    "summary_short": "O aluno confundiu a implantação da República (1910) com o regresso da monarquia, invertendo a relação entre os regimes.",
+    "summary_long": "A dúvida do aluno foi sobre a natureza da transição política em Portugal: associou erradamente a República ao retorno da monarquia. O tutor esclareceu que a República (proclamada em **1910**) representou o fim definitivo da monarquia, não o seu regresso. A confusão revelou uma fragilidade conceptual sobre regimes políticos e cronologia contemporânea.",
+    "theme_key": "regimes_politicos_portugal_contemporaneo",
+    "theme_label": "Regimes em Portugal (Monarquia vs República)",
+    "importance": 85,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "misconception",
+        "content": "A implantação da República em Portugal (1910) não significou o regresso da monarquia, mas sim o seu fim.",
+        "confidence": 98,
+        "salience": 95
+      },
+      {
+        "kind": "difficulty",
+        "content": "Dificuldade em distinguir cronologicamente e conceptualmente a monarquia da república como regimes opostos.",
+        "confidence": 90,
+        "salience": 85
+      }
+    ],
+    "time_taken": 2761
+  },
+  {
+    "id": 11,
+    "summary_short": "Aluno quer retomar o tema da romanização e latim, com dúvidas específicas sobre este último.",
+    "summary_long": "O aluno expressou interesse em aprofundar a discussão sobre a **romanização**, especialmente no que diz respeito ao papel do **latim** como língua associada a esse processo. Mostrou-se disponível para retomar o tema na próxima sessão, indicando que ainda persistem dúvidas não esclarecidas.",
+    "theme_key": "romanizacao_latim",
+    "theme_label": "Língua e romanização",
+    "importance": 70,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "conversation_callback",
+        "content": "Retomar dúvidas específicas sobre o latim na romanização (tema solicitado pelo aluno).",
+        "confidence": 100,
+        "salience": 95
+      }
+    ],
+    "time_taken": 2020
+  },
+  {
+    "id": 12,
+    "summary_short": "Aluno prefere correções diretas e rápidas em vez de abordagens questionadoras para ganhar eficiência.",
+    "summary_long": "O aluno expressou preferência por respostas claras e imediatas sobre erros, evitando perguntas que atrasem o progresso. O tutor comprometeu-se a adaptar o método de correção para ser mais direto quando apropriado.",
+    "theme_key": "feedback_preference",
+    "theme_label": "Preferências de feedback",
+    "importance": 30,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "preference",
+        "content": "Prefere correções diretas e claras sobre erros, sem abordagens questionadoras.",
+        "confidence": 100,
+        "salience": 80
+      },
+      {
+        "kind": "goal",
+        "content": "Deseja avançar mais depressa com feedback imediato e eficiente.",
+        "confidence": 95,
+        "salience": 75
+      }
+    ],
+    "time_taken": 2297
+  },
+  {
+    "id": 13,
+    "summary_short": "Aluno mostra interesse especial pela vida quotidiana dos romanos (casas, termas e estradas), preferindo-a a datas ou batalhas.",
+    "summary_long": "O aluno destaca o fascínio pelas estruturas e infraestruturas do dia a dia romano (habitações, termas e estradas) como ponto de maior envolvimento, em contraste com temas tradicionais como datas ou conflitos militares. O tutor reconhece este interesse como oportunidade para aprofundar o conteúdo de forma mais contextualizada.",
+    "theme_key": "roman_daily_life_interest",
+    "theme_label": "Vida quotidiana romana",
+    "importance": 85,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "topic_interest",
+        "content": "O aluno prefere explorar aspetos concretos da vida quotidiana dos romanos (casas, termas e estradas) em vez de datas ou batalhas.",
+        "confidence": 95,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Aproveitar o interesse pelo quotidiano romano para aprofundar temas como infraestruturas e arquitetura civil, ligando-os a impactos na sociedade.",
+        "confidence": 95,
+        "salience": 70
+      }
+    ],
+    "time_taken": 2724
+  },
+  {
+    "id": 14,
+    "summary_short": "Aluno quer melhorar respostas de desenvolvimento, focando estrutura (introdução, ideias-chave e conclusão).",
+    "summary_long": "O aluno identifica dificuldade em iniciar respostas de desenvolvimento e pede treino específico na sua estrutura básica: introdução clara, articulação de ideias-chave e conclusão. O tutor propõe trabalhar esse padrão nas próximas interações para consolidar a habilidade.",
+    "theme_key": "resposta_estruturada",
+    "theme_label": "Estruturar respostas",
+    "importance": 85,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Ficar bloqueado ao iniciar respostas de desenvolvimento por falta de estrutura clara.",
+        "confidence": 90,
+        "salience": 80
+      },
+      {
+        "kind": "goal",
+        "content": "Treinar a organização das respostas em três partes: introdução, ideias-chave e conclusão.",
+        "confidence": 95,
+        "salience": 90
+      }
+    ],
+    "time_taken": 2368
+  },
+  {
+    "id": 15,
+    "summary_short": "Aluno confunde causas e consequências em análise histórica, mesmo identificando o tema; tutor propõe exemplos práticos para clarificar.",
+    "summary_long": "O aluno expressa dificuldade recorrente em distinguir causas de consequências em perguntas de análise histórica, apesar de compreender o contexto. O tutor reconhece a importância da questão e sugere trabalhar com exemplos concretos para consolidar a diferenciação.",
+    "theme_key": "causa_consequencia_analise",
+    "theme_label": "Causas vs consequências",
+    "importance": 90,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Confusão persistente entre causas e consequências em análise histórica, mesmo quando o tema é identificado.",
+        "confidence": 98,
+        "salience": 100
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Trabalhar com exemplos práticos para diferenciar causas e consequências em contextos históricos específicos.",
+        "confidence": 95,
+        "salience": 85
+      }
+    ],
+    "time_taken": 2408
+  },
+  {
+    "id": 16,
+    "summary_short": "Aluno identifica corretamente a desigualdade social no Antigo Regime (direitos diferenciados por ordens, com o Terceiro Estado prejudicado) e refere que compreende melhor esta parte dos textos.",
+    "summary_long": "O aluno reconheceu que a ideia principal do excerto sobre a sociedade de ordens é a existência de grupos com direitos distintos, destacando o Terceiro Estado como o mais desfavorecido. O tutor validou a resposta e o aluno mencionou que esta temática textual já lhe é menos difícil.",
+    "theme_key": "sociedade_antigo_regime_desigualdade",
+    "theme_label": "Desigualdades no Antigo Regime",
+    "importance": 85,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "strength",
+        "content": "O aluno identifica corretamente a desigualdade social nas sociedades de ordens, destacando o Terceiro Estado como grupo desfavorecido.",
+        "confidence": 90,
+        "salience": 85
+      },
+      {
+        "kind": "difficulty",
+        "content": "O aluno refere que a interpretação de textos sobre desigualdades sociais no Antigo Regime já lhe é menos difícil, sugerindo progresso nesta área.",
+        "confidence": 90,
+        "salience": 75
+      }
+    ],
+    "time_taken": 2784
+  },
+  {
+    "id": 17,
+    "summary_short": "O aluno confundia censura no Estado Novo com revisão de notícias para correção, quando na verdade era um mecanismo de controlo político e restrição à liberdade de expressão.",
+    "summary_long": "A dúvida do aluno centrava-se na função da censura durante o regime do Estado Novo: ele associava-a a uma 'revisão normal' para garantir acuidade informativa, enquanto o tutor esclareceu que o seu propósito era **controlar informação e reprimir críticas ao regime**, limitando a liberdade de expressão. A confusão revelou uma compreensão distorcida da censura como ferramenta de qualidade jornalística em vez de instrumento político.",
+    "theme_key": "censura_estadonovo_função",
+    "theme_label": "Propósito da censura no Estado Novo",
+    "importance": 90,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "misconception",
+        "content": "A censura no Estado Novo não era para corrigir notícias, mas para **controlar informação e reprimir críticas ao regime**.",
+        "confidence": 100,
+        "salience": 95
+      },
+      {
+        "kind": "difficulty",
+        "content": "Associar censura a mecanismos de qualidade jornalística (ex.: 'revisão normal') em vez de ferramenta de **controlo político** é uma dificuldade recorrente ao estudar regimes autoritários.",
+        "confidence": 90,
+        "salience": 85
+      }
+    ],
+    "time_taken": 3040
+  },
+  {
+    "id": 18,
+    "summary_short": "Aluno identifica dificuldade em compreender as consequências da crise de 1929 e pede retomada focada.",
+    "summary_long": "O aluno expressou cansaço mas insistiu em não perder a explicação sobre a crise de 1929, revelando que as *consequências* desse evento ainda lhe escapam. O tutor propôs pausar a sessão e retomar esse tópico específico na próxima vez.",
+    "theme_key": "crise_1929_consequences",
+    "theme_label": "Consequências da Grande Depressão",
+    "importance": 85,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "As consequências da crise de 1929 ainda não estão claras para o aluno.",
+        "confidence": 95,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Retomar explicação sobre as consequências da crise de 1929 na próxima sessão (tópico específico).",
+        "confidence": 95,
+        "salience": 70
+      }
+    ],
+    "time_taken": 2493
+  },
+  {
+    "id": 19,
+    "summary_short": "Aluno prefere avançar para outra pergunta sem aprofundar a atual.",
+    "summary_long": null,
+    "theme_key": "preference_learning_pace",
+    "theme_label": "Ritmo de aprendizagem",
+    "importance": 10,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "preference",
+        "content": "O aluno prefere mudar de tópico antes de aprofundar uma dúvida específica.",
+        "confidence": 95,
+        "salience": 80
+      }
+    ],
+    "time_taken": 1441
+  },
+  {
+    "id": 20,
+    "summary_short": "error",
+    "summary_long": null,
+    "theme_key": null,
+    "theme_label": null,
+    "importance": "error",
+    "confidence": "error",
+    "memory_items": null,
+    "time_taken": 840,
+    "error": "BamlValidationError: Failed to parse LLM response: Failed to coerce value: ParsingError { scope: [], reason: \"Failed while parsing required fields: missing=1, unparsed=0\", causes: [ParsingError { scope: [], reason: \"Missing required field: theme_key\", causes: [] }] }"
+  }
+]

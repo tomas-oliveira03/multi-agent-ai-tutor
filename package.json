@@ -30,6 +30,7 @@
     "test:orchestrator": "ts-node -r tsconfig-paths/register src/tests/OrchestratorAgent/test-suite.ts",
     "test:grader": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/test-suite.ts",
     "test:hint": "ts-node -r tsconfig-paths/register src/tests/HintAgent/test-suite.ts",
+    "test:memory-distiller": "ts-node -r tsconfig-paths/register src/tests/MemoryDistiller/test-suite.ts",
     "test:profiling": "ts-node -r tsconfig-paths/register src/tests/ProfilingAgent/test-suite.ts",
     "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
     "test:question-analyzer": "ts-node -r tsconfig-paths/register src/tests/QuestionAnalyzerAgent/test-suite.ts",
@@ -41,6 +42,7 @@
     "test:grader:judge": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/judge.ts",
     "test:explanation:judge": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/judge.ts",
     "test:hint:judge": "ts-node -r tsconfig-paths/register src/tests/HintAgent/judge.ts",
+    "test:memory-distiller:judge": "ts-node -r tsconfig-paths/register src/tests/MemoryDistiller/judge.ts",
     "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts",
     "test:question:judge": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/judge.ts",
     "test:profiling:judge": "ts-node -r tsconfig-paths/register src/tests/ProfilingAgent/judge.ts"

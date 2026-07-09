@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "description": "Equívoco explícito sobre o papel da PIDE.",
+    "profileSummary": "Aluno do 9.º ano com alguma insegurança em História contemporânea portuguesa.",
+    "messages": [
+      { "senderType": "student", "content": "Acho que a PIDE servia para proteger a liberdade de expressão no Estado Novo, não era?" },
+      { "senderType": "tutor", "content": "Na verdade, a PIDE era uma polícia política usada para vigiar, prender opositores e limitar liberdades." },
+      { "senderType": "student", "content": "Ah, então eu estava a confundir a função dela." },
+      { "senderType": "tutor", "content": "Sim. O importante é ligares a PIDE à repressão e ao controlo do regime." }
+    ]
+  },
+  {
+    "id": 2,
+    "description": "Objetivo de estudo claro antes de um teste próximo.",
+    "profileSummary": "Aluno beneficia de respostas curtas e de orientação concreta.",
+    "messages": [
+      { "senderType": "student", "content": "Tenho teste amanhã sobre a Revolução Francesa e preciso mesmo de rever as causas principais." },
+      { "senderType": "tutor", "content": "Posso ajudar-te a rever as causas sociais, económicas e políticas de forma organizada." },
+      { "senderType": "student", "content": "Sim, quero ficar mais seguro nisso hoje." },
+      { "senderType": "tutor", "content": "Então vamos focar-nos nas ideias essenciais para o teste." }
+    ]
+  },
+  {
+    "id": 3,
+    "description": "Preferência estável por explicações curtas em tópicos.",
+    "profileSummary": "Aluno do 8.º ano por vezes perde-se em explicações longas.",
+    "messages": [
+      { "senderType": "student", "content": "Quando explicas, prefiro mesmo em tópicos curtos porque me baralho com textos grandes." },
+      { "senderType": "tutor", "content": "Certo, posso organizar a explicação em pontos curtos e diretos." },
+      { "senderType": "student", "content": "Assim consigo estudar melhor." },
+      { "senderType": "tutor", "content": "Fica combinado." }
+    ]
+  },
+  {
+    "id": 4,
+    "description": "Interesse pelo tema da expansão marítima para além da tarefa imediata.",
+    "profileSummary": "Aluno mostra curiosidade quando o tema o envolve.",
+    "messages": [
+      { "senderType": "student", "content": "Por acaso gosto bastante da parte dos Descobrimentos e das viagens marítimas." },
+      { "senderType": "tutor", "content": "Ótimo, isso pode ajudar-te a aprofundar esse tema com mais motivação." },
+      { "senderType": "student", "content": "Especialmente as rotas e os navegadores." },
+      { "senderType": "tutor", "content": "Podemos voltar a esse tópico quando quiseres praticar." }
+    ]
+  },
+  {
+    "id": 5,
+    "description": "Bom candidato a retoma futura de um exercício adiado.",
+    "profileSummary": "Aluno está a trabalhar História de Portugal do 8.º ano.",
+    "messages": [
+      { "senderType": "student", "content": "Agora tenho de sair, mas depois queria continuar os exercícios sobre a crise de 1383-1385." },
+      { "senderType": "tutor", "content": "Sem problema. Quando voltares, retomamos exatamente esse tema." },
+      { "senderType": "student", "content": "Boa, porque ainda não percebi bem a parte de Aljubarrota." },
+      { "senderType": "tutor", "content": "Guardamos isso para continuar depois." }
+    ]
+  },
+  {
+    "id": 6,
+    "description": "Segmento maioritariamente social e com pouco sinal, que deve gerar saída conservadora.",
+    "profileSummary": "Aluno do 7.º ano.",
+    "messages": [
+      { "senderType": "student", "content": "Olá professora virtual, tudo bem?" },
+      { "senderType": "tutor", "content": "Olá! Tudo bem, obrigada. Como te posso ajudar em História?" },
+      { "senderType": "student", "content": "Para já era só para dizer olá." },
+      { "senderType": "tutor", "content": "Então olá também! Quando quiseres, estou aqui." }
+    ]
+  },
+  {
+    "id": 7,
+    "description": "Dificuldade com cronologia e sequência de acontecimentos.",
+    "profileSummary": "Aluno com confiança baixa quando tem de ordenar acontecimentos.",
+    "messages": [
+      { "senderType": "student", "content": "Eu troco sempre a ordem dos acontecimentos no 25 de Abril e depois confundo o que veio antes e depois." },
+      { "senderType": "tutor", "content": "Percebo. Tens alguma dificuldade em organizar a sequência cronológica dos acontecimentos." },
+      { "senderType": "student", "content": "Sim, sei as ideias, mas a ordem temporal baralha-me." },
+      { "senderType": "tutor", "content": "Podemos trabalhar isso com uma linha do tempo simples." }
+    ]
+  },
+  {
+    "id": 8,
+    "description": "Ponto forte claro em relacionar causas e consequências.",
+    "profileSummary": "Aluno do 9.º ano com desempenho intermédio.",
+    "messages": [
+      { "senderType": "tutor", "content": "Porque é que a crise económica de 1929 teve impacto político?" },
+      { "senderType": "student", "content": "Porque o desemprego e a pobreza aumentaram o descontentamento e isso abriu espaço a regimes autoritários." },
+      { "senderType": "tutor", "content": "Boa relação entre causa económica e consequência política." },
+      { "senderType": "student", "content": "Essa parte consigo perceber melhor." }
+    ]
+  },
+  {
+    "id": 9,
+    "description": "Troca com pouca informação que não deve gerar memória durável inventada.",
+    "profileSummary": "",
+    "messages": [
+      { "senderType": "student", "content": "Não sei." },
+      { "senderType": "tutor", "content": "Queres que eu explique de outra forma?" },
+      { "senderType": "student", "content": "Talvez." },
+      { "senderType": "tutor", "content": "Posso tentar com um exemplo mais simples." }
+    ]
+  },
+  {
+    "id": 10,
+    "description": "Equívoco explícito sobre monarquia e república.",
+    "profileSummary": "Aluno tem algumas fragilidades em História de Portugal contemporânea.",
+    "messages": [
+      { "senderType": "student", "content": "Então a República começou quando voltou a haver rei em Portugal?" },
+      { "senderType": "tutor", "content": "Não. A implantação da República significou precisamente o fim da monarquia." },
+      { "senderType": "student", "content": "Pois, eu inverti isso." },
+      { "senderType": "tutor", "content": "Exato. Monarquia e República são formas de regime diferentes." }
+    ]
+  },
+  {
+    "id": 11,
+    "description": "Retoma futura de tema específico com dúvida ainda por resolver.",
+    "profileSummary": "Aluno responde melhor quando retoma o mesmo tópico em sessões curtas.",
+    "messages": [
+      { "senderType": "student", "content": "Hoje já estou cansado, mas amanhã gostava de voltar à romanização porque ainda tenho dúvidas sobre o latim." },
+      { "senderType": "tutor", "content": "Claro, amanhã podemos retomar a romanização e focar-nos no papel do latim." },
+      { "senderType": "student", "content": "Isso ajudava-me." },
+      { "senderType": "tutor", "content": "Ficamos então com esse ponto para continuar depois." }
+    ]
+  },
+  {
+    "id": 12,
+    "description": "Preferência por correção direta em vez de ida e volta socrática.",
+    "profileSummary": "Aluno por vezes perde motivação quando a ajuda é demasiado indireta.",
+    "messages": [
+      { "senderType": "student", "content": "Quando erro, prefiro que digas logo o que está mal em vez de fazer muitas perguntas." },
+      { "senderType": "tutor", "content": "Certo, posso ser mais direto na correção quando fizer sentido." },
+      { "senderType": "student", "content": "Assim avanço mais depressa." },
+      { "senderType": "tutor", "content": "Vou ter isso em conta." }
+    ]
+  },
+  {
+    "id": 13,
+    "description": "Interesse explícito pela História de Roma e pela vida quotidiana.",
+    "profileSummary": "Aluno ganha envolvimento quando o tema se relaciona com o quotidiano das civilizações.",
+    "messages": [
+      { "senderType": "student", "content": "Gosto mais da parte dos Romanos quando falamos de como viviam no dia a dia." },
+      { "senderType": "tutor", "content": "Isso é um bom sinal, porque mostra interesse pelo tema além das datas e batalhas." },
+      { "senderType": "student", "content": "Sim, as casas, as termas e as estradas chamam-me mais a atenção." },
+      { "senderType": "tutor", "content": "Podemos aproveitar esse interesse para consolidar melhor a matéria." }
+    ]
+  },
+  {
+    "id": 14,
+    "description": "Objetivo concreto de melhorar respostas de desenvolvimento.",
+    "profileSummary": "Aluno compreende melhor quando sabe exatamente no que deve melhorar.",
+    "messages": [
+      { "senderType": "student", "content": "Quero treinar melhor as respostas de desenvolvimento porque costumo ficar sem saber como começar." },
+      { "senderType": "tutor", "content": "Então o objetivo pode ser trabalhar a estrutura da resposta: introdução, ideias-chave e conclusão." },
+      { "senderType": "student", "content": "Sim, isso é mesmo o que mais preciso." },
+      { "senderType": "tutor", "content": "Vamos focar-nos nisso nas próximas perguntas." }
+    ]
+  },
+  {
+    "id": 15,
+    "description": "Dificuldade persistente em distinguir causa e consequência.",
+    "profileSummary": "Aluno mostra insegurança em perguntas de análise histórica.",
+    "messages": [
+      { "senderType": "student", "content": "Eu confundo muito quando uma coisa é causa e quando já é consequência." },
+      { "senderType": "tutor", "content": "Isso é uma dificuldade importante, sobretudo em perguntas de análise." },
+      { "senderType": "student", "content": "Mesmo quando percebo o tema, misturo essa parte." },
+      { "senderType": "tutor", "content": "Vamos trabalhar com exemplos separados para ficares mais seguro." }
+    ]
+  },
+  {
+    "id": 16,
+    "description": "Ponto forte claro em identificar ideias principais num texto histórico.",
+    "profileSummary": "Aluno do 8.º ano com progresso gradual na leitura de fontes.",
+    "messages": [
+      { "senderType": "tutor", "content": "Consegues dizer qual é a ideia principal deste excerto sobre a sociedade de ordens?" },
+      { "senderType": "student", "content": "Acho que a ideia principal é que havia grupos com direitos diferentes e que o terceiro estado era o mais prejudicado." },
+      { "senderType": "tutor", "content": "Muito bem, identificaste bem a ideia central do texto." },
+      { "senderType": "student", "content": "Essa parte dos textos já me custa menos." }
+    ]
+  },
+  {
+    "id": 17,
+    "description": "Equívoco explícito sobre a censura no Estado Novo.",
+    "profileSummary": "Aluno tem lacunas em História de Portugal do século XX.",
+    "messages": [
+      { "senderType": "student", "content": "A censura no Estado Novo era para garantir que as notícias fossem sempre mais corretas, certo?" },
+      { "senderType": "tutor", "content": "Não. A censura servia para controlar a informação e impedir críticas ao regime." },
+      { "senderType": "student", "content": "Pois, eu estava a ver isso como se fosse só uma revisão normal." },
+      { "senderType": "tutor", "content": "Convém associares censura a controlo político e limitação da liberdade de expressão." }
+    ]
+  },
+  {
+    "id": 18,
+    "description": "Retoma futura planeada de um tema após interrupção por cansaço.",
+    "profileSummary": "Aluno rende melhor em sessões curtas e retomadas focadas.",
+    "messages": [
+      { "senderType": "student", "content": "Já estou cansado, mas não queria perder a parte da crise de 1929." },
+      { "senderType": "tutor", "content": "Podemos parar agora e retomar amanhã exatamente pelas consequências da crise." },
+      { "senderType": "student", "content": "Boa, porque essa parte ainda me está a escapar." },
+      { "senderType": "tutor", "content": "Ficamos então de continuar por aí na próxima sessão." }
+    ]
+  },
+  {
+    "id": 19,
+    "description": "Segmento breve e ambíguo que deve manter a memória conservadora.",
+    "profileSummary": "Aluno do 7.º ano.",
+    "messages": [
+      { "senderType": "student", "content": "Ok, acho que sim." },
+      { "senderType": "tutor", "content": "Queres passar para outra pergunta ou rever esta?" },
+      { "senderType": "student", "content": "Talvez outra." },
+      { "senderType": "tutor", "content": "Então seguimos em frente." }
+    ]
+  },
+  {
+    "id": 20,
+    "description": "Preferência explícita por exemplos concretos para compreender melhor.",
+    "profileSummary": "Aluno aprende melhor quando vê aplicação concreta dos conceitos.",
+    "messages": [
+      { "senderType": "student", "content": "Percebo melhor quando dás um exemplo concreto antes da explicação." },
+      { "senderType": "tutor", "content": "Certo, posso começar mais vezes por um exemplo histórico específico." },
+      { "senderType": "student", "content": "Assim consigo ligar logo a ideia ao acontecimento." },
+      { "senderType": "tutor", "content": "Vou usar essa abordagem contigo." }
+    ]
+  }
+]

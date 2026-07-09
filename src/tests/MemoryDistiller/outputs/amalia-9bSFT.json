@@ -1,0 +1,229 @@
+[
+  {
+    "id": 1,
+    "summary_short": "O aluno confundiu a PIDE com uma força de proteção da liberdade de expressão no Estado Novo.",
+    "summary_long": null,
+    "theme_key": "misconception_pide",
+    "theme_label": "Aluno confunde função da PIDE",
+    "importance": 75,
+    "confidence": 90,
+    "memory_items": [],
+    "time_taken": 5405
+  },
+  {
+    "id": 2,
+    "summary_short": "Aluno a pedir revisão das causas da Revolução Francesa para o teste de amanhã.",
+    "summary_long": null,
+    "theme_key": "history_causes",
+    "theme_label": "Revisão Causas Revolução Francesa",
+    "importance": 75,
+    "confidence": 90,
+    "memory_items": [],
+    "time_taken": 1513
+  },
+  {
+    "id": 3,
+    "summary_short": "O aluno prefere explicações em tópicos curtos para evitar perder-se.",
+    "summary_long": null,
+    "theme_key": "preference",
+    "theme_label": "Preferência de estudo",
+    "importance": 60,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1404
+  },
+  {
+    "id": 4,
+    "summary_short": "O aluno demonstra interesse nos Descobrimentos e nas rotas marítimas.",
+    "summary_long": null,
+    "theme_key": "history_interest",
+    "theme_label": "interesse_historia",
+    "importance": 60,
+    "confidence": 85,
+    "memory_items": [],
+    "time_taken": 1412
+  },
+  {
+    "id": 5,
+    "summary_short": "Aluno quer continuar exercícios sobre a crise de 1383-1385 e tem dúvidas sobre Aljubarrota.",
+    "summary_long": null,
+    "theme_key": "history_lesson_resumption",
+    "theme_label": "Retomar aula de História",
+    "importance": 60,
+    "confidence": 85,
+    "memory_items": [],
+    "time_taken": 1671
+  },
+  {
+    "id": 6,
+    "summary_short": "O aluno cumprimenta a professora virtual e expressa disponibilidade para ajuda.",
+    "summary_long": null,
+    "theme_key": "greeting_and_availability",
+    "theme_label": "Inicialização da interação",
+    "importance": 10,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1534
+  },
+  {
+    "id": 7,
+    "summary_short": "Aluno com dificuldade em ordenar acontecimentos do 25 de Abril.",
+    "summary_long": null,
+    "theme_key": "difficulty_chronological_ordering",
+    "theme_label": "Dificuldade na ordem cronológica",
+    "importance": 70,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1519
+  },
+  {
+    "id": 8,
+    "summary_short": "O aluno explicou a ligação entre a crise de 1929 e o aumento do descontentamento que levou ao surgimento de regimes autoritários.",
+    "summary_long": null,
+    "theme_key": "economic_crisis_political_impact",
+    "theme_label": "Crise económica e impacto político",
+    "importance": 75,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "topic_interest",
+        "content": "O aluno demonstrou interesse em compreender a relação entre fatores económicos e mudanças políticas.",
+        "confidence": 85,
+        "salience": 90
+      }
+    ],
+    "time_taken": 2529
+  },
+  {
+    "id": 9,
+    "summary_short": "O aluno demonstra dificuldade em compreender o tema e pede uma explicação mais simples.",
+    "summary_long": null,
+    "theme_key": "difficulty_understanding",
+    "theme_label": "Dificuldade em Compreender",
+    "importance": 60,
+    "confidence": 85,
+    "memory_items": [],
+    "time_taken": 1455
+  },
+  {
+    "id": 10,
+    "summary_short": "Aluno confunde implantação da República com restauração da monarquia.",
+    "summary_long": null,
+    "theme_key": "history_regimes",
+    "theme_label": "confusion_monarchy_republic",
+    "importance": 70,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1517
+  },
+  {
+    "id": 11,
+    "summary_short": "O aluno manifesta interesse em retomar a romanização e o papel do latim.",
+    "summary_long": null,
+    "theme_key": "romanization_interest",
+    "theme_label": "interesse_romaniacao",
+    "importance": 60,
+    "confidence": 85,
+    "memory_items": [],
+    "time_taken": 1385
+  },
+  {
+    "id": 12,
+    "summary_short": "O aluno prefere correção direta em vez de perguntas.",
+    "summary_long": null,
+    "theme_key": "conversation_callback",
+    "theme_label": "preferência de método de correção",
+    "importance": 40,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1431
+  },
+  {
+    "id": 13,
+    "summary_short": "O aluno demonstra preferência por tópicos sobre a vida quotidiana romana.",
+    "summary_long": null,
+    "theme_key": "daily_life_interest",
+    "theme_label": "Interesse pelo quotidiano romano",
+    "importance": 60,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 519
+  },
+  {
+    "id": 14,
+    "summary_short": "Aluno quer treinar respostas de desenvolvimento para melhorar a estrutura.",
+    "summary_long": null,
+    "theme_key": "development_response_structure",
+    "theme_label": "melhorar_resposta_desenvolvimento",
+    "importance": 75,
+    "confidence": 90,
+    "memory_items": [],
+    "time_taken": 1467
+  },
+  {
+    "id": 15,
+    "summary_short": "Aluno confunde causa e consequência em análise histórica.",
+    "summary_long": null,
+    "theme_key": "cause_consequence",
+    "theme_label": "dificuldade_análise_histórica",
+    "importance": 70,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1419
+  },
+  {
+    "id": 16,
+    "summary_short": "O aluno identificou corretamente a ideia principal sobre as ordens sociais e o terceiro estado.",
+    "summary_long": null,
+    "theme_key": "history_lesson_8th_grade",
+    "theme_label": "História 8º ano",
+    "importance": 75,
+    "confidence": 90,
+    "memory_items": [],
+    "time_taken": 1619
+  },
+  {
+    "id": 17,
+    "summary_short": "O aluno confunde censura com revisão de notícias e associa-a a garantir a correção da informação.",
+    "summary_long": null,
+    "theme_key": "misconception_censorship",
+    "theme_label": "Censura no Estado Novo",
+    "importance": 60,
+    "confidence": 85,
+    "memory_items": [],
+    "time_taken": 1616
+  },
+  {
+    "id": 18,
+    "summary_short": "Aluno quer retomar a crise de 1929.",
+    "summary_long": null,
+    "theme_key": "history_lesson_resumption",
+    "theme_label": "retomar aula de história",
+    "importance": 60,
+    "confidence": 85,
+    "memory_items": [],
+    "time_taken": 1522
+  },
+  {
+    "id": 19,
+    "summary_short": "O aluno demonstra compreensão e prefere avançar para outra questão.",
+    "summary_long": null,
+    "theme_key": "conversation_callback",
+    "theme_label": "Avançar na Lição",
+    "importance": 30,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1469
+  },
+  {
+    "id": 20,
+    "summary_short": "O aluno prefere aprender com exemplos históricos concretos.",
+    "summary_long": null,
+    "theme_key": "learning_preference",
+    "theme_label": "Preferência de Aprendizagem",
+    "importance": 60,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1456
+  }
+]

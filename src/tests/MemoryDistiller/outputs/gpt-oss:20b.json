@@ -1,0 +1,371 @@
+[
+  {
+    "id": 1,
+    "summary_short": "A PIDE era polícia política que limitava liberdades, não protegia liberdade de expressão.",
+    "summary_long": "O aluno confundiu o papel da PIDE no Estado Novo, pensando que protegia a liberdade de expressão. O tutor esclareceu que a PIDE vigia, prende opositores e restringe liberdades. Foi enfatizado que a PIDE simboliza a repressão e controle do regime.",
+    "theme_key": "pide_repression",
+    "theme_label": "PIDE e repressão",
+    "importance": 80,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "misconception",
+        "content": "Aluno pensa que a PIDE protegia liberdade de expressão no Estado Novo, quando na realidade era polícia política que limitava liberdades.",
+        "confidence": 95,
+        "salience": 100
+      }
+    ],
+    "time_taken": 7989
+  },
+  {
+    "id": 2,
+    "summary_short": "Revisar as causas sociais, económicas e políticas da Revolução Francesa para o teste de amanhã.",
+    "summary_long": "O aluno pede ajuda para rever as principais causas da Revolução Francesa. O tutor propõe focar nas dimensões social, económica e política de forma organizada. O objetivo é que o estudante se sinta mais seguro antes do exame.",
+    "theme_key": "revolucao_francha_causas",
+    "theme_label": "Causas da Revolução Francesa",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [],
+    "time_taken": 3868
+  },
+  {
+    "id": 3,
+    "summary_short": "O aluno prefere explicações em tópicos curtos para facilitar o estudo.",
+    "summary_long": "O estudante expressou preferência por explicações breves e estruturadas em pontos.\nO tutor concordou organizar a informação dessa forma.\nAssim, o aluno poderá estudar melhor.",
+    "theme_key": "preference_short_topics",
+    "theme_label": "Preferência de formato de explicação",
+    "importance": 40,
+    "confidence": 95,
+    "memory_items": [
+      {
+        "kind": "preference",
+        "content": "Prefere explicações em tópicos curtos e diretos.",
+        "confidence": 90,
+        "salience": 80
+      }
+    ],
+    "time_taken": 2349
+  },
+  {
+    "id": 4,
+    "summary_short": "O aluno demonstra interesse em Descobrimentos e rotas marítimas.",
+    "summary_long": "O aluno expressou interesse em Descobrimentos e nas rotas marítimas, especialmente nos navegadores envolvidos. O tutor reconheceu essa motivação e sugeriu aprofundar o tema quando desejar praticar. A conversa indica abertura para explorar mais detalhes sobre as rotas e os exploradores.",
+    "theme_key": "descobertas_maritimas",
+    "theme_label": "Descobrimentos Marítimos",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "conversation_callback",
+        "content": "Revisitar tema de rotas e navegadores dos Descobrimentos quando quiser praticar.",
+        "confidence": 90,
+        "salience": 80
+      }
+    ],
+    "time_taken": 4564
+  },
+  {
+    "id": 5,
+    "summary_short": "Aluno quer retomar exercícios sobre a crise de 1383‑1385 e tem dúvidas sobre a batalha de Aljubarrota.",
+    "summary_long": "O aluno pretende continuar os exercícios da crise de 1383‑1385, mas ainda não compreende bem a parte referente à Batalha de Aljubarrota. O tutor concorda em retomar o tema quando o aluno voltar.",
+    "theme_key": "crise_1383_1385_aljubarrota",
+    "theme_label": "Crise de 1383‑1385 e Aljubarrota",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Dificuldade em compreender a parte da Batalha de Aljubarrota na crise de 1383‑1385.",
+        "confidence": 80,
+        "salience": 70
+      }
+    ],
+    "time_taken": 3770
+  },
+  {
+    "id": 6,
+    "summary_short": "Saudações iniciais sem conteúdo acadêmico",
+    "summary_long": null,
+    "theme_key": "saudacoes_iniciais",
+    "theme_label": "Saudações",
+    "importance": 10,
+    "confidence": 95,
+    "memory_items": [],
+    "time_taken": 1326
+  },
+  {
+    "id": 7,
+    "summary_short": "Aluno tem dificuldade em ordenar cronologicamente os eventos do 25 de Abril.",
+    "summary_long": "O aluno costuma trocar a ordem dos acontecimentos relacionados ao 25 de Abril e confunde o que veio antes e depois. Ele reconhece ter ideias, mas a sequência temporal baralha-o. O tutor propõe trabalhar com uma linha do tempo simples para melhorar a organização cronológica.",
+    "theme_key": "chronological_ordering",
+    "theme_label": "Ordenação Cronológica",
+    "importance": 80,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Dificuldade em ordenar cronologicamente os eventos do 25 de Abril",
+        "confidence": 90,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Revisar linha do tempo simples para o 25 de Abril",
+        "confidence": 80,
+        "salience": 70
+      }
+    ],
+    "time_taken": 4500
+  },
+  {
+    "id": 8,
+    "summary_short": "Aluno entende que a crise de 1929 aumentou desemprego e pobreza, gerando descontentamento e favorecendo regimes autoritários.",
+    "summary_long": "O aluno reconheceu que o aumento do desemprego e da pobreza durante a crise económica de 1929 provocou descontentamento social. Ele percebeu que esse clima abriu espaço para a ascensão de regimes autoritários, reforçando a ligação entre causas económicas e consequências políticas.",
+    "theme_key": "crise_economica_impacto_politico",
+    "theme_label": "Impacto político da crise de 1929",
+    "importance": 80,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "strength",
+        "content": "Aluno compreende a relação entre crise económica de 1929 e ascensão de regimes autoritários.",
+        "confidence": 90,
+        "salience": 80
+      }
+    ],
+    "time_taken": 2524
+  },
+  {
+    "id": 9,
+    "summary_short": "O aluno não sabe o assunto e pede explicação mais simples.",
+    "summary_long": "O estudante expressou que não entende a matéria. O tutor perguntou se preferia uma explicação diferente, ao que o aluno respondeu 'talvez'. O tutor ofereceu tentar com um exemplo mais simples.",
+    "theme_key": "explanation_request",
+    "theme_label": "Pedido de explicação",
+    "importance": 50,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Aluno não sabe o assunto atual e precisa de uma explicação mais simples.",
+        "confidence": 80,
+        "salience": 70
+      }
+    ],
+    "time_taken": 3714
+  },
+  {
+    "id": 10,
+    "summary_short": "Aluno confundiu a ordem cronológica da monarquia e da República, pensando que a República começou quando voltou a haver rei.",
+    "summary_long": "O aluno confundiu a ordem cronológica da monarquia e da República em Portugal, pensando que a República começou quando voltou a haver rei. O tutor esclareceu que a implantação da República marcou o fim da monarquia. Foi confirmado que monarquia e República são regimes diferentes.",
+    "theme_key": "monarquia_republica_regime",
+    "theme_label": "Regimes políticos em Portugal",
+    "importance": 60,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "misconception",
+        "content": "Aluno pensa que a República começou quando voltou a haver rei em Portugal",
+        "confidence": 90,
+        "salience": 80
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Revisar diferença entre monarquia e república",
+        "confidence": 85,
+        "salience": 70
+      }
+    ],
+    "time_taken": 6574
+  },
+  {
+    "id": 11,
+    "summary_short": "Aluno quer retomar a romanização do latim na próxima sessão.",
+    "summary_long": "[O aluno está cansado hoje, mas expressa desejo de voltar à romanização amanhã., Ele ainda tem dúvidas sobre o latim e pede que o tutor foque nesse ponto., O tutor concorda em retomar a discussão na próxima aula.]",
+    "theme_key": "romanizacao_latim",
+    "theme_label": "Romanização do Latim",
+    "importance": 50,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "conversation_callback",
+        "content": "retomar a romanização do latim amanhã",
+        "confidence": 85,
+        "salience": 80
+      }
+    ],
+    "time_taken": 2312
+  },
+  {
+    "id": 12,
+    "summary_short": "O aluno prefere correções diretas sem perguntas adicionais.",
+    "summary_long": "O estudante expressa preferência por feedback direto quando comete erros, evitando múltiplas perguntas. O tutor concorda em ser mais objetivo na correção. Isso ajuda o aluno a avançar mais rapidamente e mantém sua motivação.",
+    "theme_key": "direct_feedback",
+    "theme_label": "Estilo de feedback direto",
+    "importance": 60,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "preference",
+        "content": "Prefere correções diretas sem perguntas adicionais.",
+        "confidence": 90,
+        "salience": 80
+      }
+    ],
+    "time_taken": 2355
+  },
+  {
+    "id": 13,
+    "summary_short": "Aluno demonstra interesse em aspectos cotidianos da vida romana.",
+    "summary_long": "O aluno expressa preferência por temas que descrevem o dia a dia romano, como casas, termas e estradas. O tutor reconhece esse interesse e propõe usar essa motivação para reforçar o conteúdo.",
+    "theme_key": "roman_daily_life",
+    "theme_label": "Vida cotidiana romana",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "topic_interest",
+        "content": "Aluno tem interesse em aspectos cotidianos da vida romana (casas, termas, estradas).",
+        "confidence": 80,
+        "salience": 80
+      }
+    ],
+    "time_taken": 2584
+  },
+  {
+    "id": 14,
+    "summary_short": "Aluno quer melhorar a estrutura das respostas de desenvolvimento.",
+    "summary_long": "O estudante sente dificuldade em iniciar respostas de desenvolvimento e deseja trabalhar a sua estrutura, focando na introdução, ideias-chave e conclusão. O tutor propôs concentrar-se nestes elementos nas próximas perguntas. Ambos concordaram que esta é a prioridade para o próximo trabalho.",
+    "theme_key": "estrutura_resposta",
+    "theme_label": "Estrutura de Respostas",
+    "importance": 80,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "goal",
+        "content": "Melhorar a estrutura das respostas de desenvolvimento, focando em introdução, ideias-chave e conclusão.",
+        "confidence": 90,
+        "salience": 85
+      },
+      {
+        "kind": "difficulty",
+        "content": "Dificuldade em iniciar respostas de desenvolvimento.",
+        "confidence": 85,
+        "salience": 75
+      }
+    ],
+    "time_taken": 4010
+  },
+  {
+    "id": 15,
+    "summary_short": "Aluno confunde causa e consequência em análises históricas.",
+    "summary_long": "O aluno tem dificuldade em distinguir causas de consequências nas perguntas de análise histórica. Ele admite misturar as duas partes mesmo quando reconhece o tema. O tutor reconheceu a importância da questão e propôs trabalhar com exemplos separados para reforçar a compreensão.",
+    "theme_key": "causa_consequencia_dificuldade",
+    "theme_label": "Dificuldade em distinguir causa e consequência",
+    "importance": 80,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "difficulty",
+        "content": "Aluno confunde causa e consequência em análises históricas.",
+        "confidence": 90,
+        "salience": 85
+      },
+      {
+        "kind": "conversation_callback",
+        "content": "Trabalhar com exemplos separados para distinguir causa e consequência.",
+        "confidence": 80,
+        "salience": 75
+      }
+    ],
+    "time_taken": 4248
+  },
+  {
+    "id": 16,
+    "summary_short": "Aluno entende a ideia central da sociedade de ordens e sente menos dificuldade com o texto.",
+    "summary_long": "O estudante identificou corretamente que a sociedade de ordens tinha grupos com direitos diferentes, sendo o terceiro estado mais prejudicado. O tutor confirmou a compreensão e parabenizou-o. O aluno relatou que essa parte do texto já lhe custa menos.",
+    "theme_key": "sociedade_ordens_ideia_principal",
+    "theme_label": "Sociedade de Ordens – Ideia Principal",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "strength",
+        "content": "Compreende a ideia principal sobre a sociedade de ordens.",
+        "confidence": 80,
+        "salience": 75
+      },
+      {
+        "kind": "difficulty",
+        "content": "Menor dificuldade em compreender textos sobre a sociedade de ordens.",
+        "confidence": 70,
+        "salience": 60
+      }
+    ],
+    "time_taken": 5336
+  },
+  {
+    "id": 17,
+    "summary_short": "O aluno confundiu a censura do Estado Novo com uma revisão de conteúdo; o tutor esclareceu que servia ao controle político e à limitação da liberdade de expressão.",
+    "summary_long": "O estudante pensava que a censura no Estado Novo visava apenas garantir notícias corretas. O tutor corrigiu, explicando que a censura era um instrumento de controle político e de impedir críticas ao regime, restringindo a liberdade de expressão. Foi reforçada a distinção entre revisão normal e censura política.",
+    "theme_key": "estado_novo_censura",
+    "theme_label": "Censura Estado Novo",
+    "importance": 80,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "misconception",
+        "content": "A censura no Estado Novo era apenas para garantir notícias corretas.",
+        "confidence": 85,
+        "salience": 80
+      }
+    ],
+    "time_taken": 1989
+  },
+  {
+    "id": 18,
+    "summary_short": "Planeamos pausar e retomar amanhã a discussão das consequências da crise de 1929.",
+    "summary_long": "O aluno está cansado mas quer não perder a parte sobre a crise de 1929. O tutor propõe interromper a sessão e continuar amanhã, focando nas consequências da crise. Ambos concordam em retomar na próxima aula.",
+    "theme_key": "crise_1929_consequencias",
+    "theme_label": "Crise de 1929 - Consequências",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "goal",
+        "content": "Cobrir as consequências da crise de 1929 na próxima sessão.",
+        "confidence": 90,
+        "salience": 80
+      }
+    ],
+    "time_taken": 3233
+  },
+  {
+    "id": 19,
+    "summary_short": "Aluno indica querer continuar com a próxima pergunta.",
+    "summary_long": null,
+    "theme_key": "continuar_pergunta",
+    "theme_label": "Continuar a aula",
+    "importance": 10,
+    "confidence": 90,
+    "memory_items": [],
+    "time_taken": 1550
+  },
+  {
+    "id": 20,
+    "summary_short": "O aluno prefere exemplos concretos antes da explicação.",
+    "summary_long": "O estudante indica que entende melhor quando o tutor dá um exemplo histórico concreto antes de explicar a ideia geral. O tutor concorda e planeia usar essa abordagem nas próximas aulas.",
+    "theme_key": "learning_style_concrete_examples",
+    "theme_label": "Estilo de aprendizagem - exemplos concretos",
+    "importance": 70,
+    "confidence": 90,
+    "memory_items": [
+      {
+        "kind": "preference",
+        "content": "Prefere exemplos históricos concretos antes da explicação",
+        "confidence": 90,
+        "salience": 80
+      }
+    ],
+    "time_taken": 2061
+  }
+]

@@ -1,0 +1,450 @@
+[
+  {
+    "id": 1,
+    "description": "Afirmação factual muito básica sobre o início da História.",
+    "question": {
+      "topic": "Pré-História",
+      "type": "true_false",
+      "content": "Indica se a afirmação é verdadeira ou falsa: a escrita surgiu depois da Pré-História.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "remember",
+      "difficultyLevel": 0
+    }
+  },
+  {
+    "id": 2,
+    "description": "Escolha múltipla de memória factual com distratores históricos plausíveis.",
+    "question": {
+      "topic": "Expansão Marítima Portuguesa",
+      "type": "multiple_choice",
+      "content": "Assinala o navegador português que chegou à Índia por via marítima em 1498.",
+      "answer": {
+        "options": [
+          {
+            "id": "A",
+            "text": "Bartolomeu Dias"
+          },
+          {
+            "id": "B",
+            "text": "Vasco da Gama"
+          },
+          {
+            "id": "C",
+            "text": "Pedro Álvares Cabral"
+          },
+          {
+            "id": "D",
+            "text": "Infante D. Henrique"
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "remember",
+      "difficultyLevel": 1
+    }
+  },
+  {
+    "id": 3,
+    "description": "Resposta curta que pede explicação de um conceito social com palavras próprias.",
+    "question": {
+      "topic": "Revolução Francesa",
+      "type": "short_answer",
+      "content": "Explica por palavras tuas por que motivo a sociedade de ordens gerava descontentamento antes da Revolução Francesa.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A sociedade de ordens gerava descontentamento porque o clero e a nobreza tinham privilégios, enquanto o terceiro estado suportava impostos e tinha menos direitos."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "understand",
+      "difficultyLevel": 2
+    }
+  },
+  {
+    "id": 4,
+    "description": "Definição conceptual em escolha múltipla.",
+    "question": {
+      "topic": "Romanização da Península Ibérica",
+      "type": "multiple_choice",
+      "content": "Qual das opções mostra melhor o significado de romanização?",
+      "answer": {
+        "options": [
+          {
+            "id": "A",
+            "text": "A adoção progressiva da língua, leis e costumes romanos pelos povos conquistados."
+          },
+          {
+            "id": "B",
+            "text": "A saída dos Romanos da Península Ibérica após a queda do Império."
+          },
+          {
+            "id": "C",
+            "text": "A união política entre reinos cristãos medievais."
+          },
+          {
+            "id": "D",
+            "text": "A divisão da sociedade romana em patrícios e plebeus."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "understand",
+      "difficultyLevel": 2
+    }
+  },
+  {
+    "id": 5,
+    "description": "Aplicação explícita de um conceito histórico a uma situação concreta.",
+    "question": {
+      "topic": "Romanização da Península Ibérica",
+      "type": "short_answer",
+      "content": "Numa cidade da Península Ibérica foram construídas estradas, pontes e termas, e o latim começou a ser usado. Aplica o conceito de romanização para explicar o que está a acontecer nessa cidade.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A cidade está a passar por um processo de romanização, pois adota infraestruturas, língua e costumes romanos."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "apply",
+      "difficultyLevel": 3
+    }
+  },
+  {
+    "id": 6,
+    "description": "Aplicação de conhecimento histórico a um pequeno cenário contextualizado.",
+    "question": {
+      "topic": "Estado Novo",
+      "type": "multiple_choice",
+      "content": "Um jornal de 1965 teve um artigo proibido por criticar o governo. Que instrumento do Estado Novo está a ser aplicado nesta situação?",
+      "answer": {
+        "options": [
+          {
+            "id": "A",
+            "text": "Censura"
+          },
+          {
+            "id": "B",
+            "text": "Sufrágio universal"
+          },
+          {
+            "id": "C",
+            "text": "Autonomia municipal"
+          },
+          {
+            "id": "D",
+            "text": "Descentralização administrativa"
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "apply",
+      "difficultyLevel": 3
+    }
+  },
+  {
+    "id": 7,
+    "description": "Questão aberta de análise de consequências históricas.",
+    "question": {
+      "topic": "Revolução Industrial",
+      "type": "open_ended",
+      "content": "Analisa duas consequências da Revolução Industrial para a vida dos trabalhadores nas cidades.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A Revolução Industrial levou ao crescimento do trabalho fabril, a longas jornadas, baixos salários e más condições de habitação urbana, embora também tenha aumentado o emprego e acelerado a urbanização."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "analyze",
+      "difficultyLevel": 3
+    }
+  },
+  {
+    "id": 8,
+    "description": "Resposta curta que exige estabelecer relação entre crise política e independência.",
+    "question": {
+      "topic": "Crise de 1383-1385",
+      "type": "short_answer",
+      "content": "Explica a relação entre a crise de sucessão de 1383-1385 e a afirmação da independência portuguesa.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A crise de 1383-1385 colocou em risco a autonomia de Portugal face a Castela, e a vitória de D. João I e de Aljubarrota consolidou a independência portuguesa."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "analyze",
+      "difficultyLevel": 4
+    }
+  },
+  {
+    "id": 9,
+    "description": "Questão argumentativa que pede tomada de posição fundamentada.",
+    "question": {
+      "topic": "25 de Abril de 1974",
+      "type": "open_ended",
+      "content": "Na tua opinião, foi mais decisivo para o 25 de Abril o desgaste da Guerra Colonial ou a falta de liberdade política? Defende a tua posição com argumentos.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Uma resposta válida defende uma das duas causas como mais decisiva, apresentando argumentos históricos coerentes, por exemplo o desgaste militar e económico da guerra ou a repressão política do regime."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "evaluate",
+      "difficultyLevel": 4
+    }
+  },
+  {
+    "id": 10,
+    "description": "Produção original orientada para um público específico.",
+    "question": {
+      "topic": "Descobrimentos Portugueses",
+      "type": "open_ended",
+      "content": "Imagina que tens de criar um pequeno roteiro de visita para um museu sobre os Descobrimentos Portugueses dirigido a colegas do 8.º ano. Propõe três paragens e explica o objetivo de cada uma.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Uma boa resposta cria um roteiro original com três paragens, como navegação, rotas marítimas e contactos culturais, explicando o objetivo pedagógico de cada uma."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "create",
+      "difficultyLevel": 5
+    }
+  },
+  {
+    "id": 11,
+    "description": "Verdadeiro ou falso sobre cronologia política recente de Portugal.",
+    "question": {
+      "topic": "Implantação da República",
+      "type": "true_false",
+      "content": "Indica se a afirmação é verdadeira ou falsa: a monarquia em Portugal terminou em 1910 com a implantação da República.",
+      "answer": {
+        "correctOption": true
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "remember",
+      "difficultyLevel": 1
+    }
+  },
+  {
+    "id": 12,
+    "description": "Escolha múltipla para distinguir características do Paleolítico e do Neolítico.",
+    "question": {
+      "topic": "Pré-História",
+      "type": "multiple_choice",
+      "content": "Qual das opções apresenta uma característica típica do Neolítico?",
+      "answer": {
+        "options": [
+          {
+            "id": "A",
+            "text": "Nomadismo e caça como atividades exclusivas."
+          },
+          {
+            "id": "B",
+            "text": "Uso da escrita para registar leis."
+          },
+          {
+            "id": "C",
+            "text": "Sedentarização e desenvolvimento da agricultura."
+          },
+          {
+            "id": "D",
+            "text": "Predomínio de ferramentas de ferro."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "understand",
+      "difficultyLevel": 2
+    }
+  },
+  {
+    "id": 13,
+    "description": "Aplicação de noção de fonte histórica a um caso concreto.",
+    "question": {
+      "topic": "Trabalho do Historiador",
+      "type": "short_answer",
+      "content": "Um historiador encontra moedas romanas, restos de cerâmica e inscrições numa antiga povoação. Aplica a noção de fonte histórica para explicar como esses vestígios podem ser usados.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Esses vestígios são fontes históricas materiais que permitem ao historiador obter informação sobre a presença romana, os hábitos de vida, a economia e a cultura dessa povoação."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "apply",
+      "difficultyLevel": 3
+    }
+  },
+  {
+    "id": 14,
+    "description": "Análise comparativa entre duas formas de organização política.",
+    "question": {
+      "topic": "Grécia Antiga",
+      "type": "open_ended",
+      "content": "Compara a democracia ateniense com formas de governo não democráticas que existiram noutras cidades-estado gregas.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A resposta deve mostrar que Atenas tinha participação política de cidadãos na assembleia, enquanto noutras pólis o poder podia estar concentrado em aristocracias, oligarquias ou tiranos."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "analyze",
+      "difficultyLevel": 4
+    }
+  },
+  {
+    "id": 15,
+    "description": "Juízo crítico sobre impacto histórico com necessidade de fundamentação.",
+    "question": {
+      "topic": "Renascimento",
+      "type": "open_ended",
+      "content": "Consideras que o Renascimento representou uma rutura total com a Idade Média? Justifica a tua resposta.",
+      "answer": {
+        "exampleOfCorrectAnswer": "Uma boa resposta defende uma posição equilibrada, reconhecendo novidades do Renascimento mas também continuidades com a Idade Média, com argumentos históricos."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "evaluate",
+      "difficultyLevel": 4
+    }
+  },
+  {
+    "id": 16,
+    "description": "Criação de proposta de atividade histórica com estrutura própria.",
+    "question": {
+      "topic": "Expansão Marítima Portuguesa",
+      "type": "open_ended",
+      "content": "Cria uma proposta de atividade de grupo para explicar aos teus colegas as motivações da expansão marítima portuguesa.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A resposta deve propor uma atividade original, por exemplo divisão de papéis, análise de mapas e apresentação final, mostrando como cada parte ajuda a explicar motivações económicas, religiosas e políticas."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "create",
+      "difficultyLevel": 5
+    }
+  },
+  {
+    "id": 17,
+    "description": "Questão factual simples sobre um marco do Estado Novo.",
+    "question": {
+      "topic": "Estado Novo",
+      "type": "multiple_choice",
+      "content": "Em que ano começou o Estado Novo em Portugal?",
+      "answer": {
+        "options": [
+          {
+            "id": "A",
+            "text": "1910"
+          },
+          {
+            "id": "B",
+            "text": "1926"
+          },
+          {
+            "id": "C",
+            "text": "1933"
+          },
+          {
+            "id": "D",
+            "text": "1974"
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "remember",
+      "difficultyLevel": 1
+    }
+  },
+  {
+    "id": 18,
+    "description": "Explicação curta de causa histórica com necessidade de encadeamento simples.",
+    "question": {
+      "topic": "Primeira Guerra Mundial",
+      "type": "short_answer",
+      "content": "Explica por que motivo o sistema de alianças contribuiu para o alargamento da Primeira Guerra Mundial.",
+      "answer": {
+        "exampleOfCorrectAnswer": "O sistema de alianças fez com que o conflito entre alguns países envolvesse rapidamente os seus aliados, transformando uma crise localizada numa guerra de grande escala."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "understand",
+      "difficultyLevel": 3
+    }
+  },
+  {
+    "id": 19,
+    "description": "Aplicação de conhecimento económico a um cenário da crise de 1929.",
+    "question": {
+      "topic": "Crise de 1929",
+      "type": "multiple_choice",
+      "content": "Uma fábrica despede muitos trabalhadores porque as vendas caíram após a quebra da bolsa. Que consequência da crise de 1929 está aqui representada?",
+      "answer": {
+        "options": [
+          {
+            "id": "A",
+            "text": "Aumento do desemprego"
+          },
+          {
+            "id": "B",
+            "text": "Fim imediato das democracias europeias"
+          },
+          {
+            "id": "C",
+            "text": "Expansão do comércio internacional"
+          },
+          {
+            "id": "D",
+            "text": "Desaparecimento dos bancos centrais"
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "apply",
+      "difficultyLevel": 3
+    }
+  },
+  {
+    "id": 20,
+    "description": "Análise de causalidade múltipla numa revolução liberal.",
+    "question": {
+      "topic": "Revolução Liberal de 1820",
+      "type": "open_ended",
+      "content": "Analisa de que modo a permanência da corte no Brasil e a influência das ideias liberais ajudaram a desencadear a Revolução Liberal de 1820.",
+      "answer": {
+        "exampleOfCorrectAnswer": "A resposta deve relacionar o descontentamento com a ausência do centro político do reino e com a circulação de ideias liberais favoráveis a uma constituição e a limites ao poder absoluto."
+      },
+      "source": "evaluation-dataset"
+    },
+    "expected": {
+      "bloomLevel": "analyze",
+      "difficultyLevel": 4
+    }
+  }
+]

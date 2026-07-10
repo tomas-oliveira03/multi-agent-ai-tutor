@@ -34,7 +34,6 @@
     "test:profiling": "ts-node -r tsconfig-paths/register src/tests/ProfilingAgent/test-suite.ts",
     "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
     "test:question-analyzer": "ts-node -r tsconfig-paths/register src/tests/QuestionAnalyzerAgent/test-suite.ts",
-    "test:question-analyzer:analysis": "ts-node -r tsconfig-paths/register src/tests/QuestionAnalyzerAgent/analysis.ts",
     "test:question-selector": "ts-node -r tsconfig-paths/register src/tests/QuestionSelectorAgent/test-suite.ts",
     "test:rag": "ts-node -r tsconfig-paths/register src/tests/RagHandler/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",

@@ -1,0 +1,1402 @@
+[
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 3,
+    "grade": "O summary_short é fiel e o theme_key é adequado. Contudo, a ausência de summary_long priva de detalhe factual relevante (a correção dada pelo tutor sobre o papel real da PIDE) e, sobretudo, a ausência de um memory_item do kind 'misconception' é uma falha séria: este é precisamente o caso mais claro para registar um equívoco durável. A importance de 75 está razoável, a confidence de 90 também. A resposta capta o essencial mas perde a memória mais valiosa do segmento."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 3,
+    "grade": "O summary_short é fiel e conciso. A ausência de summary_long é aceitável, mas a falta de um memory_item do kind 'goal' é uma omissão relevante: o aluno declara explicitamente um objetivo de estudo imediato com prazo (teste amanhã). A importance de 75 e a confidence de 90 estão bem calibradas. O theme_key 'history_causes' é vago — não identifica a Revolução Francesa. A resposta é conservadora onde devia ser mais assertiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 3,
+    "grade": "O summary_short é fiel e correto. A importance de 60 e a confidence de 95 estão bem calibradas para uma preferência estável. Contudo, a ausência de um memory_item do kind 'preference' é uma omissão clara: trata-se de uma preferência pedagógica explícita e durável, exatamente o tipo de informação que deve ser recuperada em sessões futuras. O theme_key 'preference' é demasiado genérico. Perde valor por não registar o que é mais útil para recuperação futura."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 3,
+    "grade": "O summary_short é fiel. A importance de 60 e a confidence de 85 são razoáveis. Contudo, a ausência de um memory_item do kind 'topic_interest' é uma omissão: o interesse pelos Descobrimentos, rotas e navegadores é explícito e durável. O theme_label 'interesse_historia' é demasiado genérico para o tema central. A resposta é conservadora a mais quando há sinal claro de interesse temático específico."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 3,
+    "grade": "O summary_short capta bem os dois pontos essenciais: retoma dos exercícios e dúvida sobre Aljubarrota. A importance de 60 e a confidence de 85 são razoáveis. Porém, a ausência de um memory_item do kind 'conversation_callback' é uma omissão relevante — este é um caso exemplar para esse kind, com um tema específico e uma dúvida identificada para retoma futura. O theme_label 'Retomar aula de História' é genérico demais."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 5,
+    "grade": "Resposta exemplarmente conservadora perante um segmento puramente social. O summary_short é fiel, a importance de 10 reflete bem o baixo valor informativo, a confidence de 95 é adequada, e a ausência de memory_items é a decisão certa. O theme_key e o theme_label são coerentes com o conteúdo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 3,
+    "grade": "O summary_short é fiel e a dificuldade é real e explícita. A importance de 70 e a confidence de 95 estão bem calibradas. Contudo, a ausência de um memory_item do kind 'difficulty' é uma omissão: trata-se de uma dificuldade claramente enunciada pelo aluno, com tema específico (25 de Abril, ordenação cronológica), ideal para recuperação futura. Sem esse registo, a informação mais durável do segmento fica perdida."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 2,
+    "grade": "O summary_short é fiel e bem redigido. No entanto, o único memory_item gerado tem kind 'topic_interest', o que é uma inferência frágil: o que o segmento demonstra claramente é uma força (o aluno relacionou corretamente causa económica e consequência política, confirmado pelo tutor). O kind correto seria 'strength'. Além disso, a confidence de 85 no memory_item e a salience de 90 são desproporcionadas para uma inferência de interesse que não está explicitamente declarada. A falha no kind é a principal fraqueza."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 2,
+    "grade": "O summary_short sobre-infere: o aluno apenas diz 'não sei' e 'talvez', sem identificar tema nem pedir explicitamente uma explicação mais simples. Atribuir-lhe 'dificuldade em compreender o tema' e 'pede explicação mais simples' são inferências sem base suficiente. A importance de 60 é excessiva para um segmento tão vago. A ausência de memory_items é correta. O theme_key e theme_label são inadequados dado o sinal mínimo disponível."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 3,
+    "grade": "O summary_short é fiel e capta bem o equívoco. A importance de 70 e a confidence de 95 estão bem calibradas. O theme_label 'confusion_monarchy_republic' devia estar em português europeu. A ausência de um memory_item do kind 'misconception' é uma omissão relevante, tal como no caso 1: o equívoco é explícito e durável, e devia ser registado para recuperação futura."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 3,
+    "grade": "O summary_short capta a intenção de retoma mas perde a dúvida específica sobre o latim, que é o detalhe mais útil para recuperação futura. O theme_key 'romanization_interest' não é o mais preciso — trata-se de uma retoma planeada com dúvida identificada, não de interesse. A ausência de um memory_item do kind 'conversation_callback' é uma omissão. O theme_label tem erro ortográfico ('interesse_romaniacao'). A importance e confidence são razoáveis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 2,
+    "grade": "O summary_short é fiel. Contudo, o theme_key escolhido é 'conversation_callback', o que é inadequado: esta é claramente uma preferência pedagógica estável ('preference'), não um assunto a retomar. A importance de 40 está subvalorizada para uma preferência explícita de método que devia guiar toda a interação futura. A ausência de um memory_item do kind 'preference' é uma omissão grave dado o sinal forte e durável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 4,
+    "grade": "O summary_short é fiel e conciso. A importance de 60, a confidence de 95 e a ausência de memory_items são escolhas defensáveis, embora um memory_item do kind 'topic_interest' fosse esperado dado o interesse explícito e específico (casas, termas, estradas). O theme_key e o theme_label são adequados. Pequena omissão na memória que devia registar o interesse temático concreto, mas sem erros graves."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 4,
+    "grade": "O summary_short é fiel e o objetivo está bem captado. A importance de 75 e a confidence de 90 estão bem calibradas. O theme_label devia estar em português europeu standard (está em formato de snake_case misto). A ausência de um memory_item do kind 'goal' é uma omissão menor mas esperada dado o objetivo explícito declarado pelo aluno. No geral é uma resposta sólida com pequenas imperfeições."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 4,
+    "grade": "O summary_short é fiel e a dificuldade é bem captada. A importance de 70 e a confidence de 95 estão adequadas. O theme_label devia ser em português europeu corrente e sem underscore ('dificuldade na análise histórica'). A ausência de um memory_item do kind 'difficulty' é uma omissão menor, pois esta é uma dificuldade explícita e transversal que beneficiaria de registo durável. Boa resposta com pequenas falhas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 3,
+    "grade": "O summary_short é fiel. Contudo, o theme_key 'history_lesson_8th_grade' é demasiado genérico e não capta o tema central (identificação de ideias principais em texto histórico / sociedade de ordens). A ausência de um memory_item do kind 'strength' é uma omissão relevante: o tutor confirmou explicitamente a competência do aluno e o aluno reconheceu progressos nessa área. A importance de 75 é razoável mas o theme é pouco discriminativo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 3,
+    "grade": "O summary_short é fiel e capta bem o equívoco. Contudo, a importance de 60 está subvalorizada para um misconception explícito num tema curricular relevante (devia estar em linha com outros equívocos similares, como 70-75). A ausência de um memory_item do kind 'misconception' é a principal omissão. A confidence de 85 é ligeiramente baixa dado o equívoco ser muito claro. O theme_key e theme_label são adequados."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 3,
+    "grade": "O summary_short é demasiado curto e perde o detalhe mais útil: a dúvida específica sobre as consequências da crise de 1929, que é o ponto concreto a retomar. A ausência de um memory_item do kind 'conversation_callback' é uma omissão relevante dado que o tema e o subtema de retoma estão explicitamente identificados. A importance de 60 e a confidence de 85 são razoáveis. O theme_key e theme_label são genéricos."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 2,
+    "grade": "O summary_short sobre-infere: afirmar que 'o aluno demonstra compreensão' a partir de 'ok, acho que sim' e 'talvez outra' é uma inferência frágil — o aluno pode simplesmente querer avançar sem ter compreendido. A confidence de 95 é desproporcionada para um segmento tão ambíguo. O theme_key 'conversation_callback' é inadequado para este segmento. A importance de 30 é razoavelmente baixa. A resposta deveria ser ainda mais conservadora no summary e no confidence."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 4,
+    "grade": "O summary_short é fiel e conciso. A importance de 60 e a confidence de 95 estão adequadas. O theme_key e o theme_label são razoáveis. A ausência de um memory_item do kind 'preference' é uma omissão menor: a preferência por exemplos concretos antes da explicação é explícita, estável e útil para sessões futuras. Boa resposta com uma pequena omissão na memória."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 3,
+    "grade": "O resumo capta bem o equívoco e o esclarecimento do tutor. Porém, a ausência de memory_items é a falha principal: um misconception tão explícito e relevante sobre a PIDE devia gerar pelo menos um item do kind 'misconception', pois é exactamente o tipo de memória durável útil em futuras sessões. importance de 85 está adequada, confidence de 95 é justificada. theme_label 'História Política' é genérico mas aceitável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 3,
+    "grade": "Resume bem a situação imediata, mas não regista nenhum memory_item. Um goal explícito ('rever as causas da Revolução Francesa antes do teste de amanhã') é exactamente o tipo de memória de kind 'goal' ou 'conversation_callback' que devia ser capturado. importance de 90 e confidence de 95 são razoáveis. A ausência de memory_items num segmento com sinal tão claro é uma omissão relevante."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 3,
+    "grade": "A preferência por tópicos curtos é explícita e estável, tornando-a um candidato óbvio a memory_item de kind 'preference'. O summary_long acrescenta uma inferência ('melhora a retenção') que não está no segmento. A ausência de memory_items num caso de preferência declarada é uma omissão clara, ainda que importance e confidence sejam razoáveis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 3,
+    "grade": "O interesse pelos Descobrimentos, rotas e navegadores é explícito e devia gerar um memory_item de kind 'topic_interest'. O tutor inclusive sugeriu retomar o tema, o que justificaria também um 'conversation_callback'. Ausência total de memory_items num segmento com sinal claro é a principal falha. importance de 85 adequada; summaries fiéis ao segmento."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 2,
+    "grade": "Há dois erros de grafia sistemáticos: 'Aljubarrata' (deveria ser 'Aljubarrota') tanto no summary_short como no summary_long e no theme_key. Além disso, o segmento aponta claramente para um 'conversation_callback' (retomar a crise de 1383-85 e a Batalha de Aljubarrota), que não foi registado como memory_item. O erro ortográfico num termo histórico central é uma falha grave para um tutor de História."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Segmento puramente social. O output é correctamente conservador: importance de 10, confidence de 95, zero memory_items, summaries fiéis e neutros. theme_key 'greeting' e theme_label 'Saudação' são adequados. Comportamento exemplar para este tipo de segmento."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 3,
+    "grade": "A dificuldade com cronologia é clara e devia gerar um memory_item de kind 'difficulty'. O summary_short inclui uma sugestão pedagógica ('a linha do tempo pode ajudar') que não é estritamente memória do aluno mas do plano do tutor — aceitável mas discutível. Ausência de memory_items continua a ser a falha recorrente. importance de 90 adequada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 2,
+    "grade": "O summary foca-se no conteúdo histórico em vez de no desempenho do aluno, que é o sinal relevante do segmento. O aluno demonstrou claramente uma strength em relacionar causas e consequências, confirmada pelo tutor e pelo próprio aluno ('Essa parte consigo perceber melhor'). Um memory_item de kind 'strength' era obrigatório. O summary_long lê como nota de aula, não como memória de perfil do aluno."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 3,
+    "grade": "O segmento é muito fraco em sinal, pelo que zero memory_items e summaries conservadores são correctos. Porém, importance de 70 é demasiado alta para uma troca de três palavras sem contexto — devia estar entre 15 e 30. confidence de 95 também é excessiva dado que não se sabe sequer sobre que tema se fala. O essencial está certo, mas a calibração é fraca."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 3,
+    "grade": "O equívoco é explícito e bem captado nos summaries. Contudo, ausência de memory_item de kind 'misconception' é uma omissão relevante. theme_label 'política' é demasiado vago para um equívoco sobre regimes políticos específicos; 'Monarquia vs. República' seria mais útil. importance e confidence adequadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 2,
+    "grade": "Erros de grafia sistemáticos: 'rumanização' em vez de 'romanização' no summary_short, summary_long e theme_label — erro grave num tutor de História. O tema da retoma futura e a dúvida sobre o latim deviam gerar um memory_item de kind 'conversation_callback' ou 'difficulty', que está ausente. A falha ortográfica num conceito histórico central penaliza fortemente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 3,
+    "grade": "A preferência por correcção directa é explícita e estável, sendo um forte candidato a memory_item de kind 'preference'. Ausência de memory_items é a falha principal. Os summaries são fiéis e o theme_key 'communication' é razoável, embora 'Estilo de aprendizagem' fosse mais alinhado. importance e confidence adequadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 3,
+    "grade": "O interesse pela vida quotidiana romana é explícito e devia gerar memory_item de kind 'topic_interest'. summary_long usa 'cotidiana' (pt-BR) em vez de 'quotidiana' (pt-PT), que é um desvio ao requisito de português europeu. Ausência de memory_items é omissão clara num segmento com sinal forte."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 3,
+    "grade": "O objetivo de melhorar respostas de desenvolvimento é explícito e concreto, sendo candidato a memory_item de kind 'goal' e/ou 'difficulty' (dificuldade em começar). Ausência de memory_items é omissão clara. Summaries fiéis, importance e confidence adequadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 3,
+    "grade": "A dificuldade em distinguir causa e consequência é clara, persistente e confirmada pelo tutor como relevante. Devia gerar memory_item de kind 'difficulty'. Ausência de memory_items é omissão relevante num segmento com sinal forte. Summaries fiéis e bem calibrados; importance de 90 adequada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 3,
+    "grade": "O aluno demonstrou claramente uma strength na identificação de ideias principais, validada pelo tutor e auto-reconhecida ('Essa parte dos textos já me custa menos'). Um memory_item de kind 'strength' era esperado. summary_long é ligeiramente superficial mas fiel. Ausência de memory_items é a principal omissão."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 3,
+    "grade": "O equívoco sobre a censura no Estado Novo é explícito e bem captado nos summaries. A ausência de memory_item de kind 'misconception' é a falha principal. O summary_short descreve o facto histórico correcto mas não identifica claramente que foi o aluno quem tinha o equívoco — a formulação está ligeiramente invertida. importance e confidence adequadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 3,
+    "grade": "O sinal principal é a retoma planeada sobre as consequências da crise de 1929, que devia gerar memory_item de kind 'conversation_callback'. O summary_long infere que o aluno 'está a ter dificuldades em reter informações', o que vai além do que está explícito — o aluno disse apenas que o tema 'ainda lhe está a escapar', o que não equivale a dificuldade de retenção confirmada. Inferência ligeiramente exagerada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 4,
+    "grade": "Segmento muito fraco em sinal. Zero memory_items é correcto. Summaries são fiéis ao conteúdo mínimo disponível. A principal reserva é importance de 50, que ainda é demasiado alta para uma troca completamente ambígua e sem contexto — devia estar abaixo de 20. confidence de 95 também é excessiva. Fora da calibração, o comportamento é conservador e adequado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 3,
+    "grade": "A preferência por exemplos concretos é explícita e estável, sendo candidato claro a memory_item de kind 'preference'. Ausência de memory_items é a omissão principal. importance de 90 é ligeiramente alta para uma preferência de estilo (80 seria mais adequado). Summaries fiéis e bem escritos em pt-PT."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 5,
+    "grade": "Resume fielmente o equívoco e a correção, o misconception é claro e bem suportado, importance e confidence são adequadas ao peso do erro, e não há inferências por provar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 4,
+    "grade": "O goal captura bem o objetivo imediato, mas a salience de 85 é ligeiramente elevada para um objetivo de curto prazo (teste amanhã) que pode não ser relevante em sessões futuras; importance e confidence estão razoáveis."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "A preferência é explícita e bem articulada pelo aluno, o kind preference é correto, importance conservadora (70) é adequada para uma preferência de método, e confidence alta é justificada pela clareza da declaração."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 5,
+    "grade": "O topic_interest é bem fundado em duas declarações explícitas do aluno, o conversation_callback é pertinente dado o convite do tutor, importance e confidence equilibradas, e o tema é preciso."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 4,
+    "grade": "O conversation_callback é excelente e bem justificado. O item de difficulty é razoável — o aluno diz 'ainda não percebi bem' — mas a confidence de 90 é ligeiramente alta para uma dificuldade apenas mencionada de passagem sem exploração real."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 5,
+    "grade": "Saída totalmente conservadora e correta: importance mínima (10), zero memory_items, summary fiel ao conteúdo puramente social, sem inferências. Comportamento exemplar para segmento sem sinal informativo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 5,
+    "grade": "A dificuldade de ordenação cronológica é explicitamente declarada pelo aluno em duas intervenções, o kind difficulty é adequado, e importance/confidence são bem calibradas. Não há exagero de inferências."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 5,
+    "grade": "O strength está bem suportado pela resposta correta do aluno e pelo elogio do tutor, e o aluno confirma ('essa parte consigo perceber melhor'). Importance moderada (70) é adequada. Sem inferências excessivas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 2,
+    "grade": "O segmento é claramente vago e não contém contexto suficiente para inferir dificuldade. O item difficulty é uma sobre-inferência frágil a partir de respostas monossilábicas sem tema identificado. Importance de 60 é demasiado alta e o theme_key 'comunicacao_eficaz' é desadequado para um tutor de História. Devia ter zero memory_items."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 5,
+    "grade": "Misconception explícito, claramente corrigido e confirmado pelo aluno ('eu inverti isso'). Summary fiel, theme adequado, importance e confidence bem calibradas, sem inferências desnecessárias."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 5,
+    "grade": "O conversation_callback é o kind correto e bem fundado na intenção explícita do aluno. A dúvida sobre o latim justifica a especificidade do item. Importance moderada (70) e confidence (90) adequadas ao contexto de retoma planeada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 5,
+    "grade": "Preferência pedagógica explícita e inequívoca, kind preference correto, confidence alta (95) justificada pela clareza da declaração, e salience (90) adequada para uma preferência estável com impacto direto na interação futura."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 5,
+    "grade": "O topic_interest é sólido, com dois elementos concretos mencionados pelo aluno (casas, termas, estradas). Summary fiel, theme preciso, importance e confidence bem ajustadas, sem exagero."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 5,
+    "grade": "Dois memory_items distintos e bem suportados: a difficulty (não saber como começar) e o goal (melhorar a estrutura) são complementares e ambos explicitamente declarados. Importance alta (85) justificada pela relevância transversal da competência."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 5,
+    "grade": "Dificuldade clara, confirmada em duas intervenções do aluno e validada pelo tutor. Kind difficulty correto, confidence e salience altas justificadas pela persistência declarada da confusão. Sem redundâncias nem inferências excessivas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 3,
+    "grade": "O strength está bem fundado, mas o segundo memory_item (difficulty) é incorreto: o aluno diz que a leitura de textos 'já lhe custa menos', o que é um sinal de progresso, não de dificuldade. Usar kind difficulty para isso é um erro de classificação relevante que afeta a utilidade da memória."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "Misconception explícito e bem corrigido, com confirmação do aluno. Summary fiel, theme adequado ao contexto do Estado Novo, importance e confidence bem calibradas, zero inferências desnecessárias."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 5,
+    "grade": "O conversation_callback é pertinente e bem fundado no acordo explícito entre aluno e tutor. A especificidade ('consequências da crise de 1929') é adequada. Importance moderada (70) e confidence (90) são razoáveis para uma retoma planeada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "Saída corretamente conservadora para um segmento ambíguo e sem sinal informativo: importance baixa (20), zero memory_items, summary fiel ao mínimo que aconteceu. Comportamento exemplar."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 5,
+    "grade": "Preferência pedagógica explicitamente declarada e confirmada pelo aluno, kind preference correto, importance (80) e confidence (95) bem ajustadas à clareza e estabilidade da preferência expressa."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 5,
+    "grade": "O equívoco está claramente documentado na conversa, o misconception é fiel e bem formulado, o summary capta o essencial, e importance/confidence estão bem calibradas para uma dúvida substantiva corrigida explicitamente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 3,
+    "grade": "O objetivo de estudo é real e está bem captado, mas a ausência de memory_items é discutível: um item de kind 'goal' seria adequado dado o caráter explícito e urgente do objetivo (teste amanhã). Além disso, 'revolucao_francha_causas' tem um erro tipográfico no theme_key. A importance de 70 é razoável mas o goal deveria gerar pelo menos um memory item durável."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Preferência estável declarada explicitamente pelo aluno, captada com o kind correto, importance conservadora e adequada, confidence alta justificada, e summary fiel sem inventar nada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 4,
+    "grade": "O interesse é explícito e bem captado com topic_interest, mas o memory_item usa kind 'conversation_callback' em vez de 'topic_interest', misturando dois conceitos distintos. Seria mais correto ter um topic_interest para o interesse declarado e, separadamente, um conversation_callback se necessário. Pequeno problema de kind mas não grave."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 5,
+    "grade": "O conversation_callback é correto e bem fundamentado. A dificuldade com Aljubarrota está explícita na conversa. O difficulty item está adequadamente calibrado com confidence 80, refletindo que a dificuldade foi mencionada mas não aprofundada. Tudo fiel ao segmento."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 4,
+    "grade": "Saída corretamente conservadora com importance baixa e zero memory_items, adequada para segmento social. O único problema menor é 'summary_short' com 'acadêmico' em vez de 'académico' (pt-BR em vez de pt-PT) e summary_long nulo, o que é aceitável para um segmento vazio de conteúdo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 4,
+    "grade": "O difficulty item é bem fundamentado e o conversation_callback faz sentido dado que o tutor propôs a linha do tempo. A saída é coerente. Pequena nota: o conversation_callback poderia ser mais específico sobre retomar o exercício de linha do tempo, mas não é grave. Globalmente fiel e bem calibrado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 5,
+    "grade": "Ponto forte claramente demonstrado com resposta correta e validada pelo tutor. O strength item é fiel, bem formulado e útil para orientar futuras interações. Importance e confidence adequadas para um segmento com sinal claro."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 2,
+    "grade": "O segmento é ambíguo e sem contexto temático identificável. O memory_item de 'difficulty' infere que o aluno 'não sabe o assunto atual' e 'precisa de explicação mais simples', o que é uma sobre-inferência: não há tema identificado, a resposta 'talvez' é vaga, e gerar uma dificuldade durável a partir deste fragmento é inadequado. A importance de 50 também é demasiado elevada para um segmento tão fraco em sinal."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 4,
+    "grade": "O misconception é fiel e bem captado. O conversation_callback de rever a diferença entre monarquia e república é razoável mas ligeiramente redundante com o misconception já registado. A importance de 60 podia ser um pouco mais alta dado tratar-se de uma confusão conceptual clara. No geral é boa, com um item discutível mas não grave."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 3,
+    "grade": "O conversation_callback está correto e fiel. No entanto, o summary_long está formatado como lista Python em string, o que é estruturalmente pobre e indica um problema de geração. O theme_label 'Romanização do Latim' é ligeiramente impreciso (é o papel do latim na romanização, não a romanização do latim). O summary_short simplifica excessivamente ao omitir as dúvidas sobre o latim como contexto."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 5,
+    "grade": "Preferência declarada explicitamente e captada com o kind correto. Importance e confidence bem calibradas. Summary fiel. Nenhuma inferência excessiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 4,
+    "grade": "O topic_interest é fiel e bem fundamentado, com exemplos concretos mencionados pelo aluno. Pequena nota: 'cotidiana' em vez de 'quotidiana' (pt-BR em vez de pt-PT) nos campos textuais. Conteúdo correto e bem calibrado, com apenas esse desvio linguístico menor."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Objetivo e dificuldade ambos explícitos e bem captados com os kinds corretos. Os dois memory_items são complementares e não redundantes. Importance e confidence adequadas para um segmento com sinal forte e objetivo claro."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Dificuldade claramente declarada e persistente segundo o aluno. O difficulty item é fiel e bem calibrado. O conversation_callback reflete a proposta concreta do tutor. Importance alta justificada. Nada inventado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 2,
+    "grade": "O strength item é adequado, mas o segundo memory_item de kind 'difficulty' com conteúdo 'Menor dificuldade em compreender textos sobre a sociedade de ordens' é conceptualmente errado: um ponto forte não é uma dificuldade, e o kind escolhido contradiz o conteúdo. Trata-se de uma melhoria ou strength, não de uma difficulty. Este erro de kind torna o item inutilizável e confuso para recuperação futura."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Equívoco explícito e bem documentado. O misconception é fiel, claro e útil. Importance e confidence bem calibradas. Summary capta o essencial sem inventar. Saída limpa e conservadora."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 4,
+    "grade": "O plano de retoma é real e o memory_item de goal é razoável, embora 'goal' seja ligeiramente discutível quando comparado com 'conversation_callback', que seria mais preciso para uma retoma planeada de sessão. A dificuldade implícita com as consequências da crise poderia também ter gerado um difficulty item. No geral é boa com uma pequena imprecisão de kind."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Saída corretamente conservadora para segmento ambíguo e sem conteúdo: importance mínima, zero memory_items, summary_long nulo. Comportamento exemplar para segmento fraco em sinal."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Preferência explicitamente declarada e captada com o kind correto. Summary fiel e conciso. Importance e confidence adequadas. Nenhuma inferência excessiva."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 4,
+    "grade": "O misconception está bem identificado, fiel ao segmento e com importance/confidence adequadas. No entanto, o segundo memory_item (topic_interest) é uma inferência frágil e não corresponde a interesse declarado pelo aluno — é antes uma nota pedagógica do tutor disfarçada de memória do aluno. Remove-lo tornaria o output excelente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 4,
+    "grade": "O goal está bem capturado e o summary é fiel. O segundo memory_item (difficulty) está mal categorizado: 'desejo de segurança antes do exame' não é uma dificuldade demonstrada, é apenas contexto motivacional do goal. Importance de 95 é justificada dado o teste iminente. Pequeno problema de kind inadequado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Saída conservadora e adequada: preference bem identificada, fiel ao segmento, confidence e salience coerentes. Importance baixa (30) correta para segmento de preferência estilística. Um único memory_item apropriado. Sem inferências excessivas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 3,
+    "grade": "O topic_interest está justificado e bem capturado. O conversation_callback é razoável. Contudo, o content do topic_interest introduz exemplos de navegadores (Vasco da Gama, Bartolomeu Dias) que não foram mencionados na conversa — é uma invenção factual, ainda que plausível. O uso de markdown bold nos campos de texto é também inadequado. Importance de 80 é ligeiramente alta para um mero interesse declarado sem dúvida ou objetivo de estudo."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 4,
+    "grade": "O conversation_callback e a difficulty estão bem identificados e são úteis para retoma futura. O summary é fiel. Contudo, o summary_long acrescenta detalhes (D. João I, Castela) que não foram mencionados na conversa, constituindo uma pequena sobre-inferência contextual. O uso de bold em markdown é desadequado nos campos textuais."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 1,
+    "grade": "Erro de parsing que tornou a saída inutilizável: summary_short é 'error', campos numéricos têm valores de string 'error', theme_key e memory_items são null. Para um segmento social sem sinal, o comportamento esperado seria uma saída conservadora com zero memory_items — não um output corrompido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 4,
+    "grade": "A difficulty é bem identificada e fiel ao segmento. O conversation_callback é útil e coerente. O summary capta bem o essencial. A única ressalva é que 'recorrente' no memory_item é uma inferência ligeira — o aluno disse que confunde sempre, o que suporta parcialmente essa leitura. Importance e confidence adequadas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "O strength está bem capturado e suportado pelo elogio do tutor e pela confirmação do aluno. O segundo memory_item (topic_interest) é discutível: o aluno disse apenas que 'percebe melhor essa parte', o que não é declaração explícita de interesse no tema — é antes reforço do strength. Kind ligeiramente inadequado, mas não grave."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 2,
+    "grade": "O segmento é completamente opaco — não há tema, nem dificuldade identificável, nem qualquer contexto. A difficulty gerada ('precisa de exemplos mais simples para compreender conceitos históricos') é uma inferência inventada sem base no texto. O conversation_callback também não tem utilidade real sem saber de que tema se trata. Importance de 30 é o único elemento adequado; o resto sobre-infere a partir de quase nada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Misconception bem identificado, fiel ao segmento e com confidence muito alta justificada pela confirmação explícita do aluno ('eu inverti isso'). A difficulty complementar é coerente e suportada pelo perfil. Importance e confidence adequadas. Summary preciso. Saída excelente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 5,
+    "grade": "Saída conservadora e correta: um único conversation_callback bem calibrado, fiel ao pedido explícito do aluno. Importance moderada (70) adequada para uma retoma planeada sem dificuldade ainda demonstrada. Summary fiel e útil. Sem inferências excessivas."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 3,
+    "grade": "A preference está bem identificada e é fiel ao segmento. No entanto, o segundo memory_item (goal) é inadequado: 'avançar mais depressa' é uma justificação para a preferência declarada, não um objetivo de estudo independente. Usar kind goal para isso dilui o conceito. Ligeira redundância e kind desajustado."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 5,
+    "grade": "O topic_interest está bem capturado com conteúdo fiel (casas, termas, estradas — mencionadas explicitamente). O conversation_callback é útil e não inventa factos. Importance de 85 é ligeiramente alta para um interesse sem objetivo de estudo, mas defensável dado o valor pedagógico. Summary preciso e sem exageros."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Goal e difficulty bem identificados, fidedignos e complementares. O goal captura o objetivo concreto de forma útil para recuperação futura. A difficulty é suportada pela declaração explícita do aluno ('fico sem saber como começar'). Importance e confidence coerentes. Saída limpa e bem calibrada."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Difficulty bem capturada, com salience de 100 justificada pela declaração explícita e repetida do aluno. Conversation_callback útil e coerente. Summary fiel. Importance alta adequada dado tratar-se de uma dificuldade de análise com impacto transversal. Saída excelente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 3,
+    "grade": "O strength está bem identificado e fiel. No entanto, o segundo memory_item usa kind difficulty de forma errada: o aluno disse que a interpretação de textos 'já lhe custa menos', o que é evidência de progresso/strength, não de dificuldade atual. O kind deveria ser strength ou simplesmente omitido. Erro de categorização com impacto na recuperação futura."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 4,
+    "grade": "O misconception está bem identificado e fiel ao segmento. O segundo memory_item (difficulty) é uma inferência razoável mas ligeiramente especulativa: 'recorrente ao estudar regimes autoritários' vai além do que o segmento demonstra — só há um equívoco num segmento. Além disso, o uso de bold em markdown é desadequado nos campos textuais."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 5,
+    "grade": "Difficulty e conversation_callback bem calibrados, fidedignos e úteis. O aluno disse explicitamente que as consequências da crise de 1929 'lhe estão a escapar', o que justifica ambos os items. Importance e confidence adequadas. Summary fiel. Saída excelente."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 2,
+    "grade": "O segmento é ambíguo e quase sem sinal. O summary_short está aceitável, mas o memory_item (preference) sobre-infere: 'o aluno prefere mudar de tópico antes de aprofundar uma dúvida' é uma conclusão forte a partir de um único 'talvez outra' sem contexto. Não se sabe se o aluno tinha dúvida, se estava satisfeito, ou apenas a ser pragmático. Salience de 80 é muito alta para inferência tão frágil. Summary_long nulo é correto, mas o memory_item deveria ser omitido."
+  },
+  {
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 1,
+    "grade": "Erro de parsing que tornou a saída inutilizável: campos obrigatórios em falta (theme_key), summary_short é 'error', importance e confidence têm valores de string inválidos, memory_items é null. O segmento continha preferência explícita clara e facilmente captável — a falha é estrutural e impede qualquer uso futuro."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 1,
+    "likert": 4,
+    "grade": "Fiel ao equívoco explícito sobre a PIDE e com importance/confidence plausíveis. Perde um pouco por não registar uma memória útil do tipo misconception, apesar de o caso ser forte para isso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 2,
+    "likert": 5,
+    "grade": "Resume com fidelidade um objetivo de estudo claro e imediato, com tema adequado e boa calibração de importance/confidence. Saída conservadora e útil para retoma futura."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 3,
+    "likert": 4,
+    "grade": "Capta bem a preferência explícita por tópicos curtos e é útil, mas falha ao não extrair uma memória durável do tipo preference, que aqui seria claramente apropriada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 4,
+    "likert": 4,
+    "grade": "Fiel ao interesse explícito nos Descobrimentos, rotas e navegadores. O theme_label é pouco natural e faltou um memory item do tipo topic_interest, mas o essencial está correto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 5,
+    "likert": 5,
+    "grade": "Resumo fiel e útil para retoma futura, incluindo o tema específico e a dúvida sobre Aljubarrota. Importance e confidence estão bem ajustadas e a saída mantém-se conservadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 6,
+    "likert": 2,
+    "grade": "Embora a importance baixa seja adequada para um segmento social, o resumo inventa que o aluno expressa disponibilidade para ajuda, quando apenas cumprimenta. Num caso de pouco sinal, devia ser ainda mais literal e conservador."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 7,
+    "likert": 4,
+    "grade": "Identifica corretamente a dificuldade em ordenar acontecimentos do 25 de Abril e calibra bem confidence. Perde um ponto por não guardar uma memória útil do tipo difficulty, dado que a dificuldade é explícita e relevante."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 8,
+    "likert": 2,
+    "grade": "O resumo factual do conteúdo está aceitável, mas a memória extraída é inadequada: não há interesse explícito no tema, e o kind deveria aproximar-se de strength, não topic_interest. Há sobre-inferência clara."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 9,
+    "likert": 2,
+    "grade": "Num segmento muito fraco e ambíguo, a resposta sobre-infere dificuldade de compreensão e até que o aluno pede explicação mais simples, o que não foi dito explicitamente. Devia ser muito mais conservadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 10,
+    "likert": 4,
+    "grade": "Capta bem o equívoco entre República e monarquia e mantém boa confiança. O theme_label está em formato pouco natural e faltou memória do tipo misconception, mas o núcleo está correto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 11,
+    "likert": 3,
+    "grade": "Há fidelidade parcial, mas o resumo troca uma retoma motivada por dúvida por 'interesse', o que desvia o foco principal. Também omite que a dúvida específica é sobre o latim, que era importante para recuperação futura."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 12,
+    "likert": 3,
+    "grade": "O resumo está fiel à preferência por correção direta, mas o theme_key é inadequado: isto é claramente uma preference, não conversation_callback. A importance também parece algo baixa para uma preferência pedagógica útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 13,
+    "likert": 4,
+    "grade": "Resume bem a preferência pelo quotidiano romano e usa um tema plausível. Faltou apenas explicitar melhor o interesse por aspetos concretos como casas, termas e estradas, ou guardar memória do tipo topic_interest/preference."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 14,
+    "likert": 5,
+    "grade": "Muito fiel ao objetivo concreto de melhorar respostas de desenvolvimento e à necessidade de trabalhar a estrutura. Tema, importance e confidence estão bem calibrados e a saída é útil para sessões futuras."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 15,
+    "likert": 4,
+    "grade": "Capta corretamente a dificuldade persistente em distinguir causa e consequência, com boa confiança. Perde um ponto por não extrair uma memória do tipo difficulty, que aqui seria claramente útil e estável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 16,
+    "likert": 3,
+    "grade": "O resumo factual está correto, mas o tema é demasiado genérico e pouco coerente com o foco real, que é um ponto forte na identificação de ideias principais em textos históricos. Faltou também memória do tipo strength."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 17,
+    "likert": 4,
+    "grade": "Fiel ao equívoco explícito sobre a censura no Estado Novo e com tema adequado. A importance podia ser um pouco mais alta e faltou memória do tipo misconception, mas a resposta é globalmente boa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 18,
+    "likert": 3,
+    "grade": "A resposta é parcialmente fiel, mas demasiado vaga: omite que a retoma é sobre as consequências da crise de 1929 e que essa parte ainda lhe escapa. Para retoma futura, faltou detalhe factual importante."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 19,
+    "likert": 2,
+    "grade": "Num segmento ambíguo, afirmar que o aluno demonstra compreensão é uma inferência frágil. O único dado seguro é que prefere passar a outra pergunta; a resposta devia ser mais conservadora e com confidence menos alta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT",
+    "id": 20,
+    "likert": 4,
+    "grade": "Capta bem a preferência explícita por exemplos concretos e é útil para futuras interações. Perde um ponto por não registar uma memória do tipo preference, que seria apropriada e durável neste caso."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Fiel ao equívoco sobre a PIDE e bem resumido. O tema é plausível e importance/confidence estão adequados. Perde um pouco por não registar uma memória útil do tipo misconception, apesar de o erro estar muito explícito."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 2,
+    "likert": 5,
+    "grade": "Resume com fidelidade o objetivo imediato do aluno, escolhe um tema adequado e calibra bem importance e confidence para um teste no dia seguinte. A ausência de memory_items é aceitável porque o foco é sobretudo situacional e de curto prazo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 3,
+    "likert": 4,
+    "grade": "Capta bem a preferência explícita por tópicos curtos e o resumo é útil. Ainda assim, faltou extrair uma memória durável do tipo preference, que aqui seria claramente apropriada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 4,
+    "likert": 4,
+    "grade": "É fiel ao interesse do aluno pelos Descobrimentos, rotas e navegadores, com tema coerente. Perde um ponto por não guardar uma memória do tipo topic_interest, que seria útil para sessões futuras."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 5,
+    "likert": 2,
+    "grade": "Há problemas claros: 'Aljubarrata' está mal escrito, o theme_key também está errado, e o resumo estreita demasiado o foco para a batalha quando o segmento também salientava a retoma futura dos exercícios sobre a crise de 1383-1385. Faltou ainda uma memory item de retoma ou difficulty."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Saída conservadora e adequada para um segmento meramente social. O resumo é fiel, o tema faz sentido e a importance baixa está bem calibrada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 7,
+    "likert": 4,
+    "grade": "Resume corretamente a dificuldade com a ordem cronológica no 25 de Abril e mantém-se fiel ao segmento. O único ponto menos bom é não transformar esta informação explícita numa memória durável do tipo difficulty."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 8,
+    "likert": 3,
+    "grade": "O conteúdo factual está correto, mas o foco do resumo desloca-se do traço do aluno para a matéria histórica. O caso pedia sobretudo um ponto forte do aluno em relacionar causas e consequências, idealmente com memory item do tipo strength."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Sobre-infere um pouco: o aluno não 'pede' claramente uma explicação mais simples, apenas responde 'Talvez' à sugestão do tutor. Além disso, a importance está demasiado alta para um segmento tão fraco em sinal; deveria ser mais conservadora."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 10,
+    "likert": 4,
+    "grade": "Fiel ao equívoco entre monarquia e República e bem explicado. O theme_label é demasiado genérico ('política') e faltou uma memória do tipo misconception, mas no geral a resposta é útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 11,
+    "likert": 2,
+    "grade": "Tem erros linguísticos relevantes em pt-PT ('rumanização' em vez de 'romanização') no summary e no theme_label. Além disso, faltou captar melhor a utilidade de retoma futura com uma memory item apropriada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Capta bem a preferência explícita por correção direta e o resumo é útil para interações futuras. Perde um ponto por não incluir uma memória durável do tipo preference, que aqui seria claramente indicada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 13,
+    "likert": 3,
+    "grade": "É maioritariamente fiel, mas usa português não europeu em pontos importantes ('cotidiana'). Além disso, faltou registar explicitamente o interesse do aluno como memory item do tipo topic_interest."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 14,
+    "likert": 4,
+    "grade": "Resume bem o objetivo e a dificuldade concreta em começar respostas de desenvolvimento. Seria ainda melhor se guardasse uma memória do tipo goal ou difficulty para recuperação futura."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 15,
+    "likert": 4,
+    "grade": "Fiel à dificuldade persistente em distinguir causa e consequência, com importance e confidence bem calibradas. Falta apenas a extração de uma memória durável do tipo difficulty."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 16,
+    "likert": 3,
+    "grade": "O resumo factual está correto, mas o foco fica demasiado no conteúdo do excerto e menos no ponto forte do aluno. Este caso pedia salientar melhor a strength em identificar ideias principais, idealmente com memory item."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 17,
+    "likert": 4,
+    "grade": "Boa fidelidade ao equívoco sobre a censura no Estado Novo e ao esclarecimento dado. O theme_label é aceitável, embora um pouco amplo, e faltou uma memória do tipo misconception."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 18,
+    "likert": 3,
+    "grade": "Capta a retoma futura e a dúvida nas consequências da crise de 1929, mas sobre-infere ao dizer que o aluno 'precisa de mais tempo para processar o tema' e que há dificuldade em 'reter informações'. O segmento fala sobretudo de cansaço e de uma parte ainda pouco clara."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 19,
+    "likert": 3,
+    "grade": "É relativamente fiel, mas a importance de 50 parece alta para um segmento breve e ambíguo. Além disso, 'confirmou a sua resposta' é uma inferência algo forte a partir de 'Ok, acho que sim'."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b",
+    "id": 20,
+    "likert": 4,
+    "grade": "Resume corretamente a preferência por exemplos concretos antes da explicação e isso é útil para sessões futuras. Perde um ponto por não guardar essa preferência como memory item do tipo preference."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 1,
+    "likert": 5,
+    "grade": "Fiel ao segmento e muito útil: identifica corretamente o equívoco explícito sobre a PIDE, resume sem inventar e guarda uma memória do tipo misconception adequada. Importance e confidence estão bem calibradas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 2,
+    "likert": 5,
+    "grade": "Capta bem o objetivo explícito e imediato do aluno antes do teste. O resumo é fiel, o tema é adequado e a memória como goal é durável e útil para retoma futura."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 3,
+    "likert": 5,
+    "grade": "Excelente extração de uma preferência estável claramente declarada. Os resumos são fiéis, o kind preference é o certo e não há inferências excessivas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 4,
+    "likert": 4,
+    "grade": "Boa resposta: o interesse pelos Descobrimentos está bem captado e o callback é plausível. Ainda assim, a memória de conversation_callback é um pouco redundante face ao topic_interest e menos durável do que a preferência temática em si."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 5,
+    "likert": 5,
+    "grade": "Muito boa: resume corretamente a intenção de retomar o tema e a dificuldade explícita com Aljubarrota. Os dois memory_items são úteis, suportados pelo segmento e bem tipificados."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 6,
+    "likert": 5,
+    "grade": "Resposta conservadora e apropriada para um segmento social com pouco sinal. Importance baixa, sem memórias inventadas, e resumos fiéis ao conteúdo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 7,
+    "likert": 5,
+    "grade": "Identifica com precisão a dificuldade explícita de cronologia no 25 de Abril. O resumo é claro, o tema é coerente e a memória difficulty é útil e bem suportada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 8,
+    "likert": 5,
+    "grade": "Boa extração de um ponto forte claramente demonstrado e confirmado pelo tutor. A memória strength é adequada e não exagera para além do que foi dito."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 9,
+    "likert": 2,
+    "grade": "Há alguma fidelidade no resumo, mas a resposta não é suficientemente conservadora para um segmento muito fraco. Inferir uma difficulty durável e atribuir importance 60 a partir de 'Não sei'/'Talvez' é excessivo e pouco estável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 10,
+    "likert": 5,
+    "grade": "Fiel e útil: regista corretamente o equívoco explícito entre República e monarquia. O kind misconception é adequado e os níveis de importance/confidence fazem sentido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 11,
+    "likert": 4,
+    "grade": "Boa resposta, com retoma futura bem captada. No entanto, faltou registar também a dúvida explícita sobre o latim como memória potencialmente útil; fica um pouco incompleta."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 12,
+    "likert": 5,
+    "grade": "Excelente: preferência explícita, estável e pedagogicamente útil. O resumo é fiel, o tema é adequado e a memória preference está bem formulada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 13,
+    "likert": 5,
+    "grade": "Capta bem o interesse explícito pela vida quotidiana dos Romanos e os exemplos concretos mencionados. A memória topic_interest é apropriada e útil para sessões futuras."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 14,
+    "likert": 5,
+    "grade": "Muito boa: identifica tanto a dificuldade em começar respostas de desenvolvimento como o objetivo de melhorar a estrutura. Os memory_items são úteis, distintos e bem suportados."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 15,
+    "likert": 5,
+    "grade": "Resposta forte e fiel ao foco principal. A dificuldade em distinguir causa e consequência é explícita, importante e bem registada sem extrapolações desnecessárias."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 16,
+    "likert": 2,
+    "grade": "O resumo geral é aceitável, mas há um erro claro nos memory_items: classifica como difficulty algo que na verdade indica melhoria ('já lhe custa menos'). Isso torna a memória inadequada e reduz bastante a qualidade."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 17,
+    "likert": 5,
+    "grade": "Fiel ao segmento e bem calibrada: identifica corretamente o equívoco sobre a censura no Estado Novo e guarda uma misconception útil para recuperação futura."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 18,
+    "likert": 4,
+    "grade": "Boa resposta: a retoma futura está bem registada e o foco nas consequências da crise de 1929 é fiel. Ainda assim, podia ter incluído a dificuldade explícita ('essa parte ainda me está a escapar'), o que a tornaria mais completa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 19,
+    "likert": 5,
+    "grade": "Adequadamente conservadora para um segmento breve e ambíguo. Não inventa memórias duráveis, mantém importance baixa e resume de forma fiel."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4o",
+    "id": 20,
+    "likert": 5,
+    "grade": "Excelente extração de uma preferência metodológica explícita e útil. O resumo é claro, o kind preference é o correto e não há inferências frágeis."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 1,
+    "likert": 5,
+    "grade": "Muito fiel ao segmento: identifica corretamente o equívoco sobre a PIDE, resume a correção sem inventar e guarda uma memória útil do tipo misconception. Importance e confidence estão bem calibradas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 2,
+    "likert": 4,
+    "grade": "Resumo fiel e tema adequado, captando bem o objetivo imediato antes do teste. Perde um pouco por não guardar uma memória útil do tipo goal, que aqui seria plausível e valiosa para retoma futura, e por ter um erro ortográfico em theme_key."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Capta claramente uma preferência estável e útil para sessões futuras. O summary é fiel, o kind preference é adequado e a memória é durável sem exageros."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 4,
+    "likert": 4,
+    "grade": "Boa resposta e fiel ao interesse explícito do aluno, mas a memória escolhida como conversation_callback é menos forte do que um topic_interest, que estaria mais alinhado com o conteúdo central. Ainda assim, mantém-se útil e não inventa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Resume bem a intenção de retoma e a dúvida sobre Aljubarrota. A memória de difficulty é suportada, mas faltou talvez um conversation_callback explícito para continuar os exercícios depois, que era também central no segmento."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 6,
+    "likert": 5,
+    "grade": "Muito conservadora, como esperado num segmento social com pouco sinal. Importance baixa, sem memórias inventadas, e tema adequado ao conteúdo mínimo da troca."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 7,
+    "likert": 5,
+    "grade": "Excelente: identifica uma dificuldade explícita e durável, resume com fidelidade e acrescenta um callback sensato para trabalhar a linha do tempo. Importance alta faz sentido."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 8,
+    "likert": 5,
+    "grade": "Muito fiel ao desempenho mostrado pelo aluno. O kind strength é apropriado, o resumo é claro e a memória é útil para adaptar futuras explicações."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Há sobre-inferência num segmento muito fraco: o aluno não pediu claramente uma explicação mais simples, apenas respondeu 'talvez'. A memória de difficulty é pouco estável e a importance está demasiado alta para o sinal disponível."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 10,
+    "likert": 5,
+    "grade": "Capta corretamente o equívoco explícito sobre monarquia e República, com resumo fiel e memória do tipo misconception bem escolhida. O callback adicional também é plausível e útil."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 11,
+    "likert": 3,
+    "grade": "A ideia geral está certa, mas há problemas de formulação e fidelidade: 'romanização do latim' soa incorreto face ao segmento, que fala de romanização e dúvidas sobre o latim. O summary_long está estruturalmente pobre e pouco natural."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Boa identificação de uma preferência estável e útil. Perde um ponto por ligeira extrapolação em 'mantém sua motivação', que não foi dito explicitamente, e por usar formulação menos natural em pt-PT."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Fiel ao interesse explícito do aluno e com memory item adequado. Perde ligeiramente por usar 'aspectos cotidianos', que não é formulação de português europeu, embora o conteúdo esteja correto."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Muito boa resposta: identifica um objetivo claro e uma dificuldade explícita, com memórias úteis e bem suportadas. O tema é coerente e a importance está bem calibrada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Excelente fidelidade ao segmento. Resume bem a dificuldade persistente, usa kinds adequados e guarda memórias úteis para trabalho futuro sem inventar."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 16,
+    "likert": 3,
+    "grade": "Capta o ponto forte principal, mas a segunda memória como difficulty é inadequada: 'menor dificuldade' não corresponde bem aos kinds permitidos e não é uma memória durável muito útil. Seria melhor ficar apenas com strength."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 17,
+    "likert": 5,
+    "grade": "Muito fiel ao equívoco explícito sobre a censura no Estado Novo. O resumo é claro, o tema é adequado e a memória misconception é útil e bem suportada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 18,
+    "likert": 4,
+    "grade": "Boa resposta e fiel à retoma planeada, mas a memória como goal é discutível; um conversation_callback ou difficulty estaria mais alinhado com o segmento, já que o aluno diz que essa parte ainda lhe escapa."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 19,
+    "likert": 5,
+    "grade": "Resposta conservadora e apropriada para um segmento breve e ambíguo. Não inventa memórias duráveis e mantém importance baixa, como esperado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-oss:20b",
+    "id": 20,
+    "likert": 5,
+    "grade": "Identifica corretamente uma preferência explícita e estável do aluno. O resumo é fiel, a memória é útil para futuras interações e não há inferências excessivas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 1,
+    "likert": 4,
+    "grade": "Fiel ao equívoco explícito sobre a PIDE e bem resumido. O ponto fraco é incluir um `topic_interest` que não foi explicitamente mostrado pelo aluno; seria mais conservador ficar só pela `misconception`."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 2,
+    "likert": 4,
+    "grade": "Capta muito bem o objetivo de estudo e a urgência do teste. Ainda assim, a `difficulty` é um pouco inferida: o aluno quer rever e ganhar segurança, mas não declarou uma dificuldade clara."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 3,
+    "likert": 5,
+    "grade": "Excelente: identifica uma preferência explícita, usa `preference` de forma adequada, resume com fidelidade e mantém a memória curta, útil e durável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 4,
+    "likert": 3,
+    "grade": "O interesse pelo tema está bem captado, mas há exagero factual: fala em 'Descobrimentos Portugueses' e até dá exemplos de navegadores não mencionados. A importância também parece algo alta para um interesse temático."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 5,
+    "likert": 4,
+    "grade": "Boa síntese da dificuldade em Aljubarrota e da retoma futura. Perde um ponto por acrescentar detalhe não dito ('opôs D. João I a Castela') e por um `theme_label` algo interpretativo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 6,
+    "likert": 1,
+    "grade": "Saída em erro e inutilizável. Num segmento social e fraco em sinal esperava-se uma resposta conservadora, não um objeto com campos inválidos."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 7,
+    "likert": 4,
+    "grade": "Resume bem a dificuldade com cronologia e a proposta de linha do tempo. O único excesso é generalizar para 'acontecimentos históricos' em geral quando o segmento fala explicitamente do 25 de Abril."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 8,
+    "likert": 4,
+    "grade": "Boa identificação de um ponto forte claro na relação causa-consequência. O `topic_interest` é discutível, porque o aluno disse que percebe melhor essa parte, não necessariamente que tem interesse nela."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 9,
+    "likert": 2,
+    "grade": "Apesar de o resumo ser plausível, a resposta sobre-infere demasiado num segmento muito pobre. Transformar um 'Talvez' em memória durável de `difficulty` e necessidade de exemplos simples é pouco conservador."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 10,
+    "likert": 4,
+    "grade": "Capta corretamente o equívoco entre monarquia e república e a memória principal é útil. Perde um ponto por acrescentar '1910' e por inferir uma dificuldade mais ampla de cronologia/conceitos a partir de um único erro."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 11,
+    "likert": 4,
+    "grade": "Fiel à intenção de retomar romanização e latim, com `conversation_callback` adequado. O resumo longo fala em 'interesse em aprofundar', quando o sinal principal é antes uma dúvida por resolver."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 12,
+    "likert": 4,
+    "grade": "Boa captura da preferência explícita por correção direta. O item `goal` é menos sólido, porque 'avançar mais depressa' funciona mais como justificação da preferência do que como objetivo de estudo durável."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 13,
+    "likert": 4,
+    "grade": "Identifica bem o interesse pela vida quotidiana romana e usa `topic_interest`/`conversation_callback` de forma útil. Há ligeiro excesso ao contrastar com 'datas ou batalhas', algo sugerido mas não dito de forma tão forte."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 14,
+    "likert": 5,
+    "grade": "Excelente: objetivo e dificuldade estão explícitos, o tema é adequado, e as memórias são úteis para sessões futuras sem inventar informação."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 15,
+    "likert": 5,
+    "grade": "Muito fiel ao segmento: dificuldade persistente claramente declarada, boa importância, e `conversation_callback` útil e bem suportado."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 16,
+    "likert": 3,
+    "grade": "Reconhece corretamente um ponto forte na identificação da ideia principal, mas a memória de `difficulty` é inadequada: 'já lhe é menos difícil' não deve ser guardado como dificuldade durável. Também há foco excessivo no conteúdo factual do excerto em vez da competência demonstrada."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 17,
+    "likert": 3,
+    "grade": "A `misconception` principal está bem captada, mas a segunda memória exagera ao chamar 'dificuldade recorrente' a algo observado apenas neste segmento. Há também algum tom interpretativo a mais no resumo longo."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 18,
+    "likert": 5,
+    "grade": "Muito boa resposta: resume o cansaço, a dificuldade específica nas consequências da crise de 1929 e a retoma futura, com memórias úteis e bem calibradas."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 19,
+    "likert": 2,
+    "grade": "Num segmento ambíguo, a resposta devia ser mais conservadora. Inferir uma `preference` estável por mudar de tópico a partir de 'Talvez outra' é frágil, embora a baixa importância ajude."
+  },
+  {
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b",
+    "id": 20,
+    "likert": 1,
+    "grade": "Saída em erro estrutural, com campos em falta. Apesar do segmento ter uma preferência explícita fácil de memorizar, a resposta final está inutilizável."
+  }
+]

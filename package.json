@@ -31,6 +31,7 @@
     "test:grader": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/test-suite.ts",
     "test:hint": "ts-node -r tsconfig-paths/register src/tests/HintAgent/test-suite.ts",
     "test:memory-distiller": "ts-node -r tsconfig-paths/register src/tests/MemoryDistiller/test-suite.ts",
+    "test:memory-retrieval": "ts-node -r tsconfig-paths/register src/tests/MemoryRetrieval/test-suite.ts",
     "test:profiling": "ts-node -r tsconfig-paths/register src/tests/ProfilingAgent/test-suite.ts",
     "test:question": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/test-suite.ts",
     "test:question-analyzer": "ts-node -r tsconfig-paths/register src/tests/QuestionAnalyzerAgent/test-suite.ts",

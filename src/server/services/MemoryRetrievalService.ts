@@ -19,7 +19,7 @@ type RankedEpisodeCandidate = {
     finalScore: number;
 };
 
-type RankedMemoryItemCandidate = {
+export type RankedMemoryItemCandidate = {
     payload: MemoryItemPayload;
     vectorScore: number;
     retentionScore: number;
@@ -79,10 +79,7 @@ class MemoryRetrievalService {
             candidateLimit: MEMORY_ITEM_CANDIDATE_LIMIT,
         });
 
-        const rankedMemories = candidates
-            .map((candidate) => this.rankMemoryItemCandidate(candidate))
-            .sort((left, right) => right.finalScore - left.finalScore)
-            .slice(0, limit);
+        const rankedMemories = this.rankMemoryItemCandidates(candidates, limit);
 
         this.logMemoryCandidates(query, rankedMemories);
 
@@ -91,6 +88,22 @@ class MemoryRetrievalService {
             state: payload.state,
             text: this.formatMemoryItem(payload),
         }));
+    }
+
+    rankMemoryItemCandidates(
+        candidates: MemoryItemVectorCandidate[],
+        limit = 4,
+    ): RankedMemoryItemCandidate[] {
+        return candidates
+            .map((candidate) => this.rankMemoryItemCandidate(candidate))
+            .sort((left, right) => {
+                if (right.finalScore !== left.finalScore) {
+                    return right.finalScore - left.finalScore;
+                }
+
+                return left.payload.id.localeCompare(right.payload.id);
+            })
+            .slice(0, limit);
     }
 
     private rankEpisodeCandidate(

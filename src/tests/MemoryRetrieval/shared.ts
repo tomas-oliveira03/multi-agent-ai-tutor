@@ -5,6 +5,26 @@ import { MemoryItemKind, MemoryItemState } from "@/helpers/types";
 import { MemoryItemVectorCandidate } from "@/server/services/MemoryVectorIndexService";
 import { MemoryItemPayload, MEMORY_VECTOR_ENTITY_ITEM } from "@/server/services/memoryVectorMapper";
 
+export const SCENARIO_TAGS = [
+    "misconception_vs_recent_preference",
+    "misconception_vs_high_vector_archived",
+    "misconception_vs_same_topic_weak",
+    "difficulty_vs_recent_callback",
+    "difficulty_vs_same_topic_stale",
+    "difficulty_vs_generic_strength",
+    "goal_vs_preference_conflict",
+    "goal_vs_topic_interest_conflict",
+    "callback_direct_intent",
+    "topic_interest_should_win",
+    "preference_or_strength_should_win",
+    "mixed_query_two_relevant",
+    "mixed_query_relevant_vs_acceptable",
+    "recency_trap_old_but_right",
+    "unsupported_or_empty_query",
+] as const;
+
+export type ScenarioTag = typeof SCENARIO_TAGS[number];
+
 export interface SeededMemoryItemInput {
     id: string;
     kind: MemoryItemKind;
@@ -26,6 +46,7 @@ export interface SeededMemoryItemInput {
 
 export interface MemoryRetrievalCase {
     id: number;
+    scenarioTag: ScenarioTag;
     description: string;
     query: string;
     seededMemories: SeededMemoryItemInput[];
@@ -53,6 +74,7 @@ export interface RetrievedMemoryResult {
 
 export interface MemoryRetrievalCaseResult {
     id: number;
+    scenario_tag: ScenarioTag;
     description: string;
     query: string;
     has_stale_candidates: boolean;
@@ -79,12 +101,15 @@ export interface MemoryRetrievalAggregateMetrics {
     case_count: number;
     targeted_case_count: number;
     expected_empty_case_count: number;
-    mean_precision_at_1: number;
-    mean_precision_at_3: number;
-    mean_precision_at_5: number;
-    mean_recall_at_5: number | null;
-    mean_mrr: number | null;
-    hit_rate: number | null;
+    all_case_precision_at_1: number;
+    all_case_precision_at_3: number;
+    all_case_precision_at_5: number;
+    targeted_precision_at_1: number | null;
+    targeted_precision_at_3: number | null;
+    targeted_precision_at_5: number | null;
+    targeted_recall_at_5: number | null;
+    targeted_mrr: number | null;
+    targeted_hit_rate: number | null;
     stale_suppression_rate: number | null;
     archived_suppression_rate: number | null;
     misconception_recall: number | null;
@@ -93,12 +118,18 @@ export interface MemoryRetrievalAggregateMetrics {
     error_count: number;
 }
 
+export interface ScenarioAggregateSummary {
+    scenario_tag: ScenarioTag;
+    aggregate: MemoryRetrievalAggregateMetrics;
+}
+
 export interface MemoryRetrievalRunOutput {
     run_type: "memory_retrieval_eval";
     system_name: string;
     generated_at: string;
     config: Record<string, unknown>;
     aggregate: MemoryRetrievalAggregateMetrics;
+    scenario_breakdown: ScenarioAggregateSummary[];
     results: MemoryRetrievalCaseResult[];
 }
 
@@ -113,7 +144,7 @@ export const BENCHMARK_REFERENCE_TIME = "2026-01-01T12:00:00.000Z";
 export const DEFAULT_TOP_K = 5;
 export const DEFAULT_DATASET_PATH = path.resolve(
     process.cwd(),
-    "src/tests/MemoryRetrieval/inputs/cases.json",
+    "src/tests/MemoryRetrieval/inputs/cases.ts",
 );
 export const DEFAULT_OUTPUTS_PATH = path.resolve(
     process.cwd(),
@@ -130,6 +161,7 @@ export const DEFAULT_SUMMARY_PATH = path.resolve(
 
 const MEMORY_KIND_VALUES = new Set(Object.values(MemoryItemKind));
 const MEMORY_STATE_VALUES = new Set(Object.values(MemoryItemState));
+const SCENARIO_TAG_VALUES = new Set<ScenarioTag>(SCENARIO_TAGS);
 
 export function resolveCliPath(cliValue: string | undefined, fallbackPath: string): string {
     if (!cliValue) {
@@ -140,11 +172,24 @@ export function resolveCliPath(cliValue: string | undefined, fallbackPath: strin
 }
 
 export async function loadDataset(datasetPath: string): Promise<MemoryRetrievalCase[]> {
-    const rawDataset = await fs.readFile(datasetPath, "utf8");
-    const parsedDataset: unknown = JSON.parse(rawDataset);
+    if (datasetPath.endsWith(".json")) {
+        const rawDataset = await fs.readFile(datasetPath, "utf8");
+        const parsedDataset: unknown = JSON.parse(rawDataset);
+
+        if (!Array.isArray(parsedDataset)) {
+            throw new Error("Memory retrieval dataset must be a JSON array.");
+        }
+
+        return parsedDataset as MemoryRetrievalCase[];
+    }
+
+    const resolvedPath = require.resolve(datasetPath);
+    delete require.cache[resolvedPath];
+    const loadedModule = require(resolvedPath) as { default?: unknown };
+    const parsedDataset = loadedModule.default;
 
     if (!Array.isArray(parsedDataset)) {
-        throw new Error("Memory retrieval dataset must be a JSON array.");
+        throw new Error("Memory retrieval dataset module must default-export an array.");
     }
 
     return parsedDataset as MemoryRetrievalCase[];
@@ -163,6 +208,26 @@ export function validateDataset(dataset: MemoryRetrievalCase[]): void {
             throw new Error(`Duplicate MemoryRetrieval case id ${testCase.id}.`);
         }
         seenCaseIds.add(testCase.id);
+
+        if (!SCENARIO_TAG_VALUES.has(testCase.scenarioTag)) {
+            throw new Error(`Unsupported scenarioTag '${testCase.scenarioTag}' in case ${testCase.id}.`);
+        }
+
+        const trimmedQuery = testCase.query.trim();
+        const relevantPoolSize = testCase.relevantMemoryIds.length + testCase.acceptableMemoryIds.length;
+        const minimumCandidateCount = relevantPoolSize === 0 ? 5 : 6;
+
+        if (testCase.seededMemories.length < minimumCandidateCount) {
+            throw new Error(
+                `Case ${testCase.id} must have at least ${minimumCandidateCount} seeded memories.`,
+            );
+        }
+
+        if (relevantPoolSize === 0 && trimmedQuery.length !== 0) {
+            throw new Error(
+                `Abstention case ${testCase.id} must use an empty or whitespace-only query.`,
+            );
+        }
 
         const seenMemoryIds = new Set<string>();
         for (const memory of testCase.seededMemories) {
@@ -289,12 +354,13 @@ export function buildCaseResult(
 
     return {
         id: testCase.id,
+        scenario_tag: testCase.scenarioTag,
         description: testCase.description,
         query: testCase.query,
         has_stale_candidates: testCase.staleDistractorIds.length > 0,
         has_archived_candidates: testCase.seededMemories.some((memory) => (
             (memory.state ?? MemoryItemState.ACTIVE) === MemoryItemState.ARCHIVED
-            || memory.archivedDaysAgo !== null && memory.archivedDaysAgo !== undefined
+            || (memory.archivedDaysAgo !== null && memory.archivedDaysAgo !== undefined)
         )),
         returned_memory_count: retrievedMemories.length,
         precision_at_1: hitCountAt(1) / 1,
@@ -355,12 +421,21 @@ export function buildAggregateMetrics(
         case_count: results.length,
         targeted_case_count: targetedResults.length,
         expected_empty_case_count: expectedEmptyResults.length,
-        mean_precision_at_1: average(results.map((result) => result.precision_at_1)),
-        mean_precision_at_3: average(results.map((result) => result.precision_at_3)),
-        mean_precision_at_5: average(results.map((result) => result.precision_at_5)),
-        mean_recall_at_5: recallValues.length > 0 ? average(recallValues) : null,
-        mean_mrr: reciprocalRankValues.length > 0 ? average(reciprocalRankValues) : null,
-        hit_rate: hitValues.length > 0 ? average(hitValues) : null,
+        all_case_precision_at_1: average(results.map((result) => result.precision_at_1)),
+        all_case_precision_at_3: average(results.map((result) => result.precision_at_3)),
+        all_case_precision_at_5: average(results.map((result) => result.precision_at_5)),
+        targeted_precision_at_1: targetedResults.length > 0
+            ? average(targetedResults.map((result) => result.precision_at_1))
+            : null,
+        targeted_precision_at_3: targetedResults.length > 0
+            ? average(targetedResults.map((result) => result.precision_at_3))
+            : null,
+        targeted_precision_at_5: targetedResults.length > 0
+            ? average(targetedResults.map((result) => result.precision_at_5))
+            : null,
+        targeted_recall_at_5: recallValues.length > 0 ? average(recallValues) : null,
+        targeted_mrr: reciprocalRankValues.length > 0 ? average(reciprocalRankValues) : null,
+        targeted_hit_rate: hitValues.length > 0 ? average(hitValues) : null,
         stale_suppression_rate: staleSuppressionValues.length > 0
             ? average(staleSuppressionValues)
             : null,
@@ -376,6 +451,18 @@ export function buildAggregateMetrics(
         average_returned_memory_count: average(results.map((result) => result.returned_memory_count)),
         error_count: results.filter((result) => Boolean(result.error)).length,
     };
+}
+
+export function buildScenarioBreakdown(
+    results: MemoryRetrievalCaseResult[],
+): ScenarioAggregateSummary[] {
+    return SCENARIO_TAGS.map((scenarioTag) => {
+        const scenarioResults = results.filter((result) => result.scenario_tag === scenarioTag);
+        return {
+            scenario_tag: scenarioTag,
+            aggregate: buildAggregateMetrics(scenarioResults),
+        };
+    }).filter((summary) => summary.aggregate.case_count > 0);
 }
 
 function toMemoryItemPayload(

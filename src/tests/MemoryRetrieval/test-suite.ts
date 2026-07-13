@@ -10,6 +10,7 @@ import {
     buildCaseResult,
     buildMemoryItemCandidates,
     buildRetrievedMemoryResult,
+    buildScenarioBreakdown,
     DEFAULT_DATASET_PATH,
     DEFAULT_RESULTS_PATH,
     DEFAULT_SUMMARY_PATH,
@@ -70,6 +71,7 @@ async function run(): Promise<void> {
     const aggregateSummaries = systemOutputs.map((output) => ({
         system_name: output.system_name,
         aggregate: output.aggregate,
+        scenario_breakdown: output.scenario_breakdown,
     }));
 
     await writeJson(resultsPath, suiteOutput);
@@ -107,6 +109,7 @@ async function evaluateSystem(
             reference_time: BENCHMARK_REFERENCE_TIME,
         },
         aggregate: buildAggregateMetrics(results),
+        scenario_breakdown: buildScenarioBreakdown(results),
         results,
     };
 }

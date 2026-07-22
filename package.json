@@ -27,6 +27,7 @@
     "ts": "tsx -r tsconfig-paths/register src/services/inspect/inspect.ts",
     
     "test:explanation": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/test-suite.ts",
+    "test:explanation:ablation": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/test-suite.ts src/tests/ExplanationAgent/explanations-ablation.ts src/tests/ExplanationAgent/outputs/ablation --variant all --memory-sensitive-only",
     "test:orchestrator": "ts-node -r tsconfig-paths/register src/tests/OrchestratorAgent/test-suite.ts",
     "test:grader": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/test-suite.ts",
     "test:hint": "ts-node -r tsconfig-paths/register src/tests/HintAgent/test-suite.ts",
@@ -41,6 +42,7 @@
     
     "test:grader:judge": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/judge.ts",
     "test:explanation:judge": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/judge.ts",
+    "test:explanation:ablation:judge": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/judge.ts src/tests/ExplanationAgent/explanations-ablation.ts src/tests/ExplanationAgent/outputs/ablation src/tests/ExplanationAgent/outputs/ablation/judgements.json --memory-sensitive-only",
     "test:hint:judge": "ts-node -r tsconfig-paths/register src/tests/HintAgent/judge.ts",
     "test:memory-distiller:judge": "ts-node -r tsconfig-paths/register src/tests/MemoryDistiller/judge.ts",
     "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts",

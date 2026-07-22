@@ -28,6 +28,8 @@ interface ExplanationAgentCase {
     contextChunks: string[];
     relevantMemories: string[];
     relevantEpisodes: string[];
+    weakBaselineMemories?: string[];
+    weakBaselineEpisodes?: string[];
 }
 
 interface ExplanationAgentResult {
@@ -56,9 +58,38 @@ interface JudgeTarget {
 interface FinalJudgement {
     judgeModel: string;
     model_name: string;
+    variant_name: string;
     id: number;
     likert: number;
     grade: string;
+}
+
+interface VariantSummary {
+    judge_model: string;
+    model_name: string;
+    variant_name: string;
+    case_count: number;
+    mean_likert: number;
+    memory_sensitive_case_count: number;
+    memory_sensitive_mean_likert: number | null;
+}
+
+interface PairwiseComparisonSummary {
+    judge_model: string;
+    model_name: string;
+    comparison: string;
+    case_count: number;
+    mean_delta: number | null;
+    full_better_count: number;
+    tie_count: number;
+    full_worse_count: number;
+    memory_sensitive_case_count: number;
+    memory_sensitive_mean_delta: number | null;
+}
+
+interface JudgementSummaryOutput {
+    variants: VariantSummary[];
+    pairwise: PairwiseComparisonSummary[];
 }
 
 interface CliOptions {
@@ -66,6 +97,7 @@ interface CliOptions {
     outputsPath: string;
     outputPath: string;
     judgeTargets: JudgeTarget[];
+    memorySensitiveOnly: boolean;
 }
 
 const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/ExplanationAgent/inputs/explanations.json");
@@ -189,6 +221,7 @@ function parseJudgeTarget(value: string): JudgeTarget {
 function parseArgs(argv: string[]): CliOptions {
     const positional: string[] = [];
     const judgeTargets: JudgeTarget[] = [];
+    let memorySensitiveOnly = false;
 
     for (let i = 0; i < argv.length; i += 1) {
         const arg = argv[i];
@@ -218,6 +251,11 @@ function parseArgs(argv: string[]): CliOptions {
             continue;
         }
 
+        if (arg === "--memory-sensitive-only") {
+            memorySensitiveOnly = true;
+            continue;
+        }
+
         positional.push(arg);
     }
 
@@ -228,15 +266,36 @@ function parseArgs(argv: string[]): CliOptions {
         datasetPath: resolveCliPath(positional[0], DEFAULT_INPUT_PATH),
         outputsPath: resolveCliPath(positional[1], DEFAULT_OUTPUTS_PATH),
         outputPath: resolveCliPath(positional[2], DEFAULT_FINAL_OUTPUT_PATH),
+        memorySensitiveOnly,
     };
 }
 
+function filterMemorySensitiveCases(dataset: ExplanationAgentCase[]): ExplanationAgentCase[] {
+    return dataset.filter((testCase) => (
+        testCase.relevantMemories.length > 0
+        || testCase.relevantEpisodes.length > 0
+    ));
+}
+
 async function loadDataset(datasetPath: string): Promise<ExplanationAgentCase[]> {
-    const rawDataset = await fs.readFile(datasetPath, "utf8");
-    const parsedDataset: unknown = JSON.parse(rawDataset);
+    if (datasetPath.endsWith(".json")) {
+        const rawDataset = await fs.readFile(datasetPath, "utf8");
+        const parsedDataset: unknown = JSON.parse(rawDataset);
+
+        if (!Array.isArray(parsedDataset)) {
+            throw new Error("Explanation agent dataset must be a JSON array.");
+        }
+
+        return parsedDataset as ExplanationAgentCase[];
+    }
+
+    const resolvedPath = require.resolve(datasetPath);
+    delete require.cache[resolvedPath];
+    const loadedModule = require(resolvedPath) as { default?: unknown };
+    const parsedDataset = loadedModule.default;
 
     if (!Array.isArray(parsedDataset)) {
-        throw new Error("Explanation agent dataset must be a JSON array.");
+        throw new Error("Explanation agent dataset module must default-export an array.");
     }
 
     return parsedDataset as ExplanationAgentCase[];
@@ -270,8 +329,27 @@ async function loadResultFile(filePath: string): Promise<ExplanationAgentResult[
     return parsedResults as ExplanationAgentResult[];
 }
 
-function extractModelName(filePath: string): string {
-    return path.basename(filePath, path.extname(filePath));
+function extractOutputDescriptor(filePath: string): {
+    modelName: string;
+    variantName: string;
+} {
+    const rawName = path.basename(filePath, path.extname(filePath));
+    const suffixes = ["full-memory", "no-memory", "weak-memory"];
+
+    for (const suffix of suffixes) {
+        const marker = `.${suffix}`;
+        if (rawName.endsWith(marker)) {
+            return {
+                modelName: rawName.slice(0, -marker.length),
+                variantName: suffix,
+            };
+        }
+    }
+
+    return {
+        modelName: rawName,
+        variantName: "default",
+    };
 }
 
 function chunkArray<T>(items: T[], chunkSize: number): T[][] {
@@ -503,6 +581,7 @@ function validateEvaluations(
     expectedCases: ExplanationAgentCase[],
     evaluations: JudgeEvaluation[],
     modelName: string,
+    variantName: string,
     judgeModel: string,
 ): FinalJudgement[] {
     const expectedIds = new Set(expectedCases.map((testCase) => testCase.id));
@@ -530,6 +609,7 @@ function validateEvaluations(
         return {
             judgeModel,
             model_name: modelName,
+            variant_name: variantName,
             id: evaluation.id,
             likert: evaluation.likert,
             grade: evaluation.grade.trim(),
@@ -548,9 +628,153 @@ async function writeResults(outputPath: string, results: FinalJudgement[]): Prom
     await fs.writeFile(outputPath, `${JSON.stringify(results, null, 2)}\n`, "utf8");
 }
 
+async function writeSummary(outputPath: string, summary: JudgementSummaryOutput): Promise<void> {
+    await fs.mkdir(path.dirname(outputPath), { recursive: true });
+    await fs.writeFile(outputPath, `${JSON.stringify(summary, null, 2)}\n`, "utf8");
+}
+
+function buildSummaryOutputPath(outputPath: string): string {
+    const extension = path.extname(outputPath);
+    const basename = path.basename(outputPath, extension);
+    return path.resolve(path.dirname(outputPath), `${basename}.summary${extension}`);
+}
+
+function buildJudgementSummary(
+    dataset: ExplanationAgentCase[],
+    judgements: FinalJudgement[],
+): JudgementSummaryOutput {
+    const memorySensitiveIds = new Set(
+        dataset
+            .filter((testCase) => (
+                testCase.relevantMemories.length > 0
+                || testCase.relevantEpisodes.length > 0
+            ))
+            .map((testCase) => testCase.id),
+    );
+    const grouped = new Map<string, FinalJudgement[]>();
+
+    for (const judgement of judgements) {
+        const key = `${judgement.judgeModel}__${judgement.model_name}__${judgement.variant_name}`;
+        const bucket = grouped.get(key) ?? [];
+        bucket.push(judgement);
+        grouped.set(key, bucket);
+    }
+
+    const variants: VariantSummary[] = Array.from(grouped.entries())
+        .map(([key, values]) => {
+            const [judgeModel, modelName, variantName] = key.split("__");
+            const memorySensitive = values.filter((value) => memorySensitiveIds.has(value.id));
+
+            return {
+                judge_model: judgeModel!,
+                model_name: modelName!,
+                variant_name: variantName!,
+                case_count: values.length,
+                mean_likert: average(values.map((value) => value.likert)),
+                memory_sensitive_case_count: memorySensitive.length,
+                memory_sensitive_mean_likert: memorySensitive.length > 0
+                    ? average(memorySensitive.map((value) => value.likert))
+                    : null,
+            };
+        })
+        .sort((left, right) => {
+            const judgeOrder = left.judge_model.localeCompare(right.judge_model);
+            if (judgeOrder !== 0) {
+                return judgeOrder;
+            }
+
+            const modelOrder = left.model_name.localeCompare(right.model_name);
+            if (modelOrder !== 0) {
+                return modelOrder;
+            }
+
+            return left.variant_name.localeCompare(right.variant_name);
+        });
+
+    const pairwise: PairwiseComparisonSummary[] = [];
+    const modelKeys = new Set(variants.map((summary) => `${summary.judge_model}__${summary.model_name}`));
+
+    for (const modelKey of modelKeys) {
+        const [judgeModel, modelName] = modelKey.split("__");
+        const byVariant = new Map<string, FinalJudgement[]>();
+
+        for (const [groupedKey, values] of grouped.entries()) {
+            const [groupJudgeModel, groupModelName, variantName] = groupedKey.split("__");
+            if (groupJudgeModel === judgeModel && groupModelName === modelName) {
+                byVariant.set(variantName!, values);
+            }
+        }
+
+        for (const weakerVariant of ["no-memory", "weak-memory"]) {
+            const fullMemory = byVariant.get("full-memory");
+            const weaker = byVariant.get(weakerVariant);
+
+            if (!fullMemory || !weaker) {
+                continue;
+            }
+
+            const weakerById = new Map(weaker.map((entry) => [entry.id, entry]));
+            const deltas = fullMemory
+                .map((entry) => {
+                    const match = weakerById.get(entry.id);
+                    if (!match) {
+                        return null;
+                    }
+
+                    return {
+                        id: entry.id,
+                        delta: entry.likert - match.likert,
+                    };
+                })
+                .filter((entry): entry is { id: number; delta: number } => entry !== null);
+            const memorySensitiveDeltas = deltas.filter((entry) => memorySensitiveIds.has(entry.id));
+
+            pairwise.push({
+                judge_model: judgeModel!,
+                model_name: modelName!,
+                comparison: `full-memory_vs_${weakerVariant}`,
+                case_count: deltas.length,
+                mean_delta: deltas.length > 0 ? average(deltas.map((entry) => entry.delta)) : null,
+                full_better_count: deltas.filter((entry) => entry.delta > 0).length,
+                tie_count: deltas.filter((entry) => entry.delta === 0).length,
+                full_worse_count: deltas.filter((entry) => entry.delta < 0).length,
+                memory_sensitive_case_count: memorySensitiveDeltas.length,
+                memory_sensitive_mean_delta: memorySensitiveDeltas.length > 0
+                    ? average(memorySensitiveDeltas.map((entry) => entry.delta))
+                    : null,
+            });
+        }
+    }
+
+    return {
+        variants,
+        pairwise,
+    };
+}
+
+function average(values: number[]): number {
+    if (values.length === 0) {
+        return 0;
+    }
+
+    const total = values.reduce((sum, value) => sum + value, 0);
+    return total / values.length;
+}
+
 async function run(): Promise<void> {
     const options = parseArgs(process.argv.slice(2));
-    const dataset = await loadDataset(options.datasetPath);
+    const loadedDataset = await loadDataset(options.datasetPath);
+    const dataset = options.memorySensitiveOnly
+        ? filterMemorySensitiveCases(loadedDataset)
+        : loadedDataset;
+
+    if (dataset.length === 0) {
+        throw new Error("No memory-sensitive explanation cases found in the selected dataset.");
+    }
+
+    if (options.memorySensitiveOnly) {
+        console.log(`Judging ${dataset.length}/${loadedDataset.length} memory-sensitive cases.`);
+    }
     const outputFiles = await listOutputFiles(options.outputsPath, options.outputPath);
 
     if (outputFiles.length === 0) {
@@ -561,9 +785,9 @@ async function run(): Promise<void> {
 
     for (const judgeTarget of options.judgeTargets) {
         for (const outputFile of outputFiles) {
-            const modelName = extractModelName(outputFile);
+            const { modelName, variantName } = extractOutputDescriptor(outputFile);
             const rawResults = await loadResultFile(outputFile);
-            console.log(`Judging ${modelName} with ${judgeTarget.provider}:${judgeTarget.model}...`);
+            console.log(`Judging ${modelName} (${variantName}) with ${judgeTarget.provider}:${judgeTarget.model}...`);
             const datasetBatches = chunkArray(dataset, JUDGE_BATCH_SIZE);
             const validated: FinalJudgement[] = [];
 
@@ -575,14 +799,20 @@ async function run(): Promise<void> {
                 for (let attempt = 1; attempt <= MAX_JUDGE_ATTEMPTS; attempt += 1) {
                     try {
                         const evaluations = await judgeCases(judgeTarget, evaluationPayload);
-                        batchValidated = validateEvaluations(batch, evaluations, modelName, judgeTarget.model);
+                        batchValidated = validateEvaluations(
+                            batch,
+                            evaluations,
+                            modelName,
+                            variantName,
+                            judgeTarget.model,
+                        );
                         break;
                     } catch (error) {
                         lastError = error;
 
                         if (attempt < MAX_JUDGE_ATTEMPTS) {
                             console.warn(
-                                `Retrying ${modelName} with ${judgeTarget.provider}:${judgeTarget.model} for cases ${batch[0]?.id}-${batch[batch.length - 1]?.id} (attempt ${attempt + 1}/${MAX_JUDGE_ATTEMPTS}) because ${error instanceof Error ? error.message : String(error)}`,
+                                `Retrying ${modelName} (${variantName}) with ${judgeTarget.provider}:${judgeTarget.model} for cases ${batch[0]?.id}-${batch[batch.length - 1]?.id} (attempt ${attempt + 1}/${MAX_JUDGE_ATTEMPTS}) because ${error instanceof Error ? error.message : String(error)}`,
                             );
                         }
                     }
@@ -591,32 +821,43 @@ async function run(): Promise<void> {
                 if (!batchValidated) {
                     throw lastError instanceof Error
                         ? lastError
-                        : new Error(`Judging failed for ${modelName} with ${judgeTarget.provider}:${judgeTarget.model}`);
+                        : new Error(`Judging failed for ${modelName} (${variantName}) with ${judgeTarget.provider}:${judgeTarget.model}`);
                 }
 
                 validated.push(...batchValidated);
             }
 
             allJudgements.push(...validated);
-            console.log(`Finished ${modelName} with ${judgeTarget.provider}:${judgeTarget.model}: ${validated.length} cases`);
+            console.log(`Finished ${modelName} (${variantName}) with ${judgeTarget.provider}:${judgeTarget.model}: ${validated.length} cases`);
         }
     }
 
+    const sortedJudgements = allJudgements.sort((left, right) => {
+        const judgeModelOrder = left.judgeModel.localeCompare(right.judgeModel);
+        if (judgeModelOrder !== 0) {
+            return judgeModelOrder;
+        }
+
+        const modelOrder = left.model_name.localeCompare(right.model_name);
+        if (modelOrder !== 0) {
+            return modelOrder;
+        }
+
+        const variantOrder = left.variant_name.localeCompare(right.variant_name);
+        if (variantOrder !== 0) {
+            return variantOrder;
+        }
+
+        return left.id - right.id;
+    });
+
     await writeResults(
         options.outputPath,
-        allJudgements.sort((left, right) => {
-            const judgeModelOrder = left.judgeModel.localeCompare(right.judgeModel);
-            if (judgeModelOrder !== 0) {
-                return judgeModelOrder;
-            }
-
-            const modelOrder = left.model_name.localeCompare(right.model_name);
-            if (modelOrder !== 0) {
-                return modelOrder;
-            }
-
-            return left.id - right.id;
-        }),
+        sortedJudgements,
+    );
+    await writeSummary(
+        buildSummaryOutputPath(options.outputPath),
+        buildJudgementSummary(dataset, sortedJudgements),
     );
 
     console.log(`Finished. Results written to ${options.outputPath}`);

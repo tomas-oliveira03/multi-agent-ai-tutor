@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { promises as fs } from "fs";
 import path from "path";
 
@@ -31,17 +32,44 @@ interface ExplanationAgentCase {
     contextChunks: string[];
     relevantMemories: string[];
     relevantEpisodes: string[];
+    weakBaselineMemories?: string[];
+    weakBaselineEpisodes?: string[];
 }
 
 interface ExplanationAgentResult {
     id: number;
+    variant: EvaluationVariant;
     response: string;
     time_taken: number;
 }
 
-const DEFAULT_INPUT_PATH = path.resolve(process.cwd(), "src/tests/ExplanationAgent/inputs/explanations.json");
-const OUTPUT_FILE_NAME = "gpt-4o.json";
-const DEFAULT_OUTPUT_PATH = path.resolve(process.cwd(), "src/tests/ExplanationAgent/outputs/", OUTPUT_FILE_NAME);
+type EvaluationVariant = "full-memory" | "no-memory" | "weak-memory" | "all";
+
+interface CliOptions {
+    datasetPath: string;
+    outputPath: string;
+    variant: EvaluationVariant;
+    memorySensitiveOnly: boolean;
+}
+
+const DEFAULT_INPUT_PATH = path.resolve(
+    process.cwd(),
+    "src/tests/ExplanationAgent/inputs/explanations.json",
+);
+const DEFAULT_OUTPUT_FILE_NAME = "gpt-4o.json";
+const DEFAULT_OUTPUT_PATH = path.resolve(
+    process.cwd(),
+    "src/tests/ExplanationAgent/outputs",
+    DEFAULT_OUTPUT_FILE_NAME,
+);
+const DEFAULT_OUTPUTS_DIRECTORY = path.resolve(
+    process.cwd(),
+    "src/tests/ExplanationAgent/outputs",
+);
+const DEFAULT_OUTPUT_BASENAME = path.basename(
+    DEFAULT_OUTPUT_FILE_NAME,
+    path.extname(DEFAULT_OUTPUT_FILE_NAME),
+);
 
 function resolveCliPath(cliValue: string | undefined, fallbackPath: string): string {
     if (!cliValue) {
@@ -49,6 +77,58 @@ function resolveCliPath(cliValue: string | undefined, fallbackPath: string): str
     }
 
     return path.resolve(process.cwd(), cliValue);
+}
+
+function parseArgs(argv: string[]): CliOptions {
+    const positional: string[] = [];
+    let variant: EvaluationVariant = "full-memory";
+    let memorySensitiveOnly = false;
+
+    for (let index = 0; index < argv.length; index += 1) {
+        const arg = argv[index];
+        if (!arg) {
+            continue;
+        }
+
+        if (arg === "--variant") {
+            const value = argv[index + 1] as EvaluationVariant | undefined;
+            if (!value) {
+                throw new Error("Missing value for --variant");
+            }
+
+            if (!["full-memory", "no-memory", "weak-memory", "all"].includes(value)) {
+                throw new Error(`Unsupported variant '${value}'`);
+            }
+
+            variant = value;
+            index += 1;
+            continue;
+        }
+
+        if (arg === "--memory-sensitive-only") {
+            memorySensitiveOnly = true;
+            continue;
+        }
+
+        positional.push(arg);
+    }
+
+    return {
+        datasetPath: resolveCliPath(positional[0], DEFAULT_INPUT_PATH),
+        outputPath: resolveCliPath(
+            positional[1],
+            variant === "all" ? DEFAULT_OUTPUTS_DIRECTORY : DEFAULT_OUTPUT_PATH,
+        ),
+        variant,
+        memorySensitiveOnly,
+    };
+}
+
+function filterMemorySensitiveCases(dataset: ExplanationAgentCase[]): ExplanationAgentCase[] {
+    return dataset.filter((testCase) => (
+        testCase.relevantMemories.length > 0
+        || testCase.relevantEpisodes.length > 0
+    ));
 }
 
 function parseSenderType(senderType: string): SenderType {
@@ -90,11 +170,24 @@ function toMessageHistory(messages: ExplanationAgentMessageInput[], caseId: numb
 }
 
 async function loadDataset(datasetPath: string): Promise<ExplanationAgentCase[]> {
-    const rawDataset = await fs.readFile(datasetPath, "utf8");
-    const parsedDataset: unknown = JSON.parse(rawDataset);
+    if (datasetPath.endsWith(".json")) {
+        const rawDataset = await fs.readFile(datasetPath, "utf8");
+        const parsedDataset: unknown = JSON.parse(rawDataset);
+
+        if (!Array.isArray(parsedDataset)) {
+            throw new Error("Explanation agent dataset must be a JSON array.");
+        }
+
+        return parsedDataset as ExplanationAgentCase[];
+    }
+
+    const resolvedPath = require.resolve(datasetPath);
+    delete require.cache[resolvedPath];
+    const loadedModule = require(resolvedPath) as { default?: unknown };
+    const parsedDataset = loadedModule.default;
 
     if (!Array.isArray(parsedDataset)) {
-        throw new Error("Explanation agent dataset must be a JSON array.");
+        throw new Error("Explanation agent dataset module must default-export an array.");
     }
 
     return parsedDataset as ExplanationAgentCase[];
@@ -105,11 +198,54 @@ async function writeResults(outputPath: string, results: ExplanationAgentResult[
     await fs.writeFile(outputPath, `${JSON.stringify(results, null, 2)}\n`, "utf8");
 }
 
-async function run(): Promise<void> {
-    const datasetPath = resolveCliPath(process.argv[2], DEFAULT_INPUT_PATH);
-    const outputPath = resolveCliPath(process.argv[3], DEFAULT_OUTPUT_PATH);
+function getVariantOutputPath(baseOutputPath: string, variant: Exclude<EvaluationVariant, "all">): string {
+    const statsLikeDirectory = !path.extname(baseOutputPath);
+    if (statsLikeDirectory) {
+        return path.resolve(baseOutputPath, `${DEFAULT_OUTPUT_BASENAME}.${variant}.json`);
+    }
 
-    const dataset = await loadDataset(datasetPath);
+    if (variant === "full-memory") {
+        return baseOutputPath;
+    }
+
+    const directory = path.dirname(baseOutputPath);
+    const extension = path.extname(baseOutputPath);
+    const basename = path.basename(baseOutputPath, extension);
+    return path.resolve(directory, `${basename}.${variant}${extension}`);
+}
+
+function getVariantInputs(
+    testCase: ExplanationAgentCase,
+    variant: Exclude<EvaluationVariant, "all">,
+): {
+    relevantMemories: string[];
+    relevantEpisodes: string[];
+} {
+    if (variant === "no-memory") {
+        return {
+            relevantMemories: [],
+            relevantEpisodes: [],
+        };
+    }
+
+    if (variant === "weak-memory") {
+        return {
+            relevantMemories: testCase.weakBaselineMemories ?? [],
+            relevantEpisodes: testCase.weakBaselineEpisodes ?? [],
+        };
+    }
+
+    return {
+        relevantMemories: testCase.relevantMemories,
+        relevantEpisodes: testCase.relevantEpisodes,
+    };
+}
+
+async function runVariant(
+    dataset: ExplanationAgentCase[],
+    variant: Exclude<EvaluationVariant, "all">,
+    outputPath: string,
+): Promise<void> {
     const results: ExplanationAgentResult[] = [];
 
     for (const testCase of dataset) {
@@ -118,28 +254,32 @@ async function run(): Promise<void> {
         try {
             const profile = toProfile(testCase.profile, testCase.id);
             const chatHistory = toMessageHistory(testCase.messages, testCase.id);
+            const variantInputs = getVariantInputs(testCase, variant);
+
             const response = await ExplanationAgent.generate(
                 profile,
                 testCase.question,
                 testCase.contextChunks,
                 chatHistory,
-                testCase.relevantMemories,
-                testCase.relevantEpisodes,
+                variantInputs.relevantMemories,
+                variantInputs.relevantEpisodes,
             );
             const timeTaken = Date.now() - startedAt;
 
             results.push({
                 id: testCase.id,
+                variant,
                 response,
                 time_taken: timeTaken,
             });
 
-            console.log(`Generated response for case ${testCase.id} (${timeTaken} ms)`);
+            console.log(`[${variant}] Generated response for case ${testCase.id} (${timeTaken} ms)`);
         } catch (error) {
             const timeTaken = Date.now() - startedAt;
-            console.error(`Failed case ${testCase.id}`, error);
+            console.error(`[${variant}] Failed case ${testCase.id}`, error);
             results.push({
                 id: testCase.id,
+                variant,
                 response: "error",
                 time_taken: timeTaken,
             });
@@ -147,7 +287,42 @@ async function run(): Promise<void> {
     }
 
     await writeResults(outputPath, results);
-    console.log(`Finished. Results written to ${outputPath}`);
+    console.log(`Finished ${variant}. Results written to ${outputPath}`);
+}
+
+async function run(): Promise<void> {
+    const options = parseArgs(process.argv.slice(2));
+    const loadedDataset = await loadDataset(options.datasetPath);
+    const dataset = options.memorySensitiveOnly
+        ? filterMemorySensitiveCases(loadedDataset)
+        : loadedDataset;
+
+    if (dataset.length === 0) {
+        throw new Error("No memory-sensitive explanation cases found in the selected dataset.");
+    }
+
+    if (options.memorySensitiveOnly) {
+        console.log(`Using ${dataset.length}/${loadedDataset.length} memory-sensitive cases.`);
+    }
+
+    if (options.variant === "all") {
+        const outputDirectory = options.outputPath;
+        for (const variant of ["full-memory", "no-memory", "weak-memory"] as const) {
+            await runVariant(
+                dataset,
+                variant,
+                getVariantOutputPath(outputDirectory, variant),
+            );
+        }
+
+        return;
+    }
+
+    await runVariant(
+        dataset,
+        options.variant,
+        getVariantOutputPath(options.outputPath, options.variant),
+    );
 }
 
 run().catch((error) => {

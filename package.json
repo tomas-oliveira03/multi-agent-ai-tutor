@@ -39,6 +39,7 @@
     "test:question-selector": "ts-node -r tsconfig-paths/register src/tests/QuestionSelectorAgent/test-suite.ts",
     "test:rag": "ts-node -r tsconfig-paths/register src/tests/RagHandler/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",
+    "test:preview": "ts-node -r tsconfig-paths/register src/tests/PreviewAgent/test-suite.ts",
     
     "test:grader:judge": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/judge.ts",
     "test:explanation:judge": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/judge.ts",
@@ -46,6 +47,7 @@
     "test:hint:judge": "ts-node -r tsconfig-paths/register src/tests/HintAgent/judge.ts",
     "test:memory-distiller:judge": "ts-node -r tsconfig-paths/register src/tests/MemoryDistiller/judge.ts",
     "test:social:judge": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/judge.ts",
+    "test:preview:judge": "ts-node -r tsconfig-paths/register src/tests/PreviewAgent/judge.ts",
     "test:question:judge": "ts-node -r tsconfig-paths/register src/tests/QuestionAgent/judge.ts",
     "test:profiling:judge": "ts-node -r tsconfig-paths/register src/tests/ProfilingAgent/judge.ts"
   },

@@ -1,0 +1,1122 @@
+[
+  {
+    "id": 1,
+    "likert": 1,
+    "grade": "A resposta do modelo é uma explicação da Revolução Francesa seguida de 'Conversa nova', o que é contraditório e errado. O preview devia ser sobre a Revolução Francesa, não 'Conversa nova'.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 2,
+    "likert": 5,
+    "grade": "Resume com precisão o tema da Revolução Liberal de 1820 e as suas causas, em pt-PT, dentro do limite e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 3,
+    "likert": 5,
+    "grade": "Identifica claramente o Estado Novo como regime autoritário português, natural e dentro das regras.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 4,
+    "likert": 5,
+    "grade": "Resume bem a expansão portuguesa no século XV com naturalidade e precisão, dentro do limite de 12 palavras.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 5,
+    "likert": 2,
+    "grade": "O aluno menciona claramente a Primeira Guerra Mundial, mas o modelo ignora o tema e usa o fallback 'Conversa nova', sendo pouco útil.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 6,
+    "likert": 5,
+    "grade": "Resume com precisão a diferença entre monarquia absoluta e constitucional, natural e dentro das regras.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 7,
+    "likert": 1,
+    "grade": "A resposta é uma pergunta sem relação com o tema da conversa, completamente fora de contexto e inútil como preview.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 8,
+    "likert": 5,
+    "grade": "Resume com clareza e naturalidade o 25 de Abril em Portugal, dentro do limite e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 9,
+    "likert": 3,
+    "grade": "Cumprimento sem contexto histórico justificaria 'Conversa nova', mas a resposta não o usa nem resume qualquer tema, sendo genérica.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 10,
+    "likert": 3,
+    "grade": "Agradecimento sem contexto justificaria 'Conversa nova', mas a resposta é apenas a réplica ao aluno, não um preview adequado.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 11,
+    "likert": 4,
+    "grade": "Resume bem o tema de D. João II, mas contém um erro factual (Escola de Sagres é considerada lendária), o que é uma imperfeição relevante.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 12,
+    "likert": 4,
+    "grade": "Identifica o tema do feudalismo com clareza, mas é ligeiramente vago por não ir além da dúvida do aluno, sendo uma formulação pouco específica.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 13,
+    "likert": 5,
+    "grade": "Resume com naturalidade e precisão a Restauração da Independência portuguesa, dentro do limite e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 14,
+    "likert": 5,
+    "grade": "Descreve bem as Cortes como assembleia medieval, natural e dentro das regras de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 15,
+    "likert": 5,
+    "grade": "Resume com clareza e naturalidade a descolonização portuguesa pós-25 de Abril, dentro do limite e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 16,
+    "likert": 5,
+    "grade": "Resume bem o mercantilismo como sistema económico, natural e dentro das regras de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 17,
+    "likert": 4,
+    "grade": "Resume o tema da entrada de Portugal na Primeira Guerra Mundial, mas é algo vago e pouco específico nas motivações reais.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 18,
+    "likert": 2,
+    "grade": "A conversa não tem tema histórico suficiente, mas a resposta não usa 'Conversa nova' e interpreta mal a intenção do aluno.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 19,
+    "likert": 4,
+    "grade": "Resume corretamente o tema da comparação entre liberalismo e absolutismo, mas termina com ponto final, violando uma regra de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 20,
+    "likert": 5,
+    "grade": "Resume com precisão a União Ibérica, natural, dentro do limite e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 1,
+    "likert": 3,
+    "grade": "Capta o tema mas 'Explicação inicial' é pouco natural e parece mais uma etiqueta interna do que um preview fluente. Os dois pontos também prejudicam a naturalidade.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 2,
+    "likert": 3,
+    "grade": "Fiel ao tema, mas o formato com dois pontos dá-lhe um ar de título de ficha técnica. 'Causas e contexto histórico' é genérico e a formulação não é natural para um preview de chat.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 3,
+    "likert": 3,
+    "grade": "Capta o tema corretamente, mas o uso de dois pontos torna a frase pouco natural, e o espaço com quebra de linha no final é um problema de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 4,
+    "likert": 3,
+    "grade": "Identifica o tema certo mas 'resumo rápido' é redundante e pouco natural num preview. O formato com dois pontos prejudica também a fluência.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 5,
+    "likert": 2,
+    "grade": "'Converse' no início é um artefacto estranho que viola a naturalidade. O restante capta o tema, mas o formato está claramente errado.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 6,
+    "likert": 4,
+    "grade": "Resume bem o tema central. O formato com dois pontos é a única imperfeição que impede o 5, sendo a frase de resto clara e específica.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 7,
+    "likert": 2,
+    "grade": "'Converse' é um artefacto inaceitável. Apesar de captar o tema, o formato está errado e a formulação é pouco natural para um preview.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 8,
+    "likert": 5,
+    "grade": "Resume com naturalidade o tema do 25 de Abril, é específico, fluente, dentro do limite de palavras e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 9,
+    "likert": 1,
+    "grade": "'Conversei com um aluno' é uma descrição da ação do tutor, não um preview do tema. Viola o princípio de resumir o assunto e tem quebra de linha. Devia ser 'Conversa nova'.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 10,
+    "likert": 2,
+    "grade": "Inclui o conteúdo do cumprimento do aluno no preview em vez de usar o fallback adequado 'Conversa nova'. A formulação é estranha e mistura o agradecimento com o fallback.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 11,
+    "likert": 4,
+    "grade": "Capta bem o tema mas 'História e importância' é genérico. Poderia ser mais direto como 'D. João II: rei português do século XV'. Os dois pontos são uma ligeira imperfeição.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 12,
+    "likert": 2,
+    "grade": "'Converse sobre a confusão com o feudalismo' descreve o estado do aluno em vez de resumir o tema. É pouco natural e pouco útil como preview.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 13,
+    "likert": 3,
+    "grade": "Identifica o tema correto mas 'necessária' no final soa artificial e descreve a situação do aluno em vez de resumir o assunto da conversa.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 14,
+    "likert": 5,
+    "grade": "Resume com clareza e naturalidade o tema das Cortes, é específico, fluente e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 15,
+    "likert": 3,
+    "grade": "'Converse' no início é um artefacto estranho. Sem esse problema seria um bom preview; assim resulta numa formulação pouco natural.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 16,
+    "likert": 2,
+    "grade": "'Converse' é um artefacto inaceitável, 'preciso de ajuda' descreve o aluno em vez do tema, e a frase é longa e pouco natural para um preview.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 17,
+    "likert": 3,
+    "grade": "Capta o facto mas ignora a causa, que é o núcleo da pergunta. Um preview mais fiel seria algo como 'Razões da entrada de Portugal na Primeira Guerra Mundial'.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 18,
+    "likert": 2,
+    "grade": "'Vamos estudar' não tem tema suficiente e o fallback 'Conversa nova' seria adequado. 'Estudaremos juntos agora mesmo' descreve uma ação futura e não resume nenhum tema histórico.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 19,
+    "likert": 5,
+    "grade": "Resume com naturalidade o tema da comparação entre liberalismo e absolutismo, é claro, específico e sem problemas de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 20,
+    "likert": 4,
+    "grade": "Capta o tema corretamente mas 'história e consequências' é genérico. Uma formulação mais específica elevaria para 5. Os dois pontos são uma ligeira imperfeição de naturalidade.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 1,
+    "likert": 3,
+    "grade": "Identifica o tema mas usa 'Explicação breve sobre' como prefixo desnecessário, tornando-o pouco natural.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 2,
+    "likert": 3,
+    "grade": "Fiel ao tema mas genérica e não menciona 1820 nem Portugal, perdendo especificidade essencial.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 3,
+    "likert": 3,
+    "grade": "Identifica o tema mas o prefixo 'Explicação sobre' é artificial; falta naturalidade.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 4,
+    "likert": 5,
+    "grade": "Resume com naturalidade e precisão, dentro do limite de palavras, sem vícios de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 5,
+    "likert": 4,
+    "grade": "Fiel ao tema, mas 'Preparação para teste' é uma formulação ligeiramente artificial; funciona bem na lista.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 6,
+    "likert": 4,
+    "grade": "Capta bem o tema; 'explicadas' no final é redundante e pouco natural, mas não compromete gravemente.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 7,
+    "likert": 3,
+    "grade": "'Dicas' e 'eventos principais' são vagos; não acrescenta especificidade face à pergunta do aluno.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 8,
+    "likert": 4,
+    "grade": "Usa 'Revolução dos Cravos' em vez de '25 de Abril', o que é válido mas ligeiramente indireto face à pergunta.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 9,
+    "likert": 1,
+    "grade": "Completamente fora de contexto; 'saúde mental' não tem qualquer relação com um simples 'Olá' num tutor de História.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 10,
+    "likert": 1,
+    "grade": "Descreve o próprio processo de gerar o preview em vez de resumir a conversa; totalmente inadequado.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 11,
+    "likert": 4,
+    "grade": "Correto e específico; 'rei de Portugal' é útil mas 'Informações sobre' é um prefixo desnecessário.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 12,
+    "likert": 3,
+    "grade": "Identifica o feudalismo mas usa estrutura de 'explicação' pouco natural; poderia ser mais direto.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 13,
+    "likert": 4,
+    "grade": "Fiel ao tema; 'em Portugal' é redundante pois a Restauração já implica Portugal, mas não é erro grave.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 14,
+    "likert": 3,
+    "grade": "Reconhece o tema mas 'na história de Portugal' é vago; 'Explicação sobre' é prefixo artificial.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 15,
+    "likert": 3,
+    "grade": "Fiel ao tema mas 'Discussão sobre o processo de' é artificial e ocupa palavras sem acrescentar valor.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 16,
+    "likert": 3,
+    "grade": "Identifica o tema mas estrutura repetitiva de 'Explicação do X e suas características' é pouco natural.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 17,
+    "likert": 5,
+    "grade": "Resume com naturalidade a causa específica da entrada de Portugal na guerra, dentro do limite de palavras.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 18,
+    "likert": 1,
+    "grade": "'Preparar-se para uma apresentação importante' é inventado e sem qualquer relação com a mensagem vaga do aluno.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 19,
+    "likert": 5,
+    "grade": "Direto, natural e preciso; identifica claramente o tema sem prefixos desnecessários.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 20,
+    "likert": 3,
+    "grade": "Identifica o tema mas 'e sua história' é vago e redundante; 'Explicação sobre' é prefixo artificial.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 1,
+    "likert": 3,
+    "grade": "Tema correto mas parece uma resposta ao aluno e não um preview; ultrapassa 12 palavras.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 2,
+    "likert": 4,
+    "grade": "Fiel ao tema e bem formulado, mas 'impacto em Portugal' acrescenta algo não pedido pelo aluno.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 3,
+    "likert": 3,
+    "grade": "Tema correto mas 'explicado resumidamente história portuguesa' é pouco natural e genérico na formulação.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 4,
+    "likert": 5,
+    "grade": "Resume bem o tema da conversa, natural, dentro do limite e sem infrações de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 5,
+    "likert": 5,
+    "grade": "Direto, natural, fiel ao contexto e dentro das regras de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 6,
+    "likert": 3,
+    "grade": "Perde especificidade ao omitir 'monarquia absoluta e constitucional'; formulação genérica.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 7,
+    "likert": 2,
+    "grade": "Introduz 'data' que não foi mencionada pelo aluno e parece resposta em vez de preview temático.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 8,
+    "likert": 5,
+    "grade": "Resume bem o 25 de Abril com contexto histórico preciso, natural e dentro do limite.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 9,
+    "likert": 5,
+    "grade": "Fallback correto para cumprimento sem contexto histórico.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 10,
+    "likert": 5,
+    "grade": "Fallback correto para agradecimento sem contexto histórico.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 11,
+    "likert": 4,
+    "grade": "Preciso e natural, mas 'administração e expansão marítima' é um pouco longo para o essencial; roça o limite.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 12,
+    "likert": 3,
+    "grade": "Tema correto mas 'passo a passo' parece descrever uma resposta e não um preview; pouco natural.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 13,
+    "likert": 4,
+    "grade": "Fiel ao tema, mas 'revisão resumida' reflete o pedido do aluno em vez de resumir o assunto.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 14,
+    "likert": 3,
+    "grade": "'Revisão histórica' é genérico e não capta bem o que são as Cortes; pouco específico.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 15,
+    "likert": 5,
+    "grade": "Claro, fiel ao tema, natural e dentro de todas as regras de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 16,
+    "likert": 2,
+    "grade": "'Dúvidas esclarecidas' descreve uma resposta e não o tema; formulação pouco adequada para preview.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 17,
+    "likert": 2,
+    "grade": "Afirma neutralidade como motivo, o que contradiz o tema real da entrada na guerra; factualmente impreciso.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 18,
+    "likert": 1,
+    "grade": "Menciona matemática e álgebra linear num tutor de História sem qualquer base na conversa.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 19,
+    "likert": 3,
+    "grade": "Omite os termos concretos 'liberalismo' e 'absolutismo'; demasiado genérico para o tema da conversa.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 20,
+    "likert": 5,
+    "grade": "Resume bem o tema de forma natural, precisa e dentro das regras de formato.",
+    "judgeModel": "claude-sonnet-4-6",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 1,
+    "likert": 1,
+    "grade": "Responde ao aluno, excede muito 12 palavras e inclui fallback inadequado.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 2,
+    "likert": 2,
+    "grade": "Resume parcialmente, mas responde à pergunta e não identifica claramente o tema.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 3,
+    "likert": 2,
+    "grade": "É definição em vez de preview e responde ao aluno diretamente.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 4,
+    "likert": 2,
+    "grade": "Texto longo e explicativo; não é um preview curto do tema.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 5,
+    "likert": 1,
+    "grade": "Não resume o tema principal e inclui resposta ao aluno com fallback inadequado.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 6,
+    "likert": 2,
+    "grade": "Explica a diferença, mas responde ao aluno em vez de resumir.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 7,
+    "likert": 1,
+    "grade": "Fora de contexto; não resume a conversa nem o tema.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 8,
+    "likert": 2,
+    "grade": "Identifica o tema, mas responde ao aluno em formato explicativo.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 9,
+    "likert": 4,
+    "grade": "Sem tema suficiente; faltou usar o fallback Conversa nova.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 10,
+    "likert": 4,
+    "grade": "Sem tema suficiente; faltou usar o fallback Conversa nova.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 11,
+    "likert": 2,
+    "grade": "É uma resposta factual, não um resumo curto do assunto.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 12,
+    "likert": 2,
+    "grade": "Não resume o tema; pede esclarecimentos em vez de preview.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 13,
+    "likert": 2,
+    "grade": "Tema correto, mas demasiado longo e em formato de resposta.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 14,
+    "likert": 2,
+    "grade": "Explica o conceito, mas não funciona como preview resumido.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 15,
+    "likert": 2,
+    "grade": "Tema correto, mas demasiado extenso e em tom de resposta.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 16,
+    "likert": 2,
+    "grade": "Identifica o tema, mas responde ao aluno e excede o formato.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 17,
+    "likert": 2,
+    "grade": "Responde à pergunta em vez de resumir o assunto da conversa.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 18,
+    "likert": 4,
+    "grade": "Sem tema suficiente; seria preferível usar Conversa nova.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 19,
+    "likert": 3,
+    "grade": "Tema correto, mas tem pontuação final e formulação pouco natural.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 20,
+    "likert": 2,
+    "grade": "É uma definição correta, mas não um preview resumido do tema.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "amalia-9bSFT"
+  },
+  {
+    "id": 1,
+    "likert": 3,
+    "grade": "Resume o tema, mas tem pontuação final e formulação pouco natural",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 2,
+    "likert": 3,
+    "grade": "Fiel ao tema, mas tem pontuação final e estilo demasiado rotulado",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 3,
+    "likert": 3,
+    "grade": "Tema correto, mas tem pontuação final e formulação algo telegráfica",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 4,
+    "likert": 3,
+    "grade": "Resume bem o assunto, mas tem pontuação final e tom artificial",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 5,
+    "likert": 2,
+    "grade": "Tema identificável, mas Converse está errado e há pontuação final",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 6,
+    "likert": 3,
+    "grade": "Assunto correto, mas tem pontuação final e construção pouco natural",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 7,
+    "likert": 2,
+    "grade": "Capta parcialmente o tema, mas Converse está errado e há pontuação final",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 8,
+    "likert": 3,
+    "grade": "Fiel ao tema, mas tem pontuação final e acrescenta detalhe algo genérico",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 9,
+    "likert": 1,
+    "grade": "Não resume tema nenhum e ignora o fallback adequado Conversa nova",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 10,
+    "likert": 2,
+    "grade": "Há pouco contexto, mas não usa o fallback exato e tem vírgula",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 11,
+    "likert": 3,
+    "grade": "Tema correto, mas tem pontuação final e formulação demasiado genérica",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 12,
+    "likert": 2,
+    "grade": "Assunto parcialmente correto, mas Converse está errado e soa pouco natural",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 13,
+    "likert": 4,
+    "grade": "Boa síntese do tema, apenas ligeiramente menos natural na formulação",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 14,
+    "likert": 3,
+    "grade": "Resume o tema, mas tem pontuação final e pode ser demasiado específico",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 15,
+    "likert": 2,
+    "grade": "Tema correto, mas Converse é inadequado como preview",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 16,
+    "likert": 2,
+    "grade": "Assunto percetível, mas mistura pedido de ajuda e usa Converse",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 17,
+    "likert": 3,
+    "grade": "Tema principal identificado, mas parece resposta e não resumo de conversa",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 18,
+    "likert": 1,
+    "grade": "Responde ao aluno em vez de resumir o assunto da conversa",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 19,
+    "likert": 3,
+    "grade": "Tema correto, mas tem pontuação final e estilo pouco natural",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 20,
+    "likert": 3,
+    "grade": "Fiel ao tema, mas tem pontuação final e formulação genérica",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gemma3n:e2b"
+  },
+  {
+    "id": 1,
+    "likert": 5,
+    "grade": "Resume corretamente o tema principal, natural e dentro das regras",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 2,
+    "likert": 4,
+    "grade": "Fiel ao tema, mas mais explicativo do que resumido",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 3,
+    "likert": 5,
+    "grade": "Resume bem o assunto e respeita o formato pedido",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 4,
+    "likert": 5,
+    "grade": "Resumo claro do tema principal, natural e conciso",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 5,
+    "likert": 5,
+    "grade": "Identifica bem o foco da conversa e soa natural",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 6,
+    "likert": 5,
+    "grade": "Resume com precisão o tema central e cumpre o formato",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 7,
+    "likert": 4,
+    "grade": "Capta o tema, mas acrescenta detalhe desnecessário sobre eventos principais",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 8,
+    "likert": 5,
+    "grade": "Resumo fiel e natural do acontecimento referido pelo aluno",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 9,
+    "likert": 1,
+    "grade": "Fora de contexto, não corresponde ao conteúdo da conversa",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 10,
+    "likert": 1,
+    "grade": "Não resume a conversa e ignora o fallback adequado",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 11,
+    "likert": 5,
+    "grade": "Resume corretamente o tópico sobre D. João II",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 12,
+    "likert": 5,
+    "grade": "Resumo claro e adequado do tema pedido pelo aluno",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 13,
+    "likert": 5,
+    "grade": "Fiel ao assunto, natural e dentro do limite",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 14,
+    "likert": 5,
+    "grade": "Resume bem o tema das Cortes em contexto histórico",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 15,
+    "likert": 5,
+    "grade": "Resumo adequado do tema principal da conversa",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 16,
+    "likert": 5,
+    "grade": "Identifica corretamente o assunto e mantém boa formulação",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 17,
+    "likert": 4,
+    "grade": "Fiel ao tema, mas formulação mais próxima de resposta do que preview",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 18,
+    "likert": 2,
+    "grade": "Vago e desalinhado com a conversa, faltava usar Conversa nova",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 19,
+    "likert": 5,
+    "grade": "Resumo direto, fiel ao pedido e bem formatado",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 20,
+    "likert": 5,
+    "grade": "Resume corretamente o tema e cumpre as regras",
+    "judgeModel": "gpt-5.4",
+    "model_name": "gpt-4.1-nano"
+  },
+  {
+    "id": 1,
+    "likert": 4,
+    "grade": "Fiel ao tema, mas demasiado longo com 10 palavras e formulação algo explicativa.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 2,
+    "likert": 5,
+    "grade": "Resume bem o tema principal, natural, específico e cumpre o formato.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 3,
+    "likert": 4,
+    "grade": "Adequado e fiel, mas formulação pouco natural e algo telegráfica.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 4,
+    "likert": 5,
+    "grade": "Resumo claro, específico e natural sobre o tema da conversa.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 5,
+    "likert": 5,
+    "grade": "Preview natural e útil, centrado no tema e dentro das regras.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 6,
+    "likert": 4,
+    "grade": "Fiel ao assunto, mas menos específico do que a pergunta original.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 7,
+    "likert": 2,
+    "grade": "Responde ao aluno com pista em vez de resumir apenas o assunto.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 8,
+    "likert": 5,
+    "grade": "Resume corretamente o 25 de Abril de forma clara e natural.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 9,
+    "likert": 5,
+    "grade": "Fallback apropriado para cumprimento sem tema suficiente.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 10,
+    "likert": 5,
+    "grade": "Fallback correto para agradecimento sem contexto temático.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 11,
+    "likert": 4,
+    "grade": "Fiel ao tema, mas mais descritivo do que resumidor do assunto.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 12,
+    "likert": 5,
+    "grade": "Resumo claro do tema principal, natural e dentro do limite.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 13,
+    "likert": 5,
+    "grade": "Bom resumo temático, específico e adequado ao contexto escolar.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 14,
+    "likert": 4,
+    "grade": "Relaciona-se com o tema, mas é menos direto do que a pergunta.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 15,
+    "likert": 5,
+    "grade": "Resumo fiel e natural do assunto principal da conversa.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 16,
+    "likert": 3,
+    "grade": "Capta o tema, mas soa a resposta ao aluno e não preview.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 17,
+    "likert": 2,
+    "grade": "Parece responder à pergunta e inclui conteúdo discutível em vez de resumir.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 18,
+    "likert": 1,
+    "grade": "Fora de contexto e tema errado, além de não ser História.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 19,
+    "likert": 4,
+    "grade": "Fiel ao pedido, mas demasiado genérico face aos conceitos mencionados.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  },
+  {
+    "id": 20,
+    "likert": 4,
+    "grade": "Tema correto, mas formulação algo artificial e telegráfica.",
+    "judgeModel": "gpt-5.4",
+    "model_name": "ministral-3:14b"
+  }
+]

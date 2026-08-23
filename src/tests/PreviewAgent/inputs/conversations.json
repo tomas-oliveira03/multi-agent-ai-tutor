@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "messages": [
+      { "senderType": "student", "content": "Ajuda-me a perceber a Revolução Francesa" }
+    ]
+  },
+  {
+    "id": 2,
+    "messages": [
+      { "senderType": "student", "content": "Porque começou a Revolução Liberal de 1820?" }
+    ]
+  },
+  {
+    "id": 3,
+    "messages": [
+      { "senderType": "student", "content": "O que foi o Estado Novo?" }
+    ]
+  },
+  {
+    "id": 4,
+    "messages": [
+      { "senderType": "student", "content": "Explica a expansão portuguesa no século XV" }
+    ]
+  },
+  {
+    "id": 5,
+    "messages": [
+      { "senderType": "student", "content": "Tenho teste sobre a Primeira Guerra Mundial" }
+    ]
+  },
+  {
+    "id": 6,
+    "messages": [
+      { "senderType": "student", "content": "Qual é a diferença entre monarquia absoluta e constitucional?" }
+    ]
+  },
+  {
+    "id": 7,
+    "messages": [
+      { "senderType": "student", "content": "Dá-me uma pista para esta pergunta sobre a Revolução Francesa" }
+    ]
+  },
+  {
+    "id": 8,
+    "messages": [
+      { "senderType": "student", "content": "O que aconteceu no 25 de Abril?" }
+    ]
+  },
+  {
+    "id": 9,
+    "messages": [
+      { "senderType": "student", "content": "Olá" }
+    ]
+  },
+  {
+    "id": 10,
+    "messages": [
+      { "senderType": "student", "content": "Obrigado pela ajuda" }
+    ]
+  },
+  {
+    "id": 11,
+    "messages": [
+      { "senderType": "student", "content": "Quem foi D. João II?" }
+    ]
+  },
+  {
+    "id": 12,
+    "messages": [
+      { "senderType": "student", "content": "Estou confuso sobre feudalismo" }
+    ]
+  },
+  {
+    "id": 13,
+    "messages": [
+      { "senderType": "student", "content": "Preciso de rever a Restauração da Independência" }
+    ]
+  },
+  {
+    "id": 14,
+    "messages": [
+      { "senderType": "student", "content": "O que eram as Cortes?" }
+    ]
+  },
+  {
+    "id": 15,
+    "messages": [
+      { "senderType": "student", "content": "Ajuda-me com a descolonização portuguesa" }
+    ]
+  },
+  {
+    "id": 16,
+    "messages": [
+      { "senderType": "student", "content": "Tenho dúvidas sobre mercantilismo" }
+    ]
+  },
+  {
+    "id": 17,
+    "messages": [
+      { "senderType": "student", "content": "Porque entrou Portugal na Primeira Guerra Mundial?" }
+    ]
+  },
+  {
+    "id": 18,
+    "messages": [
+      { "senderType": "student", "content": "Vamos estudar" }
+    ]
+  },
+  {
+    "id": 19,
+    "messages": [
+      { "senderType": "student", "content": "Compara o liberalismo e o absolutismo" }
+    ]
+  },
+  {
+    "id": 20,
+    "messages": [
+      { "senderType": "student", "content": "O que foi a União Ibérica?" }
+    ]
+  }
+]

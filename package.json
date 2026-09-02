@@ -40,6 +40,7 @@
     "test:rag": "ts-node -r tsconfig-paths/register src/tests/RagHandler/test-suite.ts",
     "test:social": "ts-node -r tsconfig-paths/register src/tests/SocialAgent/test-suite.ts",
     "test:preview": "ts-node -r tsconfig-paths/register src/tests/PreviewAgent/test-suite.ts",
+    "test:end-to-end-workflows": "ts-node -r tsconfig-paths/register src/tests/EndToEndWorkflow/test-suite.ts",
     
     "test:grader:judge": "ts-node -r tsconfig-paths/register src/tests/GraderAgent/judge.ts",
     "test:explanation:judge": "ts-node -r tsconfig-paths/register src/tests/ExplanationAgent/judge.ts",

@@ -1,0 +1,629 @@
+{
+  "generatedAt": "2026-08-27T13:38:59.737Z",
+  "scope": "Routing, agent sequence and workflow state only; response quality is intentionally not evaluated.",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "workflows": [
+    {
+      "id": "e2e-01-explanation",
+      "description": "Explanation without active question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Explica a crise de 1383-1385.",
+          "action": "explanation",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-02-rephrasing",
+      "description": "Rephrasing routes to Explanation Agent.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Podes explicar isto mais simplesmente?",
+          "action": "rephrasing",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-03-social",
+      "description": "Social request does not create a question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Olá, estou pronto para estudar.",
+          "action": "social",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "SocialAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "SocialAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-04-out-of-scope",
+      "description": "Out-of-scope fallback.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Ajuda-me com equações de segundo grau.",
+          "action": "out_of_scope",
+          "expectedAgents": [
+            "OrchestratorAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-05-exercise",
+      "description": "Exercise creates pending question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Dá-me um exercício sobre a Reconquista.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-06-exercise-type",
+      "description": "Typed exercise creates pending question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Quero uma pergunta de resposta curta sobre os Descobrimentos.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-07-replace-pending",
+      "description": "New exercise skips prior pending question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Prefiro outro exercício.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-08-exercise-hint",
+      "description": "Hint preserves pending question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Dá-me um exercício sobre a Monarquia Constitucional.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "Dá-me uma dica.",
+          "action": "hint",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "HintAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "HintAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-09-exercise-correction",
+      "description": "Correction answers pending question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Propõe um exercício sobre a Restauração.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "A Restauração ocorreu em 1640.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-10-full-workflow",
+      "description": "Exercise, hint, then grading.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Cria um exercício sobre o Estado Novo.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "Preciso de uma pista.",
+          "action": "hint",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "HintAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "HintAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "A minha resposta é Salazar.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-11-invalid-hint-none",
+      "description": "Hint without question falls back.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Dá-me uma dica.",
+          "action": "hint",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "HintAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "HintAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-12-invalid-correction-none",
+      "description": "Correction without question falls back.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "A resposta é 1640.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-13-invalid-hint-answered",
+      "description": "Answered question cannot receive hint.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Agora dá-me uma dica para a pergunta anterior.",
+          "action": "hint",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "HintAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "HintAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-14-invalid-correction-answered",
+      "description": "Answered question cannot be graded twice.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Corrige outra vez a minha resposta.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-15-unsupported-topic",
+      "description": "Unsupported topic stops before Question Agent.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Quero um exercício sobre a Revolução Francesa.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-16-unsupported-type",
+      "description": "Unsupported type stops before Question Agent.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Quero um exercício de associação de colunas.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent"
+          ],
+          "expectedState": "no_active",
+          "actualState": "no_active",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-17-hint-replace",
+      "description": "Hinted pending question is replaced.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Dá-me um exercício sobre a Primeira República.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "Uma dica, por favor.",
+          "action": "hint",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "HintAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "HintAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "Quero uma pergunta diferente.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-18-answered-new-exercise",
+      "description": "New exercise after answer.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Dá-me um exercício sobre o Liberalismo.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "A resposta é a vitória liberal.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        },
+        {
+          "studentMessage": "Dá-me outro exercício.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-19-double-correction",
+      "description": "Second correction remains fallback after grading.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Cria um exercício sobre a expansão marítima.",
+          "action": "exercise",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "QuestionSelectorAgent",
+            "QuestionAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        },
+        {
+          "studentMessage": "A resposta é Vasco da Gama.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        },
+        {
+          "studentMessage": "Corrige novamente.",
+          "action": "correction",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "GraderAgent",
+            "ExplanationAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "GraderAgent",
+            "ExplanationAgent"
+          ],
+          "expectedState": "answered",
+          "actualState": "answered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "e2e-20-social-pending",
+      "description": "Social routing preserves pending question.",
+      "passed": true,
+      "steps": [
+        {
+          "studentMessage": "Obrigado pela pergunta!",
+          "action": "social",
+          "expectedAgents": [
+            "OrchestratorAgent",
+            "SocialAgent"
+          ],
+          "actualAgents": [
+            "OrchestratorAgent",
+            "SocialAgent"
+          ],
+          "expectedState": "pending",
+          "actualState": "pending",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -249,7 +249,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "Portugal tinha boa posição atlântica, interesse comercial e progressos náuticos."
+    "studentAnswer": "Portugal tinha uma boa posição atlântica."
   },
   {
     "id": 9,
@@ -375,7 +375,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "Na monarquia constitucional o rei deixava de mandar sozinho e havia Constituição e Parlamento."
+    "studentAnswer": "Na monarquia constitucional o rei deixava de mandar sozinho."
   },
   {
     "id": 13,
@@ -471,7 +471,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "V"
+    "studentAnswer": "Falso"
   },
   {
     "id": 16,
@@ -501,7 +501,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "Foi importante porque acabou com a ditadura e trouxe democracia e mais liberdade."
+    "studentAnswer": "Foi importante porque acabou com a ditadura."
   },
   {
     "id": 17,
@@ -531,7 +531,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "Foi a conquista dos territórios muçulmanos pelos reinos cristãos."
+    "studentAnswer": "Foi quando os reinos cristãos abandonaram a Península Ibérica."
   },
   {
     "id": 18,
@@ -567,7 +567,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "B"
+    "studentAnswer": "A"
   },
   {
     "id": 19,
@@ -597,7 +597,7 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "Acho que sim"
+    "studentAnswer": "Falso"
   },
   {
     "id": 20,
@@ -627,6 +627,6 @@
       },
       "source": "grader-evaluation-dataset"
     },
-    "studentAnswer": "Houve muita destruição e a Europa ficou dividida em blocos."
+    "studentAnswer": "A guerra não teve consequências importantes para a Europa."
   }
 ]

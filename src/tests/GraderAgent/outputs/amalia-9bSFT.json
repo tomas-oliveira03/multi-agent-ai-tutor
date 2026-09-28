@@ -3,140 +3,140 @@
     "id": 1,
     "grade": "correct",
     "student_answer_interpreted": "Verdadeiro",
-    "rationale": "A tua resposta está correta! D. João I tornou-se rei de Portugal em 1385, no contexto da crise dinástica que se seguiu à morte do rei D. Fernando e ao período de regência de D. Leonor Teles. A sua ascensão ao trono foi confirmada com a Batalha de Aljubarrota, onde derrotou as forças castelhanas lideradas por João I de Castela.",
-    "time_taken": 7004
+    "rationale": "A tua resposta está correta! D. João I tornou-se rei de Portugal em 1385, no contexto da crise de 1383-1385, após a Batalha de Aljubarrota. Repara que esta crise foi um período de grande instabilidade política e social, com a morte do rei D. Fernando e a disputa pelo trono entre D. João I e D. Beatriz. A tua resposta demonstra que estás atento a estes detalhes importantes. Continua a praticar e a aprofundar o teu conhecimento sobre este período crucial da nossa história!",
+    "time_taken": 65827
   },
   {
     "id": 2,
     "grade": "incorrect",
     "student_answer_interpreted": "Opção B",
-    "rationale": "A resposta está incorreta. Embora Vasco da Gama tenha sido o primeiro europeu a chegar à Índia por via marítima, a opção correta é a C (Pedro Álvares Cabral). Bartolomeu Dias foi o primeiro a dobrar o Cabo da Boa Esperança, mas não chegou à Índia. O Infante D. Henrique foi importante para as explorações iniciais, mas não participou diretamente na viagem para a Índia. A resposta do aluno está parcialmente correta no que diz respeito ao navegador que chegou à Índia, mas é crucial identificar corretamente quem foi esse navegador.",
-    "time_taken": 3836
+    "rationale": "A tua resposta está incorreta. Embora Vasco da Gama tenha sido o primeiro europeu a chegar à Índia por via marítima, a opção correta é a B. Bartolomeu Dias foi o primeiro a dobrar o Cabo da Boa Esperança, abrindo caminho para a Índia, mas não chegou lá. Pedro Álvares Cabral também não foi o navegador que chegou à Índia por via marítima. O Infante D. Henrique foi importante para o desenvolvimento da navegação, mas não chegou à Índia. A resposta está incompleta, pois não indica qual a opção escolhida.",
+    "time_taken": 2634
   },
   {
     "id": 3,
     "grade": "partial",
     "student_answer_interpreted": "Porque houve uma crise de sucessão e Filipe II aproveitou essa situação.",
-    "rationale": "A tua resposta está parcialmente correta. A crise de sucessão foi, de facto, um fator importante para a União Ibérica, mas é crucial mencionar que o domínio dos Filipes resultou da morte do rei D. Sebastião na batalha de Alcácer Quibir em 1578, sem deixar herdeiros diretos. Filipe II de Espanha, sendo filho de uma filha de D. Manuel I, reivindicou e obteve o trono português. A tua resposta omite este detalhe fundamental.",
-    "time_taken": 2804
+    "rationale": "A tua resposta indica que percebes que houve uma crise de sucessão, mas não explicas que essa crise permitiu a Filipe II de Espanha, que também era herdeiro do trono português, anexar Portugal. A resposta está incompleta, pois não detalha o contexto da crise de sucessão e a ligação com a união dinástica.",
+    "time_taken": 1464
   },
   {
     "id": 4,
     "grade": "partial",
     "student_answer_interpreted": "Acabou a monarquia e a bandeira mudou.",
-    "rationale": "A tua resposta indica que percebes duas mudanças importantes após a implantação da República, mas é demasiado curta para demonstrar um domínio completo do tema. Repara que o gabarito pede referências a 'mudanças políticas e simbólicas', como o fim da monarquia (mudança política) e as alterações na bandeira e no hino (mudanças simbólicas). Para uma resposta mais completa, tenta desenvolver estas ideias com exemplos concretos.",
-    "time_taken": 3424
+    "rationale": "A tua resposta indica que percebes que houve mudanças após a implantação da República, mas é demasiado vaga. Deves mencionar mudanças políticas e simbólicas, como o fim da monarquia, a criação de uma nova bandeira e um novo hino, e medidas de laicização do Estado. Explica melhor as mudanças que ocorreram em Portugal após 1910.",
+    "time_taken": 1474
   },
   {
     "id": 5,
     "grade": "incorrect",
     "student_answer_interpreted": "Falso",
-    "rationale": "A tua resposta é falsa. No Estado Novo existia censura à imprensa, com o objetivo de controlar a informação e impedir críticas ao regime.",
-    "time_taken": 2215
+    "rationale": "A tua resposta é falsa. No Estado Novo, existia, de facto, censura à imprensa, com o objetivo de controlar a informação e impedir a divulgação de ideias consideradas subversivas. A censura era exercida através da Direção-Geral de Informação e Propaganda e da Polícia Internacional e de Defesa do Estado (PIDE).",
+    "time_taken": 1319
   },
   {
     "id": 6,
     "grade": "partial",
     "student_answer_interpreted": "Queriam acabar com o absolutismo e criar uma Constituição.",
-    "rationale": "A tua resposta está parcialmente correta porque mencionas a intenção de acabar com o absolutismo, que é um objetivo da Revolução Liberal de 1820. No entanto, falta mencionar explicitamente a criação de uma Constituição como forma de estabelecer um regime liberal. Uma versão mais completa seria: 'O principal objetivo era pôr fim ao absolutismo e instaurar um regime liberal com Constituição.'",
-    "time_taken": 3067
+    "rationale": "A tua resposta está parcialmente correta. A Revolução Liberal de 1820 tinha como principal objetivo, de facto, pôr fim ao absolutismo e instaurar um regime liberal com uma Constituição. No entanto, falta mencionar que o objetivo era também estabelecer uma monarquia constitucional, ou seja, uma monarquia com limites ao poder do rei e com a criação de uma Assembleia Nacional eleita. Uma resposta mais completa seria: 'O principal objetivo era pôr fim ao absolutismo e instaurar um regime liberal com uma Constituição, estabelecendo uma monarquia constitucional.'",
+    "time_taken": 1962
   },
   {
     "id": 7,
     "grade": "incorrect",
     "student_answer_interpreted": "A",
-    "rationale": "Repara que a opção A está incorreta. A romanização da Península Ibérica teve consequências muito importantes, mas o desaparecimento total das estradas não foi uma delas. O latim e as obras públicas, como pontes e aquedutos, foram amplamente difundidos pelos romanos. Por isso, a resposta correta seria a opção B.",
-    "time_taken": 3061
+    "rationale": "A tua resposta 'A' não corresponde à consequência correta da romanização na Península Ibérica. A romanização levou à difusão do latim e de obras públicas, como estradas e aquedutos, o que é indicado pela opção 'B'. As outras opções ('C', 'D') não são consequências da romanização, pois não houve um fim da agricultura, nem um abandono das cidades. A opção 'B' é a resposta correta.",
+    "time_taken": 1570
   },
   {
     "id": 8,
     "grade": "partial",
-    "student_answer_interpreted": "Portugal tinha boa posição atlântica, interesse comercial e progressos náuticos.",
-    "rationale": "A tua resposta apresenta dois fatores relevantes para a expansão marítima portuguesa: a posição geográfica de Portugal no Atlântico e os avanços na tecnologia naval. No entanto, falta mencionar o papel do apoio régio, nomeadamente as iniciativas de D. João II e D. Manuel I, que financiaram expedições e promoveram o desenvolvimento da marinha. A resposta está incompleta.",
-    "time_taken": 3587
+    "student_answer_interpreted": "Portugal tinha uma boa posição atlântica.",
+    "rationale": "A tua resposta indica que reconheces um fator importante, mas é demasiado vaga. A expansão marítima portuguesa foi impulsionada por vários elementos, como a localização geográfica estratégica, o desenvolvimento de tecnologias de navegação, o apoio da Coroa e a procura por novas rotas comerciais. Para uma resposta mais completa, deverias mencionar pelo menos mais um fator relevante.",
+    "time_taken": 1411
   },
   {
     "id": 9,
     "grade": "correct",
     "student_answer_interpreted": "1640",
-    "rationale": "A tua resposta está correta! A Restauração da Independência de Portugal ocorreu mesmo em 1640. Lembra-te que este evento marcou o fim do domínio espanhol e o regresso dos Braganças ao trono. É importante teres atenção a datas importantes como esta para compreenderes melhor a nossa história. Continua assim!",
-    "time_taken": 3122
+    "rationale": "A tua resposta está correta! A Restauração da Independência de Portugal ocorreu mesmo em 1640. Lembra-te que este evento marcou o fim do domínio espanhol e o regresso de Portugal a ser um reino independente. É importante teres atenção a datas importantes como esta para compreenderes melhor a nossa história. Continua a praticar e vais ver que te vais sentir cada vez mais confiante!",
+    "time_taken": 1520
   },
   {
     "id": 10,
     "grade": "correct",
     "student_answer_interpreted": "Desemprego e instabilidade social em vários países",
-    "rationale": "A tua resposta está parcialmente correta. A crise de 1929 levou, de facto, ao desemprego e à instabilidade social em muitos países, como demonstrado pela Grande Depressão que se seguiu. No entanto, a consequência internacional mais direta foi o aumento das tensões sociais e políticas, que contribuíram para o crescimento do apoio a regimes totalitários na Europa, como o Estado Novo em Portugal. A opção 'Aumento do comércio mundial sem interrupções' não é uma consequência da crise de 1929, pois houve uma forte diminuição do comércio internacional devido à queda da procura e às barreiras protecionistas. A opção 'Fim imediato de todos os regimes autoritários' também está incorreta, pois a crise fortaleceu alguns regimes autoritários em vez de os derrubar.",
-    "time_taken": 5997
+    "rationale": "A tua resposta está parcialmente correta. A crise de 1929 levou, de facto, ao desemprego e à instabilidade social em vários países, como demonstrado pela Grande Depressão e pelo aumento do apoio a movimentos extremistas. No entanto, a consequência internacional mais direta e imediata foi o protecionismo económico, exemplificado pela implementação das tarifas alfandegárias Smoot-Hawley nos Estados Unidos. Esta medida, ao aumentar os custos das importações, desencadeou uma série de retaliações comerciais que agravaram a crise. A resposta que escolheste foca-se num aspeto importante, mas não abrange a dimensão internacional mais abrangente. Para estares correto, terias de mencionar o protecionismo e o seu impacto nas relações comerciais internacionais.",
+    "time_taken": 2651
   },
   {
     "id": 11,
     "grade": "correct",
     "student_answer_interpreted": "Verdadeiro",
-    "rationale": "O Tratado de Tordesilhas, assinado em 1494, foi um acordo entre Portugal e Castela (atual Espanha) que visava dividir as terras descobertas e a serem descobertas fora da Europa. A linha de demarcação estabelecida pelo tratado cortava o Oceano Atlântico, atribuindo a Portugal as terras a leste dessa linha e a Castela as terras a oeste. Este tratado foi uma forma de evitar conflitos entre os dois reinos ibéricos pela posse das novas terras conquistadas durante a expansão marítima.",
-    "time_taken": 3784
+    "rationale": "O Tratado de Tordesilhas, assinado em 1494, foi um acordo entre Portugal e Castela (atual Espanha) que visava dividir as terras descobertas e a serem descobertas fora da Europa. A linha de demarcação estabelecida pelo tratado cortava o Oceano Atlântico, atribuindo a Portugal as terras a leste dessa linha e a Castela as terras a oeste. Este tratado foi uma forma de evitar conflitos entre as duas potências ibéricas durante a Era dos Descobrimentos, permitindo que ambas expandissem os seus territórios e influência no mundo. A tua resposta está correta, pois a afirmação reflete o objetivo principal do Tratado de Tordesilhas.",
+    "time_taken": 2211
   },
   {
     "id": 12,
     "grade": "partial",
-    "student_answer_interpreted": "Na monarquia constitucional o rei deixava de mandar sozinho e havia Constituição e Parlamento.",
-    "rationale": "A tua resposta identifica corretamente dois aspetos da distinção entre a monarquia constitucional e o absolutismo, mas é demasiado genérica. Para ser mais completa, explica que a Constituição limitava os poderes do rei, estabelecendo um sistema de separação de poderes (legislativo, executivo e judicial), e que o Parlamento permitia a representação dos cidadãos através de eleições, algo inexistente no absolutismo.",
-    "time_taken": 3669
+    "student_answer_interpreted": "Na monarquia constitucional o rei deixava de mandar sozinho.",
+    "rationale": "A tua resposta indica que percebes que a monarquia constitucional limitou o poder do rei, mas é demasiado vaga. Deverias explicar em que aspetos específicos essa limitação se manifestava, como a existência de uma Constituição, a criação de instituições representativas (como a Assembleia da República) e a necessidade de o rei governar em conjunto com o parlamento. A resposta ao tópico pede uma explicação detalhada das diferenças, não apenas uma afirmação geral.",
+    "time_taken": 1735
   },
   {
     "id": 13,
     "grade": "incorrect",
     "student_answer_interpreted": "Morreu muita gente.",
-    "rationale": "A tua resposta é muito vaga e não explica nenhuma consequência específica da Peste Negra. A pergunta pede uma consequência, como o impacto na economia ou na sociedade medieval. Deves ter escrito algo mais detalhado.",
-    "time_taken": 2358
+    "rationale": "A tua resposta é muito vaga e não explica nenhuma consequência específica da Peste Negra. A Peste Negra teve muitos efeitos na Europa medieval, como a redução da população, que afetou a economia e a organização social. Deves tentar ser mais específico e explicar um impacto concreto.",
+    "time_taken": 1221
   },
   {
     "id": 14,
     "grade": "incorrect",
-    "student_answer_interpreted": "Opção B e D",
-    "rationale": "Repara que o pretexto imediato para o início da Primeira Guerra Mundial foi o assassinato do arquiduque Francisco Fernando, em 1914. A opção A refere-se ao ataque a Pearl Harbor (Segunda Guerra Mundial), enquanto a opção C diz respeito à Invasão da Normandia (Segunda Guerra Mundial). Portanto, nem a opção B nem a D estão corretas.",
-    "time_taken": 3610
+    "student_answer_interpreted": "B e D",
+    "rationale": "Repara que o pretexto imediato para o início da Primeira Guerra Mundial foi o assassinato do arquiduque Francisco Fernando, que corresponde à opção B. A opção D refere-se à Invasão da Normandia, que ocorreu durante a Segunda Guerra Mundial. A tua resposta inclui opções incorretas, pelo que não é considerada correta. Para estares mais seguro, lembra-te que a Primeira Guerra Mundial começou em 1914 e que o assassinato do arquiduque foi o evento que desencadeou o conflito.",
+    "time_taken": 1817
   },
   {
     "id": 15,
-    "grade": "correct",
-    "student_answer_interpreted": "Verdadeiro",
-    "rationale": "A Ditadura Militar em Portugal começou mesmo em 1926. É importante lembrar que este período histórico é fundamental para compreender o contexto político do século XX em Portugal, e a tua resposta demonstra que estás atento aos detalhes importantes.",
-    "time_taken": 2491
+    "grade": "incorrect",
+    "student_answer_interpreted": "Falso",
+    "rationale": "A tua resposta está incorreta. A Ditadura Militar em Portugal começou em 1926, pelo que a afirmação é verdadeira. Repara que a resposta correta é 'Verdadeiro'.",
+    "time_taken": 1111
   },
   {
     "id": 16,
     "grade": "partial",
-    "student_answer_interpreted": "Acabou com a ditadura e trouxe democracia e mais liberdade.",
-    "rationale": "A tua resposta está parcialmente correta porque mencionas dois aspetos importantes do 25 de Abril: o fim da ditadura e a conquista da democracia e das liberdades. No entanto, falta mencionar que este evento também foi crucial para a democratização de Portugal e para a abertura do país ao mundo, permitindo novas oportunidades em diversas áreas como a educação, a cultura e os direitos dos cidadãos. Podes aprofundar um pouco mais estes pontos para tornar a tua explicação ainda mais completa.",
-    "time_taken": 4137
+    "student_answer_interpreted": "Acabou com a ditadura.",
+    "rationale": "A tua resposta está parcialmente correta. O 25 de Abril de 1974 foi, de facto, um momento crucial porque pôs fim à ditadura do Estado Novo, que vigorava em Portugal desde 1933. No entanto, para ser mais completa, deves explicar *como* o 25 de Abril levou à queda da ditadura e *quais* as consequências que daí resultaram. Por exemplo, podes mencionar que o golpe militar permitiu a realização de eleições livres, a liberdade de expressão e a abertura do país a novas ideias e influências. Lembra-te que a pergunta pede uma explicação, não apenas uma afirmação.",
+    "time_taken": 2282
   },
   {
     "id": 17,
-    "grade": "partial",
-    "student_answer_interpreted": "Foi a conquista dos territórios muçulmanos pelos reinos cristãos.",
-    "rationale": "A tua resposta está parcialmente correta porque indica que se trata da conquista de territórios muçulmanos por reinos cristãos, o que é essencial para definir a Reconquista Cristã. No entanto, falta especificar que este processo ocorreu na Península Ibérica e envolveu vários reinos cristãos ao longo do tempo.",
-    "time_taken": 3064
+    "grade": "incorrect",
+    "student_answer_interpreted": "Foi quando os reinos cristãos abandonaram a Península Ibérica.",
+    "rationale": "A tua resposta está incorreta. A Reconquista Cristã refere-se ao processo de conquista dos territórios muçulmanos pelos reinos cristãos da Península Ibérica, e não ao abandono da Península Ibérica pelos reinos cristãos. A resposta correta seria algo como 'Foi o processo de conquista dos territórios muçulmanos pelos reinos cristãos da Península Ibérica.'",
+    "time_taken": 1438
   },
   {
     "id": 18,
     "grade": "incorrect",
-    "student_answer_interpreted": "B",
-    "rationale": "Repara que o liberalismo no século XIX defendia a Constituição e a limitação do poder régio. A opção B está correta, mas tu escolheste a opção C, que significa o fim das eleições e do parlamento, o que é exatamente o oposto do que os liberais defendiam. Para estares mais seguro, lembra-te que os liberais queriam um governo baseado na lei e com direitos para todos.",
-    "time_taken": 3033
+    "student_answer_interpreted": "A",
+    "rationale": "A tua resposta está incorreta. A ideia que está mais de acordo com o liberalismo no século XIX é a defesa de uma Constituição e a limitação do poder régio. O liberalismo defendia a existência de leis que limitassem o poder do rei e a criação de instituições representativas, como o parlamento, para garantir os direitos dos cidadãos. A opção A representa o absolutismo, que é o oposto do liberalismo. A opção C também é incorreta, pois o liberalismo defendia a existência de eleições e de um parlamento. A opção D é também incorreta, pois o liberalismo defendia a proteção dos direitos individuais. A opção B é a resposta correta.",
+    "time_taken": 2124
   },
   {
     "id": 19,
-    "grade": "partial",
-    "student_answer_interpreted": "Acho que sim",
-    "rationale": "A tua resposta indica concordância com a afirmação. No entanto, para ser mais completa e rigorosa, deves explicar o papel da Inquisição no controlo das práticas religiosas. A Inquisição era um tribunal eclesiástico criado pela Igreja Católica para combater a heresia e garantir a ortodoxia religiosa, o que implicava investigar e punir aqueles que praticavam rituais ou crenças consideradas contrárias à fé católica. Assim, a afirmação é verdadeira, mas a tua resposta é demasiado vaga.",
-    "time_taken": 3439
+    "grade": "incorrect",
+    "student_answer_interpreted": "Falso",
+    "rationale": "A tua resposta está incorreta. A Inquisição, de facto, procurava controlar práticas consideradas contrárias à religião oficial, nomeadamente a prática do judaísmo e do islamismo em segredo, e a propagação de ideias consideradas heréticas. A afirmação é verdadeira.",
+    "time_taken": 1162
   },
   {
     "id": 20,
-    "grade": "partial",
-    "student_answer_interpreted": "Houve muita destruição e a Europa ficou dividida em blocos.",
-    "rationale": "A tua resposta indica que reconheces duas consequências da Segunda Guerra Mundial, mas é demasiado vaga para ser considerada completa. A destruição material e humana são consequências importantes, mas a divisão da Europa em blocos (como o bloco ocidental liderado pelos EUA e o bloco oriental sob influência soviética) é uma consequência fundamental que não mencionaste explicitamente. Para melhorar, podes detalhar como essa divisão afetou os países europeus.",
-    "time_taken": 3579
+    "grade": "incorrect",
+    "student_answer_interpreted": "A guerra não teve consequências importantes para a Europa.",
+    "rationale": "A tua resposta indica que não identificaste consequências significativas da Segunda Guerra Mundial para a Europa. A guerra resultou em destruição material e humana, alterou fronteiras e contribuiu para a divisão da Europa em blocos, como a criação da NATO e do Pacto de Varsóvia. Para melhorar, deves pesquisar e listar pelo menos duas consequências específicas, como a reconstrução da Europa com o Plano Marshall ou a criação de novos países.",
+    "time_taken": 1662
   }
 ]

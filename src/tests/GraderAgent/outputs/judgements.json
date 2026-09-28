@@ -3,1400 +3,1400 @@
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 1,
-    "likert": 5,
-    "grade": "Classificação correta (correct), interpretação adequada, feedback claro, encorajador e dirigido ao aluno em 2.ª pessoa, com contexto histórico preciso e bem adaptado ao perfil de nível baixo."
+    "likert": 4,
+    "grade": "A classificação está correta (correct) e o feedback é encorajador e adequado ao perfil do aluno. No entanto, o feedback é algo longo e genérico para um aluno de nível 2 que prefere enunciados curtos, incluindo detalhes adicionais sobre a crise que não eram pedidos na pergunta."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 2,
     "likert": 1,
-    "grade": "Classificação errada: o aluno escolheu a opção B (Vasco da Gama), que é a resposta correta segundo o gabarito, mas o modelo classificou como 'incorrect' e ainda afirmou que a opção correta seria C (Pedro Álvares Cabral), inventando um facto claramente errado. Feedback gravemente enganoso."
+    "grade": "A classificação está claramente errada: o aluno escolheu a opção B (Vasco da Gama), que é a resposta correta segundo o gabarito, mas o modelo classificou como 'incorrect'. O feedback é contraditório, chegando a afirmar que Vasco da Gama chegou à Índia mas marcando a resposta como errada."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 3,
-    "likert": 4,
-    "grade": "Classificação 'partial' discutível: a resposta do aluno cobre o essencial do gabarito (crise de sucessão + Filipe II aproveitou). O modelo exige detalhe adicional que não está explicitamente no gabarito de referência. Feedback útil mas exigente além do esperado; adequado ao perfil forte, embora a classificação devesse ser 'correct' ou no limite 'partial' justificado de forma mais equilibrada."
+    "likert": 3,
+    "grade": "A classificação 'partial' é discutível: a resposta do aluno ('houve uma crise de sucessão e Filipe II aproveitou essa situação') cobre o essencial do gabarito ('crise de sucessão ao trono, aproveitada por Filipe II de Espanha'), pelo que 'correct' seria mais justo. O feedback exige detalhes além do gabarito, como 'união dinástica', que não constam do exemplo de resposta correta."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 4,
     "likert": 4,
-    "grade": "Classificação 'partial' correta: o aluno menciona duas mudanças reais mas a resposta é incompleta. Feedback pedagógico e encorajador, bem adaptado ao perfil fraco. Ligeiramente genérico ao citar o gabarito quase na íntegra, mas funcional."
+    "grade": "A classificação 'partial' é adequada: o aluno acerta dois elementos (fim da monarquia e nova bandeira) mas omite o novo hino e a laicização do Estado. O feedback identifica bem o que falta e usa tom encorajador conforme o perfil, mas a formulação 'é demasiado vaga' não é totalmente precisa, pois o aluno disse coisas corretas, apenas incompletas."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 5,
-    "likert": 3,
-    "grade": "Classificação correta (incorrect), mas o feedback é confuso: diz 'a tua resposta é falsa' em vez de 'a tua resposta está errada' ou 'a afirmação é verdadeira'. A formulação cria ambiguidade sobre o que é falso. O conteúdo histórico está certo, mas a comunicação ao aluno é pouco clara para um aluno de nível 4."
+    "likert": 4,
+    "grade": "A classificação 'incorrect' está correta (o aluno respondeu 'Falso' a uma afirmação verdadeira). O feedback explica bem o erro e apresenta a informação correta. Contudo, para um aluno de nível 4/5 com estilo formal e detalhe curto, a menção à PIDE e à Direção-Geral de Informação e Propaganda torna o feedback algo enciclopédico, embora seja factualmente correto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 6,
     "likert": 2,
-    "grade": "Classificação 'partial' incorreta: o aluno disse exatamente 'acabar com o absolutismo e criar uma Constituição', que corresponde integralmente ao gabarito. A classificação deveria ser 'correct'. O feedback ainda diz que 'falta mencionar a criação de uma Constituição', o que contradiz diretamente a resposta do aluno."
+    "grade": "A classificação 'partial' está mal fundamentada: a resposta do aluno ('acabar com o absolutismo e criar uma Constituição') coincide inteiramente com o gabarito ('pôr fim ao absolutismo e instaurar um regime liberal com Constituição'). O modelo classificou incorretamente como parcial e adicionou requisitos ('monarquia constitucional', 'Assembleia Nacional') que não constam do gabarito, prejudicando o aluno injustamente."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 7,
     "likert": 4,
-    "grade": "Classificação correta (incorrect), interpretação correta, feedback claro e com a resposta certa indicada. Adequado ao perfil de nível 1 com tom encorajador implícito. Poderia ser mais simples e explicitamente encorajador conforme o perfil pede."
+    "grade": "A classificação 'incorrect' está correta (o aluno escolheu A em vez de B). O feedback explica a resposta certa e porquê as outras estão erradas. Porém, para um aluno de nível 1 com dificuldades de vocabulário, a explicação podia ser mais simples e o tom mais encorajador, conforme o perfil indicado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 8,
-    "likert": 3,
-    "grade": "Classificação 'partial' aceitável, pois o aluno deu três fatores válidos e o gabarito pedia dois. No entanto, o feedback menciona especificamente D. João II e D. Manuel I como exemplos de apoio régio, o que é um detalhe historicamente discutível para este nível e vai além do gabarito. A interpretação da resposta do aluno também ignora que ele já superou o mínimo pedido."
+    "likert": 4,
+    "grade": "A classificação 'partial' está correta: o aluno referiu apenas um fator (posição atlântica) quando a pergunta pedia dois. O feedback elenca outros fatores relevantes e está alinhado com o gabarito. Para um aluno de nível 5 com estilo socrático e detalhe médio, o feedback podia ser ligeiramente mais desafiante em vez de listar diretamente as respostas."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 9,
     "likert": 4,
-    "grade": "Classificação correta (correct), feedback encorajador e dirigido ao aluno. Ligeiramente longo para uma resposta tão simples ('1640'), com informação adicional útil mas não essencial, o que é adequado ao perfil médio-baixo mas poderia ser mais conciso."
+    "grade": "A classificação 'correct' está correta e o feedback confirma a resposta de forma clara. O tom encorajador é adequado ao perfil do aluno. Porém, o feedback é algo longo para uma pergunta factual simples (data), incluindo contexto adicional que, embora útil, excede o necessário para este tipo de resposta."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 10,
-    "likert": 1,
-    "grade": "Classificação errada: o aluno respondeu corretamente com a opção B (texto completo correspondente à opção correta), mas o modelo classificou como 'correct' e depois disse 'a tua resposta está parcialmente correta', criando contradição interna. O feedback trata a resposta como incompleta e acrescenta factos desnecessários, sem sentido para uma pergunta de escolha múltipla."
+    "likert": 2,
+    "grade": "A classificação deveria ser 'correct' (o aluno escolheu a opção B, que é a resposta correta segundo o gabarito), mas o modelo classificou como 'partial' e tratou a resposta como incompleta. Além disso, o feedback introduz o protecionismo e a lei Smoot-Hawley como 'consequência mais direta', o que contradiz o gabarito e induz o aluno em erro."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 11,
     "likert": 3,
-    "grade": "Classificação correta (correct) e interpretação adequada ('V' lido como Verdadeiro). No entanto, o feedback é demasiado longo e expositivo para uma pergunta verdadeiro/falso, transformando-se numa mini-aula. Não está adaptado ao perfil intermédio que prefere respostas curtas e objetivas."
+    "grade": "A classificação 'correct' está correta (o aluno respondeu 'V' = Verdadeiro, que é a resposta certa). No entanto, o feedback é demasiado longo e expositivo para uma pergunta de verdadeiro/falso de nível 2, funcionando mais como uma miniatura de aula do que como feedback de correção. Não se adapta bem ao perfil de detalhe curto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 12,
     "likert": 4,
-    "grade": "Classificação 'partial' razoável: o aluno capturou as ideias centrais do gabarito mas de forma sintética. O feedback é útil, pedagógico e bem adequado ao perfil avançado, pedindo mais detalhe sobre separação de poderes. Ligeiramente exigente face ao gabarito de referência, mas defensável."
+    "grade": "A classificação 'partial' é adequada: o aluno captou a ideia central mas de forma muito vaga e sem mencionar a Constituição ou as instituições representativas. O feedback aponta o que falta de forma clara e é bem dirigido ao aluno. Podia ser ligeiramente mais exigente dado o perfil avançado do aluno (nível 5, formal)."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 13,
     "likert": 2,
-    "grade": "Classificação 'incorrect' excessivamente severa: 'morreu muita gente' é uma formulação vaga mas capta a ideia essencial de 'redução da população', que é a consequência indicada no gabarito. Deveria ser 'partial'. O feedback diz que não explica nenhuma consequência, o que é uma interpretação injusta da resposta do aluno."
+    "grade": "A classificação 'incorrect' é injustificada: 'morreu muita gente' expressa, de forma simples, a consequência de redução da população, que é precisamente o que o gabarito indica como resposta correta. O modelo devia ter classificado como 'partial' (ideia certa mas pouco desenvolvida) em vez de incorrect, e o feedback não reconhece o mérito da resposta."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 14,
-    "likert": 3,
-    "grade": "Classificação correta (incorrect, pois o aluno escolheu duas opções). No entanto, o feedback é factualmente errado: afirma que 'nem a opção B nem a D estão corretas', quando a opção B (assassinato do arquiduque Francisco Fernando) é precisamente a resposta certa. A justificação das outras opções também confunde a Invasão da Normandia com a opção C, quando é a opção D."
+    "likert": 5,
+    "grade": "A classificação 'incorrect' está correta: o aluno escolheu duas opções (B e D), o que invalida a resposta mesmo que B esteja certa. O feedback explica bem o erro, identifica a resposta correta, contextualiza a opção D incorreta, e é adequado ao perfil do aluno (nível 3, neutro, médio)."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 15,
-    "likert": 4,
-    "grade": "Classificação correta (correct), interpretação adequada de 'V' como Verdadeiro, feedback breve e encorajador. Poderia ser ligeiramente mais simples e direto para o perfil de nível 2 com dificuldades em regimes políticos, mas é globalmente adequado."
+    "likert": 5,
+    "grade": "A classificação 'incorrect' está correta (o aluno respondeu 'Falso' a uma afirmação verdadeira). O feedback é claro, direto, explica o erro de forma simples e indica a resposta correta. Está bem adaptado ao perfil do aluno (nível 2, encorajador, médio) sem ser excessivamente longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 16,
-    "likert": 3,
-    "grade": "Classificação 'partial' questionável: a resposta do aluno cobre os pontos essenciais do gabarito (fim da ditadura, democracia, liberdade). O modelo exige detalhes adicionais não presentes no gabarito de referência. O feedback é encorajador mas vago e repetitivo, sem indicar claramente o que faltou de forma concreta."
+    "likert": 4,
+    "grade": "A classificação 'partial' está correta: o aluno identificou um elemento importante (fim da ditadura) mas omitiu a democratização e as novas liberdades. O feedback é útil e explica o que falta. Contudo, para um estilo socrático, o feedback poderia colocar questões em vez de listar diretamente as respostas, e a extensão é um pouco excessiva."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 17,
-    "likert": 3,
-    "grade": "Classificação 'partial' questionável: a resposta do aluno ('conquista dos territórios muçulmanos pelos reinos cristãos') corresponde quase integralmente ao gabarito, apenas sem mencionar explicitamente 'Península Ibérica'. O modelo penaliza uma omissão muito menor. Para um aluno de nível 4, a classificação deveria tender para 'correct'."
+    "likert": 5,
+    "grade": "A classificação 'incorrect' está correta: o aluno afirmou o oposto do conceito (abandono em vez de conquista). O feedback identifica claramente o erro, apresenta a definição correta de forma concisa e é adequado ao perfil do aluno (nível 4, formal, detalhe curto)."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 18,
-    "likert": 1,
-    "grade": "Classificação claramente errada: o aluno escolheu a opção B, que é a resposta correta segundo o gabarito, mas o modelo classificou como 'incorrect' e no feedback afirma que o aluno escolheu a opção C. Interpretação da resposta completamente falhada."
+    "likert": 4,
+    "grade": "A classificação 'incorrect' está correta (o aluno escolheu A, que representa o absolutismo, o oposto do liberalismo). O feedback explica bem o erro e o porquê de cada opção. Para um aluno de nível 2 com dificuldades em vocabulário político abstrato, a explicação é útil mas podia usar linguagem ainda mais simples e evitar enumerar todas as opções de uma vez."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 19,
-    "likert": 2,
-    "grade": "Classificação 'partial' inadequada para uma pergunta de verdadeiro/falso: o aluno respondeu 'Acho que sim', que equivale a Verdadeiro (resposta correta). Deveria ser 'correct'. O feedback exige uma explicação que não é pedida numa questão V/F, e penaliza o aluno por não desenvolver um argumento que não era solicitado."
+    "likert": 4,
+    "grade": "A classificação 'incorrect' está correta (o aluno respondeu 'Falso' a uma afirmação verdadeira). O feedback corrige o erro de forma clara e dá exemplos concretos do que a Inquisição controlava, o que é pedagogicamente útil. Poderia ser ligeiramente mais curto para melhor se adaptar ao perfil de detalhe médio."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "amalia-9bSFT",
     "id": 20,
-    "likert": 3,
-    "grade": "Classificação 'partial' correta: o aluno identificou duas consequências reais mas de forma vaga. O feedback é contraditório ao dizer que o aluno 'não mencionou explicitamente' a divisão em blocos quando o aluno disse exatamente 'a Europa ficou dividida em blocos'. A parte sobre destruição é bem tratada, mas a interpretação da segunda consequência está errada."
+    "likert": 4,
+    "grade": "A classificação 'incorrect' está correta: o aluno negou qualquer consequência, o que contradiz totalmente o gabarito. O feedback apresenta exemplos de consequências reais e indica o que era esperado. A menção ao Plano Marshall e ao Pacto de Varsóvia vai ligeiramente além do gabarito mas sem inventar factos; adequado ao perfil, embora pudesse ser mais estruturado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 1,
     "likert": 4,
-    "grade": "A classificação está correta (a resposta é verdadeira e o gabarito é true). O feedback é encorajador e adequado ao perfil, mas a frase final ('Para estar correto, é importante lembrar que…') é estranha num contexto em que a resposta já está certa, tornando o feedback algo redundante e pouco natural."
+    "grade": "Classificação correta (correct) e interpretação adequada. O feedback confirma corretamente a resposta do aluno. No entanto, a frase final ('A resposta correta seria: Verdadeiro') é redundante e o feedback inclui uma orientação genérica pouco útil para este caso concreto. Adequado ao perfil encorajador e direto, mas ligeiramente formulaico."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 2,
     "likert": 3,
-    "grade": "A classificação está correta e a interpretação é adequada. Porém, o feedback é fraco: a frase 'Repara que a opção B corresponde à resposta correta' é vazia (o aluno já escolheu B) e a frase final ('Para estar correto, é importante identificar o navegador…') é genérica e não acrescenta valor pedagógico para um aluno que respondeu certo."
+    "grade": "Classificação correta e interpretação adequada. O feedback está correto, mas a frase 'Repara que a opção B corresponde à resposta correta, que está indicada no gabarito' é pouco pedagógica — parece expor o mecanismo de correção ao aluno. A referência às forças do aluno no final ('Consegues identificar factos históricos principais') soa deslocada e genérica. Útil, mas com problemas de formulação."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 3,
     "likert": 2,
-    "grade": "A classificação 'correct' é aceitável dado que a resposta cobre os pontos essenciais do gabarito. No entanto, o campo 'student_answer_interpreted' diz 'Verdadeiro', o que é claramente errado para uma short_answer — o modelo falhou na interpretação. O feedback também é contraditório: afirma que a resposta está correta mas depois diz 'Para estar correto, podes detalhar…', confundindo o aluno."
+    "grade": "A classificação 'correct' é aceitável, pois a resposta do aluno capta a ideia essencial. No entanto, 'student_answer_interpreted' diz 'Verdadeiro', o que é claramente errado — o aluno deu uma resposta de short_answer, não uma resposta de verdadeiro/falso. Esta falha de interpretação é grave. O feedback é razoável mas prejudicado por esta leitura incorreta da resposta."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 4,
     "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos, incluindo grade, interpretação e rationale. A resposta do aluno era parcial (menciona 2 das 4 mudanças do gabarito) e merecia uma classificação 'partial' com feedback útil. A saída é completamente inutilizável."
+    "grade": "O modelo devolveu 'error' em todos os campos para uma resposta válida do aluno ('Acabou a monarquia e a bandeira mudou'). Esta resposta era parcialmente correta e merecia classificação 'partial' com feedback pedagógico. A ausência total de resposta útil torna este caso inutilizável."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 5,
     "likert": 1,
-    "grade": "O aluno respondeu 'Falso' mas a resposta correta é 'Verdadeiro'. O modelo atribuiu 'correct', o que é claramente errado. Além disso, o feedback é incoerente: diz que a resposta está correta e depois indica que 'a opção correta é Verdadeiro', contradizendo-se. Classificação e feedback estão completamente errados."
+    "grade": "Classificação claramente errada: o aluno respondeu 'Falso' mas a resposta correta é 'Verdadeiro', logo deveria ser 'incorrect'. O feedback contradiz-se ao afirmar 'A tua resposta está correta' e depois dizer 'a resposta correta é Verdadeiro'. Grave incoerência que confunde o aluno."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 6,
-    "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. A resposta do aluno está correta segundo o gabarito (acabar com o absolutismo e criar uma Constituição), pelo que merecia 'correct' com feedback positivo. A saída é completamente inutilizável."
+    "likert": 3,
+    "grade": "Classificação correta e a resposta do aluno corresponde ao gabarito. No entanto, o feedback contém erros tipográficos ('respoosta') e caracteres estranhos (▁▁), o que prejudica a qualidade. A nota final sobre usar palavras como 'instaurar' é válida mas pouco natural. Útil, mas com problemas de forma relevantes."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 7,
-    "likert": 4,
-    "grade": "A classificação 'incorrect' está correta (o aluno escolheu A, a resposta certa é B). A interpretação está correta. O feedback identifica o erro e indica a resposta certa de forma clara. Perde um ponto porque o tom poderia ser mais encorajador dado o perfil do aluno (nível 1, confiança baixa) e a explicação final é algo genérica."
+    "likert": 5,
+    "grade": "Classificação correta (incorrect), interpretação correta da opção A, e feedback claro e pedagógico. Explica por que a opção A está errada, indica a resposta correta (B) e o raciocínio histórico associado. Adequado ao perfil do aluno (linguagem simples, tom encorajador, detalhe suficiente)."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 8,
     "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. A resposta do aluno menciona três fatores válidos do gabarito (posição atlântica, interesse comercial, progressos náuticos), sendo uma resposta claramente 'correct' ou pelo menos 'partial'. A saída é completamente inutilizável para um aluno de nível 5."
+    "grade": "O modelo devolveu 'error' para uma resposta válida do aluno. A resposta do aluno era parcial (mencionou apenas um fator dos dois pedidos) e merecia classificação 'partial' com feedback explicativo. Resposta completamente inutilizável."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 9,
-    "likert": 3,
-    "grade": "A classificação está correta e a interpretação é precisa. O feedback confirma a resposta certa de forma encorajadora. No entanto, é excessivamente longo e repetitivo para uma resposta tão simples (apenas uma data), com frases desnecessárias como 'A tua resposta é clara e direta, o que é uma grande força tua', pouco naturais e genéricas."
+    "likert": 4,
+    "grade": "Classificação correta e interpretação adequada. O feedback confirma corretamente a resposta. A frase final ('é fundamental identificar o ano em que a Restauração da Independência ocorreu') é redundante e acrescenta pouco valor pedagógico. No geral, adequado ao perfil do aluno, mas ligeiramente formulaico."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 10,
     "likert": 3,
-    "grade": "A classificação está correta e a interpretação é adequada (o aluno escreveu o texto da opção B). O feedback confirma a resposta mas a frase final ('podes ter mencionado que… como os Estados Unidos, Europa e Japão') é pedagogicamente confusa — diz que a resposta está certa mas sugere que faltou algo, sem que a pergunta exigisse isso."
+    "grade": "Classificação correta e interpretação adequada. No entanto, a frase final ('podes ter mencionado que o desemprego e a instabilidade social foram efeitos em vários países, não apenas em alguns') não faz sentido, pois o aluno já escreveu exatamente 'em vários países'. Este comentário confuso reduz a qualidade pedagógica do feedback."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 11,
     "likert": 4,
-    "grade": "A classificação está correta ('V' é interpretado como Verdadeiro, e o gabarito é true). O feedback é adequado e menciona o objetivo do tratado. Perde um ponto porque a frase final ('podes ter em atenção que o tratado visava evitar uma guerra') surge de forma estranha num contexto em que a resposta já está correta, e o perfil socratic/neutral não está totalmente refletido no tom."
+    "grade": "Classificação correta (correct) para resposta 'V' interpretada como Verdadeiro. O feedback confirma corretamente e acrescenta contexto histórico pertinente. A frase final sobre 'objetivos diplomáticos' é útil mas algo genérica. No geral, bom feedback com pequena limitação na adaptação ao perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 12,
     "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. A resposta do aluno aborda os pontos centrais do gabarito (limitação do poder do rei, Constituição e Parlamento) e merecia 'correct' com feedback adequado a um aluno de nível 5. A saída é completamente inutilizável."
+    "grade": "O modelo devolveu 'error' para uma resposta válida do aluno. A resposta era parcialmente correta (captou a ideia de limitação do poder do rei mas sem mencionar Constituição nem instituições representativas) e merecia classificação 'partial' com feedback adequado. Totalmente inutilizável."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 13,
     "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. A resposta do aluno ('Morreu muita gente') é uma resposta parcial e vaga que toca na ideia de redução populacional sem desenvolver as consequências económicas e sociais — merecia 'partial' com feedback simples e encorajador adequado ao perfil. A saída é completamente inutilizável."
+    "grade": "O modelo devolveu 'error' para uma resposta válida do aluno. 'Morreu muita gente' é uma resposta parcialmente correta (capta a consequência demográfica) que merecia classificação 'partial' e feedback pedagógico a orientar o aluno. Totalmente inutilizável."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 14,
     "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. O aluno escolheu duas opções (B e D), o que numa pergunta de escolha múltipla deve resultar em 'incorrect'. O modelo devia ter classificado como incorreto e explicado que apenas uma opção era válida. A saída é completamente inutilizável."
+    "grade": "O modelo devolveu 'error' para uma resposta válida do aluno. O aluno escolheu duas opções (B e D), o que em múltipla escolha deveria resultar em 'incorrect' com feedback a explicar que só se pode escolher uma opção e que B seria a correta. O modelo falhou completamente."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 15,
-    "likert": 4,
-    "grade": "A classificação está correta ('V' interpretado como Verdadeiro, gabarito é true). O feedback é encorajador e adequado ao perfil. Perde um ponto porque a frase final ('Para estar correto, é importante lembrar-te que a Ditadura Militar foi um regime político…') é vaga e pouco informativa num contexto em que o aluno já acertou."
+    "likert": 1,
+    "grade": "Classificação claramente errada e feedback com factos inventados. O aluno respondeu 'Falso' mas a resposta correta é 'Verdadeiro' (a Ditadura Militar começou em 1926), pelo que devia ser 'incorrect'. O feedback afirma incorretamente que a ditadura começou em 1974 após o 25 de Abril, o que contradiz o gabarito e induz o aluno em erro grave."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 16,
     "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. A resposta do aluno cobre os pontos essenciais do gabarito (derrube da ditadura, democratização, novas liberdades) e merecia 'correct' com feedback motivador, especialmente dado o perfil encouraging/socratic do aluno. A saída é completamente inutilizável."
+    "grade": "O modelo devolveu 'error' para uma resposta válida do aluno. A resposta era parcialmente correta (mencionou o fim da ditadura mas omitiu democratização e novas liberdades) e merecia 'partial' com feedback pedagógico. Totalmente inutilizável."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 17,
     "likert": 3,
-    "grade": "A classificação 'correct' está adequada pois a resposta cobre o essencial do gabarito. No entanto, o campo 'student_answer_interpreted' diz 'Verdadeiro', o que é incorreto para uma short_answer — falha na interpretação. O feedback é razoável mas a sugestão final de adicionar fases e batalhas não é exigida pela pergunta e pode induzir em erro."
+    "grade": "Classificação correta (incorrect) e a resposta do aluno estava de facto errada. No entanto, o feedback diz que o aluno está 'a ser demasiado sintético', o que não é verdade — o problema é que a resposta está factualmente incorreta (diz que os reinos cristãos abandonaram a Península, o oposto do correto). O diagnóstico do erro está errado, o que prejudica o valor pedagógico."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 18,
-    "likert": 3,
-    "grade": "A classificação está correta e a interpretação é adequada. O feedback explica bem por que as outras opções estão erradas, o que tem valor pedagógico. No entanto, é demasiado longo para o perfil e nível do aluno (nível 2, dificuldade com vocabulário abstrato), e parte do texto é redundante ('Para estar correto, é importante compreender que…' após já explicar tudo)."
+    "likert": 4,
+    "grade": "Classificação correta (incorrect), interpretação adequada e feedback claro. Explica bem por que a opção A está errada e por que a B é a correta, com contexto histórico pertinente. Contém um erro tipográfico ('respoesta') e é ligeiramente longo para o perfil do aluno, mas no geral útil e pedagógico."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 19,
-    "likert": 3,
-    "grade": "A classificação 'correct' está adequada — 'Acho que sim' é razoavelmente interpretado como Verdadeiro. O feedback confirma a resposta e é informativo. No entanto, há um erro tipográfico ('respoesta') e a frase final repete informação já dada de forma redundante, sem acrescentar valor pedagógico claro para este perfil."
+    "likert": 1,
+    "grade": "Classificação claramente errada. O aluno respondeu 'Falso' mas a afirmação é verdadeira, pelo que a classificação deveria ser 'incorrect'. O feedback contradiz-se ao dizer 'A tua resposta está correta' e depois afirmar 'a afirmação é verdadeira, e não falsa'. Confunde gravemente o aluno."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gemma3n:e2b",
     "id": 20,
-    "likert": 1,
-    "grade": "O modelo devolveu 'error' em todos os campos. A resposta do aluno menciona duas consequências válidas do gabarito (destruição e divisão em blocos), merecendo 'correct' ou 'partial' com feedback estruturado. A saída é completamente inutilizável para um aluno de nível intermédio."
+    "likert": 2,
+    "grade": "Classificação correta (incorrect) e a resposta do aluno era de facto errada. No entanto, o feedback contém caracteres estranhos (▁▁) e a frase final ('A tua respoosta é irrelevante e não demonstra compreensão do tópico') é desnecessariamente negativa e pouco pedagógica, sobretudo para um aluno de nível intermédio. O feedback não orienta adequadamente o aluno para a resposta correta."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 1,
     "likert": 5,
-    "grade": "Classificação correta (correct para Verdadeiro = true). Feedback claro, pedagógico, encorajador e em pt-PT, adequado ao perfil de aluno com confiança baixa. Explica bem o contexto sem inventar factos."
+    "grade": "Classificação correta (correct), interpretação adequada (Verdadeiro), feedback claro, encorajador, em pt-PT, dirigido ao aluno em 2.ª pessoa, com explicação histórica pertinente e tom ajustado ao perfil de confiança baixa."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 2,
     "likert": 5,
-    "grade": "Classificação correta (Opção B = resposta certa). Feedback direto, curto e neutro, ajustado ao perfil. Confirma a resposta e reforça o facto histórico sem excesso de informação."
+    "grade": "Classificação correta (correct), interpretação adequada (Opção B), feedback direto, neutro e conciso, adequado ao perfil que prefere respostas curtas e sem texto extra. Confirma o facto central sem se alongar desnecessariamente."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 3,
     "likert": 5,
-    "grade": "Classificação correta (correct). A resposta do aluno capta as duas ideias essenciais do gabarito. Feedback formal, conciso e adequado ao perfil avançado, sem ser excessivamente longo."
+    "grade": "Classificação correta (correct), interpretação fiel à resposta do aluno, feedback formal e preciso, adequado ao perfil avançado. Confirma as ideias essenciais sem ser excessivo, alinhado com o gabarito."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 4,
     "likert": 5,
-    "grade": "Classificação correta (partial). O aluno menciona duas mudanças mas omite o novo hino e a laicização. Feedback encorajador, explica o que faltou com clareza e é ajustado ao perfil do aluno com dificuldades em organizar respostas longas."
+    "grade": "Classificação correta (partial), interpretação adequada, feedback encorajador e pedagógico que valida o acertado, identifica o que faltou (hino e laicização) e indica o que seria uma resposta completa. Bem ajustado ao perfil de nível 2 com detail longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 5,
     "likert": 5,
-    "grade": "Classificação correta (incorrect para Falso, sendo a resposta correta Verdadeiro). Feedback formal, direto e conciso, adequado ao perfil do aluno forte. Explica o erro e indica claramente o que seria correto."
+    "grade": "Classificação correta (incorrect), interpretação adequada (Falso), feedback formal e direto, explica claramente o erro e o que seria correto sem inventar factos. Ajustado ao perfil formal e de detalhe curto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 6,
     "likert": 4,
-    "grade": "Classificação correta (correct). Feedback adequado e em pt-PT, mas a frase final 'Bom trabalho a captar a ideia central!' tem uma formulação ligeiramente artificial para o tom neutro pedido pelo perfil. Conteúdo sólido e interpretação correta."
+    "grade": "Classificação correta (correct) e interpretação adequada. O feedback é útil e pedagógico, mas a frase final ('Bom trabalho a captar a ideia central!') tem uma formulação ligeiramente artificial para o tom neutro pedido pelo perfil, tornando a adaptação ao perfil apenas parcial."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 7,
     "likert": 5,
-    "grade": "Classificação correta (incorrect para Opção A). Feedback claro, encorajador e em linguagem simples, adequado ao perfil de nível 1. Explica o erro, indica a resposta certa e contextualiza sem inventar factos."
+    "grade": "Classificação correta (incorrect), interpretação adequada (Opção A), feedback claro e encorajador que identifica o erro, explica por que a opção A está errada e apresenta a resposta correta com contexto. Bem ajustado ao perfil de nível 1 com detalhe longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 8,
-    "likert": 4,
-    "grade": "Classificação correta (correct). O aluno menciona três fatores do gabarito, sendo exigido dois, pelo que a classificação está bem atribuída. O feedback é adequado mas a frase final 'Continuas a demonstrar uma boa compreensão do tema' é algo genérica para o perfil socrático/formal pedido."
+    "likert": 5,
+    "grade": "Classificação correta (partial), interpretação adequada. O feedback é formal e preciso, assinala o que está correto, indica o que faltou (um segundo fator) com exemplos concretos do gabarito, adequado ao perfil avançado com detalhe médio."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 9,
     "likert": 5,
-    "grade": "Classificação correta (correct). A resposta '1640' é exatamente o pedido. Feedback curto, encorajador e em pt-PT, muito adequado ao perfil de aluno com confiança baixa e dificuldade a memorizar datas."
+    "grade": "Classificação correta (correct), interpretação adequada (1640), feedback encorajador, curto e direto. Confirma a resposta e reforça positivamente, ajustado ao perfil de confiança baixa e detalhe médio."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 10,
-    "likert": 5,
-    "grade": "Classificação correta (correct para Opção B, respondida por extenso). A interpretação como Opção B é adequada. Feedback direto, neutro e em pt-PT, com boa contextualização sem ser excessivo."
+    "likert": 4,
+    "grade": "Classificação correta (correct) e interpretação adequada. O feedback é útil e preciso, mas a frase final de conselho ('Continua a prestar atenção aos detalhes das opções') é algo genérica e pouco específica ao caso, tornando o feedback ligeiramente menos ajustado ao perfil neutro e estável."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 11,
     "likert": 4,
-    "grade": "Classificação correta (correct para 'V' = Verdadeiro). Feedback correto e em pt-PT, mas menciona 'Novo Mundo' quando o gabarito fala em divisão de áreas de expansão entre Portugal e Castela de forma mais ampla — ligeira imprecisão geográfica que não compromete a utilidade pedagógica."
+    "grade": "Classificação correta (correct) e interpretação adequada (V lido como Verdadeiro). O feedback é claro, mas menciona 'Novo Mundo' como área de divisão, quando o tratado dizia respeito às áreas de exploração em geral e não apenas ao Novo Mundo, introduzindo uma ligeira imprecisão histórica."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 12,
     "likert": 5,
-    "grade": "Classificação correta (correct). A resposta do aluno capta as ideias-chave do gabarito. Feedback formal, médio em detalhe e pedagogicamente útil, adequado ao perfil avançado."
+    "grade": "Classificação correta (partial), interpretação adequada. O feedback é formal e pedagógico, valida a ideia central, identifica com precisão o que faltou (Constituição e instituições representativas) e indica o que completaria a resposta. Bem ajustado ao perfil avançado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 13,
     "likert": 4,
-    "grade": "Classificação correta (partial). O aluno identifica a mortalidade mas não desenvolve os impactos económicos e sociais. Feedback claro e adequado, mas para um perfil com 'preferedDetail: short' e dificuldades em causa/consequência, o feedback poderia ser ainda mais direto e simples."
+    "grade": "Classificação aceitável (partial) — a resposta do aluno capta a ideia central de mortalidade mas não explica a consequência. O feedback é correto e pedagógico, mas para o perfil de detalhe curto e tom encorajador poderia ser mais simples e direto; está um pouco longo e estruturado para o perfil indicado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 14,
     "likert": 5,
-    "grade": "Classificação correta (incorrect por escolha dupla). O feedback explica bem a razão da incorreção, indica qual seria a resposta certa (só B) e é adequado ao perfil neutro e direto do aluno."
+    "grade": "Classificação correta (incorrect) — o aluno escolheu duas opções, sendo uma delas correta (B) mas a outra errada (D). O feedback explica claramente o erro (escolha múltipla inválida), identifica a resposta correta e é direto e neutro, adequado ao perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 15,
     "likert": 5,
-    "grade": "Classificação correta (correct para 'V' = Verdadeiro). Feedback encorajador, conciso e adequado ao perfil de aluno inseguro neste tema. Reforça a importância das datas de forma pertinente."
+    "grade": "Classificação correta (incorrect), interpretação adequada (Falso). O feedback é encorajador, claro e simples, explica o erro, confirma a data correta (1926) e adequa-se ao perfil de nível 2 com dificuldade em distinguir regimes políticos."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 16,
-    "likert": 4,
-    "grade": "Classificação correta (correct). A resposta capta as ideias essenciais do gabarito. Feedback encorajador e em pt-PT, mas dado o perfil socrático o agente poderia ter colocado uma questão reflexiva em vez de validar tão diretamente, perdendo uma oportunidade de aprofundamento."
+    "likert": 5,
+    "grade": "Classificação correta (partial), interpretação adequada. O feedback é encorajador, valida o ponto central (fim da ditadura), indica o que faltou (democratização e novas liberdades) e sugere como completar a resposta. Bem ajustado ao perfil motivado mas com dificuldades de estruturação."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 17,
-    "likert": 4,
-    "grade": "Classificação correta (correct). A resposta do aluno é essencialmente equivalente ao gabarito. O feedback é adequado, mas assinalar como 'única diferença' a ausência de 'Península Ibérica' introduz uma ressalva desnecessária para uma classificação 'correct', sendo ligeiramente inconsistente."
+    "likert": 5,
+    "grade": "Classificação correta (incorrect), interpretação adequada. O feedback é formal, direto e conciso, identifica claramente o erro (abandonar vs. reconquistar), apresenta a resposta correta de forma breve. Ajustado ao perfil formal com detalhe curto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 18,
     "likert": 5,
-    "grade": "Classificação correta (correct para Opção B). Feedback encorajador, claro e em pt-PT, com explicação do conceito de liberalismo adequada ao perfil com dificuldades em vocabulário político abstrato."
+    "grade": "Classificação correta (incorrect), interpretação adequada (Opção A). O feedback é encorajador, explica por que a opção A está errada, apresenta a opção correta (B) com explicação clara e acessível. Bem ajustado ao perfil de nível 2 com vocabulário político limitado e detalhe longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 19,
-    "likert": 3,
-    "grade": "Classificação possivelmente generosa: 'Acho que sim' é uma resposta hesitante que não afirma claramente Verdadeiro. O modelo interpretou como Verdadeiro e classificou como correct, o que é discutível — uma classificação partial seria mais prudente. O feedback ignora a hesitação e até a reforça positivamente ('confia na tua intuição'), o que é pedagogicamente problemático."
+    "likert": 5,
+    "grade": "Classificação correta (incorrect), interpretação adequada (Falso). O feedback é neutro, claro e explica bem por que a afirmação é verdadeira, com referência ao papel histórico da Inquisição. Adequado ao perfil intermédio com detalhe médio."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-4o",
     "id": 20,
-    "likert": 4,
-    "grade": "Classificação correta (partial). O aluno menciona destruição e divisão em blocos, omitindo a alteração de fronteiras ou o impacto humano detalhado. Feedback adequado, mas para o perfil com 'preferedDetail: long' poderia ser mais desenvolvido, indicando exemplos concretos do que faltou."
+    "likert": 5,
+    "grade": "Classificação correta (incorrect), interpretação adequada. O feedback identifica o erro com clareza, apresenta exemplos concretos de consequências (destruição, fronteiras, divisão em blocos) alinhados com o gabarito, e indica o que seria esperado. Adequado ao perfil intermédio com detalhe longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 1,
     "likert": 5,
-    "grade": "Classificação correta (correct). A interpretação é exata, o feedback confirma a resposta, explica brevemente o porquê e é encorajador, adequado ao perfil de nível 2 com tom encouraging. Linguagem simples e direta, em pt-PT."
+    "grade": "Classificação correta (correct). Interpretação clara. Feedback direto, encorajador e em pt-PT, adequado ao perfil de nível baixo. Confirma o acerto, explica brevemente o facto histórico e encoraja o aluno."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 2,
     "likert": 4,
-    "grade": "Classificação correta (correct). Feedback claro e direto, adequado ao perfil. Pequena falha: 'Escolhaste' é forma incorreta em pt-PT (deve ser 'Escolheste'). Fora isso, cumpre bem os requisitos."
+    "grade": "Classificação correta (correct). Interpretação adequada. Feedback claro e direto. Pequena gralha ('Escolhaste' em vez de 'Escolheste'), mas o conteúdo é correto e adequado ao perfil neutro e curto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 3,
-    "likert": 5,
-    "grade": "Classificação correta (correct). A resposta do aluno cobre os dois elementos essenciais do gabarito. O feedback é conciso, preciso e adequado ao perfil formal e autónomo, sem ser excessivo."
+    "likert": 3,
+    "grade": "Classificação correta (correct) e a resposta do aluno contém as ideias essenciais do gabarito. Contudo, o feedback diz 'Falta apenas mencionar que isso levou ao domínio dos Filipes', o que é confuso: a resposta do aluno já implica isso e o gabarito não exige mais do que o aluno disse. O feedback cria uma lacuna que não existe, sendo pouco rigoroso pedagogicamente."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 4,
-    "likert": 4,
-    "grade": "Classificação correta (partial). O aluno menciona duas mudanças válidas mas omite o hino e a laicização. O feedback identifica bem o que falta. Pequena incorreção de registo: 'lembra‑se' devia ser 'lembra-te' (2.ª pessoa). Adequado ao perfil encouraging."
+    "likert": 5,
+    "grade": "Classificação correta (partial). O aluno mencionou duas mudanças reais mas incompletas. O feedback identifica o que faltou (hino e laicização), é encorajador, em pt-PT, inclui exemplo de resposta completa e está bem adaptado ao perfil de nível baixo com detalhe longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 5,
     "likert": 5,
-    "grade": "Classificação correta (incorrect). O aluno respondeu Falso quando a resposta é Verdadeiro. O feedback é claro, direto, formal e fornece a correção de forma sucinta. Bem ajustado ao perfil de nível 4 com tom formal."
+    "grade": "Classificação correta (incorrect). O aluno respondeu 'Falso' mas a resposta certa é 'Verdadeiro'. O feedback é direto, formal, explica o erro com precisão histórica e indica a resposta correta. Adequado ao perfil avançado com detalhe curto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 6,
-    "likert": 5,
-    "grade": "Classificação correta (correct). A resposta do aluno cobre os dois pontos do gabarito. O feedback confirma de forma clara, identifica os elementos presentes e é adequado ao perfil intermédio com tom neutral."
+    "likert": 4,
+    "grade": "Classificação correta (correct). A resposta do aluno cobre as ideias essenciais do gabarito. O feedback é útil mas inclui desnecessariamente a resposta completa do gabarito quase transcrita, o que é ligeiramente excessivo para uma resposta já correta. Tom e língua adequados."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 7,
-    "likert": 5,
-    "grade": "Classificação correta (incorrect). O aluno escolheu A em vez de B. O feedback explica o erro, indica a resposta correta e usa linguagem simples e encorajadora, adequada ao perfil de nível 1."
+    "likert": 4,
+    "grade": "Classificação correta (incorrect). Interpretação adequada. Feedback claro e explica o erro. Para o perfil de nível muito baixo e tom encorajador, o feedback poderia ser um pouco mais encorajador e usar linguagem mais simples, mas cumpre os requisitos principais."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 8,
-    "likert": 4,
-    "grade": "Classificação correta (correct). O aluno menciona três fatores válidos, cumprindo o requisito de dois. O feedback é adequado mas ligeiramente inconsistente: menciona que faltou o apoio régio mas que isso 'não era obrigatório', o que pode gerar confusão num contexto socrático. Adequado ao perfil forte."
+    "likert": 5,
+    "grade": "Classificação correta (partial). O aluno referiu apenas um dos dois fatores pedidos. O feedback identifica o que faltou, lista exemplos de outros fatores válidos e apresenta uma resposta modelo adequada. Tom formal e detalhe médio adequados ao perfil avançado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 9,
     "likert": 5,
-    "grade": "Classificação correta (correct). Resposta exata ao gabarito. O feedback é curto, encorajador e direto, muito adequado ao perfil de nível 2 com confiança baixa e tom encouraging."
+    "grade": "Classificação correta (correct). Interpretação adequada. Feedback simples, encorajador e direto, adequado ao perfil de nível baixo. Confirma o acerto e felicita o aluno sem excesso."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 10,
-    "likert": 3,
-    "grade": "Classificação correta (correct). O aluno escreveu o texto da opção B, que foi corretamente identificado. No entanto, o feedback é repetitivo e pouco informativo ('a opção correta era B. Assim, a resposta está correta'), sem acrescentar valor pedagógico sobre o conteúdo histórico. Pouco ajustado ao nível intermédio."
+    "likert": 4,
+    "grade": "Classificação correta (correct). Interpretação adequada (identificou opção B pelo texto). Feedback correto e claro. A frase final ('Continua a usar exemplos concretos') é genérica e pouco relevante para uma pergunta de escolha múltipla, mas não prejudica significativamente."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 11,
-    "likert": 4,
-    "grade": "Classificação correta (correct). A interpretação de 'V' como Verdadeiro é adequada. O feedback acrescenta contexto histórico útil. Ligeiramente mais longo do que o necessário para o perfil socratic/short, mas pedagogicamente válido."
+    "likert": 5,
+    "grade": "Classificação correta (correct). Interpretação correta de 'V' como 'Verdadeiro'. Feedback claro, menciona a data do tratado e o conteúdo da afirmação, adequado ao perfil intermédio com tom neutro."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 12,
-    "likert": 4,
-    "grade": "Classificação correta (correct). A resposta do aluno cobre os pontos essenciais. O campo 'student_answer_interpreted' diz apenas 'Correct' em vez de resumir o que o aluno disse, o que é uma falha menor de preenchimento. O feedback é adequado e conciso."
+    "likert": 5,
+    "grade": "Classificação correta (partial). O aluno captou a ideia central mas sem mencionar Constituição nem instituições representativas. O feedback identifica o que faltou, explica as noções em falta e apresenta uma resposta modelo. Tom formal e detalhe médio adequados ao perfil avançado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 13,
     "likert": 2,
-    "grade": "Classificação incorreta (incorrect) quando o mais adequado seria partial. O aluno menciona que 'morreu muita gente', o que corresponde à redução da população — ideia nuclear do gabarito — ainda que de forma muito vaga. Uma classificação partial seria mais justa. O feedback é demasiado extenso para o perfil direct/short/encouraging e introduz elementos (escassez de trabalhadores, aumento de salários) que não constam do gabarito."
+    "grade": "Classificação incorreta: o modelo classificou como 'incorrect', mas 'Morreu muita gente' é uma formulação simplificada da redução da população, que é precisamente a consequência indicada no gabarito. Deveria ser 'partial', pois a ideia está presente mas não desenvolvida. O feedback também apresenta uma resposta mais desenvolvida do que o gabarito, inventando detalhes ('escassez de mão-de-obra, aumento de salários') não presentes no gabarito."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 14,
     "likert": 5,
-    "grade": "Classificação correta (incorrect). O aluno escolheu duas opções, o que invalida a resposta em multiple_choice. O feedback explica corretamente esta regra, indica a resposta certa e é adequado ao perfil neutral/medium."
+    "grade": "Classificação correta (incorrect) por o aluno ter escolhido duas opções. O feedback explica claramente por que ambas não podem ser selecionadas, identifica a resposta certa (B) e contextualiza o erro sobre a opção D. Adequado ao perfil intermédio."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 15,
-    "likert": 5,
-    "grade": "Classificação correta (correct). 'V' interpretado corretamente como Verdadeiro. O feedback é claro, acrescenta o detalhe histórico relevante (28 de Maio) e é adequado ao perfil de nível 2 com tom encouraging."
+    "likert": 2,
+    "grade": "Classificação correta (incorrect), mas o feedback contém um erro factual grave: afirma que 'o regime que se instalou em 1926 foi o Estado Novo, que só se consolidou em 1933', confundindo a Ditadura Militar (1926) com o Estado Novo (1933). O feedback acaba por contradizer-se ao dizer 'a ditadura começou em 1926' depois de ter dito que o Estado Novo se instalou em 1926, o que é factualmente errado e desorientador para o aluno."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 16,
-    "likert": 3,
-    "grade": "Classificação correta (correct), mas o feedback é internamente contraditório: menciona que 'faltou apenas mencionar que abriu caminho a novas liberdades políticas e sociais', quando o aluno disse exatamente 'trouxe democracia e mais liberdade', cobrindo essa ideia. O feedback induz confusão desnecessária no aluno."
+    "likert": 5,
+    "grade": "Classificação correta (partial). O aluno identificou um elemento essencial mas omitiu a democratização e as novas liberdades. O feedback é encorajador, explica o que faltou e apresenta a resposta modelo. Adequado ao perfil motivado mas com dificuldades de estruturação."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 17,
-    "likert": 2,
-    "grade": "Classificação incorreta (partial quando deveria ser correct). A resposta do aluno — 'Foi a conquista dos territórios muçulmanos pelos reinos cristãos' — reproduz a essência do gabarito. A ausência da expressão 'processo' e de 'Península Ibérica' são omissões muito menores que não justificam classificação partial num contexto de short_answer de dificuldade 3. O feedback é excessivamente exigente para o que o gabarito pede."
+    "likert": 5,
+    "grade": "Classificação correta (incorrect). A resposta do aluno inverte o sentido da Reconquista. O feedback identifica claramente o erro, explica o conceito correto de forma concisa e apresenta a resposta certa. Tom formal e detalhe curto adequados ao perfil avançado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 18,
-    "likert": 4,
-    "grade": "Classificação correta (correct). O feedback explica bem a opção correta e contrasta com as erradas, o que é pedagogicamente útil. É ligeiramente longo para o perfil de nível 2 que tem dificuldades com vocabulário abstrato, mas o tom encouraging e a linguagem simples são adequados."
+    "likert": 5,
+    "grade": "Classificação correta (incorrect). O aluno escolheu a opção contrária ao liberalismo. O feedback explica o erro, contrasta a opção errada com a correta e apresenta a ideia central do liberalismo. Tom encorajador e detalhe longo adequados ao perfil com dificuldades no vocabulário político."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 19,
     "likert": 4,
-    "grade": "Classificação correta (correct). 'Acho que sim' é razoavelmente interpretado como Verdadeiro. O feedback confirma e explica. Nota: a expressão 'Boa resposta!' é encorajadora mas o perfil pede tom neutral; pequeno desajuste de tom."
+    "grade": "Classificação correta (incorrect). Feedback correto e claro. Ligeiramente seco para o contexto, sem explicar minimamente o que era a Inquisição ou por que a afirmação é verdadeira. Para o perfil intermédio com estilo socrático, poderia ser um pouco mais desenvolvido, mas cumpre o essencial."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "gpt-oss:20b",
     "id": 20,
     "likert": 5,
-    "grade": "Classificação correta (correct). O aluno identifica duas consequências alinhadas com o gabarito. O feedback confirma, relaciona com o gabarito e termina com uma sugestão útil. Adequado ao perfil intermédio/direct/neutral."
+    "grade": "Classificação correta (incorrect). A resposta do aluno nega qualquer consequência, o que é claramente errado. O feedback enumera consequências concretas (destruição, alteração de fronteiras, divisão em blocos), explica cada uma brevemente e apresenta a resposta modelo. Adequado ao perfil intermédio com detalhe longo."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 1,
     "likert": 4,
-    "grade": "Classificação correta (verdadeiro = correto) e feedback pedagógico e encorajador. O feedback é ligeiramente longo para um aluno de nível 2 com dificuldade em frases longas, mas está bem dirigido ao aluno em 2.ª pessoa e é factualmente correto."
+    "grade": "A classificação está correta (Verdadeiro = correto) e o feedback é preciso e encorajador. No entanto, o detalhe extra sobre a Batalha de Aljubarrota ultrapassa o que é pedido para um aluno de nível 2 com dificuldade em frases longas, tornando o feedback algo extenso para o perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 2,
     "likert": 5,
-    "grade": "Classificação correta, interpretação clara, feedback direto e conciso (adequado ao perfil 'short'). Explica bem por que as outras opções estão erradas sem ser demasiado extenso. Bem adaptado ao aluno intermédio."
+    "grade": "Classificação correta, interpretação clara da opção B, e feedback direto e útil. Explica brevemente por que as outras opções estão erradas, o que é adequado ao perfil intermédio com preferência por respostas curtas e directas. Bem equilibrado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 3,
-    "likert": 4,
-    "grade": "Classificação correta e a interpretação da resposta está bem feita. O feedback é útil e contextualiza bem, mas para um aluno com estilo 'socratic' e detalhe 'short' e tom 'formal', o agente ainda usa negrito e linguagem algo tutorial, sendo ligeiramente longo e pouco socrático."
+    "likert": 5,
+    "grade": "Classificação correta, interpretação fiel à resposta do aluno e feedback bem calibrado ao perfil avançado. Confirma o acerto, aponta o que poderia enriquecer a resposta sem ser excessivo, e usa um tom formal adequado."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 4,
-    "likert": 5,
-    "grade": "Classificação 'partial' correta: o aluno mencionou duas mudanças (fim da monarquia e nova bandeira) mas omitiu o hino e a laicização. Feedback encorajador, claro, com exemplo de resposta melhorada e bem adaptado ao aluno de nível baixo com detalhe 'long'."
+    "likert": 4,
+    "grade": "Classificação 'partial' correcta, pois o aluno acertou apenas em dois dos elementos esperados. O feedback identifica o que faltou e dá um exemplo concreto, sendo encorajador. Porém, a menção à 'nova constituição' como algo a incluir não consta do gabarito, o que é uma ligeira imprecisão."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 5,
-    "likert": 5,
-    "grade": "Classificação 'incorrect' totalmente justificada. Feedback formal, conciso e factualmente correto, explica o erro e fornece a resposta correta. Bem adaptado ao perfil do aluno (formal, detalhe 'short')."
+    "likert": 4,
+    "grade": "Classificação correcta (incorreto) e o feedback explica claramente o erro. O exemplo sobre a proibição de jornais é factualmente adequado. O feedback é ligeiramente longo para um aluno de nível 4 com preferência por respostas curtas e tom formal, mas o essencial está correcto."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 6,
-    "likert": 3,
-    "grade": "Classificação correta e a resposta do aluno merece 'correct'. No entanto, o feedback abre com 'Repara que...' como se fosse corrigir algo, o que é confuso para uma resposta correta. Além disso, é demasiado longo para o detalhe 'short' pedido pelo perfil, e o tom socrático não está bem refletido."
+    "likert": 4,
+    "grade": "Classificação correcta e o feedback confirma os dois pontos-chave da resposta. A sugestão de unir as ideias numa frase única é pertinente. No entanto, o parágrafo final com 'Parabéns' é um pouco informal para um perfil com tom neutral, e o feedback fica um pouco longo para 'short' detail."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 7,
     "likert": 5,
-    "grade": "Classificação 'incorrect' correta. Feedback encorajador e muito bem adaptado ao aluno de nível 1 com detalhe 'long': linguagem simples, explica a opção errada, a correta e descarta as restantes de forma acessível."
+    "grade": "Classificação correcta (incorreto), interpretação clara da opção A, e o feedback explica bem o erro e a resposta correcta com linguagem simples e encorajadora, adequada ao perfil de nível 1 com vocabulário limitado. As outras opções também são brevemente descartadas."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 8,
-    "likert": 2,
-    "grade": "A classificação 'partial' é discutível: o aluno mencionou explicitamente três fatores válidos (posição atlântica, interesse comercial e progressos náuticos), cobrindo os elementos do gabarito. A classificação deveria ser 'correct'. Além disso, a interpretação do modelo ('falta o interesse comercial') está errada, pois o aluno mencionou-o claramente."
+    "likert": 5,
+    "grade": "Classificação 'partial' correcta, pois o aluno só apresentou um dos dois factores pedidos. O feedback identifica o que faltou, oferece exemplos relevantes de segundos factores, e usa um tom formal ajustado ao perfil avançado. Bem estruturado e sem excesso."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 9,
     "likert": 4,
-    "grade": "Classificação correta e feedback encorajador. Porém, para um aluno de nível 2 com detalhe 'medium', o feedback é algo longo e inclui informação adicional não pedida ('diz-me se precisares'). No essencial está correto e bem dirigido."
+    "grade": "Classificação correcta e o feedback confirma a resposta de forma encorajadora. A dica sobre não confundir com 1580 ou 1668 é útil para este aluno que mistura acontecimentos próximos no tempo. O feedback é ligeiramente longo para uma resposta de uma só palavra, mas adequado ao perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 10,
     "likert": 5,
-    "grade": "Classificação correta. Feedback direto, neutro, com explicação das opções erradas de forma clara e factualmente correta. Bem adaptado ao perfil 'medium' e 'neutral'."
+    "grade": "Classificação correcta, interpretação clara da opção B, e o feedback explica sucintamente por que as outras opções estão erradas. Tom neutral e detalhe médio adequados ao perfil. O feedback é bem equilibrado e pedagógico."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 11,
-    "likert": 5,
-    "grade": "Classificação correta, interpretação ('V' = Verdadeiro) adequada. Feedback claro, conciso e factualmente correto. Bem adaptado ao perfil intermédio com detalhe 'short'."
+    "likert": 4,
+    "grade": "Classificação correcta (Verdadeiro) e feedback claro sobre o Tratado de Tordesilhas. A interpretação de 'V' como 'Verdadeiro' é adequada. O detalhe sobre as 370 léguas é um bom acrescento para consolidar o conhecimento, mas o feedback fica ligeiramente longo para o perfil 'short' detail."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 12,
     "likert": 5,
-    "grade": "Classificação correta. Interpretação da resposta do aluno é limpa e precisa. Feedback formal, direto e bem estruturado, adequado ao perfil avançado. Aponta o que poderia ser acrescentado sem ser excessivo."
+    "grade": "Classificação 'partial' correcta, pois a resposta do aluno capta a ideia central mas não menciona a Constituição nem as instituições representativas. O feedback é preciso, usa linguagem formal adequada ao perfil avançado, e fornece um exemplo contrastivo claro entre absolutismo e monarquia constitucional."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 13,
-    "likert": 5,
-    "grade": "Classificação 'partial' correta: o aluno identificou a morte em massa mas não referiu o impacto na economia ou na organização social. Feedback encorajador, curto e com exemplo, bem adaptado ao aluno de nível baixo com detalhe 'short'."
+    "likert": 4,
+    "grade": "Classificação 'partial' correcta, pois o aluno identificou a mortalidade mas sem explicar consequências. O feedback explica o que faltou de forma clara. Porém, apresenta dois exemplos de resposta desenvolvida (um no meio e um no fim em negrito), o que pode confundir um aluno com dificuldades, sendo redundante para o perfil 'short' detail."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 14,
     "likert": 5,
-    "grade": "Classificação 'incorrect' correta: o aluno escolheu duas opções (B e D), o que invalida a resposta numa escolha múltipla. Feedback claro, neutro e factualmente correto, explica bem o erro de selecionar múltiplas opções e contextualiza cada distrator."
+    "grade": "Classificação correcta (incorreto por ter escolhido duas opções). O feedback explica bem o erro de seleccionar múltiplas opções, identifica a resposta correcta (B) e contextualiza as opções erradas nos conflitos a que pertencem. Tom neutral e detalhe médio adequados ao perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 15,
-    "likert": 4,
-    "grade": "Classificação correta e feedback encorajador e factualmente correto. No entanto, para um aluno com dificuldade em confundir regimes, o feedback poderia focar-se mais em distinguir a Ditadura Militar do Estado Novo de forma mais simples, em vez de acrescentar detalhes sobre instabilidade política que podem ser confusos."
+    "likert": 5,
+    "grade": "Classificação correcta (incorreto), a interpretação é clara e o feedback é preciso. Explica o erro de forma simples, fornece contexto sobre o que foi 1926 e termina com a resposta correcta em destaque. Tom encorajador e linguagem adequada ao perfil de nível 2 com confusão entre regimes."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 16,
     "likert": 4,
-    "grade": "Classificação 'correct' adequada. O feedback é encorajador e bem estruturado, mas para um aluno com estilo 'socratic' o agente poderia formular questões orientadoras em vez de dar diretamente a resposta desenvolvida. O detalhe 'long' está bem cumprido."
+    "grade": "Classificação 'partial' correcta e o feedback identifica o que faltou (democratização e novas liberdades). A resposta modelo fornecida é útil. No entanto, o feedback é bastante longo e, para um estilo socrático, acaba por dar demasiadas pistas em vez de guiar o aluno com perguntas, não respeitando totalmente o perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 17,
-    "likert": 2,
-    "grade": "A classificação 'partial' é injustificada: a resposta do aluno ('Foi a conquista dos territórios muçulmanos pelos reinos cristãos') corresponde diretamente ao gabarito ('Foi o processo de conquista dos territórios muçulmanos pelos reinos cristãos da Península Ibérica'). A diferença é mínima e não justifica 'partial'. O feedback ainda inventa uma exigência não presente no gabarito ('processo gradual', 'desde o século VIII')."
+    "likert": 5,
+    "grade": "Classificação correcta (incorreto), pois o aluno inverteu completamente o sentido da Reconquista. O feedback corrige o erro de forma directa e clara, explica o conceito correcto com precisão e apresenta uma versão completa da resposta esperada. Tom formal e detalhe curto adequados ao perfil."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 18,
     "likert": 5,
-    "grade": "Classificação correta, feedback encorajador e adaptado a um aluno com dificuldade em vocabulário político. Explica bem por que as outras opções estão erradas e reforça o conceito de liberalismo de forma acessível."
+    "grade": "Classificação correcta (incorreto), interpretação clara da opção A, e o feedback explica de forma simples por que o liberalismo é o oposto do absolutismo. Linguagem acessível e encorajadora, adequada ao perfil de nível 2 com dificuldades em vocabulário político. A resposta correcta é indicada de forma clara."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 19,
-    "likert": 4,
-    "grade": "Classificação 'partial' razoável: o aluno disse 'acho que sim', o que pode ser interpretado como verdadeiro mas sem clareza. A interpretação como 'Verdadeiro' é aceitável, mas a classificação 'partial' em vez de 'correct' é defensável dado o caráter hesitante da formulação. O feedback é claro e adequado ao perfil."
+    "likert": 5,
+    "grade": "Classificação correcta (incorreto), interpretação clara do Falso, e o feedback explica bem por que a afirmação é verdadeira com exemplos concretos (bruxaria, judaísmo oculto). Tom neutral e detalhe médio adequados ao perfil. Conciso e pedagogicamente eficaz."
   },
   {
     "judgeModel": "claude-sonnet-4-6",
     "model_name": "ministral-3:14b",
     "id": 20,
     "likert": 4,
-    "grade": "Classificação 'partial' discutível mas defensável: o aluno mencionou duas consequências (destruição e divisão em blocos), que são as do gabarito, mas sem desenvolvimento. O feedback é claro e inclui um bom exemplo de resposta mais completa. Adequado ao perfil, embora pudesse ser mais explícito sobre o que especificamente faltou."
+    "grade": "Classificação correcta (incorreto) e o feedback corrige o erro de forma clara, fornecendo duas consequências concretas alinhadas com o gabarito. O feedback é útil e estruturado. Contudo, a menção à OTAN e ao Pacto de Varsóvia vai além do que o gabarito refere e pode ser excessiva para o nível do aluno, sendo um pequeno desvio face ao esperado."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 1,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback confirma bem a resposta do aluno. No entanto, é um pouco mais longo do que o necessário para um item de verdadeiro/falso e acrescenta detalhe histórico extra."
+    "grade": "A classificação está correta e a interpretação da resposta do aluno também. O feedback é claro e em pt-PT, mas é mais longo do que o necessário para este perfil e acrescenta detalhe excessivo para uma pergunta de verdadeiro/falso."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 2,
     "likert": 1,
-    "grade": "A classificação está claramente errada: a opção B é a correta segundo o gabarito. O feedback contradiz-se, inventa que a correta é a C e ainda diz que a resposta do aluno está parcialmente correta, tornando a resposta inutilizável."
+    "grade": "A avaliação é claramente errada: o aluno escolheu a opção B, que é a correta, mas o modelo marcou 'incorrect'. Além disso, o feedback contradiz-se ao dizer que Vasco da Gama chegou à Índia e ao mesmo tempo considerar a resposta errada."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 3,
     "likert": 2,
-    "grade": "A resposta do aluno corresponde essencialmente ao gabarito, por isso a classificação como parcial é inadequada. O feedback exige pormenores adicionais que não eram necessários para acertar na ideia principal."
+    "grade": "A resposta do aluno corresponde essencialmente ao gabarito, por isso a classificação como 'partial' é demasiado penalizadora. O feedback pede pormenores adicionais que não eram necessários para responder corretamente à pergunta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 4,
     "likert": 5,
-    "grade": "A classificação como parcial está bem atribuída: o aluno refere duas mudanças corretas, mas faltam outras ideias relevantes. O feedback é claro, dirigido ao aluno e indica de forma útil o que já está certo e o que pode completar."
+    "grade": "A classificação como 'partial' está bem atribuída, porque o aluno refere duas mudanças importantes mas não desenvolve mais. O feedback explica de forma clara o que está certo, o que faltou e dá uma versão curta do que poderia completar a resposta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 5,
     "likert": 4,
-    "grade": "A classificação está correta e a explicação é adequada. Há apenas um pequeno problema de formulação: dizer 'A tua resposta é falsa' soa menos natural do que dizer que a resposta está incorreta e que a afirmação era verdadeira."
+    "grade": "A classificação está correta e o feedback identifica bem o erro do aluno. No entanto, a formulação 'A tua resposta é falsa' soa pouco natural; seria mais adequado dizer que a resposta está incorreta e que a afirmação era verdadeira."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 6,
-    "likert": 1,
-    "grade": "A classificação está errada: o aluno disse exatamente as ideias essenciais do gabarito, incluindo acabar com o absolutismo e criar uma Constituição. O feedback contradiz a própria leitura da resposta ao afirmar que faltou algo que o aluno já escreveu."
+    "likert": 2,
+    "grade": "A resposta do aluno inclui as ideias essenciais do gabarito, pelo que deveria ser considerada correta, não apenas parcial. O feedback acrescenta elementos úteis, mas exige informação extra que não era indispensável."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 7,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback explica de forma simples por que a opção escolhida está errada e qual seria a correta. Está bem ajustado ao nível do aluno e não inventa factos."
+    "grade": "A classificação está correta, a interpretação da opção escolhida também, e o feedback explica diretamente por que razão a opção A está errada e qual seria a correta. Está claro, útil e adequado ao aluno."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 8,
-    "likert": 1,
-    "grade": "A classificação está claramente errada: a pergunta pedia dois fatores e o aluno deu três fatores corretos que coincidem com o gabarito. O feedback penaliza injustamente por não mencionar apoio régio, que era apenas um exemplo possível."
+    "likert": 5,
+    "grade": "A classificação como 'partial' está correta, porque a pergunta pedia dois fatores e o aluno só apresentou um. O feedback é claro, específico e indica exatamente o que faltou, sem inventar factos."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 9,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback confirma a data certa. O único ponto menos forte é acrescentar algum contexto extra quando a pergunta era apenas factual e o aluno prefere respostas mais diretas."
+    "grade": "A classificação está correta e o feedback confirma a resposta certa de forma clara. Ainda assim, é um pouco mais longo do que o necessário para uma pergunta factual simples."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 10,
-    "likert": 2,
-    "grade": "A classificação final está correta, mas o feedback está desalinhado porque começa por dizer que a resposta está parcialmente correta quando ela corresponde exatamente à opção certa. Além disso, desenvolve explicações desnecessárias e pouco focadas."
+    "likert": 1,
+    "grade": "A classificação atribuída pelo modelo é 'correct', mas o feedback diz que a resposta está apenas parcialmente correta e ainda contradiz o gabarito ao impor outra consequência como se fosse a única válida. Isto torna a resposta incoerente e incorreta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 11,
-    "likert": 3,
-    "grade": "A classificação está correta e a interpretação de 'V' como verdadeiro é adequada. No entanto, o feedback não diz explicitamente ao aluno que a resposta está correta e transforma-se numa explicação geral, menos direta do que seria desejável."
+    "likert": 4,
+    "grade": "A classificação está correta e o modelo interpreta bem 'V' como 'Verdadeiro'. O feedback é correto, mas demasiado expositivo para uma pergunta de verdadeiro/falso e podia ser mais direto."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 12,
-    "likert": 2,
-    "grade": "A classificação como parcial é discutível, porque o aluno apresentou as ideias centrais do gabarito: limitação do poder do rei, Constituição e Parlamento. O feedback pede desenvolvimento adicional válido, mas trata uma resposta essencialmente correta como insuficiente."
+    "likert": 3,
+    "grade": "A classificação como 'partial' é aceitável, porque o aluno identifica a ideia central mas de forma muito incompleta. No entanto, o feedback introduz 'Assembleia da República', o que é historicamente pouco ajustado neste contexto; seria preferível referir cortes ou parlamento."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 13,
-    "likert": 1,
-    "grade": "A classificação está errada: 'Morreu muita gente' expressa a consequência principal esperada, a redução da população. O feedback falha a interpretação da resposta do aluno e diz incorretamente que não foi indicada nenhuma consequência."
+    "likert": 2,
+    "grade": "A resposta do aluno identifica uma consequência essencial da Peste Negra — a mortalidade elevada — pelo que classificá-la como 'incorrect' é demasiado severo. O feedback até aponta a ideia correta, mas não reconhece que o aluno já a expressou de forma simples."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 14,
-    "likert": 2,
-    "grade": "A classificação como incorreta é aceitável porque o aluno escolheu mais do que uma opção. Porém, o feedback contém um erro factual grave ao dizer que a opção C corresponde à Invasão da Normandia, além de afirmar erradamente que nem B nem D estão corretas."
+    "likert": 5,
+    "grade": "A classificação está correta, porque numa escolha múltipla com uma só opção a resposta 'B e D' deve ser considerada errada. O feedback explica bem o erro e distingue claramente a opção correta da incorreta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 15,
-    "likert": 4,
-    "grade": "A classificação está correta e a interpretação de 'V' é adequada. O feedback é útil, embora pudesse ser mais direto e dizer explicitamente que a afirmação está correta."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback é claro, direto e adequado ao nível do aluno. Explica sem rodeios que a afirmação era verdadeira e indica a resposta esperada."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 16,
-    "likert": 2,
-    "grade": "A classificação como parcial é demasiado exigente, porque o aluno inclui as ideias essenciais do gabarito: fim da ditadura, democracia e liberdade. O feedback pede expansão adicional que não era necessária para considerar a resposta correta."
+    "likert": 5,
+    "grade": "A classificação como 'partial' está correta, porque o aluno acerta na ideia principal mas não desenvolve consequências nem importância mais ampla. O feedback é pedagógico, dirigido ao aluno e mostra claramente como melhorar."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 17,
-    "likert": 2,
-    "grade": "A classificação está subavaliada: a resposta do aluno coincide praticamente com o gabarito, apenas omitindo 'na Península Ibérica', que já estava no enunciado. O feedback é razoável, mas a nota atribuída não reflete bem a qualidade da resposta."
+    "likert": 5,
+    "grade": "A classificação está correta, a interpretação da resposta do aluno também, e o feedback explica de forma precisa por que razão a resposta está errada e apresenta uma formulação correta curta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 18,
-    "likert": 1,
-    "grade": "A classificação está claramente errada: o aluno escolheu a opção correta, B. O feedback inventa que o aluno escolheu a opção C, o que mostra falha de interpretação e torna a correção inválida."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback é claro, específico e bem fundamentado. Explica por que razão a opção escolhida corresponde ao absolutismo e indica corretamente a opção B como resposta certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 19,
-    "likert": 2,
-    "grade": "Num item de verdadeiro/falso, 'Acho que sim' deve ser interpretado como verdadeiro, pelo que a classificação como parcial é inadequada. O feedback exige explicação adicional que a pergunta não pedia."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback ajuda o aluno a perceber por que razão a afirmação é verdadeira. Está em pt-PT, dirigido ao aluno e sem inventar factos."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "amalia-9bSFT",
     "id": 20,
-    "likert": 1,
-    "grade": "A classificação está errada: o aluno apresentou duas consequências corretas pedidas no enunciado, ambas alinhadas com o gabarito. O feedback contradiz-se ao dizer que a divisão em blocos não foi mencionada explicitamente quando o aluno a escreveu claramente."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback identifica bem que a resposta contraria o essencial do tema. No entanto, acrescenta exemplos discutíveis ou excessivos, como 'criação de novos países', quando bastava focar duas consequências centrais mais seguras."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 1,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback confirma bem que a resposta é certa. Perde um ponto por ser um pouco mais longo do que o necessário e algo genérico para uma pergunta de verdadeiro/falso."
+    "grade": "A classificação está correta e o feedback confirma bem que a resposta é verdadeira. Perde um ponto por incluir uma observação algo genérica sobre 'frases curtas e claras', pouco necessária para este caso."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 2,
-    "likert": 4,
-    "grade": "A classificação está correta e a interpretação da opção escolhida também. O feedback é útil, mas repete a ideia da resposta certa e acrescenta pouco para uma pergunta de escolha múltipla tão direta."
+    "likert": 5,
+    "grade": "A classificação está correta, interpreta bem a opção B como Vasco da Gama e o feedback é claro, direto e adequado ao tipo de pergunta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 3,
-    "likert": 3,
-    "grade": "A classificação está correta e o feedback reconhece a ideia essencial. No entanto, o campo de interpretação da resposta do aluno está errado ('Verdadeiro'), o que mostra uma leitura pouco limpa da resposta."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback explica bem a ideia essencial. Há um pequeno problema porque 'student_answer_interpreted' aparece como 'Verdadeiro', o que não corresponde à resposta do aluno."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 4,
     "likert": 1,
-    "grade": "A resposta do aluno está parcialmente correta face ao gabarito, mas o modelo devolve 'error' em todos os campos. Isso torna a correção inutilizável e não ajuda o aluno."
+    "grade": "A resposta do aluno é parcialmente correta, porque refere duas mudanças importantes após 1910, mas o modelo devolve 'error' em todos os campos. Isso torna a avaliação inutilizável."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 5,
     "likert": 1,
-    "grade": "A classificação está claramente errada: o aluno respondeu 'Falso' quando a opção correta era verdadeiro. O feedback contradiz-se, dizendo ao mesmo tempo que a resposta está correta e que a frase é verdadeira."
+    "grade": "A classificação está claramente errada: o aluno respondeu 'Falso' a uma afirmação verdadeira. O feedback contradiz-se, dizendo ao mesmo tempo que a resposta está correta e que a frase é verdadeira."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 6,
-    "likert": 1,
-    "grade": "A resposta do aluno corresponde ao essencial do gabarito, por isso deveria ser classificada como correta. O modelo devolve apenas 'error', sem interpretação nem feedback útil."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback identifica bem o objetivo principal da Revolução Liberal de 1820. Perde um ponto por pequenos erros de escrita e por uma sugestão final pouco necessária."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 7,
-    "likert": 4,
-    "grade": "A classificação está correta e o feedback explica claramente por que razão a opção A está errada e qual seria a certa. Perde um ponto por usar a expressão vaga 'muitos benefícios', que é menos precisa do que o resto da explicação."
+    "likert": 5,
+    "grade": "A classificação está correta, interpreta bem a opção escolhida e o feedback explica de forma clara por que razão A está errada e B seria a correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 8,
     "likert": 1,
-    "grade": "A resposta do aluno apresenta mais do que os dois fatores pedidos e está correta face ao gabarito. O modelo falha completamente ao devolver 'error' em vez de classificar e explicar."
+    "grade": "A resposta do aluno acerta um dos fatores essenciais, por isso deveria receber pelo menos uma avaliação parcial. O modelo devolve apenas 'error', sem qualquer ajuda ao aluno."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 9,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback está em pt-PT, dirigido ao aluno e adequado ao perfil. Ainda assim, é um pouco repetitivo e mais longo do que o necessário para uma resposta factual de uma palavra."
+    "grade": "A classificação está correta e o feedback confirma claramente o ano pedido. Fica ligeiramente abaixo do excelente por repetir ideias de forma algo genérica."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 10,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback identifica bem a consequência pedida. Perde um ponto por acrescentar exemplos de países que não eram necessários e por soar um pouco redundante numa escolha múltipla."
+    "grade": "A classificação está correta e a interpretação da resposta está certa. O feedback é útil, mas a frase final ('podes ter mencionado...') é desajustada, porque o aluno já deu exatamente a formulação correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 11,
     "likert": 4,
-    "grade": "A classificação está correta e interpreta adequadamente 'V' como verdadeiro. O feedback é útil, mas inclui informação extra sobre evitar guerra entre reinos que não era necessária para justificar esta resposta curta."
+    "grade": "A classificação está correta e aceita adequadamente 'V' como verdadeiro. Perde um ponto porque o comentário final sobre 'objetivos diplomáticos' é algo genérico e pouco ligado ao erro inexistente."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 12,
     "likert": 1,
-    "grade": "A resposta do aluno acerta os aspetos essenciais: limitação do poder do rei, Constituição e Parlamento. O modelo devolve 'error', falhando a classificação e o feedback."
+    "grade": "A resposta do aluno é parcialmente correta, pois identifica a diferença central de o rei não governar sozinho. O modelo devolve 'error' e não fornece avaliação nem feedback útil."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 13,
-    "likert": 2,
-    "grade": "A resposta do aluno exprime uma consequência válida da Peste Negra, embora de forma muito simples. O modelo devolve 'error', o que é inadequado; no máximo poderia discutir se faltava desenvolvimento."
+    "likert": 1,
+    "grade": "A resposta do aluno está correta para uma consequência da Peste Negra, já que 'morreu muita gente' corresponde à redução da população. O modelo falha completamente ao devolver 'error'."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 14,
     "likert": 2,
-    "grade": "Numa escolha múltipla com duas opções assinaladas, a resposta tende a ser incorreta, por isso o modelo deveria classificar e explicar isso. Ao devolver apenas 'error', falha a ajuda ao aluno, embora a resposta do aluno não estivesse correta."
+    "grade": "Como o aluno escolheu mais do que uma opção numa pergunta de escolha múltipla, a avaliação tenderia a incorreta, por isso não é absurdo penalizar. Ainda assim, devolver apenas 'error' sem explicar o problema da dupla escolha torna a resposta fraca."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 15,
-    "likert": 4,
-    "grade": "A classificação está correta e o feedback confirma a data certa de forma clara. Perde um ponto por incluir elogio e explicação algo genéricos para uma pergunta de verdadeiro/falso muito simples."
+    "likert": 1,
+    "grade": "A classificação está claramente errada e o feedback inventa factos graves: diz que a Ditadura Militar começou em 1974, contrariando o gabarito e a História. A resposta é inutilizável."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 16,
     "likert": 1,
-    "grade": "A resposta do aluno corresponde claramente ao gabarito: fim da ditadura, democracia e liberdade. O modelo devolve 'error', sem qualquer correção aproveitável."
+    "grade": "A resposta do aluno está parcialmente correta, porque indica uma razão essencial para a importância do 25 de Abril. O modelo devolve 'error' e não ajuda o aluno a perceber o que faltou."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 17,
-    "likert": 3,
-    "grade": "A classificação está correta e a resposta do aluno foi bem valorizada. No entanto, a interpretação da resposta como 'Verdadeiro' está errada para uma pergunta de resposta curta, o que baixa a qualidade global."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback explica a ideia certa da Reconquista Cristã. Perde um ponto por alguns erros de escrita e por atribuir o problema a ser 'demasiado sintético', quando o principal erro é o conteúdo estar invertido."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 18,
     "likert": 5,
-    "grade": "A classificação está correta, a opção escolhida foi bem interpretada e o feedback é claro, pedagógico e específico. Explica por que B está certa e por que as outras não correspondem ao liberalismo, sem inventar factos."
+    "grade": "A classificação está correta, interpreta bem a opção A e o feedback explica claramente por que razão ela contradiz o liberalismo e qual seria a opção certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 19,
-    "likert": 4,
-    "grade": "A classificação está correta e é plausível interpretar 'Acho que sim' como verdadeiro. O feedback ajuda, mas tem um erro ortográfico ('respoesta') e acrescenta exemplos desnecessários para este item."
+    "likert": 1,
+    "grade": "A classificação está errada: o aluno respondeu 'Falso' a uma afirmação verdadeira. O feedback contradiz-se ao dizer que a resposta está correta e depois afirmar que a frase é verdadeira."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gemma3n:e2b",
     "id": 20,
-    "likert": 1,
-    "grade": "A resposta do aluno apresenta exatamente duas consequências alinhadas com o gabarito: destruição e divisão em blocos. O modelo falha totalmente ao devolver 'error' em vez de classificar como correta e explicar."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback explica de forma clara que a resposta do aluno é incorreta, indicando duas ou três consequências que deveriam ter sido referidas."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 1,
-    "likert": 4,
-    "grade": "A classificação está correta e o feedback explica bem por que razão a resposta é verdadeira. Há apenas um pequeno excesso de detalhe para o perfil do aluno, que prefere formulações mais curtas e diretas."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback interpreta bem a resposta Verdadeiro. Está em pt-PT, dirigido ao aluno, claro e pedagógico, sem inventar factos."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 2,
     "likert": 5,
-    "grade": "A classificação está correta, a interpretação da opção escolhida está certa e o feedback é claro, direto e adequado ao tipo de pergunta e ao perfil do aluno."
+    "grade": "A classificação está correta para a opção B e o feedback é direto, adequado ao tipo de pergunta e ao aluno. Explica de forma breve por que razão a resposta está certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 3,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback identifica precisamente as ideias essenciais presentes na resposta do aluno, sem acrescentos desnecessários nem erros."
+    "grade": "A resposta do aluno contém as ideias essenciais do gabarito e foi corretamente classificada como correta. O feedback é claro, específico e bem fundamentado."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 4,
     "likert": 5,
-    "grade": "A classificação como parcial está bem fundamentada: o aluno referiu duas mudanças corretas, mas faltaram outras relevantes. O feedback diz claramente o que está certo, o que falta e dá uma versão curta da resposta esperada."
+    "grade": "A classificação como parcial é adequada, porque o aluno refere duas mudanças importantes mas não completa a resposta. O feedback explica bem o que está certo, o que falta e dá uma versão curta da resposta esperada."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 5,
     "likert": 5,
-    "grade": "A classificação está correta, a interpretação de 'Falso' foi adequada e o feedback explica de forma clara que a afirmação era verdadeira e qual seria a resposta correta."
+    "grade": "A classificação está correta, porque o aluno respondeu Falso a uma afirmação verdadeira. O feedback é claro, dirigido ao aluno e indica explicitamente qual seria a resposta correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 6,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback confirma as duas ideias essenciais do gabarito: fim do absolutismo e criação de uma Constituição/regime liberal."
+    "grade": "A resposta do aluno coincide com as ideias centrais do gabarito e foi corretamente avaliada como correta. O feedback é claro, natural e suficientemente específico."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 7,
-    "likert": 4,
-    "grade": "A classificação está correta e o feedback identifica bem o erro e a opção certa. Ainda assim, a explicação final é um pouco longa para um aluno com bases frágeis e vocabulário limitado."
+    "likert": 5,
+    "grade": "A classificação como incorreta está certa, porque a opção A não corresponde ao gabarito. O feedback identifica o erro, indica a opção correta e explica a diferença de forma útil."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 8,
     "likert": 5,
-    "grade": "A classificação está correta: o aluno deu mais do que os dois fatores pedidos e todos são válidos. O feedback é claro, específico e adequado."
+    "grade": "A classificação como parcial é adequada, porque a pergunta pedia dois fatores e o aluno só apresentou um. O feedback explica exatamente o que faltou e sugere exemplos corretos sem exagerar."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 9,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback é simples, claro e apropriado para uma resposta factual curta."
+    "grade": "A classificação está correta e o feedback confirma de forma simples e adequada a resposta 1640. Está bem dirigido ao aluno e não acrescenta informação problemática."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 10,
     "likert": 5,
-    "grade": "A classificação está correta, a resposta do aluno foi bem interpretada como correspondendo à opção B e o feedback explica corretamente a consequência indicada."
+    "grade": "A classificação está correta, porque a resposta textual do aluno corresponde à opção B. O feedback interpreta bem a escolha e explica de forma breve por que está certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 11,
     "likert": 4,
-    "grade": "A classificação está correta e 'V' foi bem interpretado como verdadeiro. O feedback é útil, mas introduz 'Novo Mundo', que não era necessário para a pergunta e torna a explicação menos limpa."
+    "grade": "A classificação está correta e o feedback é útil, mas há um pequeno excesso de detalhe ao falar do 'Novo Mundo', que não era necessário para esta pergunta. Ainda assim, a interpretação e a explicação principal estão certas."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 12,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback destaca exatamente os aspetos essenciais que distinguem a monarquia constitucional do absolutismo: limitação do poder do rei, Constituição e Parlamento."
+    "grade": "A classificação como parcial é adequada, porque o aluno acerta a ideia central mas não explicita a Constituição nem as instituições representativas. O feedback é claro, específico e bem orientado."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 13,
-    "likert": 3,
-    "grade": "A avaliação como parcial é discutível. 'Morreu muita gente' corresponde diretamente a uma consequência essencial da Peste Negra, pelo que 'correct' também seria plausível. O feedback ajuda, mas exige desenvolvimento adicional que o gabarito apresenta apenas como exemplo."
+    "likert": 4,
+    "grade": "A classificação como parcial é defensável, porque o aluno identifica uma consequência imediata relevante. O feedback ajuda, mas aproxima-se um pouco de exigir desenvolvimento extra numa pergunta que pedia apenas uma consequência."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 14,
     "likert": 5,
-    "grade": "A classificação está correta: numa escolha múltipla, selecionar duas opções torna a resposta incorreta. O feedback explica claramente o problema e indica a opção certa."
+    "grade": "A classificação como incorreta está correta, porque numa escolha múltipla o aluno assinalou duas opções. O feedback explica claramente o problema e indica qual seria a única opção correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 15,
-    "likert": 4,
-    "grade": "A classificação está correta e 'V' foi bem interpretado. O feedback é claro, mas podia ser um pouco mais específico ao aluno sem acrescentar a observação genérica sobre datas."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback é claro, simples e adequado ao aluno. Explica o erro e relembra o ano certo sem inventar factos."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 16,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback identifica as ideias centrais da resposta do aluno: fim da ditadura, democracia e liberdade. Está claro e pedagógico."
+    "grade": "A classificação como parcial é adequada, porque o aluno refere um aspeto essencial mas não apresenta outras consequências pedidas pelo gabarito. O feedback explica bem o que faltou."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 17,
-    "likert": 4,
-    "grade": "A classificação está correta, porque a ideia essencial está presente. No entanto, o feedback diz que faltou mencionar a Península Ibérica, o que é uma nuance aceitável mas pouco relevante para uma resposta claramente correta."
+    "likert": 5,
+    "grade": "A classificação como incorreta está certa, porque a resposta do aluno contradiz diretamente o conceito histórico pedido. O feedback corrige de forma clara e apresenta uma versão curta da resposta correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 18,
-    "likert": 4,
-    "grade": "A classificação está correta e o feedback identifica bem a ideia central do liberalismo. Ainda assim, é um pouco mais desenvolvido do que o necessário para este perfil e para uma pergunta de escolha múltipla."
+    "likert": 5,
+    "grade": "A classificação está correta e o feedback é claro, direto e bem alinhado com o gabarito. Explica por que a opção A está errada e qual seria a ideia correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 19,
-    "likert": 4,
-    "grade": "A classificação está correta, porque 'Acho que sim' pode ser interpretado como verdadeiro. O feedback é útil, mas a formulação 'Continua a confiar na tua intuição' é menos adequada do que reforçar a certeza histórica da resposta."
+    "likert": 5,
+    "grade": "A classificação como incorreta está correta e o feedback interpreta bem a afirmação de verdadeiro/falso. A explicação é clara e ajuda o aluno a perceber o erro."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-4o",
     "id": 20,
-    "likert": 2,
-    "grade": "A classificação está mal atribuída. O aluno apresentou exatamente duas consequências corretas pedidas na pergunta: destruição e divisão da Europa em blocos. O feedback erra ao tratar a resposta como incompleta e ao exigir consequências adicionais."
+    "likert": 5,
+    "grade": "A classificação está correta, porque a resposta do aluno contradiz claramente o gabarito e não apresenta nenhuma consequência válida. O feedback é claro, específico e indica duas ou três consequências corretas."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 1,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback interpreta bem a resposta do aluno. Está em pt-PT, dirige-se ao aluno, explica de forma clara por que a afirmação é verdadeira e inclui a resposta correta sem inventar informação."
+    "grade": "A classificação está correta e o feedback interpreta bem 'Verdadeiro'. Está em pt-PT, dirigido ao aluno, claro e sem inventar factos."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 2,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback é claro, direto e adequado a uma escolha múltipla. Identifica corretamente a opção escolhida e associa-a ao navegador certo, sem excesso de informação."
+    "grade": "A classificação está correta, identifica adequadamente a opção B e o feedback é claro, direto e alinhado com o gabarito."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 3,
-    "likert": 5,
-    "grade": "A classificação está correta porque a resposta do aluno contém as duas ideias essenciais do gabarito: crise de sucessão e aproveitamento por Filipe II. O feedback é claro, específico e bem dirigido ao aluno."
+    "likert": 4,
+    "grade": "A classificação 'correct' é aceitável porque a resposta do aluno contém as ideias essenciais. No entanto, o feedback diz que 'falta' algo que na prática já está implícito, o que torna a fundamentação menos limpa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 4,
-    "likert": 4,
-    "grade": "A classificação como parcial está correta e o feedback explica bem o que o aluno acertou e o que faltou. Há apenas um pequeno problema de formulação em pt-PT: 'lembra-se' soa menos natural aqui do que 'lembra-te'."
+    "likert": 5,
+    "grade": "A classificação 'partial' está bem atribuída: o aluno refere duas mudanças corretas, mas não completa a resposta. O feedback explica claramente o que está certo, o que falta e dá um modelo curto de resposta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 5,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback corrige claramente o erro do aluno. Explica a razão principal, indica a resposta certa e mantém-se alinhado com o gabarito."
+    "grade": "A classificação está correta porque o aluno respondeu 'Falso' a uma afirmação verdadeira. O feedback é claro, correto e indica a resposta esperada."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 6,
     "likert": 5,
-    "grade": "A classificação está correta porque a resposta do aluno corresponde ao objetivo principal indicado no gabarito. O feedback é claro, específico e pedagógico, sem acrescentar elementos desnecessários."
+    "grade": "A classificação 'correct' está correta, pois a resposta do aluno inclui os dois elementos essenciais do gabarito. O feedback é claro, específico e pedagógico."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 7,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback ajuda o aluno a perceber por que a opção A está errada e qual seria a correta. Está bem adaptado ao tipo de pergunta e não inventa factos."
+    "grade": "A classificação está correta, interpreta bem a opção A como errada e explica de forma simples por que a opção B é a certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 8,
-    "likert": 4,
-    "grade": "A classificação está correta e o feedback reconhece bem que o aluno deu mais do que os dois fatores pedidos. No entanto, dizer 'faltou mencionar o apoio régio' é um pequeno problema, porque isso não faltou realmente se a pergunta só exigia dois fatores."
+    "likert": 5,
+    "grade": "A classificação 'partial' está correta porque a pergunta pede dois fatores e o aluno só apresenta um. O feedback é claro, específico e indica exemplos do que faltou."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 9,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback é claro, direto e adequado a uma resposta factual curta. Confirma o ano certo e não exige detalhes desnecessários."
+    "grade": "A classificação está correta e o feedback é adequado: confirma o ano certo de forma simples e direta, sem excesso."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 10,
-    "likert": 4,
-    "grade": "A classificação está correta e a interpretação da resposta do aluno é adequada. O feedback é útil, mas algo redundante e pouco natural, repetindo várias vezes que a resposta está correta sem acrescentar muito valor pedagógico."
+    "likert": 5,
+    "grade": "A classificação está correta, a interpretação da resposta textual como opção B é plausível e o feedback explica bem a consequência indicada."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 11,
     "likert": 5,
-    "grade": "A classificação está correta e o modelo interpreta plausivelmente 'V' como 'Verdadeiro'. O feedback é claro, dirigido ao aluno e explica de forma breve a função do Tratado de Tordesilhas."
+    "grade": "A classificação está correta e interpreta adequadamente 'V' como 'Verdadeiro'. O feedback é claro e historicamente correto."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 12,
-    "likert": 3,
-    "grade": "A classificação está correta e o feedback explica os pontos essenciais. No entanto, o campo 'student_answer_interpreted' está mal preenchido com 'Correct' em vez de refletir a resposta do aluno, o que é um problema relevante na interpretação pedida."
+    "likert": 5,
+    "grade": "A classificação 'partial' está bem fundamentada: o aluno acerta a ideia central, mas falta explicitar Constituição e instituições representativas. O feedback é claro e útil."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 13,
     "likert": 2,
-    "grade": "A classificação como incorreta é discutível, porque 'Morreu muita gente' capta uma consequência essencial da Peste Negra: a forte redução da população. O feedback até sugere uma resposta mais desenvolvida, mas desvaloriza em excesso uma resposta que deveria tender para parcial."
+    "grade": "A classificação 'incorrect' é demasiado severa. 'Morreu muita gente' corresponde a uma consequência essencial da Peste Negra, embora pouco desenvolvida; seria mais adequado avaliar como parcial. O feedback ajuda, mas parte de uma classificação discutível."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 14,
-    "likert": 5,
-    "grade": "A classificação está correta porque, numa escolha múltipla com uma só opção, responder 'B e D' deve ser considerado incorreto. O feedback explica bem esse ponto e indica qual era a opção certa."
+    "likert": 4,
+    "grade": "A classificação 'incorrect' está correta porque o aluno escolheu duas opções numa pergunta de escolha múltipla. O feedback é útil, mas há um pequeno problema de formulação: 'escolheu' deveria estar em 2.ª pessoa ('escolheste')."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 15,
-    "likert": 5,
-    "grade": "A classificação está correta e o feedback é claro e alinhado com o gabarito. Interpreta corretamente 'V' como verdadeiro e acrescenta um detalhe factual pertinente sem se desviar."
+    "likert": 1,
+    "grade": "Embora a classificação 'incorrect' esteja certa, o feedback contém um erro factual grave: diz que o regime instalado em 1926 foi o Estado Novo, quando isso contradiz a cronologia apresentada. Isso torna a resposta pouco fiável."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 16,
     "likert": 5,
-    "grade": "A classificação está correta porque a resposta do aluno inclui as ideias essenciais: fim da ditadura, democracia e liberdade. O feedback é claro, dirigido ao aluno e assinala bem que a ideia principal está presente."
+    "grade": "A classificação 'partial' está correta porque o aluno refere apenas o fim da ditadura e omite democratização e novas liberdades. O feedback é claro e orientador."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 17,
-    "likert": 2,
-    "grade": "A classificação como parcial é demasiado severa. A resposta do aluno corresponde praticamente ao núcleo do gabarito; a ausência explícita de 'processo' e 'na Península Ibérica' não justifica, por si só, baixar para parcial numa resposta curta deste tipo."
+    "likert": 5,
+    "grade": "A classificação está correta, a interpretação da resposta do aluno é adequada e o feedback explica claramente o erro e apresenta a formulação correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 18,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback é claro, pedagógico e bem ajustado ao tipo de pergunta. Explica por que a opção B está certa e por que as outras estão erradas, sem exagero."
+    "grade": "A classificação está correta e o feedback explica bem por que a opção A contraria o liberalismo e qual seria a opção certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 19,
     "likert": 5,
-    "grade": "A classificação está correta e a interpretação de 'Acho que sim' como verdadeiro é plausível neste contexto. O feedback esclarece a ideia central da afirmação e mantém-se alinhado com o gabarito."
+    "grade": "A classificação está correta e o feedback é claro, direto e alinhado com o gabarito, indicando explicitamente que a afirmação é verdadeira."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "gpt-oss:20b",
     "id": 20,
     "likert": 5,
-    "grade": "A classificação está correta porque o aluno apresenta duas consequências centrais previstas no gabarito. O feedback é claro, específico e dirigido ao aluno, sem se transformar numa explicação excessiva."
+    "grade": "A classificação 'incorrect' está correta porque a resposta do aluno contradiz claramente o conteúdo histórico esperado. O feedback é claro, específico e apresenta duas ou mais consequências corretas."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 1,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback explica bem por que a resposta é verdadeira. No entanto, é um pouco longo para uma pergunta de verdadeiro/falso e para o perfil do aluno, acrescentando detalhes desnecessários."
+    "grade": "A classificação está correta e a interpretação da resposta do aluno também. O feedback é claro e dirigido ao aluno, mas é um pouco mais longo do que o necessário para um verdadeiro/falso simples e para o perfil indicado."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 2,
-    "likert": 5,
-    "grade": "A classificação está correta, interpreta bem a opção escolhida e o feedback é claro, direto e útil. Explica sucintamente por que B está certa e distingue bem as restantes opções."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback explica bem porque a opção B é certa. Ainda assim, para um aluno que prefere respostas curtas e diretas, o texto tem detalhe a mais."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 3,
     "likert": 5,
-    "grade": "A classificação está correta e a interpretação da resposta do aluno é precisa. O feedback confirma o essencial, indica de forma pedagógica o que poderia tornar a resposta mais completa e não contradiz o gabarito."
+    "grade": "A classificação está correta, a interpretação da resposta do aluno é adequada e o feedback explica de forma clara que o essencial está presente, indicando apenas um possível complemento sem penalizar indevidamente."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 4,
     "likert": 5,
-    "grade": "A classificação como parcial está bem fundamentada: o aluno referiu duas mudanças corretas, mas faltaram outras relevantes. O feedback é claro, encorajador, dirigido ao aluno e inclui uma versão curta de resposta mais completa."
+    "grade": "A classificação como parcial está bem fundamentada: o aluno referiu duas mudanças corretas, mas faltaram outras importantes. O feedback é claro, pedagógico, em pt-PT, diz o que faltou e inclui uma versão curta de resposta completa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 5,
-    "likert": 5,
-    "grade": "A classificação está correta, a interpretação do 'Falso' é adequada e o feedback explica claramente o erro. Diz ao aluno qual seria a resposta certa e fundamenta sem inventar factos."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback identifica claramente o erro e a resposta certa. No entanto, acrescenta algum detalhe histórico desnecessário para uma pergunta de verdadeiro/falso simples."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 6,
     "likert": 5,
-    "grade": "A classificação está correta porque a resposta do aluno contém as ideias essenciais do gabarito. O feedback é claro, pedagógico e acrescenta apenas um refinamento útil sem penalizar indevidamente."
+    "grade": "A classificação está correta porque a resposta do aluno contém as ideias essenciais do gabarito. O feedback é claro, dirigido ao aluno e melhora a formulação sem inventar factos nem exigir mais do que a pergunta pedia."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 7,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback ajuda a perceber por que a opção A está errada e B está certa. Ainda assim, a formulação é um pouco extensa para um aluno com dificuldades e para uma escolha múltipla simples."
+    "grade": "A classificação está correta e o feedback explica bem por que a opção A está errada e qual seria a correta. Fica apenas um pouco extenso para uma escolha múltipla de dificuldade baixa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 8,
-    "likert": 1,
-    "grade": "A classificação está claramente errada. O aluno deu três fatores válidos ('boa posição atlântica, interesse comercial e progressos náuticos'), o que satisfaz plenamente o pedido de explicar dois fatores; o feedback interpreta mal a resposta ao dizer que faltou referir interesse comercial."
+    "likert": 5,
+    "grade": "A classificação como parcial está correta, porque o aluno só apresentou um dos dois fatores pedidos. O feedback é específico, explica o que faltou e oferece exemplos adequados de uma resposta completa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 9,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback confirma a data certa com contexto útil. No entanto, é um pouco mais desenvolvido do que o necessário para uma resposta factual muito simples."
+    "grade": "A classificação está correta e o feedback confirma claramente o ano certo. Ainda assim, para uma resposta factual muito curta, o comentário é mais desenvolvido do que o necessário."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 10,
     "likert": 5,
-    "grade": "A classificação está correta, a resposta do aluno é bem interpretada como opção B e o feedback é claro e específico. Explica por que a opção está certa e por que as outras não estão, sem excessos problemáticos."
+    "grade": "A classificação está correta, a interpretação da resposta do aluno é adequada e o feedback explica bem por que a opção escolhida está certa e por que as outras não estão, sem se afastar da pergunta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 11,
-    "likert": 5,
-    "grade": "A classificação está correta e interpreta adequadamente 'V' como 'Verdadeiro'. O feedback é natural, dirigido ao aluno e suficientemente claro para este tipo de item."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback é claro e correto. O único ponto menos conseguido é o excesso de detalhe para um verdadeiro/falso simples e para um aluno que prefere respostas curtas."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 12,
     "likert": 5,
-    "grade": "A classificação está correta porque a resposta inclui os elementos centrais: limitação do poder do rei, Constituição e Parlamento. O feedback é preciso, formal e bem ajustado ao nível do aluno."
+    "grade": "A classificação como parcial está bem atribuída: o aluno captou a ideia central, mas não explicitou a Constituição nem as instituições representativas. O feedback é claro, específico e mostra exatamente como completar a resposta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 13,
     "likert": 3,
-    "grade": "A classificação como parcial é discutível. 'Morreu muita gente' já exprime uma consequência essencial da Peste Negra; embora falte desenvolvimento, o feedback tende a exigir explicação adicional que o enunciado não tornava obrigatória."
+    "grade": "A classificação como parcial é discutível. 'Morreu muita gente' já exprime uma consequência válida e essencial da Peste Negra; podia aceitar-se como correta numa pergunta que pede apenas uma consequência. O feedback é útil, mas exige desenvolvimento extra que o enunciado não tornava obrigatório."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 14,
     "likert": 5,
-    "grade": "A classificação está correta: numa escolha múltipla com uma só resposta, 'B e D' deve ser considerado incorreto. O feedback explica bem o problema e identifica corretamente a opção válida."
+    "grade": "A classificação está correta, porque o aluno escolheu mais do que uma opção numa pergunta de escolha múltipla com resposta única. O feedback explica bem o erro, identifica a opção certa e esclarece a confusão com outros acontecimentos históricos."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 15,
     "likert": 4,
-    "grade": "A classificação está correta e o feedback é claro. Ainda assim, para um verdadeiro/falso simples, a explicação é algo longa e acrescenta mais contexto do que o necessário."
+    "grade": "A classificação está correta e o feedback indica claramente que a resposta certa era 'Verdadeiro'. Há, no entanto, algum desenvolvimento histórico a mais para uma pergunta simples de verdadeiro/falso."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 16,
     "likert": 5,
-    "grade": "A classificação está correta e o feedback reconhece as ideias essenciais presentes na resposta: fim da ditadura, democracia e liberdade. É claro, pedagógico e inclui uma formulação-modelo sem se tornar excessivo."
+    "grade": "A classificação como parcial está correta, porque o aluno referiu uma ideia essencial mas não desenvolveu outras consequências importantes pedidas pela explicação. O feedback é claro, encorajador e mostra como transformar a resposta numa resposta completa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 17,
-    "likert": 1,
-    "grade": "A classificação está errada. A resposta do aluno coincide praticamente com o gabarito e contém a ideia essencial da Reconquista Cristã; além disso, o feedback contradiz-se ao dizer que falta algo e depois apresentar como exemplo correto quase a mesma frase do aluno."
+    "likert": 5,
+    "grade": "A classificação está correta, a interpretação da resposta do aluno é adequada e o feedback corrige claramente o erro conceptual principal, explicando de forma precisa o que seria a resposta certa."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 18,
     "likert": 5,
-    "grade": "A classificação está correta, a opção escolhida foi bem interpretada e o feedback é claro e adequado. Explica de forma acessível por que B corresponde ao liberalismo e por que as restantes opções não."
+    "grade": "A classificação está correta e o feedback explica de forma simples e adequada ao perfil por que a opção A contraria o liberalismo e por que a opção B é a correta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 19,
-    "likert": 2,
-    "grade": "A classificação como parcial é fraca e mal fundamentada. Em verdadeiro/falso, 'Acho que sim' é uma forma plausível de assinalar 'verdadeiro'; o modelo interpreta isso como verdadeiro, mas penaliza indevidamente a falta de formulação canónica."
+    "likert": 4,
+    "grade": "A classificação está correta e o feedback identifica bem que a afirmação era verdadeira. Ainda assim, inclui exemplos e detalhe histórico algo excessivos para este formato de pergunta."
   },
   {
     "judgeModel": "gpt-5.4",
     "model_name": "ministral-3:14b",
     "id": 20,
-    "likert": 2,
-    "grade": "A classificação está errada ou muito mal calibrada. O aluno apresentou duas consequências corretas pedidas no enunciado ('muita destruição' e 'Europa dividida em blocos'), pelo que a resposta deveria tender para correta; o feedback exige desenvolvimento extra não indispensável."
+    "likert": 4,
+    "grade": "A classificação está correta, porque a resposta do aluno contradiz claramente o gabarito. O feedback ajuda e apresenta duas consequências relevantes, mas a formulação 'completamente errada' é pouco pedagógica e menos adequada do que uma correção firme mas mais natural."
   }
 ]

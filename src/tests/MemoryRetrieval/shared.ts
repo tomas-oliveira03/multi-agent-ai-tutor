@@ -20,6 +20,7 @@ export const SCENARIO_TAGS = [
     "mixed_query_two_relevant",
     "mixed_query_relevant_vs_acceptable",
     "recency_trap_old_but_right",
+    "semantic_match_vs_well_maintained_distractor",
     "unsupported_or_empty_query",
 ] as const;
 

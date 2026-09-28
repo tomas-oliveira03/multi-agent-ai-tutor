@@ -1510,6 +1510,92 @@ function recencyTrapOldButRight(profile: TopicProfile, supportKind: MemoryItemKi
     });
 }
 
+/**
+ * Boundary case: metadata can be useful, but must not be assumed to be a
+ * ground-truth relevance signal.  The direct semantic match is deliberately
+ * old and weakly maintained, whereas a generic same-topic note has excellent
+ * lifecycle metadata.  These cases expose any over-weighting of metadata.
+ */
+function semanticMatchVsWellMaintainedDistractor(profile: TopicProfile): void {
+    addCase({
+        scenarioTag: "semantic_match_vs_well_maintained_distractor",
+        description: `A direct but old difficulty memory about ${profile.subject} is more relevant than a well-maintained generic interest note.`,
+        query: profile.difficultyQuery,
+        notes: `${profile.slug} direct semantic match versus metadata-heavy same-topic distractor`,
+        relevantSuffixes: ["difficulty-direct"],
+        acceptableSuffixes: ["goal-acceptable"],
+        staleSuffixes: ["callback-stale"],
+        memories: [
+            {
+                suffix: "difficulty-direct",
+                kind: MemoryItemKind.DIFFICULTY,
+                content: profile.difficulty,
+                themeKey: profile.themeKey,
+                vectorScore: 0.89,
+                confidence: 45,
+                salience: 35,
+                reinforcementCount: 1,
+                lastSeenDaysAgo: 180,
+            },
+            {
+                suffix: "interest-maintained",
+                kind: MemoryItemKind.TOPIC_INTEREST,
+                content: profile.interest,
+                themeKey: profile.themeKey,
+                vectorScore: 0.84,
+                confidence: 97,
+                salience: 97,
+                reinforcementCount: 8,
+                retrievalCount: 6,
+                lastSeenDaysAgo: 1,
+                lastRetrievedDaysAgo: 1,
+            },
+            {
+                suffix: "goal-acceptable",
+                kind: MemoryItemKind.GOAL,
+                content: profile.goal,
+                themeKey: profile.themeKey,
+                vectorScore: 0.78,
+                confidence: 76,
+                salience: 68,
+                reinforcementCount: 3,
+                lastSeenDaysAgo: 12,
+            },
+            {
+                suffix: "pref-recent",
+                kind: MemoryItemKind.PREFERENCE,
+                content: SHORT_PREF,
+                themeKey: "study_style",
+                vectorScore: 0.79,
+                confidence: 65,
+                salience: 42,
+                lastSeenDaysAgo: 2,
+            },
+            {
+                suffix: "strength-other",
+                kind: MemoryItemKind.STRENGTH,
+                content: otherTopic(profile, 4).strength,
+                themeKey: otherTopic(profile, 4).themeKey,
+                vectorScore: 0.76,
+                confidence: 73,
+                salience: 55,
+                lastSeenDaysAgo: 5,
+            },
+            {
+                suffix: "callback-stale",
+                kind: MemoryItemKind.CONVERSATION_CALLBACK,
+                content: profile.callback,
+                themeKey: profile.themeKey,
+                vectorScore: 0.70,
+                state: MemoryItemState.WEAK,
+                confidence: 42,
+                salience: 20,
+                lastSeenDaysAgo: 45,
+            },
+        ],
+    });
+}
+
 function unsupportedOrEmptyQuery(query: string, label: string, profiles: TopicProfile[]): void {
     addCase({
         scenarioTag: "unsupported_or_empty_query",
@@ -1659,6 +1745,12 @@ mixedQueryRelevantVsAcceptable(TOPICS[10]!, TOPICS[5]!);
 recencyTrapOldButRight(TOPICS[0]!, MemoryItemKind.MISCONCEPTION);
 recencyTrapOldButRight(TOPICS[6]!, MemoryItemKind.DIFFICULTY);
 recencyTrapOldButRight(TOPICS[11]!, MemoryItemKind.GOAL);
+
+[
+    TOPICS[1]!,
+    TOPICS[7]!,
+    TOPICS[12]!,
+].forEach(semanticMatchVsWellMaintainedDistractor);
 
 unsupportedOrEmptyQuery("", "empty", [TOPICS[0]!, TOPICS[1]!, TOPICS[2]!, TOPICS[3]!, TOPICS[4]!]);
 unsupportedOrEmptyQuery(" ", "single-space", [TOPICS[5]!, TOPICS[6]!, TOPICS[7]!, TOPICS[8]!, TOPICS[9]!]);

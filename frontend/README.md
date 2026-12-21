@@ -113,3 +113,7 @@ frontend/
 - Current difficulties may be missing from statistics, because the API does not return them.
 - `npm run lint` reports three existing errors. The production build succeeds.
 - There are no automated tests.
+
+## Licence
+
+The source code is licensed under [PolyForm Noncommercial 1.0.0](../LICENSE.md): non-commercial use only. See the [project licence summary](../README.md#licence) for the thesis, images and datasets.

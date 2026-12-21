@@ -22,6 +22,7 @@ The API, worker and agents behind an adaptive tutor for Portuguese History (7th 
 - [Commands](#commands)
 - [Evaluation suites](#evaluation-suites)
 - [Known limitations](#known-limitations)
+- [Licence](#licence)
 
 ## Stack
 
@@ -342,3 +343,7 @@ This is a research prototype. Resolve these points before exposing it publicly:
 - The WebSocket URL returned at login is fixed to `localhost:3001`.
 - The question bank covers only prehistory, although the curricular chunks cover the 7th, 8th and 9th grades.
 - `npm start`, `start:worker`, `dev`, `lint`, `ts` and `docker:migration:run` refer to files or packages that are missing. Use the commands listed above.
+
+## Licence
+
+The source code is licensed under [PolyForm Noncommercial 1.0.0](../LICENSE.md): non-commercial use only. See the [project licence summary](../README.md#licence) for the thesis, images and datasets.

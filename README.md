@@ -251,6 +251,8 @@ The [backend guide](backend/README.md#getting-started) explains each step and ev
 ├── frontend/     React web application
 ├── assets/       Diagrams, screenshots and result charts
 ├── Thesis.pdf    Full dissertation
+├── LICENSE.md    Source code licence
+├── LICENSE-CC-BY-NC-SA-4.0.txt    Thesis and image licence
 └── README.md
 ```
 
@@ -299,4 +301,11 @@ Developed at ISLab, University of Minho, with the support of the AMALIA project 
 
 ### Licence
 
-The thesis is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The repository does not yet include a licence file for the source code.
+Copyright © 2026 Tomás Barbosa Oliveira. The author's work in this repository may be used and adapted for non-commercial purposes, under two licences:
+
+| Content | Licence |
+| --- | --- |
+| Source code in `backend/` and `frontend/` | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
+| `Thesis.pdf`, the images in `assets/` and the README files | [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0.txt) |
+
+The curricular texts and questions in `backend/docs/` come from third-party educational sources and remain subject to their owners' terms. For commercial use, contact the author.

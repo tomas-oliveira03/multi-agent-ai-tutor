@@ -1,3 +1,5 @@
+name: thesis-backend
+
 services:
   thesis-service-db:
     container_name: thesis-service-db
